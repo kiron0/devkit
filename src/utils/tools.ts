@@ -408,7 +408,7 @@ export const TOOLS: Tool[] = [
 
   // Design Tools
   {
-    id: "css-triangle-generator-design",
+    id: "css-triangle-generator",
     title: "CSS Triangle Generator",
     description: "Create border-based or clip-path triangles",
     icon: "tool",
@@ -418,7 +418,7 @@ export const TOOLS: Tool[] = [
     component: ComingSoon,
   },
   {
-    id: "glassmorphism-css-generator-design",
+    id: "glassmorphism-css-generator",
     title: "Glassmorphism CSS Generator",
     description: "Create frosted-glass UI with live preview",
     icon: "tool",
@@ -428,7 +428,7 @@ export const TOOLS: Tool[] = [
     component: ComingSoon,
   },
   {
-    id: "css-3d-text-generator-design",
+    id: "css-3d-text-generator",
     title: "CSS 3D Text Generator",
     description: "Design layered 3D text shadows with CSS",
     icon: "tool",
@@ -438,7 +438,7 @@ export const TOOLS: Tool[] = [
     component: ComingSoon,
   },
   {
-    id: "font-pair-previewer-design",
+    id: "font-pairing-suggestions",
     title: "Font Pair Previewer",
     description: "Preview Google Font pairs for headings and body text",
     icon: "tool",
@@ -448,7 +448,7 @@ export const TOOLS: Tool[] = [
     component: FontPairingSuggestions,
   },
   {
-    id: "code-preview-maker-design",
+    id: "code-preview-maker",
     title: "Code Preview Maker",
     description: "Beautiful code screenshots",
     icon: "tool",
@@ -458,7 +458,7 @@ export const TOOLS: Tool[] = [
     component: ComingSoon,
   },
   {
-    id: "svg-css-converter-design",
+    id: "svg-css-converter",
     title: "SVG ⇄ CSS",
     description: "SVG ↔ CSS data URI & mask",
     icon: "tool",

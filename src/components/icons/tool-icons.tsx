@@ -439,7 +439,7 @@ export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "number-base-converter": ToolNumberBaseIcon,
   base64: ToolBase64Icon,
   "url-encoder": ToolUrlEncoderIcon,
-  "font-pair-previewer-design": ToolFontPairingIcon,
+  "font-pairing-suggestions": ToolFontPairingIcon,
   "seo-checker": ToolSeoCheckerIcon,
   "html-pdf-converter": ToolHtmlPdfIcon,
   "screen-recorder": ToolScreenRecorderIcon,

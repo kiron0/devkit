@@ -47,8 +47,9 @@ export function RegexTesterCompact({
   }
 
   const handleLoadExample = (patternValue: string, testValue: string) => {
-    handlePatternChange(patternValue)
-    handleTestStringChange(testValue)
+    updatePattern(patternValue)
+    updateTestString(testValue)
+    setShowResults(patternValue.trim().length > 0)
   }
 
   return (
@@ -119,12 +120,14 @@ export function RegexTesterCompact({
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <Button
               variant={
-                pattern === "\\b\\w+@\\w+\\.\\w+\\b" ? "default" : "outline"
+                pattern === "\\b[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}\\b"
+                  ? "default"
+                  : "outline"
               }
               size="sm"
               onClick={() =>
                 handleLoadExample(
-                  "\\b\\w+@\\w+\\.\\w+\\b",
+                  "\\b[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}\\b",
                   "Contact billing@acme-cloud.io or ops@company.org"
                 )
               }
@@ -134,7 +137,7 @@ export function RegexTesterCompact({
               <div className="min-w-0">
                 <div className="text-xs font-medium">Email addresses</div>
                 <div className="truncate font-mono text-[11px] opacity-70">
-                  \b\w+@\w+\.\w+\b
+                  \b[\w.-]+@[\w.-]+\.[a-zA-Z]&#123;2,&#125;\b
                 </div>
               </div>
             </Button>
