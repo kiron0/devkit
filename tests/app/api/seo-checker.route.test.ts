@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { NextRequest } from "next/server"
 
 import { POST } from "@/app/(routes)/api/seo-checker/route"

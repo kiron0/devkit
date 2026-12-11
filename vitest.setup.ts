@@ -33,28 +33,30 @@ class StorageMock implements Storage {
   }
 }
 
-for (const storageName of ["localStorage", "sessionStorage"] as const) {
-  if (!window[storageName]) {
-    Object.defineProperty(window, storageName, {
-      configurable: true,
-      value: new StorageMock(),
-    })
+if (typeof window !== "undefined") {
+  for (const storageName of ["localStorage", "sessionStorage"] as const) {
+    if (!window[storageName]) {
+      Object.defineProperty(window, storageName, {
+        configurable: true,
+        value: new StorageMock(),
+      })
+    }
   }
-}
 
-Object.defineProperty(window, "matchMedia", {
-  writable: true,
-  value: (query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: () => {},
-    removeListener: () => {},
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    dispatchEvent: () => false,
-  }),
-})
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  })
+}
 
 class ResizeObserverMock {
   observe() {}
@@ -116,13 +118,15 @@ if (typeof window !== "undefined" && !window.crypto?.subtle) {
   })
 }
 
-Object.defineProperty(navigator, "clipboard", {
-  configurable: true,
-  value: {
-    writeText: vi.fn().mockResolvedValue(undefined),
-    readText: vi.fn().mockResolvedValue(""),
-  },
-})
+if (typeof navigator !== "undefined") {
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: {
+      writeText: vi.fn().mockResolvedValue(undefined),
+      readText: vi.fn().mockResolvedValue(""),
+    },
+  })
+}
 
 vi.mock("next/image", () => ({
   __esModule: true,
