@@ -608,6 +608,7 @@ export function generateSlug(
       const normalized = line
         .normalize("NFKD")
         .replace(/[\u0300-\u036f]/g, "")
+        .replace(/['’]/g, "")
         .replace(/&/g, " and ")
       const cased = lowercase ? normalized.toLowerCase() : normalized
       let tokens = cased

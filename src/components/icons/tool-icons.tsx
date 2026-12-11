@@ -1040,6 +1040,75 @@ export const ToolPgpKeyIcon = createIcon("tool-pgp-key", (s) => (
   </>
 ))
 
+export const ToolUlidIcon = createIcon("tool-ulid", (s) => (
+  <>
+    <Duo d={squircle(3.5, 5, 17, 14, 3)} s={s} />
+    <path d="M7.5 15V9.5M12 15V11M16.5 15V8.5" {...s} />
+    <circle cx={16.5} cy={7.2} r={1} {...dot} />
+  </>
+))
+
+export const ToolQueryJsonIcon = createIcon("tool-query-json", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3.2)} s={s} />
+    <path d="M8.5 9.2c-1 0-1.5.5-1.5 1.3v.8l-.8.7.8.7v.8c0 .8.5 1.3 1.5 1.3M15.5 9.2c1 0 1.5.5 1.5 1.3v.8l.8.7-.8.7v.8c0 .8-.5 1.3-1.5 1.3" {...s} />
+    <path d="M10.5 12h3M12.3 10.4 14 12l-1.7 1.6" {...s} />
+  </>
+))
+
+export const ToolFakerDataIcon = createIcon("tool-faker-data", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4, 17, 16, 3)} s={s} />
+    <path d="M3.5 9h17M3.5 14h17M9.5 9v11" {...s} />
+    <circle cx={6.5} cy={6.5} r={0.9} {...dot} />
+    <circle cx={14.5} cy={11.5} r={0.9} {...dot} />
+  </>
+))
+
+export const ToolChmodIcon = createIcon("tool-chmod", (s) => (
+  <>
+    <Duo d={squircle(3.5, 5, 17, 14, 3.2)} s={s} />
+    <path d="M7.5 9.5v5M12 9.5v5M16.5 9.5v5M7.5 11.2h2M12 12.8h2M16.5 10.5h2" {...s} />
+  </>
+))
+
+export const ToolCodeLineCounterIcon = createIcon("tool-code-line-counter", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4, 17, 16, 3)} s={s} />
+    <path d="M7 9h1.5M10.5 9h6.5M7 12h1.5M10.5 12h4.5M7 15h1.5M10.5 15h6" {...s} />
+  </>
+))
+
+export const ToolKeyboardInfoIcon = createIcon("tool-keyboard-info", (s) => (
+  <>
+    <Duo d={squircle(3, 6, 18, 12, 2.8)} s={s} />
+    <path d="M6.5 10h1.5M10 10h1.5M13.5 10h1.5M16.8 10h.7M8.5 14.5h7" {...s} />
+  </>
+))
+
+export const ToolSlugGeneratorIcon = createIcon("tool-slug-generator", (s) => (
+  <>
+    <Duo d={squircle(3.5, 6.5, 17, 11, 3.5)} s={s} />
+    <path d="M7 12h3M12 12h1.5M15.5 12H17" {...s} />
+    <circle cx={12} cy={12} r={0.9} {...dot} />
+  </>
+))
+
+export const ToolSvgToReactIcon = createIcon("tool-svg-to-react", (s) => (
+  <>
+    <DuoCircle cx={12} cy={12} r={2.2} s={s} />
+    <ellipse cx={12} cy={12} rx={8.5} ry={3.2} transform="rotate(30 12 12)" {...s} />
+    <ellipse cx={12} cy={12} rx={8.5} ry={3.2} transform="rotate(-30 12 12)" {...s} />
+  </>
+))
+
+export const ToolCssSpecificityIcon = createIcon("tool-css-specificity", (s) => (
+  <>
+    <Duo d="M12 4 19.5 8 12 12 4.5 8z" s={s} />
+    <path d="m4.5 12 7.5 4 7.5-4M4.5 16l7.5 4 7.5-4" {...s} />
+  </>
+))
+
 export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "uuid-generator": ToolUuidIcon,
   "regex-tester": ToolRegexIcon,
@@ -1164,6 +1233,15 @@ export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "bip39-passphrase": ToolBip39Icon,
   "data-encrypt-decrypt": ToolDataEncryptIcon,
   "pgp-key-generator": ToolPgpKeyIcon,
+  "ulid-generator": ToolUlidIcon,
+  "query-string-json-converter": ToolQueryJsonIcon,
+  "faker-data-generator": ToolFakerDataIcon,
+  "chmod-calculator": ToolChmodIcon,
+  "code-line-counter": ToolCodeLineCounterIcon,
+  "keyboard-info-viewer": ToolKeyboardInfoIcon,
+  "slug-generator": ToolSlugGeneratorIcon,
+  "svg-to-react-component": ToolSvgToReactIcon,
+  "css-specificity-checker": ToolCssSpecificityIcon,
 }
 
 export const CATEGORY_ICON_MAP: Record<string, DevKitIcon> = {

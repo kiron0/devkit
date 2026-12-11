@@ -188,10 +188,11 @@ export function FakerDataGenerator() {
             </CardHeader>
             <CardContent className="pt-0">
               <CodeHighlighter
-                code={output}
                 language={format === "typescript" ? "typescript" : format === "sql" ? "sql" : "json"}
                 className="max-h-[420px]"
-              />
+              >
+                {output}
+              </CodeHighlighter>
             </CardContent>
           </Card>
         </div>

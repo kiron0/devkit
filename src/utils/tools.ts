@@ -2,6 +2,15 @@ import * as React from "react"
 import { Config } from "@/config"
 
 import { ComingSoon } from "@/components/common/coming-soon"
+import { ChmodCalculator } from "@/components/tools/chmod-calculator"
+import { CodeLineCounter } from "@/components/tools/code-line-counter"
+import { CssSpecificityChecker } from "@/components/tools/css-specificity-checker"
+import { FakerDataGenerator } from "@/components/tools/faker-data-generator"
+import { KeyboardInfoViewer } from "@/components/tools/keyboard-info-viewer"
+import { QueryStringJsonConverter } from "@/components/tools/query-string-json-converter"
+import { SlugGenerator } from "@/components/tools/slug-generator"
+import { SvgToReactComponent } from "@/components/tools/svg-to-react-component"
+import { UlidGenerator } from "@/components/tools/ulid-generator"
 import { BasicAuthGenerator } from "@/components/tools/basic-auth-generator"
 import { BcryptGenerator } from "@/components/tools/bcrypt-generator"
 import { Bip39Passphrase } from "@/components/tools/bip39-passphrase"
@@ -608,91 +617,91 @@ export const TOOLS: Tool[] = [
     id: "ulid-generator",
     title: "ULID Generator",
     description: "Sortable unique ID generator",
-    icon: "tool",
+    icon: "ulid-generator",
     category: "Developer Tools",
     path: "/tools/ulid-generator",
     featured: false,
-    component: ComingSoon,
+    component: UlidGenerator,
   },
   {
     id: "query-string-json-converter",
     title: "Query String ↔ JSON Converter",
     description: "Convert URL parameters to JSON and vice versa",
-    icon: "tool",
+    icon: "query-string-json-converter",
     category: "Developer Tools",
     path: "/tools/query-string-json-converter",
     featured: false,
-    component: ComingSoon,
+    component: QueryStringJsonConverter,
   },
   {
     id: "faker-data-generator",
     title: "Faker / Dummy Data Generator",
     description: "Generate fake JSON or CSV data",
-    icon: "tool",
+    icon: "faker-data-generator",
     category: "Developer Tools",
     path: "/tools/faker-data-generator",
     featured: false,
-    component: ComingSoon,
+    component: FakerDataGenerator,
   },
   {
     id: "chmod-calculator",
     title: "Chmod Calculator",
     description: "Convert file permissions to rwx, numeric & binary",
-    icon: "tool",
+    icon: "chmod-calculator",
     category: "Developer Tools",
     path: "/tools/chmod-calculator",
     featured: false,
-    component: ComingSoon,
+    component: ChmodCalculator,
   },
   {
     id: "code-line-counter",
     title: "Code Line Counter",
     description: "Code length tool",
-    icon: "tool",
+    icon: "code-line-counter",
     category: "Developer Tools",
     path: "/tools/code-line-counter",
     featured: false,
-    component: ComingSoon,
+    component: CodeLineCounter,
   },
   {
     id: "keyboard-info-viewer",
     title: "Keyboard Info Viewer",
     description: "Inspect keyCode, code, and visualize keyboard layout",
-    icon: "tool",
+    icon: "keyboard-info-viewer",
     category: "Developer Tools",
     path: "/tools/keyboard-info-viewer",
     featured: false,
-    component: ComingSoon,
+    component: KeyboardInfoViewer,
   },
   {
     id: "slug-generator",
     title: "Slug Generator",
     description: "Convert text into SEO-friendly slugs",
-    icon: "tool",
+    icon: "slug-generator",
     category: "Developer Tools",
     path: "/tools/slug-generator",
     featured: false,
-    component: ComingSoon,
+    component: SlugGenerator,
   },
   {
     id: "svg-to-react-component",
     title: "SVG to React Component",
     description: "Convert SVGs into reusable React components",
-    icon: "tool",
+    icon: "svg-to-react-component",
     category: "Developer Tools",
     path: "/tools/svg-to-react-component",
     featured: false,
-    component: ComingSoon,
+    component: SvgToReactComponent,
   },
   {
     id: "css-specificity-checker",
     title: "CSS Specificity Checker",
     description: "Calculate selector specificity",
-    icon: "tool",
+    icon: "css-specificity-checker",
     category: "Developer Tools",
     path: "/tools/css-specificity-checker",
     featured: false,
-    component: ComingSoon,
+    component: CssSpecificityChecker,
   },
   {
     id: "responsive-font-checker",

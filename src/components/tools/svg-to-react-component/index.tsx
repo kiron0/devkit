@@ -123,10 +123,11 @@ export function SvgToReactComponent() {
                 </div>
               ) : (
                 <CodeHighlighter
-                  code={result.code}
                   language={typescript ? "tsx" : "jsx"}
                   className="max-h-[340px]"
-                />
+                >
+                  {result.code}
+                </CodeHighlighter>
               )}
             </CardContent>
           </Card>
