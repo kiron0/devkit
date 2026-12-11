@@ -16,7 +16,9 @@ describe("IpInfo", () => {
       screen.getByRole("button", { name: "2001:4860:4860::8888" })
     )
     expect(
-      screen.getByText(/2001:4860:4860:0000:0000:0000:0000:8888/)
+      screen.getByText(
+        /IPv6 \/64 expanded notation: 2001:4860:4860:0000:0000:0000:0000:8888/
+      )
     ).toBeInTheDocument()
   })
 })
