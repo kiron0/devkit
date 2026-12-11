@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Tags } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -22,6 +21,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Tags } from "@/components/icons"
 
 const BUMPS: Array<{ type: SemverBumpType; label: string }> = [
   { type: "patch", label: "+Patch" },
@@ -115,7 +115,7 @@ export function SemverCalculator() {
               </div>
 
               {parsed && (
-                <div className="grid grid-cols-4 gap-2 rounded-lg border bg-muted/40 p-3 text-center text-xs">
+                <div className="bg-muted/40 grid grid-cols-4 gap-2 rounded-lg border p-3 text-center text-xs">
                   <div>
                     <div className="text-muted-foreground">Major</div>
                     <div className="font-mono text-base font-semibold">
@@ -149,7 +149,9 @@ export function SemverCalculator() {
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Range & Precedence Check</CardTitle>
+              <CardTitle className="text-lg">
+                Range & Precedence Check
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-0">
               <div className="space-y-1.5">

@@ -13,6 +13,8 @@ describe("MinifyCss", () => {
     expect(minified).not.toContain(";} ")
 
     fireEvent.click(screen.getByLabelText(/Shorten 0px/i))
-    expect(container.querySelector("pre")?.textContent ?? "").toContain("padding:0px 16px")
+    expect(container.querySelector("pre")?.textContent ?? "").toContain(
+      "padding:0px 16px"
+    )
   })
 })

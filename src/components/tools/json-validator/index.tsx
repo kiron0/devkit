@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, CheckCircle, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { validateJsonDocument } from "@/lib/tools/validators"
@@ -15,6 +14,12 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  AlertCircle,
+  CheckCircle,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
 const SAMPLE_JSON = `{
   "service": "devkit",
@@ -53,7 +58,11 @@ export function JsonValidator() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>

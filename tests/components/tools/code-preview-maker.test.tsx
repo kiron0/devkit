@@ -14,8 +14,12 @@ describe("CodePreviewMaker", () => {
       { target: { value: "const answer = 42;" } }
     )
 
-    expect(screen.getByTestId("code-frame-preview")).toHaveTextContent("hero.ts")
-    expect(container.querySelector("pre")?.textContent ?? "").toContain("const answer = 42;")
+    expect(screen.getByTestId("code-frame-preview")).toHaveTextContent(
+      "hero.ts"
+    )
+    expect(container.querySelector("pre")?.textContent ?? "").toContain(
+      "const answer = 42;"
+    )
 
     const createUrlSpy = vi.spyOn(URL, "createObjectURL")
     fireEvent.click(screen.getByRole("button", { name: /Export SVG/i }))

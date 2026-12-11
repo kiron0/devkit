@@ -1,7 +1,6 @@
 "use client"
 
 import { useCallback, useState } from "react"
-import { Link as LinkIcon, RotateCcw, Zap } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
@@ -15,6 +14,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Link as LinkIcon, RotateCcw, Zap } from "@/components/icons"
 
 interface QueryParam {
   key: string

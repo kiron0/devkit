@@ -1,10 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { Check, Copy } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { Check, Copy } from "@/components/icons"
 
 interface CopyButtonProps {
   text: string

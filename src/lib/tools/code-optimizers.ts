@@ -6,17 +6,28 @@ export interface MinifyResult {
   error?: string
 }
 
-function makeResult(original: string, output: string, error?: string): MinifyResult {
+function makeResult(
+  original: string,
+  output: string,
+  error?: string
+): MinifyResult {
   const originalBytes = new TextEncoder().encode(original).length
   const minifiedBytes = new TextEncoder().encode(output).length
   const savedPercent =
     originalBytes > 0 && !error
-      ? Math.max(0, Math.round(((originalBytes - minifiedBytes) / originalBytes) * 1000) / 10)
+      ? Math.max(
+          0,
+          Math.round(((originalBytes - minifiedBytes) / originalBytes) * 1000) /
+            10
+        )
       : 0
   return { output, originalBytes, minifiedBytes, savedPercent, error }
 }
 
-export function minifyCssCode(css: string, shortenZeroUnits = true): MinifyResult {
+export function minifyCssCode(
+  css: string,
+  shortenZeroUnits = true
+): MinifyResult {
   if (!css.trim()) return makeResult(css, "")
 
   // Preserve quoted strings while stripping comments & collapsing whitespace
@@ -34,7 +45,10 @@ export function minifyCssCode(css: string, shortenZeroUnits = true): MinifyResul
     .replace(/;}/g, "}")
 
   if (shortenZeroUnits) {
-    masked = masked.replace(/(^|[\s:(,])0(?:px|em|rem|pt|pc|in|cm|mm|%)/g, "$10")
+    masked = masked.replace(
+      /(^|[\s:(,])0(?:px|em|rem|pt|pc|in|cm|mm|%)/g,
+      "$10"
+    )
   }
 
   const restored = masked
@@ -162,8 +176,8 @@ function sortJsonValue(value: unknown): unknown {
     return value.map(sortJsonValue)
   }
   if (value !== null && typeof value === "object") {
-    const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) =>
-      a.localeCompare(b)
+    const entries = Object.entries(value as Record<string, unknown>).sort(
+      ([a], [b]) => a.localeCompare(b)
     )
     return Object.fromEntries(entries.map(([k, v]) => [k, sortJsonValue(v)]))
   }

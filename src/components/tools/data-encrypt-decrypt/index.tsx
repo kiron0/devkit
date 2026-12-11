@@ -1,13 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRight, Lock, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
-  type CipherMode,
   decryptData,
   encryptData,
+  type CipherMode,
 } from "@/lib/tools/security-tools"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -29,6 +28,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { ArrowRight, Lock, RotateCcw } from "@/components/icons"
 
 export function DataEncryptDecrypt() {
   const [tab, setTab] = useState<"encrypt" | "decrypt">("encrypt")
@@ -38,12 +38,14 @@ export function DataEncryptDecrypt() {
   const [plaintext, setPlaintext] = useState(
     '{"apiKey":"dk_live_98213","region":"us-east-1"}'
   )
-  const [encryptPassphrase, setEncryptPassphrase] = useState("strong-secret-key")
+  const [encryptPassphrase, setEncryptPassphrase] =
+    useState("strong-secret-key")
   const [ciphertext, setCiphertext] = useState("")
   const [encryptError, setEncryptError] = useState("")
 
   const [decryptInput, setDecryptInput] = useState("")
-  const [decryptPassphrase, setDecryptPassphrase] = useState("strong-secret-key")
+  const [decryptPassphrase, setDecryptPassphrase] =
+    useState("strong-secret-key")
   const [decryptedText, setDecryptedText] = useState("")
   const [decryptMeta, setDecryptMeta] = useState("")
   const [decryptError, setDecryptError] = useState("")
@@ -68,7 +70,9 @@ export function DataEncryptDecrypt() {
     try {
       const res = await decryptData(decryptInput, decryptPassphrase)
       setDecryptedText(res.plaintext)
-      setDecryptMeta(`${res.mode} · ${res.iterations.toLocaleString()} PBKDF2 iterations`)
+      setDecryptMeta(
+        `${res.mode} · ${res.iterations.toLocaleString()} PBKDF2 iterations`
+      )
     } catch (err) {
       setDecryptError(err instanceof Error ? err.message : "Decryption failed")
     }
@@ -100,22 +104,33 @@ export function DataEncryptDecrypt() {
             </TabsList>
 
             <div className="flex items-center gap-2">
-              <Label htmlFor="cipher-mode" className="text-sm whitespace-nowrap">
+              <Label
+                htmlFor="cipher-mode"
+                className="text-sm whitespace-nowrap"
+              >
                 Cipher
               </Label>
-              <Select value={mode} onValueChange={(v) => setMode(v as CipherMode)}>
+              <Select
+                value={mode}
+                onValueChange={(v) => setMode(v as CipherMode)}
+              >
                 <SelectTrigger id="cipher-mode" className="w-[185px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="AES-GCM">AES-256-GCM</SelectItem>
-                  <SelectItem value="AES-CBC-HMAC">AES-256-CBC + HMAC</SelectItem>
+                  <SelectItem value="AES-CBC-HMAC">
+                    AES-256-CBC + HMAC
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="flex items-center gap-2">
-              <Label htmlFor="cipher-iter" className="text-sm whitespace-nowrap">
+              <Label
+                htmlFor="cipher-iter"
+                className="text-sm whitespace-nowrap"
+              >
                 PBKDF2 Rounds
               </Label>
               <Input
@@ -180,7 +195,7 @@ export function DataEncryptDecrypt() {
                     Encrypt Data
                   </Button>
                   {encryptError && (
-                    <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                    <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                       {encryptError}
                     </div>
                   )}
@@ -190,7 +205,9 @@ export function DataEncryptDecrypt() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">Encrypted Envelope</CardTitle>
+                    <CardTitle className="text-lg">
+                      Encrypted Envelope
+                    </CardTitle>
                     <div className="flex items-center gap-2">
                       {ciphertext && (
                         <Button
@@ -236,7 +253,9 @@ export function DataEncryptDecrypt() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="dec-cipher">Ciphertext Envelope (DK1...)</Label>
+                    <Label htmlFor="dec-cipher">
+                      Ciphertext Envelope (DK1...)
+                    </Label>
                     <Textarea
                       id="dec-cipher"
                       value={decryptInput}
@@ -251,7 +270,7 @@ export function DataEncryptDecrypt() {
                   {decryptError && (
                     <div
                       role="alert"
-                      className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
+                      className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm"
                     >
                       {decryptError}
                     </div>

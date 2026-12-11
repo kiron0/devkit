@@ -4,7 +4,13 @@ import { useMemo, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { generateColorHarmonies, parseHexFlexible } from "@/lib/tools/color-lab"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
@@ -52,9 +58,15 @@ export function ColorRelationshipGenerator() {
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-base">{group.name}</CardTitle>
-                  <CopyButton text={group.colors.join(", ")} size="sm" variant="ghost" />
+                  <CopyButton
+                    text={group.colors.join(", ")}
+                    size="sm"
+                    variant="ghost"
+                  />
                 </div>
-                <CardDescription className="text-xs">{group.description}</CardDescription>
+                <CardDescription className="text-xs">
+                  {group.description}
+                </CardDescription>
               </CardHeader>
               <CardContent className="space-y-2.5">
                 <div className="border-border flex h-14 overflow-hidden rounded-lg border">

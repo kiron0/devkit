@@ -21,7 +21,10 @@ describe("ErbFormatter", () => {
     fireEvent.click(screen.getByLabelText("Minify"))
     const textarea = screen.getByPlaceholderText("Paste .html.erb template...")
     fireEvent.change(textarea, {
-      target: { value: "<section><% items.each do |i| %><p><%= i %></p><% end %></section>" },
+      target: {
+        value:
+          "<section><% items.each do |i| %><p><%= i %></p><% end %></section>",
+      },
     })
     const formatted = container.querySelector("pre")?.textContent ?? ""
     expect(formatted).toContain("<section>")

@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Database, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Button } from "@/components/ui/button"
@@ -13,6 +12,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Database, RotateCcw } from "@/components/icons"
 
 import { CodeHighlighter } from "../markdown/code-highlighter"
 

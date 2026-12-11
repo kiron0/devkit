@@ -10,7 +10,9 @@ describe("CreditCardValidator", () => {
     expect(screen.getByTestId("cc-network")).toHaveTextContent("Visa")
 
     fireEvent.click(screen.getByRole("button", { name: "Amex Test" }))
-    expect(screen.getByTestId("cc-network")).toHaveTextContent("American Express")
+    expect(screen.getByTestId("cc-network")).toHaveTextContent(
+      "American Express"
+    )
     expect(screen.getByText("Valid Card Number")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "Invalid Checksum" }))

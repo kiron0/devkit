@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, ImageIcon, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { extractImagesFromSource } from "@/lib/tools/image-tools"
@@ -17,6 +16,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, ImageIcon, RotateCcw } from "@/components/icons"
 
 const SAMPLE_HTML = `<header>
   <img src="/assets/logo.svg" alt="Brand Logo" />
@@ -44,7 +44,7 @@ export function ImageExtractor() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <div className="flex flex-1 min-w-[220px] items-center gap-2">
+          <div className="flex min-w-[220px] flex-1 items-center gap-2">
             <Label htmlFor="ie-base" className="text-sm whitespace-nowrap">
               Base URL
             </Label>
@@ -102,7 +102,7 @@ export function ImageExtractor() {
             </CardHeader>
             <CardContent className="space-y-2.5 pt-0">
               {items.length === 0 ? (
-                <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
+                <div className="text-muted-foreground rounded-md border border-dashed p-6 text-center text-sm">
                   No image URLs found in the source.
                 </div>
               ) : (
@@ -124,7 +124,7 @@ export function ImageExtractor() {
                           {item.sourceType}
                         </Badge>
                         {item.alt && (
-                          <span className="truncate text-xs text-muted-foreground">
+                          <span className="text-muted-foreground truncate text-xs">
                             alt=&quot;{item.alt}&quot;
                           </span>
                         )}

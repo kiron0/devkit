@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { analyzeParagraphsSentences } from "@/lib/tools/text-transforms"
@@ -9,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_PROSE = `Keep functions small. Focus on one clear responsibility per module.
 
@@ -31,7 +31,11 @@ export function ParagraphSentenceCounter() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setText("")} disabled={!text}>
+          <Button
+            variant="outline"
+            onClick={() => setText("")}
+            disabled={!text}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -47,7 +51,9 @@ export function ParagraphSentenceCounter() {
           ].map((item) => (
             <Card key={item.label}>
               <CardContent className="p-4">
-                <div className="text-muted-foreground text-xs">{item.label}</div>
+                <div className="text-muted-foreground text-xs">
+                  {item.label}
+                </div>
                 <div className="mt-1 font-mono text-2xl font-semibold">
                   {item.value}
                 </div>

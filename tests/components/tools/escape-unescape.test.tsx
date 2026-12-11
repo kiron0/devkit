@@ -6,8 +6,12 @@ describe("EscapeUnescape", () => {
   test("escapes and unescapes JSON, RegExp, and SQL strings cleanly", () => {
     render(<EscapeUnescape />)
 
-    const input = screen.getByPlaceholderText("Enter text...") as HTMLTextAreaElement
-    const output = screen.getByPlaceholderText("Converted output will appear here...") as HTMLTextAreaElement
+    const input = screen.getByPlaceholderText(
+      "Enter text..."
+    ) as HTMLTextAreaElement
+    const output = screen.getByPlaceholderText(
+      "Converted output will appear here..."
+    ) as HTMLTextAreaElement
 
     // Default JSON escape
     fireEvent.change(input, { target: { value: 'hello "world"\nline2' } })

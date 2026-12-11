@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowLeftRight } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { convertCssUnit, formatCssNum } from "@/lib/tools/css-calculators"
@@ -10,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { ArrowLeftRight } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SCALE_PX = [4, 8, 12, 14, 16, 18, 20, 24, 32, 48, 64]
@@ -76,7 +76,10 @@ export function PixelToRemCalculator() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <CardTitle className="text-lg">Converter</CardTitle>
               <div className="flex items-center gap-2">
-                <Label htmlFor="root-font-px" className="text-sm whitespace-nowrap">
+                <Label
+                  htmlFor="root-font-px"
+                  className="text-sm whitespace-nowrap"
+                >
                   Root font-size (px)
                 </Label>
                 <Input

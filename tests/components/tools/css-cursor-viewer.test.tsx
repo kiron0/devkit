@@ -11,7 +11,9 @@ describe("CSSCursorViewer", () => {
 
     expect(screen.getByText("1 cursor found")).toBeInTheDocument()
     fireEvent.click(screen.getByText("crosshair"))
-    expect(screen.getAllByText(/cursor:\s*crosshair;/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/cursor:\s*crosshair;/i).length).toBeGreaterThan(
+      0
+    )
 
     fireEvent.change(search, { target: { value: "no-such-cursor-xyz" } })
     expect(

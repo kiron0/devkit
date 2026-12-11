@@ -9,9 +9,13 @@ describe("XmlValidator", () => {
     expect(screen.getByText("Valid XML")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: /Broken Sample/i }))
-    expect(screen.getByText(/Unquoted attribute value inside <item>/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Unquoted attribute value inside <item>/i)
+    ).toBeInTheDocument()
     expect(screen.getByText(/Unescaped '&'/i)).toBeInTheDocument()
-    expect(screen.getByText(/Mismatched closing tag <\/wrong>/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Mismatched closing tag <\/wrong>/i)
+    ).toBeInTheDocument()
     expect(screen.getByText(/Multiple root elements/i)).toBeInTheDocument()
   })
 })

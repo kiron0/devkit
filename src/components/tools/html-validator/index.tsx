@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, AlertTriangle, CheckCircle, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { validateHtmlDocument } from "@/lib/tools/validators"
@@ -10,6 +9,13 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import {
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
 const VALID_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -52,7 +58,11 @@ export function HtmlValidator() {
             <AlertTriangle className="h-4 w-4" />
             Broken Sample
           </Button>
-          <Button variant="outline" onClick={() => setHtml("")} disabled={!html}>
+          <Button
+            variant="outline"
+            onClick={() => setHtml("")}
+            disabled={!html}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -81,9 +91,13 @@ export function HtmlValidator() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Validation Diagnostics</CardTitle>
+                <CardTitle className="text-lg">
+                  Validation Diagnostics
+                </CardTitle>
                 <Badge variant={report.valid ? "default" : "destructive"}>
-                  {report.valid ? "Valid HTML" : `${report.errors.length} Error(s)`}
+                  {report.valid
+                    ? "Valid HTML"
+                    : `${report.errors.length} Error(s)`}
                 </Badge>
               </div>
             </CardHeader>
@@ -102,7 +116,9 @@ export function HtmlValidator() {
                     >
                       <AlertCircle className="text-destructive mt-0.5 h-4 w-4 shrink-0" />
                       <div>
-                        <span className="font-mono text-xs font-semibold">Line {e.line}: </span>
+                        <span className="font-mono text-xs font-semibold">
+                          Line {e.line}:{" "}
+                        </span>
                         <span>{e.message}</span>
                       </div>
                     </div>
@@ -114,7 +130,9 @@ export function HtmlValidator() {
                     >
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                       <div>
-                        <span className="font-mono text-xs font-semibold">Line {w.line}: </span>
+                        <span className="font-mono text-xs font-semibold">
+                          Line {w.line}:{" "}
+                        </span>
                         <span>{w.message}</span>
                       </div>
                     </div>

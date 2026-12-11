@@ -79,13 +79,17 @@ export function ColorMeaningTool() {
               </p>
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="bg-secondary/30 rounded-md border p-3">
-                  <div className="text-muted-foreground">Contrast vs #000000</div>
+                  <div className="text-muted-foreground">
+                    Contrast vs #000000
+                  </div>
                   <div className="mt-1 font-mono text-sm font-semibold">
                     {profile.contrastOnBlack}
                   </div>
                 </div>
                 <div className="bg-secondary/30 rounded-md border p-3">
-                  <div className="text-muted-foreground">Contrast vs #FFFFFF</div>
+                  <div className="text-muted-foreground">
+                    Contrast vs #FFFFFF
+                  </div>
                   <div className="mt-1 font-mono text-sm font-semibold">
                     {profile.contrastOnWhite}
                   </div>

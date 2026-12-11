@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { auditLinksInput } from "@/lib/tools/seo-tools"
@@ -10,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_LINKS = `<nav>
   <a href="https://devkit.kiron.dev/docs">Docs</a>
@@ -36,7 +36,11 @@ export function BrokenLinkChecker() {
             <FileText className="h-4 w-4" />
             Sample HTML
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -73,7 +77,9 @@ export function BrokenLinkChecker() {
             </CardHeader>
             <CardContent className="space-y-2.5 pt-0">
               {audit.entries.length === 0 ? (
-                <p className="text-muted-foreground text-sm">No links detected.</p>
+                <p className="text-muted-foreground text-sm">
+                  No links detected.
+                </p>
               ) : (
                 audit.entries.map((entry, idx) => (
                   <div
@@ -96,7 +102,9 @@ export function BrokenLinkChecker() {
                         {entry.status}
                       </Badge>
                     </div>
-                    <p className="text-muted-foreground text-xs">{entry.reason}</p>
+                    <p className="text-muted-foreground text-xs">
+                      {entry.reason}
+                    </p>
                   </div>
                 ))
               )}

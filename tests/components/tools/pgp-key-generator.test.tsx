@@ -27,13 +27,13 @@ describe("PgpKeyGenerator", () => {
     const hiddenPrivateText = areas[1].value
 
     expect(publicKeyText).toContain("-----BEGIN PGP PUBLIC KEY BLOCK-----")
-    expect(publicKeyText).toContain("User-ID: Grace Hopper (DevKit Signing Key) <grace@navy.mil>")
+    expect(publicKeyText).toContain(
+      "User-ID: Grace Hopper (DevKit Signing Key) <grace@navy.mil>"
+    )
     expect(publicKeyText).toContain("-----END PGP PUBLIC KEY BLOCK-----")
     expect(hiddenPrivateText).toContain("Private key hidden for safety")
 
-    fireEvent.click(
-      screen.getByRole("button", { name: /Reveal Private Key/i })
-    )
+    fireEvent.click(screen.getByRole("button", { name: /Reveal Private Key/i }))
     expect(areas[1].value).toContain("-----BEGIN PGP PRIVATE KEY BLOCK-----")
   })
 })

@@ -63,7 +63,8 @@ export function generateSocialShareLinks(opts: {
   }))
 }
 
-export type AltStatus = "good" | "decorative" | "missing" | "generic" | "too-long"
+export type AltStatus =
+  "good" | "decorative" | "missing" | "generic" | "too-long"
 
 export interface ImageAltAudit {
   src: string
@@ -72,7 +73,8 @@ export interface ImageAltAudit {
   note: string
 }
 
-const GENERIC_ALT_RE = /^(image|img|photo|picture|pic|untitled|screenshot|[\w.-]+\.(png|jpe?g|webp|gif|svg))$/i
+const GENERIC_ALT_RE =
+  /^(image|img|photo|picture|pic|untitled|screenshot|[\w.-]+\.(png|jpe?g|webp|gif|svg))$/i
 
 export function auditHtmlAltText(html: string): {
   items: ImageAltAudit[]
@@ -238,7 +240,11 @@ export function auditLinksInput(input: string): {
       if (isDuplicate) {
         return { url, status: "warning", reason: "Duplicate URL on page" }
       }
-      return { url, status: "ok", reason: `Valid ${parsed.protocol.replace(":", "").toUpperCase()} URL` }
+      return {
+        url,
+        status: "ok",
+        reason: `Valid ${parsed.protocol.replace(":", "").toUpperCase()} URL`,
+      }
     } catch {
       return {
         url,

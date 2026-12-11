@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { convertSvgToCss } from "@/lib/tools/design-tools"
@@ -16,6 +15,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { AlertCircle, FileText, RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_SVG = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#2563eb" stroke-width="2">
@@ -114,16 +114,32 @@ export function SvgCssConverter() {
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-xs font-medium">
                       <span>URL-Encoded URI</span>
-                      <CopyButton text={result.urlEncodedDataUri} size="sm" variant="ghost" />
+                      <CopyButton
+                        text={result.urlEncodedDataUri}
+                        size="sm"
+                        variant="ghost"
+                      />
                     </div>
-                    <Textarea readOnly value={result.urlEncodedDataUri} className="min-h-[90px] font-mono text-xs" />
+                    <Textarea
+                      readOnly
+                      value={result.urlEncodedDataUri}
+                      className="min-h-[90px] font-mono text-xs"
+                    />
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-xs font-medium">
                       <span>Base64 Data URI</span>
-                      <CopyButton text={result.base64DataUri} size="sm" variant="ghost" />
+                      <CopyButton
+                        text={result.base64DataUri}
+                        size="sm"
+                        variant="ghost"
+                      />
                     </div>
-                    <Textarea readOnly value={result.base64DataUri} className="min-h-[90px] font-mono text-xs" />
+                    <Textarea
+                      readOnly
+                      value={result.base64DataUri}
+                      className="min-h-[90px] font-mono text-xs"
+                    />
                   </div>
                 </TabsContent>
               </Tabs>

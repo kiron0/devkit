@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react"
 import type { RegexExample } from "@/types"
-import { Download, RefreshCw, RotateCcw, Share2 } from "@/components/icons"
 
 import { analyzeRegex } from "@/lib/regex-engine"
 import { getCommonFeatures } from "@/lib/tool-patterns"
@@ -12,6 +11,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { Download, RefreshCw, RotateCcw, Share2 } from "@/components/icons"
 import { ExportDialog } from "@/components/tools/regex-tester/export-dialog"
 import { FlagsSelector } from "@/components/tools/regex-tester/flags-selector"
 import { MatchDisplay } from "@/components/tools/regex-tester/match-display"

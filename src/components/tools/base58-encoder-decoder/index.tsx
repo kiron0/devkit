@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -22,6 +21,12 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  AlertCircle,
+  ArrowLeftRight,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
 export function Base58EncoderDecoder() {
   const [mode, setMode] = useState<"encode" | "decode">("encode")
@@ -92,16 +97,26 @@ export function Base58EncoderDecoder() {
             variant="outline"
             onClick={() => {
               if (format === "hex") {
-                setInput(mode === "encode" ? "00010966776006953D55" : "16UwLL9Risc3QfPqBUvKofHmBQ7wMtjvM")
+                setInput(
+                  mode === "encode"
+                    ? "00010966776006953D55"
+                    : "16UwLL9Risc3QfPqBUvKofHmBQ7wMtjvM"
+                )
               } else {
-                setInput(mode === "encode" ? "Hello World!" : "2NEpo7TZRRrLZSi2U")
+                setInput(
+                  mode === "encode" ? "Hello World!" : "2NEpo7TZRRrLZSi2U"
+                )
               }
             }}
           >
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -143,7 +158,7 @@ export function Base58EncoderDecoder() {
                 <CopyButton text={output} />
               </div>
             </CardHeader>
-            <CardContent className="pt-0 space-y-3">
+            <CardContent className="space-y-3 pt-0">
               <Textarea
                 readOnly
                 value={output}

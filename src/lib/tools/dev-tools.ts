@@ -176,7 +176,11 @@ export function queryStringToJson(
 
 export function jsonToQueryString(
   jsonText: string,
-  opts: { prefixQuestion?: boolean; bracketArrays?: boolean; baseUrl?: string } = {}
+  opts: {
+    prefixQuestion?: boolean
+    bracketArrays?: boolean
+    baseUrl?: string
+  } = {}
 ): { queryString: string; error?: string } {
   const trimmed = jsonText.trim()
   if (!trimmed) return { queryString: "" }
@@ -243,26 +247,77 @@ export interface FakerFieldConfig {
 }
 
 const FIRST_NAMES = [
-  "Ada", "Grace", "Alan", "Linus", "Margaret", "Ken", "Barbara", "Donald",
-  "Leslie", "Frances", "Tim", "Radia", "Bjarne", "Hedy", "Katherine", "Yukihiro",
+  "Ada",
+  "Grace",
+  "Alan",
+  "Linus",
+  "Margaret",
+  "Ken",
+  "Barbara",
+  "Donald",
+  "Leslie",
+  "Frances",
+  "Tim",
+  "Radia",
+  "Bjarne",
+  "Hedy",
+  "Katherine",
+  "Yukihiro",
 ]
 const LAST_NAMES = [
-  "Lovelace", "Hopper", "Turing", "Torvalds", "Hamilton", "Thompson", "Liskov",
-  "Knuth", "Lamport", "Allen", "Berners-Lee", "Perlman", "Stroustrup", "Johnson",
+  "Lovelace",
+  "Hopper",
+  "Turing",
+  "Torvalds",
+  "Hamilton",
+  "Thompson",
+  "Liskov",
+  "Knuth",
+  "Lamport",
+  "Allen",
+  "Berners-Lee",
+  "Perlman",
+  "Stroustrup",
+  "Johnson",
 ]
 const COMPANIES = [
-  "Northstar Labs", "Granite Systems", "Cascade Cloud", "Vertex Foundry",
-  "Cobalt Mesh", "Harborline AI", "SignalBridge", "Anchorworks",
+  "Northstar Labs",
+  "Granite Systems",
+  "Cascade Cloud",
+  "Vertex Foundry",
+  "Cobalt Mesh",
+  "Harborline AI",
+  "SignalBridge",
+  "Anchorworks",
 ]
 const ROLES = [
-  "Staff Engineer", "Product Designer", "Security Architect", "Platform Lead",
-  "Solutions Engineer", "Data Scientist", "Site Reliability Engineer",
+  "Staff Engineer",
+  "Product Designer",
+  "Security Architect",
+  "Platform Lead",
+  "Solutions Engineer",
+  "Data Scientist",
+  "Site Reliability Engineer",
 ]
 const CITIES = [
-  "Zurich", "Toronto", "Austin", "Tokyo", "Berlin", "Singapore", "Seattle", "Lisbon",
+  "Zurich",
+  "Toronto",
+  "Austin",
+  "Tokyo",
+  "Berlin",
+  "Singapore",
+  "Seattle",
+  "Lisbon",
 ]
 const SLUG_NOUNS = [
-  "aurora", "beacon", "circuit", "delta", "ember", "falcon", "horizon", "prism",
+  "aurora",
+  "beacon",
+  "circuit",
+  "delta",
+  "ember",
+  "falcon",
+  "horizon",
+  "prism",
 ]
 
 function mulberry32(seed: number): () => number {
@@ -284,7 +339,8 @@ function deterministicUuid(rand: () => number): string {
       let s = ""
       for (let i = 0; i < len; i++) {
         if (idx === 2 && i === 0) s += "4"
-        else if (idx === 3 && i === 0) s += hex[(8 + Math.floor(rand() * 4)) & 0xf]
+        else if (idx === 3 && i === 0)
+          s += hex[(8 + Math.floor(rand() * 4)) & 0xf]
         else s += hex[Math.floor(rand() * 16)]
       }
       return s
@@ -303,7 +359,7 @@ export function generateFakeDataset(
   if (cleanFields.length === 0) return ""
   const rowsCount = Math.max(1, Math.min(200, Math.round(count)))
   const rand = mulberry32(seed)
-  const pick = <T,>(arr: T[]) => arr[Math.floor(rand() * arr.length)]
+  const pick = <T>(arr: T[]) => arr[Math.floor(rand() * arr.length)]
 
   const rows: Array<Record<string, string | number | boolean>> = []
   for (let i = 0; i < rowsCount; i++) {
@@ -321,7 +377,8 @@ export function generateFakeDataset(
           record[key] = `${first} ${last}`
           break
         case "email":
-          record[key] = `${first.toLowerCase()}.${last.toLowerCase().replace(/[^a-z]/g, "")}${Math.floor(rand() * 90 + 10)}@example.com`
+          record[key] =
+            `${first.toLowerCase()}.${last.toLowerCase().replace(/[^a-z]/g, "")}${Math.floor(rand() * 90 + 10)}@example.com`
           break
         case "company":
           record[key] = pick(COMPANIES)
@@ -367,7 +424,10 @@ export function generateFakeDataset(
       const s = String(v)
       return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
     }
-    return [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\n")
+    return [
+      cols.join(","),
+      ...rows.map((r) => cols.map((c) => esc(r[c])).join(",")),
+    ].join("\n")
   }
 
   const safeTable = tableName.replace(/[^a-zA-Z0-9_]/g, "") || "records"
@@ -395,7 +455,11 @@ export interface ChmodState {
   others: { read: boolean; write: boolean; execute: boolean }
 }
 
-function triadToDigit(t: { read: boolean; write: boolean; execute: boolean }): number {
+function triadToDigit(t: {
+  read: boolean
+  write: boolean
+  execute: boolean
+}): number {
   return (t.read ? 4 : 0) + (t.write ? 2 : 0) + (t.execute ? 1 : 0)
 }
 
@@ -408,7 +472,8 @@ function digitToTriad(d: number) {
 }
 
 export function chmodStateToResult(state: ChmodState) {
-  const s = (state.setuid ? 4 : 0) + (state.setgid ? 2 : 0) + (state.sticky ? 1 : 0)
+  const s =
+    (state.setuid ? 4 : 0) + (state.setgid ? 2 : 0) + (state.sticky ? 1 : 0)
   const o = triadToDigit(state.owner)
   const g = triadToDigit(state.group)
   const t = triadToDigit(state.others)
@@ -417,13 +482,31 @@ export function chmodStateToResult(state: ChmodState) {
   const octal4 = `${s}${octal3}`
 
   const symOwner = `${state.owner.read ? "r" : "-"}${state.owner.write ? "w" : "-"}${
-    state.setuid ? (state.owner.execute ? "s" : "S") : state.owner.execute ? "x" : "-"
+    state.setuid
+      ? state.owner.execute
+        ? "s"
+        : "S"
+      : state.owner.execute
+        ? "x"
+        : "-"
   }`
   const symGroup = `${state.group.read ? "r" : "-"}${state.group.write ? "w" : "-"}${
-    state.setgid ? (state.group.execute ? "s" : "S") : state.group.execute ? "x" : "-"
+    state.setgid
+      ? state.group.execute
+        ? "s"
+        : "S"
+      : state.group.execute
+        ? "x"
+        : "-"
   }`
   const symOthers = `${state.others.read ? "r" : "-"}${state.others.write ? "w" : "-"}${
-    state.sticky ? (state.others.execute ? "t" : "T") : state.others.execute ? "x" : "-"
+    state.sticky
+      ? state.others.execute
+        ? "t"
+        : "T"
+      : state.others.execute
+        ? "x"
+        : "-"
   }`
   const symbolic = `${symOwner}${symGroup}${symOthers}`
 
@@ -473,12 +556,7 @@ export function parseChmodSymbolic(input: string): ChmodState | null {
 
 // ─── 5. Code Line Counter ───────────────────────────────────────────────────
 
-export type CodeLanguageMode =
-  | "javascript"
-  | "python"
-  | "html"
-  | "css"
-  | "sql"
+export type CodeLanguageMode = "javascript" | "python" | "html" | "css" | "sql"
 
 export interface CodeLineReport {
   totalLines: number
@@ -553,7 +631,11 @@ export function countCodeLines(
       continue
     }
 
-    if (language !== "html" && language !== "css" && trimmed.startsWith(linePrefix)) {
+    if (
+      language !== "html" &&
+      language !== "css" &&
+      trimmed.startsWith(linePrefix)
+    ) {
       commentLines++
       continue
     }
@@ -575,7 +657,8 @@ export function countCodeLines(
     codeLines,
     blankLines,
     commentLines,
-    commentRatio: nonEmpty > 0 ? Math.round((commentLines / nonEmpty) * 100) : 0,
+    commentRatio:
+      nonEmpty > 0 ? Math.round((commentLines / nonEmpty) * 100) : 0,
     characters: source.length,
     nonWhitespaceChars: source.replace(/\s+/g, "").length,
     longestLine,
@@ -585,7 +668,19 @@ export function countCodeLines(
 // ─── 6. Slug Generator ──────────────────────────────────────────────────────
 
 const STOP_WORDS = new Set([
-  "a", "an", "and", "the", "of", "in", "on", "at", "to", "for", "with", "by", "or",
+  "a",
+  "an",
+  "and",
+  "the",
+  "of",
+  "in",
+  "on",
+  "at",
+  "to",
+  "for",
+  "with",
+  "by",
+  "or",
 ])
 
 export function generateSlug(
@@ -674,7 +769,10 @@ export function convertSvgToReactComponent(
 
   const svgMatch = trimmed.match(/<svg[\s\S]*<\/svg>/i)
   if (!svgMatch) {
-    return { code: "", error: "Input must contain a complete <svg>...</svg> root" }
+    return {
+      code: "",
+      error: "Input must contain a complete <svg>...</svg> root",
+    }
   }
 
   let jsx = svgMatch[0]
@@ -688,7 +786,10 @@ export function convertSvgToReactComponent(
           const idx = decl.indexOf(":")
           if (idx === -1) return ""
           const k = cssPropToCamel(decl.slice(0, idx))
-          const v = decl.slice(idx + 1).trim().replace(/"/g, "'")
+          const v = decl
+            .slice(idx + 1)
+            .trim()
+            .replace(/"/g, "'")
           return `${k}: "${v}"`
         })
         .filter(Boolean)
@@ -707,14 +808,22 @@ export function convertSvgToReactComponent(
   })
 
   if (opts.useCurrentColor) {
-    jsx = jsx.replace(/(fill|stroke)="(#[0-9a-fA-F]{3,8}|black|rgb\([^)]+\))"/gi, '$1="currentColor"')
+    jsx = jsx.replace(
+      /(fill|stroke)="(#[0-9a-fA-F]{3,8}|black|rgb\([^)]+\))"/gi,
+      '$1="currentColor"'
+    )
   }
 
   // Spread props onto <svg ...>
   jsx = jsx.replace(/<svg([^>]*)>/i, "<svg$1 {...props}>")
 
-  const rawName = (opts.componentName || "CustomIcon").replace(/[^a-zA-Z0-9_]/g, "")
-  const safeName = /^[A-Za-z]/.test(rawName) ? rawName[0].toUpperCase() + rawName.slice(1) : `Icon${rawName}`
+  const rawName = (opts.componentName || "CustomIcon").replace(
+    /[^a-zA-Z0-9_]/g,
+    ""
+  )
+  const safeName = /^[A-Za-z]/.test(rawName)
+    ? rawName[0].toUpperCase() + rawName.slice(1)
+    : `Icon${rawName}`
   const isTs = opts.typescript !== false
 
   const indented = jsx

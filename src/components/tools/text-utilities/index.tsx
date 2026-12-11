@@ -2,7 +2,6 @@
 
 import { useCallback, useState } from "react"
 import { Config } from "@/config"
-import { FileText, RotateCcw, Upload } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -16,6 +15,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw, Upload } from "@/components/icons"
 
 interface TextAnalysis {
   characters: number

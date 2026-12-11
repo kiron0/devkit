@@ -10,7 +10,9 @@ describe("GlassmorphismCssGenerator", () => {
       "backdrop-filter: blur(14px) saturate(160%);"
     )
 
-    fireEvent.change(screen.getByLabelText("Blur (px)"), { target: { value: "24" } })
+    fireEvent.change(screen.getByLabelText("Blur (px)"), {
+      target: { value: "24" },
+    })
     fireEvent.change(screen.getByLabelText("Background Opacity (0–1)"), {
       target: { value: "0.35" },
     })

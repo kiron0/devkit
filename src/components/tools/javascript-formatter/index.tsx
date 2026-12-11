@@ -16,7 +16,9 @@ import { FormatterWorkbench } from "@/components/tools/html-formatter/formatter-
 const SAMPLE_JS = `function sum(items){return items.reduce((acc,n)=>{if(n>0){return acc+n;}return acc;},0);}`
 
 export function JavascriptFormatter() {
-  const [braceStyle, setBraceStyle] = useState<"collapse" | "expand">("collapse")
+  const [braceStyle, setBraceStyle] = useState<"collapse" | "expand">(
+    "collapse"
+  )
 
   const format = useCallback(
     (code: string, indentSize: IndentChoice, minify: boolean) =>

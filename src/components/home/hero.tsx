@@ -3,10 +3,10 @@
 import Image from "next/image"
 import Link from "next/link"
 import { getToolStats } from "@/utils"
-import { ArrowRight } from "@/components/icons"
 
 import { buttonVariants } from "@/components/ui/button"
 import { Kbd, useCommandMenu } from "@/components/common"
+import { ArrowRight } from "@/components/icons"
 
 import { HeroWorkbenchPreview } from "./hero-workbench-preview"
 
@@ -35,7 +35,7 @@ export function Hero() {
 
       {/* Subtle top-right bench preview on light mode without sacrificing text contrast */}
       <div
-        className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 overflow-hidden dark:hidden lg:block"
+        className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 overflow-hidden lg:block dark:hidden"
         aria-hidden="true"
       >
         <Image
@@ -47,7 +47,7 @@ export function Hero() {
           className="object-cover object-right opacity-15 grayscale-[15%]"
         />
         <div className="from-background via-background/70 absolute inset-0 bg-gradient-to-r to-transparent" />
-        <div className="from-background via-transparent to-background/60 absolute inset-0 bg-gradient-to-t" />
+        <div className="from-background to-background/60 absolute inset-0 bg-gradient-to-t via-transparent" />
       </div>
 
       <div className="mx-auto w-full max-w-[1200px] flex-1 px-6 pt-12 pb-10 sm:pt-16 md:pt-20 md:pb-12">

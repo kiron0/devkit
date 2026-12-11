@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Globe, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -19,6 +18,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Globe, RotateCcw } from "@/components/icons"
 
 const SAMPLE_URL =
   "https://user:pass@docs.example.com:8443/api/v2/search?q=devkit&sort=asc&utm_source=newsletter&fbclid=abc123#results"
@@ -93,7 +93,7 @@ export function UrlParser() {
 
             {parsed.valid ? (
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                <div className="space-y-2 rounded-lg border bg-muted/40 p-3 text-sm">
+                <div className="bg-muted/40 space-y-2 rounded-lg border p-3 text-sm">
                   {[
                     { label: "Protocol", value: parsed.protocol },
                     { label: "Origin", value: parsed.origin },
@@ -114,7 +114,7 @@ export function UrlParser() {
                     Query Parameters ({parsed.params.length})
                   </div>
                   {parsed.params.length === 0 ? (
-                    <div className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
+                    <div className="text-muted-foreground rounded-md border border-dashed p-4 text-sm">
                       No query parameters present.
                     </div>
                   ) : (
@@ -127,11 +127,14 @@ export function UrlParser() {
                           <span className="font-mono font-medium">{p.key}</span>
                           <div className="flex items-center gap-2">
                             {p.isTracking && (
-                              <Badge variant="outline" className="text-amber-600">
+                              <Badge
+                                variant="outline"
+                                className="text-amber-600"
+                              >
                                 tracking
                               </Badge>
                             )}
-                            <span className="font-mono text-muted-foreground">
+                            <span className="text-muted-foreground font-mono">
                               {p.value}
                             </span>
                           </div>
@@ -142,7 +145,7 @@ export function UrlParser() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+              <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                 {parsed.error}
               </div>
             )}

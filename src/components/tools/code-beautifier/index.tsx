@@ -7,7 +7,6 @@ import {
   html as htmlBeautify,
   js as jsBeautify,
 } from "js-beautify"
-import { Code2, Download, RotateCcw, Upload, Zap } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { toast } from "@/hooks/use-toast"
@@ -31,12 +30,10 @@ import {
   ToolLayout,
   ValidationBadge,
 } from "@/components/common"
+import { Code2, Download, RotateCcw, Upload, Zap } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
-function beautifyJavaScript(
-  code: string,
-  indent: number
-): string | undefined {
+function beautifyJavaScript(code: string, indent: number): string | undefined {
   return jsBeautify(code, {
     indent_size: indent,
     indent_char: " ",
@@ -87,56 +84,47 @@ function beautifyHTML(code: string, indent: number): string | undefined {
       indent_scripts: "normal",
     })
   } catch (err) {
-    console.warn(
-      "js-beautify failed, using fallback HTML beautification:",
-      err
-    )
+    console.warn("js-beautify failed, using fallback HTML beautification:", err)
   }
 }
 
 function minifyJavaScript(code: string): string {
-  return (
-    code
-      .replace(/\/\/.*$/gm, "")
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/\s+/g, " ")
-      .replace(/\s*([{}();,=+\-*/])\s*/g, "$1")
-      .replace(/;\s*}/g, "}")
-      .replace(/,\s+/g, ",")
-      .replace(/:\s+/g, ":")
-      .replace(/\s+{/g, "{")
-      .replace(/}\s+/g, "}")
-      .trim()
-  )
+  return code
+    .replace(/\/\/.*$/gm, "")
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([{}();,=+\-*/])\s*/g, "$1")
+    .replace(/;\s*}/g, "}")
+    .replace(/,\s+/g, ",")
+    .replace(/:\s+/g, ":")
+    .replace(/\s+{/g, "{")
+    .replace(/}\s+/g, "}")
+    .trim()
 }
 
 function minifyCSS(code: string): string {
-  return (
-    code
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/\s+/g, " ")
-      .replace(/\s*{\s*/g, "{")
-      .replace(/\s*}\s*/g, "}")
-      .replace(/\s*;\s*/g, ";")
-      .replace(/\s*:\s*/g, ":")
-      .replace(/\s*,\s*/g, ",")
-      .replace(/;}/g, "}")
-      .replace(/;(\s*})/g, "$1")
-      .trim()
-  )
+  return code
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*{\s*/g, "{")
+    .replace(/\s*}\s*/g, "}")
+    .replace(/\s*;\s*/g, ";")
+    .replace(/\s*:\s*/g, ":")
+    .replace(/\s*,\s*/g, ",")
+    .replace(/;}/g, "}")
+    .replace(/;(\s*})/g, "$1")
+    .trim()
 }
 
 function minifyHTML(code: string): string {
-  return (
-    code
-      .replace(/<!--[\s\S]*?-->/g, "")
-      .replace(/>\s+</g, "><")
-      .replace(/^\s+|\s+$/gm, "")
-      .replace(/\s+/g, " ")
-      .replace(/\s*=\s*/g, "=")
-      .replace(/=["']([a-zA-Z0-9-_]+)["']/g, "=$1")
-      .trim()
-  )
+  return code
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/>\s+</g, "><")
+    .replace(/^\s+|\s+$/gm, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*=\s*/g, "=")
+    .replace(/=["']([a-zA-Z0-9-_]+)["']/g, "=$1")
+    .trim()
 }
 
 export function CodeBeautifier() {

@@ -92,7 +92,9 @@ export function GlassmorphismCssGenerator() {
                   max={1}
                   step={0.02}
                   value={borderOpacity}
-                  onChange={(e) => setBorderOpacity(Number(e.target.value) || 0)}
+                  onChange={(e) =>
+                    setBorderOpacity(Number(e.target.value) || 0)
+                  }
                   className="font-mono"
                 />
               </div>
@@ -128,7 +130,8 @@ export function GlassmorphismCssGenerator() {
               <div
                 className="flex h-52 items-center justify-center rounded-lg p-6"
                 style={{
-                  background: "linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%)",
+                  background:
+                    "linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%)",
                 }}
               >
                 <div
@@ -155,7 +158,9 @@ export function GlassmorphismCssGenerator() {
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-lg">Generated CSS & Tailwind</CardTitle>
+              <CardTitle className="text-lg">
+                Generated CSS & Tailwind
+              </CardTitle>
               <CopyButton text={glass.css} />
             </div>
           </CardHeader>

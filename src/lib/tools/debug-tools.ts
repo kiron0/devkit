@@ -141,11 +141,13 @@ function classifyIpv4Scope(n: number): string {
   const a = (n >>> 24) & 0xff
   const b = (n >>> 16) & 0xff
   if (a === 10) return "Private (RFC 1918 · 10.0.0.0/8)"
-  if (a === 172 && b >= 16 && b <= 31) return "Private (RFC 1918 · 172.16.0.0/12)"
+  if (a === 172 && b >= 16 && b <= 31)
+    return "Private (RFC 1918 · 172.16.0.0/12)"
   if (a === 192 && b === 168) return "Private (RFC 1918 · 192.168.0.0/16)"
   if (a === 127) return "Loopback (127.0.0.0/8)"
   if (a === 169 && b === 254) return "Link-Local (169.254.0.0/16)"
-  if (a === 100 && b >= 64 && b <= 127) return "CGNAT (RFC 6598 · 100.64.0.0/10)"
+  if (a === 100 && b >= 64 && b <= 127)
+    return "CGNAT (RFC 6598 · 100.64.0.0/10)"
   if (a >= 224 && a <= 239) return "Multicast (224.0.0.0/4)"
   if (n === 0) return "Unspecified (0.0.0.0)"
   return "Public Global Unicast"
@@ -191,13 +193,17 @@ export function analyzeIpAddress(raw: string): IpAnalysisResult {
       address: "",
       scope: "",
       expandedOrCanonical: "",
-      error: "Enter an IPv4 address, CIDR (e.g. 192.168.1.10/24), or IPv6 address",
+      error:
+        "Enter an IPv4 address, CIDR (e.g. 192.168.1.10/24), or IPv6 address",
     }
   }
 
   const slashIdx = trimmed.indexOf("/")
-  const addrPart = (slashIdx === -1 ? trimmed : trimmed.slice(0, slashIdx)).trim()
-  const prefixRaw = slashIdx === -1 ? undefined : trimmed.slice(slashIdx + 1).trim()
+  const addrPart = (
+    slashIdx === -1 ? trimmed : trimmed.slice(0, slashIdx)
+  ).trim()
+  const prefixRaw =
+    slashIdx === -1 ? undefined : trimmed.slice(slashIdx + 1).trim()
 
   const ipv4Int = parseIpv4(addrPart)
   if (ipv4Int !== null) {
@@ -375,15 +381,16 @@ export function parseUserAgent(rawUa: string): ParsedUserAgent {
     browserVersion = matchFirst(/Googlebot\/([\d.]+)/i)
   }
 
-  const engine = /Gecko\/\d+/.test(ua) && /Firefox/i.test(ua)
-    ? "Gecko"
-    : /AppleWebKit\/([\d.]+)/i.test(ua)
-      ? /Chrome|Edg|CriOS|OPR/i.test(ua)
-        ? "Blink"
-        : "WebKit"
-      : isBot
-        ? "Crawler Engine"
-        : "Unknown"
+  const engine =
+    /Gecko\/\d+/.test(ua) && /Firefox/i.test(ua)
+      ? "Gecko"
+      : /AppleWebKit\/([\d.]+)/i.test(ua)
+        ? /Chrome|Edg|CriOS|OPR/i.test(ua)
+          ? "Blink"
+          : "WebKit"
+        : isBot
+          ? "Crawler Engine"
+          : "Unknown"
 
   let osName = "Unknown"
   let osVersion = "-"
@@ -412,7 +419,8 @@ export function parseUserAgent(rawUa: string): ParsedUserAgent {
   let deviceType: ParsedUserAgent["deviceType"] = "Desktop"
   if (isBot) deviceType = "Bot / Crawler"
   else if (/iPad|Tablet|PlayBook|Silk/i.test(ua)) deviceType = "Tablet"
-  else if (/Mobile|iPhone|Android.*Mobile|Windows Phone/i.test(ua)) deviceType = "Mobile"
+  else if (/Mobile|iPhone|Android.*Mobile|Windows Phone/i.test(ua))
+    deviceType = "Mobile"
 
   const cpuArch = /arm64|aarch64/i.test(ua)
     ? "ARM64"

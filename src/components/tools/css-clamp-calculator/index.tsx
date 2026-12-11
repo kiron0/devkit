@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { calculateCssClamp, formatCssNum } from "@/lib/tools/css-calculators"
@@ -9,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { AlertCircle } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 export function CssClampCalculator() {
@@ -129,19 +129,25 @@ export function CssClampCalculator() {
               {result.valid && (
                 <div className="grid grid-cols-3 gap-3 text-sm">
                   <div className="bg-secondary/30 rounded-md border p-3">
-                    <div className="text-muted-foreground text-xs">Min (rem)</div>
+                    <div className="text-muted-foreground text-xs">
+                      Min (rem)
+                    </div>
                     <div className="mt-1 font-mono font-semibold">
                       {formatCssNum(result.minRem, 3)}rem
                     </div>
                   </div>
                   <div className="bg-secondary/30 rounded-md border p-3">
-                    <div className="text-muted-foreground text-xs">Slope (vw)</div>
+                    <div className="text-muted-foreground text-xs">
+                      Slope (vw)
+                    </div>
                     <div className="mt-1 font-mono font-semibold">
                       {formatCssNum(result.slopeVw, 3)}vw
                     </div>
                   </div>
                   <div className="bg-secondary/30 rounded-md border p-3">
-                    <div className="text-muted-foreground text-xs">Max (rem)</div>
+                    <div className="text-muted-foreground text-xs">
+                      Max (rem)
+                    </div>
                     <div className="mt-1 font-mono font-semibold">
                       {formatCssNum(result.maxRem, 3)}rem
                     </div>

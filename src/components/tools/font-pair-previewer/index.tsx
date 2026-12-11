@@ -33,20 +33,16 @@ export function FontPairPreviewer() {
   const [bodyId, setBodyId] = useState("inter")
   const [headingSize, setHeadingSize] = useState(36)
   const [bodySize, setBodySize] = useState(16)
-  const [headline, setHeadline] = useState("Craft readable developer documentation")
+  const [headline, setHeadline] = useState(
+    "Craft readable developer documentation"
+  )
 
   const headingFont =
     FONT_PRESETS.find((f) => f.id === headingId) ?? FONT_PRESETS[0]
   const bodyFont = FONT_PRESETS.find((f) => f.id === bodyId) ?? FONT_PRESETS[0]
 
   const css = useMemo(
-    () =>
-      buildFontPairCss(
-        headingFont.family,
-        700,
-        bodyFont.family,
-        400
-      ),
+    () => buildFontPairCss(headingFont.family, 700, bodyFont.family, 400),
     [headingFont.family, bodyFont.family]
   )
 
@@ -138,7 +134,9 @@ export function FontPairPreviewer() {
                     min={20}
                     max={64}
                     value={headingSize}
-                    onChange={(e) => setHeadingSize(Number(e.target.value) || 36)}
+                    onChange={(e) =>
+                      setHeadingSize(Number(e.target.value) || 36)
+                    }
                   />
                 </div>
                 <div className="space-y-1">
@@ -160,7 +158,7 @@ export function FontPairPreviewer() {
                 onChange={(e) => setHeadline(e.target.value)}
               />
 
-              <div className="space-y-3 rounded-xl border bg-muted/20 p-5">
+              <div className="bg-muted/20 space-y-3 rounded-xl border p-5">
                 <h3
                   data-testid="pair-heading"
                   style={{
@@ -181,7 +179,9 @@ export function FontPairPreviewer() {
                     lineHeight: 1.65,
                   }}
                 >
-                  Strong font pairing contrasts clear display personality with effortless body legibility across cards, tables, and long-form guides.
+                  Strong font pairing contrasts clear display personality with
+                  effortless body legibility across cards, tables, and long-form
+                  guides.
                 </p>
               </div>
             </CardContent>

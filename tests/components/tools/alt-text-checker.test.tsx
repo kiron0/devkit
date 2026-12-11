@@ -13,9 +13,12 @@ describe("AltTextChecker", () => {
     expect(screen.getByText("generic")).toBeInTheDocument()
     expect(screen.getByText("good")).toBeInTheDocument()
 
-    fireEvent.change(screen.getByPlaceholderText(/Paste HTML containing <img>/i), {
-      target: { value: '<img src="/ok.png" alt="Clear chart photo" />' },
-    })
+    fireEvent.change(
+      screen.getByPlaceholderText(/Paste HTML containing <img>/i),
+      {
+        target: { value: '<img src="/ok.png" alt="Clear chart photo" />' },
+      }
+    )
     expect(screen.getByText("Score: 100%")).toBeInTheDocument()
   })
 })

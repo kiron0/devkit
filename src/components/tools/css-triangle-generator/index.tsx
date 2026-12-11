@@ -132,10 +132,7 @@ export function CssTriangleGenerator() {
               <CardTitle className="text-lg">Preview</CardTitle>
             </CardHeader>
             <CardContent className="flex min-h-[200px] items-center justify-center">
-              <div
-                data-testid="triangle-preview"
-                style={result.previewStyle}
-              />
+              <div data-testid="triangle-preview" style={result.previewStyle} />
             </CardContent>
           </Card>
         </div>

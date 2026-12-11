@@ -1,14 +1,13 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Plus, RefreshCw, Trash2 } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
+  generateFakeDataset,
   type FakerFieldConfig,
   type FakerFieldType,
   type FakerOutputFormat,
-  generateFakeDataset,
 } from "@/lib/tools/dev-tools"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -27,6 +26,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Plus, RefreshCw, Trash2 } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const DEFAULT_FIELDS: FakerFieldConfig[] = [
@@ -64,7 +64,11 @@ export function FakerDataGenerator() {
   const addField = () => {
     setFields((prev) => [
       ...prev,
-      { id: String(Date.now()), name: `field_${prev.length + 1}`, type: "city" },
+      {
+        id: String(Date.now()),
+        name: `field_${prev.length + 1}`,
+        type: "city",
+      },
     ])
   }
 
@@ -147,7 +151,9 @@ export function FakerDataGenerator() {
                   <Input
                     aria-label={`Field ${idx + 1} name`}
                     value={field.name}
-                    onChange={(e) => updateField(field.id, { name: e.target.value })}
+                    onChange={(e) =>
+                      updateField(field.id, { name: e.target.value })
+                    }
                     className="font-mono text-sm"
                   />
                   <Select
@@ -188,7 +194,13 @@ export function FakerDataGenerator() {
             </CardHeader>
             <CardContent className="pt-0">
               <CodeHighlighter
-                language={format === "typescript" ? "typescript" : format === "sql" ? "sql" : "json"}
+                language={
+                  format === "typescript"
+                    ? "typescript"
+                    : format === "sql"
+                      ? "sql"
+                      : "json"
+                }
                 className="max-h-[420px]"
               >
                 {output}

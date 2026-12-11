@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { convertMarkdownToHtml } from "@/lib/tools/data-converters"
@@ -17,6 +16,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_MD = `# DevKit Markdown Preview
@@ -86,7 +86,7 @@ export function MarkdownToHtmlPreviewer() {
                 <TabsContent value="preview">
                   <div
                     data-testid="md-rendered-preview"
-                    className="prose prose-sm dark:prose-invert border-border max-w-none min-h-[260px] rounded-md border p-4"
+                    className="prose prose-sm dark:prose-invert border-border min-h-[260px] max-w-none rounded-md border p-4"
                   >
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {markdown}
@@ -97,7 +97,9 @@ export function MarkdownToHtmlPreviewer() {
                   <div className="flex justify-end">
                     <CopyButton text={htmlOutput} />
                   </div>
-                  <CodeHighlighter language="html">{htmlOutput}</CodeHighlighter>
+                  <CodeHighlighter language="html">
+                    {htmlOutput}
+                  </CodeHighlighter>
                 </TabsContent>
               </Tabs>
             </CardContent>

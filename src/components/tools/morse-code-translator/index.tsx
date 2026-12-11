@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Copy, RotateCcw } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"
@@ -15,6 +14,7 @@ import {
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { Copy, RotateCcw } from "@/components/icons"
 
 // Morse code mapping
 const MORSE_CODE_MAP: { [key: string]: string } = {

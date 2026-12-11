@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Plus, Trash2 } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Button } from "@/components/ui/button"
@@ -16,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { Plus, Trash2 } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 interface GradientStop {
@@ -54,9 +54,7 @@ export function ColorGradientGenerator() {
   }
 
   const updateStop = (id: string, patch: Partial<GradientStop>) => {
-    setStops((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, ...patch } : s))
-    )
+    setStops((prev) => prev.map((s) => (s.id === id ? { ...s, ...patch } : s)))
   }
 
   const removeStop = (id: string) => {
@@ -76,8 +74,15 @@ export function ColorGradientGenerator() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Gradient Stops & Geometry</CardTitle>
-                <Button type="button" size="sm" variant="outline" onClick={addStop}>
+                <CardTitle className="text-lg">
+                  Gradient Stops & Geometry
+                </CardTitle>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={addStop}
+                >
                   <Plus className="h-4 w-4" />
                   Add Stop
                 </Button>
@@ -89,7 +94,9 @@ export function ColorGradientGenerator() {
                   <Label htmlFor="grad-type">Gradient Type</Label>
                   <Select
                     value={type}
-                    onValueChange={(v) => setType(v as "linear" | "radial" | "conic")}
+                    onValueChange={(v) =>
+                      setType(v as "linear" | "radial" | "conic")
+                    }
                   >
                     <SelectTrigger id="grad-type">
                       <SelectValue />
@@ -123,13 +130,17 @@ export function ColorGradientGenerator() {
                       type="color"
                       aria-label={`Stop ${idx + 1} color`}
                       value={stop.color}
-                      onChange={(e) => updateStop(stop.id, { color: e.target.value })}
+                      onChange={(e) =>
+                        updateStop(stop.id, { color: e.target.value })
+                      }
                       className="border-border h-9 w-11 cursor-pointer rounded border bg-transparent p-0.5"
                     />
                     <Input
                       aria-label={`Stop ${idx + 1} hex`}
                       value={stop.color}
-                      onChange={(e) => updateStop(stop.id, { color: e.target.value })}
+                      onChange={(e) =>
+                        updateStop(stop.id, { color: e.target.value })
+                      }
                       className="w-28 font-mono text-xs"
                     />
                     <Input
@@ -140,7 +151,10 @@ export function ColorGradientGenerator() {
                       value={stop.position}
                       onChange={(e) =>
                         updateStop(stop.id, {
-                          position: Math.max(0, Math.min(100, Number(e.target.value) || 0)),
+                          position: Math.max(
+                            0,
+                            Math.min(100, Number(e.target.value) || 0)
+                          ),
                         })
                       }
                       className="w-20 font-mono text-xs"

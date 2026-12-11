@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowLeftRight } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -22,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { ArrowLeftRight } from "@/components/icons"
 
 export function CssUnitConverter() {
   const [amount, setAmount] = useState("24")
@@ -74,7 +74,10 @@ export function CssUnitConverter() {
                     value={fromUnit}
                     onValueChange={(v) => setFromUnit(v as CssUnit)}
                   >
-                    <SelectTrigger aria-label="From CSS unit" className="w-[180px]">
+                    <SelectTrigger
+                      aria-label="From CSS unit"
+                      className="w-[180px]"
+                    >
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -113,7 +116,10 @@ export function CssUnitConverter() {
                     value={toUnit}
                     onValueChange={(v) => setToUnit(v as CssUnit)}
                   >
-                    <SelectTrigger aria-label="To CSS unit" className="w-[180px]">
+                    <SelectTrigger
+                      aria-label="To CSS unit"
+                      className="w-[180px]"
+                    >
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -131,7 +137,9 @@ export function CssUnitConverter() {
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="space-y-1.5">
-                <Label htmlFor="ctx-root" className="text-xs">Root Font (px)</Label>
+                <Label htmlFor="ctx-root" className="text-xs">
+                  Root Font (px)
+                </Label>
                 <Input
                   id="ctx-root"
                   type="number"
@@ -142,7 +150,9 @@ export function CssUnitConverter() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="ctx-parent" className="text-xs">Parent Font (px)</Label>
+                <Label htmlFor="ctx-parent" className="text-xs">
+                  Parent Font (px)
+                </Label>
                 <Input
                   id="ctx-parent"
                   type="number"
@@ -153,7 +163,9 @@ export function CssUnitConverter() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="ctx-vw" className="text-xs">Viewport Width (px)</Label>
+                <Label htmlFor="ctx-vw" className="text-xs">
+                  Viewport Width (px)
+                </Label>
                 <Input
                   id="ctx-vw"
                   type="number"
@@ -164,7 +176,9 @@ export function CssUnitConverter() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="ctx-vh" className="text-xs">Viewport Height (px)</Label>
+                <Label htmlFor="ctx-vh" className="text-xs">
+                  Viewport Height (px)
+                </Label>
                 <Input
                   id="ctx-vh"
                   type="number"
@@ -194,14 +208,20 @@ export function CssUnitConverter() {
                 >
                   <div>
                     <div className="text-sm font-medium">{u.label}</div>
-                    <div className="text-muted-foreground text-xs">{u.group}</div>
+                    <div className="text-muted-foreground text-xs">
+                      {u.group}
+                    </div>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="font-mono text-sm font-semibold">
                       {converted}
                       {u.id}
                     </span>
-                    <CopyButton text={`${converted}${u.id}`} size="sm" variant="ghost" />
+                    <CopyButton
+                      text={`${converted}${u.id}`}
+                      size="sm"
+                      variant="ghost"
+                    />
                   </div>
                 </div>
               )

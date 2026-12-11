@@ -8,7 +8,7 @@ describe("HtmlMinifier", () => {
 
     const out = container.querySelector("pre")?.textContent ?? ""
     expect(out).not.toContain("<!-- Header Banner -->")
-    expect(out).toContain("<section class=\"hero\"><h1>DevKit</h1>")
+    expect(out).toContain('<section class="hero"><h1>DevKit</h1>')
     expect(out).toContain("<pre>  keep   spacing  </pre>")
 
     fireEvent.click(screen.getByLabelText("Remove Comments"))

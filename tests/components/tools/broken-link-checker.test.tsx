@@ -9,7 +9,11 @@ describe("BrokenLinkChecker", () => {
     expect(screen.getByText("Broken: 3")).toBeInTheDocument()
     expect(screen.getByText("Warnings: 1")).toBeInTheDocument()
     expect(screen.getByText(/Placeholder '#' anchor href/i)).toBeInTheDocument()
-    expect(screen.getByText(/Missing rel="noopener"|target="_blank" missing rel="noopener"/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        /Missing rel="noopener"|target="_blank" missing rel="noopener"/i
+      )
+    ).toBeInTheDocument()
 
     fireEvent.change(screen.getByPlaceholderText(/Paste HTML <a> tags/i), {
       target: { value: "https://example.org/valid\n/docs" },

@@ -116,7 +116,10 @@ export const Binary = createIcon("binary", (s) => (
   <>
     <Duo d={squircle(4.5, 4, 6, 7.5, 2.2)} s={s} />
     <Duo d={squircle(13.5, 12.5, 6, 7.5, 2.2)} s={s} />
-    <path d="M14.5 5.2 16.5 4v7.5M14.5 11.5h4M5.5 13.7 7.5 12.5V20M5.5 20h4" {...s} />
+    <path
+      d="M14.5 5.2 16.5 4v7.5M14.5 11.5h4M5.5 13.7 7.5 12.5V20M5.5 20h4"
+      {...s}
+    />
   </>
 ))
 
@@ -222,7 +225,10 @@ export const Code = createIcon("code", (s) => (
 export const Code2 = createIcon("code-2", (s) => (
   <>
     <path d={squircle(4.5, 5.5, 15, 13, 3.5)} {...soft} />
-    <path d="m7.5 8.5-3.5 3.5 3.5 3.5M16.5 8.5 20 12l-3.5 3.5M13.5 6.5l-3 11" {...s} />
+    <path
+      d="m7.5 8.5-3.5 3.5 3.5 3.5M16.5 8.5 20 12l-3.5 3.5M13.5 6.5l-3 11"
+      {...s}
+    />
   </>
 ))
 
@@ -256,8 +262,14 @@ export const Cpu = createIcon("cpu", (s) => (
 
 export const Database = createIcon("database", (s) => (
   <>
-    <Duo d="M5 6.8c0-1.6 3.1-2.8 7-2.8s7 1.2 7 2.8v10.4c0 1.6-3.1 2.8-7 2.8s-7-1.2-7-2.8z" s={s} />
-    <path d="M5 6.8c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8" {...s} />
+    <Duo
+      d="M5 6.8c0-1.6 3.1-2.8 7-2.8s7 1.2 7 2.8v10.4c0 1.6-3.1 2.8-7 2.8s-7-1.2-7-2.8z"
+      s={s}
+    />
+    <path
+      d="M5 6.8c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8"
+      {...s}
+    />
   </>
 ))
 
@@ -358,7 +370,10 @@ export const GitPullRequest = createIcon("git-pull-request", (s) => (
     <DuoCircle cx={7} cy={6.5} r={2.5} s={s} />
     <DuoCircle cx={7} cy={17.5} r={2.5} s={s} />
     <DuoCircle cx={17} cy={17.5} r={2.5} s={s} />
-    <path d="M7 9v6M17 15V9a2.5 2.5 0 0 0-2.5-2.5H13M14.5 4.8 12.8 6.5l1.7 1.7" {...s} />
+    <path
+      d="M7 9v6M17 15V9a2.5 2.5 0 0 0-2.5-2.5H13M14.5 4.8 12.8 6.5l1.7 1.7"
+      {...s}
+    />
   </>
 ))
 
@@ -381,7 +396,10 @@ export const GitHub = createIcon("github", (s) => {
 export const Globe = createIcon("globe", (s) => (
   <>
     <DuoCircle cx={12} cy={12} r={8.5} s={s} />
-    <path d="M3.8 12h16.4M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z" {...s} />
+    <path
+      d="M3.8 12h16.4M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z"
+      {...s}
+    />
   </>
 ))
 
@@ -399,7 +417,10 @@ export const Hash = createIcon("hash", (s) => (
 export const History = createIcon("history", (s) => (
   <>
     <circle cx={12} cy={12} r={8} {...soft} />
-    <path d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5L4.2 8.8M4.2 4.5v4.3h4.3M12 8.2V12l2.6 1.5" {...s} />
+    <path
+      d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5L4.2 8.8M4.2 4.5v4.3h4.3M12 8.2V12l2.6 1.5"
+      {...s}
+    />
   </>
 ))
 
@@ -465,8 +486,14 @@ export const LayoutGrid = createIcon("layout-grid", (s) => (
 
 export const Link = createIcon("link", (s) => (
   <>
-    <path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.4-2.4a4.5 4.5 0 0 0-6.4-6.4L11 6.1" {...s} />
-    <path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-2.4 2.4a4.5 4.5 0 0 0 6.4 6.4L13 17.9" {...s} />
+    <path
+      d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.4-2.4a4.5 4.5 0 0 0-6.4-6.4L11 6.1"
+      {...s}
+    />
+    <path
+      d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-2.4 2.4a4.5 4.5 0 0 0 6.4 6.4L13 17.9"
+      {...s}
+    />
   </>
 ))
 export const Link2 = Link
@@ -537,7 +564,10 @@ export const Monitor = createIcon("monitor", (s) => (
 
 export const MonitorSmartphone = createIcon("monitor-smartphone", (s) => (
   <>
-    <path d="M18 9V6.8A2.8 2.8 0 0 0 15.2 4H5.8A2.8 2.8 0 0 0 3 6.8v7.4A2.8 2.8 0 0 0 5.8 17H11M7.5 20H11" {...s} />
+    <path
+      d="M18 9V6.8A2.8 2.8 0 0 0 15.2 4H5.8A2.8 2.8 0 0 0 3 6.8v7.4A2.8 2.8 0 0 0 5.8 17H11M7.5 20H11"
+      {...s}
+    />
     <Duo d={squircle(14, 10.5, 6.8, 10.2, 2)} s={s} />
     <circle cx={17.4} cy={18.2} r={0.7} {...dot} />
   </>
@@ -608,7 +638,10 @@ export const Phone = createIcon("phone", (s) => (
 ))
 
 export const Play = createIcon("play", (s) => (
-  <Duo d="M7.2 5.4a1.6 1.6 0 0 1 2.4-1.4l9.6 6.6a1.6 1.6 0 0 1 0 2.8l-9.6 6.6a1.6 1.6 0 0 1-2.4-1.4z" s={s} />
+  <Duo
+    d="M7.2 5.4a1.6 1.6 0 0 1 2.4-1.4l9.6 6.6a1.6 1.6 0 0 1 0 2.8l-9.6 6.6a1.6 1.6 0 0 1-2.4-1.4z"
+    s={s}
+  />
 ))
 
 export const Plus = createIcon("plus", (s) => (
@@ -627,7 +660,10 @@ export const QrCode = createIcon("qr-code", (s) => (
 export const Radio = createIcon("radio", (s) => (
   <>
     <DuoCircle cx={12} cy={12} r={2.2} s={s} />
-    <path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14" {...s} />
+    <path
+      d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"
+      {...s}
+    />
   </>
 ))
 

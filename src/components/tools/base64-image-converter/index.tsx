@@ -1,13 +1,9 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import { Download, RotateCcw, Upload } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
-import {
-  detectImageMimeFromBase64,
-  formatBytes,
-} from "@/lib/tools/image-tools"
+import { detectImageMimeFromBase64, formatBytes } from "@/lib/tools/image-tools"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -19,6 +15,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Download, RotateCcw, Upload } from "@/components/icons"
 
 // 1x1 transparent PNG
 const SAMPLE_PNG_B64 =
@@ -105,7 +102,9 @@ export function Base64ImageConverter() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">Detected Format &amp; Preview</CardTitle>
+                    <CardTitle className="text-lg">
+                      Detected Format &amp; Preview
+                    </CardTitle>
                     {decoded.valid && (
                       <Badge variant="secondary" data-testid="b64-mime">
                         {decoded.mime} ({decoded.extension.toUpperCase()}) ·{" "}
@@ -117,7 +116,7 @@ export function Base64ImageConverter() {
                 <CardContent className="space-y-4 pt-0">
                   {decoded.valid ? (
                     <>
-                      <div className="flex min-h-[140px] items-center justify-center rounded-lg border bg-muted/20 p-4">
+                      <div className="bg-muted/20 flex min-h-[140px] items-center justify-center rounded-lg border p-4">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={decoded.dataUrl}
@@ -139,7 +138,7 @@ export function Base64ImageConverter() {
                       </div>
                     </>
                   ) : (
-                    <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                    <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                       {decoded.error}
                     </div>
                   )}
@@ -152,12 +151,14 @@ export function Base64ImageConverter() {
             <Card>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Upload Image to Encode</CardTitle>
+                  <CardTitle className="text-lg">
+                    Upload Image to Encode
+                  </CardTitle>
                   <CopyButton text={fileDataUrl} />
                 </div>
               </CardHeader>
               <CardContent className="space-y-4 pt-0">
-                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-5 text-sm text-muted-foreground hover:bg-muted/40">
+                <label className="text-muted-foreground hover:bg-muted/40 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-5 text-sm">
                   <Upload className="h-4 w-4" />
                   <span>Choose any image file to generate Base64 Data URL</span>
                   <input

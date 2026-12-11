@@ -11,7 +11,9 @@ describe("ColorBlindnessSimulator", () => {
     })
 
     expect(screen.getByText("Protanopia (No Red Cones)")).toBeInTheDocument()
-    expect(screen.getByText("Deuteranopia (No Green Cones)")).toBeInTheDocument()
+    expect(
+      screen.getByText("Deuteranopia (No Green Cones)")
+    ).toBeInTheDocument()
     expect(screen.getByText("Tritanopia (No Blue Cones)")).toBeInTheDocument()
 
     const achroma = screen.getByTestId("cvd-achromatopsia").textContent ?? ""

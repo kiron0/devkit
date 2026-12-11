@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { formatLess } from "@/lib/tools/css-analysis"
@@ -23,6 +22,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_LESS = `@primary: #2563eb; @radius: 8px;

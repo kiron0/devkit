@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { RotateCcw, Zap } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { analyzeSentiment } from "@/lib/tools/pdf-ai-tools"
@@ -10,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { RotateCcw, Zap } from "@/components/icons"
 
 const SAMPLES = [
   {
@@ -49,7 +49,11 @@ export function AiSentimentAnalyzer() {
               {s.label}
             </Button>
           ))}
-          <Button variant="outline" onClick={() => setText("")} disabled={!text}>
+          <Button
+            variant="outline"
+            onClick={() => setText("")}
+            disabled={!text}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>

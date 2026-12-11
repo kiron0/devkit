@@ -1,9 +1,9 @@
+import { renderDynamicTool } from "@/utils/tool-components"
+import { TOOLS } from "@/utils/tools"
 import { act, renderHook } from "@testing-library/react"
 
-import { useRegex } from "@/hooks/use-regex"
 import { decryptData, encryptData } from "@/lib/tools/security-tools"
-import { TOOLS } from "@/utils/tools"
-import { renderDynamicTool } from "@/utils/tool-components"
+import { useRegex } from "@/hooks/use-regex"
 
 describe("security & bundle integrity regressions", () => {
   test("useRegex HTML-escapes matched and unmatched text in highlightedText", () => {
@@ -11,7 +11,9 @@ describe("security & bundle integrity regressions", () => {
 
     act(() => {
       result.current.updatePattern("<img[^>]+>")
-      result.current.updateTestString('Hello <img src=x onerror="alert(1)"> <script>1</script>')
+      result.current.updateTestString(
+        'Hello <img src=x onerror="alert(1)"> <script>1</script>'
+      )
     })
     act(() => {
       result.current.immediateTest()

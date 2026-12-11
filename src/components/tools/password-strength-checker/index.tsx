@@ -1,14 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import {
-  AlertTriangle,
-  Check,
-  Eye,
-  EyeOff,
-  RefreshCw,
-  ShieldCheck,
-} from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -26,15 +18,20 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  AlertTriangle,
+  Check,
+  Eye,
+  EyeOff,
+  RefreshCw,
+  ShieldCheck,
+} from "@/components/icons"
 
 export function PasswordStrengthChecker() {
   const [password, setPassword] = useState("DevKit#2026!Rocket")
   const [visible, setVisible] = useState(true)
 
-  const analysis = useMemo(
-    () => analyzePasswordStrength(password),
-    [password]
-  )
+  const analysis = useMemo(() => analyzePasswordStrength(password), [password])
 
   const barColor =
     analysis.score >= 85
@@ -110,13 +107,13 @@ export function PasswordStrengthChecker() {
             </div>
 
             <div className="space-y-1.5">
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
+              <div className="bg-muted h-2.5 w-full overflow-hidden rounded-full">
                 <div
                   className={`h-full transition-all ${barColor}`}
                   style={{ width: `${analysis.score}%` }}
                 />
               </div>
-              <div className="flex justify-between text-xs text-muted-foreground">
+              <div className="text-muted-foreground flex justify-between text-xs">
                 <span>Length: {analysis.length} chars</span>
                 <span>Charset pool: {analysis.poolSize} symbols</span>
               </div>
@@ -129,7 +126,10 @@ export function PasswordStrengthChecker() {
                 { label: "Digits (0-9)", ok: analysis.criteria.hasDigit },
                 { label: "Symbols (!@#)", ok: analysis.criteria.hasSymbol },
                 { label: "12+ Characters", ok: analysis.criteria.minLength12 },
-                { label: "No Weak Patterns", ok: analysis.criteria.noCommonPattern },
+                {
+                  label: "No Weak Patterns",
+                  ok: analysis.criteria.noCommonPattern,
+                },
               ].map((item) => (
                 <div
                   key={item.label}
@@ -137,10 +137,16 @@ export function PasswordStrengthChecker() {
                 >
                   <Check
                     className={`h-3.5 w-3.5 ${
-                      item.ok ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground/40"
+                      item.ok
+                        ? "text-emerald-600 dark:text-emerald-400"
+                        : "text-muted-foreground/40"
                     }`}
                   />
-                  <span className={item.ok ? "font-medium" : "text-muted-foreground"}>
+                  <span
+                    className={
+                      item.ok ? "font-medium" : "text-muted-foreground"
+                    }
+                  >
                     {item.label}
                   </span>
                 </div>
@@ -152,7 +158,9 @@ export function PasswordStrengthChecker() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Estimated Crack Resistance</CardTitle>
+              <CardTitle className="text-lg">
+                Estimated Crack Resistance
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2.5 pt-0">
               {analysis.crackTimes.map((row) => (
@@ -169,7 +177,9 @@ export function PasswordStrengthChecker() {
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Warnings & Recommendations</CardTitle>
+              <CardTitle className="text-lg">
+                Warnings & Recommendations
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2.5 pt-0 text-sm">
               {analysis.warnings.map((w) => (
@@ -184,7 +194,7 @@ export function PasswordStrengthChecker() {
               {analysis.suggestions.map((s) => (
                 <div
                   key={s}
-                  className="rounded-md border bg-muted/40 p-2.5 text-muted-foreground"
+                  className="bg-muted/40 text-muted-foreground rounded-md border p-2.5"
                 >
                   {s}
                 </div>

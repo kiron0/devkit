@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -30,6 +29,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { RotateCcw } from "@/components/icons"
 
 const SAMPLE_SVG_B64 =
   "data:image/svg+xml;base64," +
@@ -39,9 +39,9 @@ const SAMPLE_SVG_B64 =
 
 export function ImageBase64Optimizer() {
   const [input, setInput] = useState(SAMPLE_SVG_B64)
-  const [targetFormat, setTargetFormat] = useState<"image/webp" | "image/jpeg" | "image/png">(
-    "image/webp"
-  )
+  const [targetFormat, setTargetFormat] = useState<
+    "image/webp" | "image/jpeg" | "image/png"
+  >("image/webp")
   const [quality, setQuality] = useState(75)
   const [maxWidth, setMaxWidth] = useState(512)
   const [rasterOut, setRasterOut] = useState<string>("")
@@ -56,12 +56,10 @@ export function ImageBase64Optimizer() {
     [detected, input]
   )
 
-  const effectiveOut = rasterOut || svgOpt?.optimizedBase64Url || detected.dataUrl
+  const effectiveOut =
+    rasterOut || svgOpt?.optimizedBase64Url || detected.dataUrl
   const delta = detected.valid
-    ? formatByteDelta(
-        input.trim().length,
-        effectiveOut.length
-      )
+    ? formatByteDelta(input.trim().length, effectiveOut.length)
     : null
 
   const handleOptimize = async () => {
@@ -154,9 +152,9 @@ export function ImageBase64Optimizer() {
           <Button
             variant="outline"
             onClick={() => {
-                setInput(SAMPLE_SVG_B64)
-                setRasterOut("")
-                setOptimizeError("")
+              setInput(SAMPLE_SVG_B64)
+              setRasterOut("")
+              setOptimizeError("")
             }}
           >
             <RotateCcw className="h-4 w-4" />
@@ -168,7 +166,9 @@ export function ImageBase64Optimizer() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Source Base64 / Data URL</CardTitle>
+                <CardTitle className="text-lg">
+                  Source Base64 / Data URL
+                </CardTitle>
                 {detected.valid && (
                   <Badge variant="outline">
                     {detected.mime} · {formatBytes(detected.byteLength)}
@@ -206,7 +206,7 @@ export function ImageBase64Optimizer() {
             </CardHeader>
             <CardContent className="space-y-3 pt-0">
               {optimizeError && (
-                <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                   {optimizeError}
                 </div>
               )}
@@ -218,7 +218,7 @@ export function ImageBase64Optimizer() {
                   className="min-h-[240px] font-mono text-xs break-all"
                 />
               ) : (
-                <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                   {detected.error}
                 </div>
               )}

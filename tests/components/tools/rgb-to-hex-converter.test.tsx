@@ -8,12 +8,20 @@ describe("RgbToHexConverter", () => {
 
     expect(screen.getByTestId("hex-result")).toHaveTextContent("#2563eb")
 
-    fireEvent.change(screen.getByLabelText("Red (0–255)"), { target: { value: "255" } })
-    fireEvent.change(screen.getByLabelText("Green (0–255)"), { target: { value: "128" } })
-    fireEvent.change(screen.getByLabelText("Blue (0–255)"), { target: { value: "0" } })
+    fireEvent.change(screen.getByLabelText("Red (0–255)"), {
+      target: { value: "255" },
+    })
+    fireEvent.change(screen.getByLabelText("Green (0–255)"), {
+      target: { value: "128" },
+    })
+    fireEvent.change(screen.getByLabelText("Blue (0–255)"), {
+      target: { value: "0" },
+    })
     expect(screen.getByTestId("hex-result")).toHaveTextContent("#ff8000")
 
-    fireEvent.change(screen.getByLabelText("Alpha (0–1)"), { target: { value: "0.5" } })
+    fireEvent.change(screen.getByLabelText("Alpha (0–1)"), {
+      target: { value: "0.5" },
+    })
     expect(screen.getByTestId("hex-result")).toHaveTextContent("#ff800080")
     expect(screen.getByText("rgba(255, 128, 0, 0.5)")).toBeInTheDocument()
   })

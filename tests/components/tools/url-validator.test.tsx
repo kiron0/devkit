@@ -9,10 +9,14 @@ describe("UrlValidator", () => {
     expect(screen.getByText("Valid URL")).toBeInTheDocument()
     expect(screen.getByText("devkit.kiron.dev")).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole("button", { name: "http://example.com/login" }))
+    fireEvent.click(
+      screen.getByRole("button", { name: "http://example.com/login" })
+    )
     expect(screen.getByText(/Uses unencrypted http:\/\//i)).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole("button", { name: "missing-scheme.com/test" }))
+    fireEvent.click(
+      screen.getByRole("button", { name: "missing-scheme.com/test" })
+    )
     expect(screen.getByText("Invalid URL")).toBeInTheDocument()
   })
 })

@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Download, Type } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { generateTextSvg } from "@/lib/tools/image-tools"
@@ -24,15 +23,16 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Download, Type } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 export function TextToSvgConverter() {
   const [text, setText] = useState("DevKit Vector")
   const [fontFamily, setFontFamily] = useState("Inter, system-ui, sans-serif")
   const [fontSize, setFontSize] = useState(48)
-  const [fontWeight, setFontWeight] = useState<"400" | "500" | "600" | "700" | "800">(
-    "700"
-  )
+  const [fontWeight, setFontWeight] = useState<
+    "400" | "500" | "600" | "700" | "800"
+  >("700")
   const [color, setColor] = useState("#ffffff")
   const [background, setBackground] = useState("#18181b")
 
@@ -168,7 +168,7 @@ export function TextToSvgConverter() {
                   />
                 </div>
               </div>
-              <div className="flex items-center justify-center rounded-lg border bg-muted/30 p-4">
+              <div className="bg-muted/30 flex items-center justify-center rounded-lg border p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={previewUrl}

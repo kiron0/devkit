@@ -2,6 +2,22 @@
 
 import { useEffect, useRef, useState } from "react"
 import axios from "axios"
+
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Progress } from "@/components/ui/progress"
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { FeatureGrid, ToolLayout } from "@/components/common"
 import {
   AlertCircle,
   AlertTriangle,
@@ -32,22 +48,6 @@ import {
   XCircle,
   Zap,
 } from "@/components/icons"
-
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Progress } from "@/components/ui/progress"
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { TooltipProvider } from "@/components/ui/tooltip"
-import { FeatureGrid, ToolLayout } from "@/components/common"
 
 interface SEOCheckResult {
   url: string
@@ -586,9 +586,7 @@ ${result.resourceHttpsCheck.message}
                     <div className="font-semibold">Analysis Failed</div>
                     <div className="mb-3 text-sm">{error}</div>
                     <div className="rounded-md bg-red-100 p-3 text-xs text-red-600 dark:bg-red-900/50 dark:text-red-400">
-                      <div className="mb-2 font-medium">
-                        Common solutions:
-                      </div>
+                      <div className="mb-2 font-medium">Common solutions:</div>
                       <ul className="list-inside list-disc space-y-1">
                         <li>Check if the URL is accessible in your browser</li>
                         <li>Ensure the URL starts with http:// or https://</li>

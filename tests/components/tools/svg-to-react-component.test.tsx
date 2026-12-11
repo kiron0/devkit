@@ -8,7 +8,9 @@ describe("SvgToReactComponent", () => {
 
     const tsx = container.querySelector("pre")?.textContent ?? ""
     expect(tsx).toContain('import type { SVGProps } from "react"')
-    expect(tsx).toContain("export function BoltIcon(props: SVGProps<SVGSVGElement>)")
+    expect(tsx).toContain(
+      "export function BoltIcon(props: SVGProps<SVGSVGElement>)"
+    )
     expect(tsx).toContain('className="icon-bolt"')
     expect(tsx).toContain("strokeWidth=")
     expect(tsx).toContain('stroke="currentColor"')

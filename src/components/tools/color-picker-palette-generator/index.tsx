@@ -1,9 +1,8 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Star, Trash2 } from "@/components/icons"
-
 import { colorUtils } from "@/utils/colors"
+
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { generateScale50to950, parseHexFlexible } from "@/lib/tools/color-lab"
 import { Button } from "@/components/ui/button"
@@ -11,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { Star, Trash2 } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 export function ColorPickerPaletteGenerator() {
@@ -50,7 +50,9 @@ export function ColorPickerPaletteGenerator() {
             <CardContent className="space-y-4">
               <div className="flex flex-wrap items-end gap-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor="cp-picker" className="text-xs">Picker</Label>
+                  <Label htmlFor="cp-picker" className="text-xs">
+                    Picker
+                  </Label>
                   <input
                     id="cp-picker"
                     type="color"
@@ -60,7 +62,9 @@ export function ColorPickerPaletteGenerator() {
                   />
                 </div>
                 <div className="flex-1 space-y-1.5">
-                  <Label htmlFor="cp-hex" className="text-xs">HEX Code</Label>
+                  <Label htmlFor="cp-hex" className="text-xs">
+                    HEX Code
+                  </Label>
                   <Input
                     id="cp-hex"
                     value={hexInput}
@@ -70,7 +74,9 @@ export function ColorPickerPaletteGenerator() {
                   />
                 </div>
                 <div className="w-32 space-y-1.5">
-                  <Label htmlFor="cp-token" className="text-xs">Token Prefix</Label>
+                  <Label htmlFor="cp-token" className="text-xs">
+                    Token Prefix
+                  </Label>
                   <Input
                     id="cp-token"
                     value={tokenName}

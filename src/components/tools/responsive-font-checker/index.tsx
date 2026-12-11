@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertTriangle, Type } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { buildResponsiveFontTable } from "@/lib/tools/dev-tools-part2"
@@ -16,6 +15,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { AlertTriangle, Type } from "@/components/icons"
 
 const PRESETS = [
   "clamp(1rem, 2.5vw + 0.5rem, 2.25rem)",
@@ -46,7 +46,7 @@ export function ResponsiveFontChecker() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <div className="flex flex-1 min-w-[240px] items-center gap-2">
+          <div className="flex min-w-[240px] flex-1 items-center gap-2">
             <Label htmlFor="rfc-expr" className="text-sm whitespace-nowrap">
               Font Size CSS
             </Label>
@@ -116,7 +116,7 @@ export function ResponsiveFontChecker() {
             </div>
 
             {table.error ? (
-              <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+              <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                 {table.error}
               </div>
             ) : (
@@ -144,7 +144,7 @@ export function ResponsiveFontChecker() {
                       </div>
                     </div>
                     <p
-                      className="truncate text-foreground"
+                      className="text-foreground truncate"
                       style={{ fontSize: `${Math.min(row.px, 48)}px` }}
                     >
                       {sampleText}

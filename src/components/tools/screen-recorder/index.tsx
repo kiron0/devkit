@@ -1,16 +1,6 @@
 "use client"
 
 import * as React from "react"
-import {
-  Download,
-  Mic,
-  MicOff,
-  Monitor,
-  Pause,
-  Play,
-  Square,
-  Video,
-} from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
@@ -25,6 +15,16 @@ import {
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import {
+  Download,
+  Mic,
+  MicOff,
+  Monitor,
+  Pause,
+  Play,
+  Square,
+  Video,
+} from "@/components/icons"
 
 interface RecordingData {
   blob: Blob
@@ -346,7 +346,10 @@ export function ScreenRecorder() {
 
   React.useEffect(() => {
     return () => {
-      if (mediaRecorderRef.current?.state && mediaRecorderRef.current.state !== "inactive") {
+      if (
+        mediaRecorderRef.current?.state &&
+        mediaRecorderRef.current.state !== "inactive"
+      ) {
         try {
           mediaRecorderRef.current.stop()
         } catch {

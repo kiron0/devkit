@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { Copy, Download } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"
@@ -27,6 +26,7 @@ import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { Copy, Download } from "@/components/icons"
 
 import { CodeHighlighter } from "../markdown/code-highlighter"
 

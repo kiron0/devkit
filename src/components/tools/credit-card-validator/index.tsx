@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { CheckCircle, XCircle } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { validateCreditCardNumber } from "@/lib/tools/validators"
@@ -11,14 +10,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { CheckCircle, XCircle } from "@/components/icons"
 
 export function CreditCardValidator() {
   const [cardInput, setCardInput] = useState("4111 1111 1111 1111")
 
-  const result = useMemo(
-    () => validateCreditCardNumber(cardInput),
-    [cardInput]
-  )
+  const result = useMemo(() => validateCreditCardNumber(cardInput), [cardInput])
 
   const features = getCommonFeatures(["REAL_TIME", "PRIVACY", "COPY_READY"])
 
@@ -70,13 +67,20 @@ export function CreditCardValidator() {
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div className="bg-secondary/30 rounded-md border p-3">
-                <div className="text-muted-foreground text-xs">Card Network</div>
-                <div className="mt-1 font-mono text-base font-semibold" data-testid="cc-network">
+                <div className="text-muted-foreground text-xs">
+                  Card Network
+                </div>
+                <div
+                  className="mt-1 font-mono text-base font-semibold"
+                  data-testid="cc-network"
+                >
                   {result.network}
                 </div>
               </div>
               <div className="bg-secondary/30 rounded-md border p-3">
-                <div className="text-muted-foreground text-xs">Luhn Checksum</div>
+                <div className="text-muted-foreground text-xs">
+                  Luhn Checksum
+                </div>
                 <div className="mt-1 flex items-center gap-1.5 font-mono text-base font-semibold">
                   {result.luhnValid ? (
                     <>
@@ -92,9 +96,12 @@ export function CreditCardValidator() {
                 </div>
               </div>
               <div className="bg-secondary/30 rounded-md border p-3">
-                <div className="text-muted-foreground text-xs">Length Check</div>
+                <div className="text-muted-foreground text-xs">
+                  Length Check
+                </div>
                 <div className="mt-1 font-mono text-base font-semibold">
-                  {result.digits.length} digits ({result.lengthValid ? "OK" : "Bad"})
+                  {result.digits.length} digits (
+                  {result.lengthValid ? "OK" : "Bad"})
                 </div>
               </div>
               <div className="bg-secondary/30 rounded-md border p-3">

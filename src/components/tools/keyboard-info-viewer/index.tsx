@@ -1,13 +1,13 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Keyboard, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { Keyboard, RotateCcw } from "@/components/icons"
 
 interface KeyEventSnapshot {
   key: string
@@ -21,58 +21,59 @@ interface KeyEventSnapshot {
   repeat: boolean
 }
 
-const KEY_ROWS: Array<Array<{ label: string; code: string; width?: string }>> = [
+const KEY_ROWS: Array<Array<{ label: string; code: string; width?: string }>> =
   [
-    { label: "`", code: "Backquote" },
-    { label: "1", code: "Digit1" },
-    { label: "2", code: "Digit2" },
-    { label: "3", code: "Digit3" },
-    { label: "4", code: "Digit4" },
-    { label: "5", code: "Digit5" },
-    { label: "6", code: "Digit6" },
-    { label: "7", code: "Digit7" },
-    { label: "8", code: "Digit8" },
-    { label: "9", code: "Digit9" },
-    { label: "0", code: "Digit0" },
-    { label: "Backspace", code: "Backspace", width: "px-3" },
-  ],
-  [
-    { label: "Tab", code: "Tab", width: "px-3" },
-    { label: "Q", code: "KeyQ" },
-    { label: "W", code: "KeyW" },
-    { label: "E", code: "KeyE" },
-    { label: "R", code: "KeyR" },
-    { label: "T", code: "KeyT" },
-    { label: "Y", code: "KeyY" },
-    { label: "U", code: "KeyU" },
-    { label: "I", code: "KeyI" },
-    { label: "O", code: "KeyO" },
-    { label: "P", code: "KeyP" },
-  ],
-  [
-    { label: "A", code: "KeyA" },
-    { label: "S", code: "KeyS" },
-    { label: "D", code: "KeyD" },
-    { label: "F", code: "KeyF" },
-    { label: "G", code: "KeyG" },
-    { label: "H", code: "KeyH" },
-    { label: "J", code: "KeyJ" },
-    { label: "K", code: "KeyK" },
-    { label: "L", code: "KeyL" },
-    { label: "Enter", code: "Enter", width: "px-3.5" },
-  ],
-  [
-    { label: "Shift", code: "ShiftLeft", width: "px-3" },
-    { label: "Z", code: "KeyZ" },
-    { label: "X", code: "KeyX" },
-    { label: "C", code: "KeyC" },
-    { label: "V", code: "KeyV" },
-    { label: "B", code: "KeyB" },
-    { label: "N", code: "KeyN" },
-    { label: "M", code: "KeyM" },
-    { label: "Space", code: "Space", width: "px-8" },
-  ],
-]
+    [
+      { label: "`", code: "Backquote" },
+      { label: "1", code: "Digit1" },
+      { label: "2", code: "Digit2" },
+      { label: "3", code: "Digit3" },
+      { label: "4", code: "Digit4" },
+      { label: "5", code: "Digit5" },
+      { label: "6", code: "Digit6" },
+      { label: "7", code: "Digit7" },
+      { label: "8", code: "Digit8" },
+      { label: "9", code: "Digit9" },
+      { label: "0", code: "Digit0" },
+      { label: "Backspace", code: "Backspace", width: "px-3" },
+    ],
+    [
+      { label: "Tab", code: "Tab", width: "px-3" },
+      { label: "Q", code: "KeyQ" },
+      { label: "W", code: "KeyW" },
+      { label: "E", code: "KeyE" },
+      { label: "R", code: "KeyR" },
+      { label: "T", code: "KeyT" },
+      { label: "Y", code: "KeyY" },
+      { label: "U", code: "KeyU" },
+      { label: "I", code: "KeyI" },
+      { label: "O", code: "KeyO" },
+      { label: "P", code: "KeyP" },
+    ],
+    [
+      { label: "A", code: "KeyA" },
+      { label: "S", code: "KeyS" },
+      { label: "D", code: "KeyD" },
+      { label: "F", code: "KeyF" },
+      { label: "G", code: "KeyG" },
+      { label: "H", code: "KeyH" },
+      { label: "J", code: "KeyJ" },
+      { label: "K", code: "KeyK" },
+      { label: "L", code: "KeyL" },
+      { label: "Enter", code: "Enter", width: "px-3.5" },
+    ],
+    [
+      { label: "Shift", code: "ShiftLeft", width: "px-3" },
+      { label: "Z", code: "KeyZ" },
+      { label: "X", code: "KeyX" },
+      { label: "C", code: "KeyC" },
+      { label: "V", code: "KeyV" },
+      { label: "B", code: "KeyB" },
+      { label: "N", code: "KeyN" },
+      { label: "M", code: "KeyM" },
+      { label: "Space", code: "Space", width: "px-8" },
+    ],
+  ]
 
 const LOCATION_LABELS: Record<number, string> = {
   0: "Standard (0)",
@@ -136,8 +137,8 @@ export function KeyboardInfoViewer() {
           <CardContent className="space-y-5 pt-0">
             {lastKey ? (
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                <div className="rounded-lg border bg-muted/40 p-3">
-                  <div className="text-xs text-muted-foreground">event.key</div>
+                <div className="bg-muted/40 rounded-lg border p-3">
+                  <div className="text-muted-foreground text-xs">event.key</div>
                   <div
                     data-testid="kb-key"
                     className="mt-1 font-mono text-xl font-semibold"
@@ -145,8 +146,10 @@ export function KeyboardInfoViewer() {
                     {lastKey.key === " " ? '" " (Space)' : lastKey.key}
                   </div>
                 </div>
-                <div className="rounded-lg border bg-muted/40 p-3">
-                  <div className="text-xs text-muted-foreground">event.code</div>
+                <div className="bg-muted/40 rounded-lg border p-3">
+                  <div className="text-muted-foreground text-xs">
+                    event.code
+                  </div>
                   <div
                     data-testid="kb-code"
                     className="mt-1 font-mono text-xl font-semibold"
@@ -154,8 +157,10 @@ export function KeyboardInfoViewer() {
                     {lastKey.code}
                   </div>
                 </div>
-                <div className="rounded-lg border bg-muted/40 p-3">
-                  <div className="text-xs text-muted-foreground">event.keyCode</div>
+                <div className="bg-muted/40 rounded-lg border p-3">
+                  <div className="text-muted-foreground text-xs">
+                    event.keyCode
+                  </div>
                   <div
                     data-testid="kb-keycode"
                     className="mt-1 font-mono text-xl font-semibold"
@@ -163,16 +168,18 @@ export function KeyboardInfoViewer() {
                     {lastKey.keyCode}
                   </div>
                 </div>
-                <div className="rounded-lg border bg-muted/40 p-3">
-                  <div className="text-xs text-muted-foreground">location</div>
+                <div className="bg-muted/40 rounded-lg border p-3">
+                  <div className="text-muted-foreground text-xs">location</div>
                   <div className="mt-1 font-mono text-base font-medium">
-                    {LOCATION_LABELS[lastKey.location] ?? String(lastKey.location)}
+                    {LOCATION_LABELS[lastKey.location] ??
+                      String(lastKey.location)}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-                Press any key or modifier combination on your keyboard to inspect its event fields.
+              <div className="text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm">
+                Press any key or modifier combination on your keyboard to
+                inspect its event fields.
               </div>
             )}
 
@@ -184,13 +191,16 @@ export function KeyboardInfoViewer() {
                 { label: "Meta / Cmd", active: !!lastKey?.metaKey },
                 { label: "Repeat", active: !!lastKey?.repeat },
               ].map((m) => (
-                <Badge key={m.label} variant={m.active ? "secondary" : "outline"}>
+                <Badge
+                  key={m.label}
+                  variant={m.active ? "secondary" : "outline"}
+                >
                   {m.label}: {m.active ? "ON" : "OFF"}
                 </Badge>
               ))}
             </div>
 
-            <div className="space-y-2 overflow-x-auto rounded-lg border bg-muted/20 p-4">
+            <div className="bg-muted/20 space-y-2 overflow-x-auto rounded-lg border p-4">
               {KEY_ROWS.map((row, idx) => (
                 <div key={idx} className="flex justify-center gap-1.5">
                   {row.map((k) => {
@@ -217,12 +227,16 @@ export function KeyboardInfoViewer() {
 
             {history.length > 0 && (
               <div className="space-y-2">
-                <div className="text-xs font-medium text-muted-foreground">
+                <div className="text-muted-foreground text-xs font-medium">
                   Recent Keys
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {history.map((item, i) => (
-                    <Badge key={i} variant="outline" className="font-mono text-xs">
+                    <Badge
+                      key={i}
+                      variant="outline"
+                      className="font-mono text-xs"
+                    >
                       {item.code || item.key} ({item.keyCode})
                     </Badge>
                   ))}

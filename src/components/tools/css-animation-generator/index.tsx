@@ -1,17 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import {
-  Copy,
-  FileBadgeIcon,
-  Move,
-  Play,
-  RotateCw,
-  Scale,
-  Square,
-  X,
-  Zap,
-} from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
@@ -36,6 +25,17 @@ import {
 import { Slider } from "@/components/ui/slider"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import {
+  Copy,
+  FileBadgeIcon,
+  Move,
+  Play,
+  RotateCw,
+  Scale,
+  Square,
+  X,
+  Zap,
+} from "@/components/icons"
 
 import { CodeHighlighter } from "../markdown/code-highlighter"
 

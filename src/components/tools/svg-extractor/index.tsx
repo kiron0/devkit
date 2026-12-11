@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { extractSvgsFromSource, formatBytes } from "@/lib/tools/image-tools"
@@ -17,6 +16,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_HTML = `<nav>
   <svg viewBox="0 0 24 24" width="24" height="24"><!-- home --><path d="M3 10L12 3l9 7v11H3z"/></svg>
@@ -110,7 +110,7 @@ export function SvgExtractor() {
             </CardHeader>
             <CardContent className="space-y-3 pt-0">
               {svgs.length === 0 ? (
-                <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
+                <div className="text-muted-foreground rounded-md border border-dashed p-6 text-center text-sm">
                   No inline &lt;svg&gt; elements detected.
                 </div>
               ) : (
@@ -122,14 +122,14 @@ export function SvgExtractor() {
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2">
                         <Badge variant="outline">#{item.index}</Badge>
-                        <span className="font-mono text-muted-foreground">
+                        <span className="text-muted-foreground font-mono">
                           viewBox: {item.viewBox} ·{" "}
                           {formatBytes(item.optimizedBytes)}
                         </span>
                       </div>
                       <CopyButton text={item.code} />
                     </div>
-                    <pre className="overflow-x-auto rounded bg-muted/40 p-2 font-mono text-xs">
+                    <pre className="bg-muted/40 overflow-x-auto rounded p-2 font-mono text-xs">
                       {item.code}
                     </pre>
                   </div>

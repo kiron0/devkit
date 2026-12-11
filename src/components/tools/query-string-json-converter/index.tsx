@@ -1,13 +1,9 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
-import {
-  jsonToQueryString,
-  queryStringToJson,
-} from "@/lib/tools/dev-tools"
+import { jsonToQueryString, queryStringToJson } from "@/lib/tools/dev-tools"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -21,6 +17,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_QS =
   "https://shop.example.com/search?q=mechanical+keyboard&page=2&inStock=true&tag=wireless&tag=rgb"
@@ -70,7 +67,9 @@ export function QueryStringJsonConverter() {
         <ToolControls>
           <Tabs
             value={direction}
-            onValueChange={(v) => setDirection(v as "qs-to-json" | "json-to-qs")}
+            onValueChange={(v) =>
+              setDirection(v as "qs-to-json" | "json-to-qs")
+            }
           >
             <TabsList>
               <TabsTrigger value="qs-to-json">Query → JSON</TabsTrigger>
@@ -115,7 +114,11 @@ export function QueryStringJsonConverter() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -125,7 +128,9 @@ export function QueryStringJsonConverter() {
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">
-                {direction === "qs-to-json" ? "URL or Query String" : "JSON Object"}
+                {direction === "qs-to-json"
+                  ? "URL or Query String"
+                  : "JSON Object"}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-0">
@@ -147,7 +152,9 @@ export function QueryStringJsonConverter() {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">
-                  {direction === "qs-to-json" ? "JSON Output" : "Query String Output"}
+                  {direction === "qs-to-json"
+                    ? "JSON Output"
+                    : "Query String Output"}
                 </CardTitle>
                 <div className="flex items-center gap-2">
                   {direction === "qs-to-json" && !result.error && (
@@ -159,7 +166,7 @@ export function QueryStringJsonConverter() {
             </CardHeader>
             <CardContent className="pt-0">
               {result.error ? (
-                <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                   {result.error}
                 </div>
               ) : (

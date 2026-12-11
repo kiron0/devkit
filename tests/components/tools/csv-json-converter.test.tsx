@@ -6,7 +6,9 @@ describe("CsvJsonConverter", () => {
   test("converts valid CSV to formatted JSON and back to CSV", () => {
     render(<CsvJsonConverter />)
 
-    const csvArea = screen.getByPlaceholderText(/name,age/) as HTMLTextAreaElement
+    const csvArea = screen.getByPlaceholderText(
+      /name,age/
+    ) as HTMLTextAreaElement
     const jsonArea = screen.getByPlaceholderText(
       /\[\{"name":"Alice"/
     ) as HTMLTextAreaElement
@@ -35,7 +37,9 @@ describe("CsvJsonConverter", () => {
 
     fireEvent.change(csvArea, { target: { value: "a,b\n1,2,3" } })
     fireEvent.click(screen.getByRole("button", { name: /CSV → JSON/i }))
-    expect(screen.getByText(/Row 2 has 3 columns, expected 2/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Row 2 has 3 columns, expected 2/i)
+    ).toBeInTheDocument()
 
     fireEvent.change(jsonArea, { target: { value: "{bad" } })
     fireEvent.click(screen.getByRole("button", { name: /JSON → CSV/i }))

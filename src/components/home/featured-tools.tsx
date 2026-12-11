@@ -1,9 +1,9 @@
 import { Route } from "next"
 import Link from "next/link"
 import { getFeaturedTools, getReadyTools } from "@/utils"
-import { ArrowRight } from "@/components/icons"
 
 import { ToolIcon } from "@/components/common"
+import { ArrowRight } from "@/components/icons"
 
 export function FeaturedTools() {
   const featuredTools = getFeaturedTools().slice(0, 6)

@@ -24,10 +24,9 @@ describe("Bip39Passphrase", () => {
       )
     })
 
-    fireEvent.change(
-      screen.getByLabelText(/Optional BIP39 Passphrase/i),
-      { target: { value: "TREZOR" } }
-    )
+    fireEvent.change(screen.getByLabelText(/Optional BIP39 Passphrase/i), {
+      target: { value: "TREZOR" },
+    })
 
     await waitFor(() => {
       expect(seedArea.value).toBe(

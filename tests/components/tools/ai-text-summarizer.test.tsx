@@ -6,7 +6,9 @@ describe("AiTextSummarizer", () => {
   test("extracts top TF-IDF scored sentences in paragraph and bullet modes while tracking compression", () => {
     render(<AiTextSummarizer />)
 
-    const output = screen.getByLabelText("Summary Output") as HTMLTextAreaElement
+    const output = screen.getByLabelText(
+      "Summary Output"
+    ) as HTMLTextAreaElement
     expect(output.value.length).toBeGreaterThan(20)
     expect(screen.getByTestId("sum-stats").textContent).toMatch(/% shorter/)
 

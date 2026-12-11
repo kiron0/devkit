@@ -1,7 +1,6 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Download, FileText, Loader2, RefreshCw, Upload, X } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"
@@ -13,6 +12,14 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
+import {
+  Download,
+  FileText,
+  Loader2,
+  RefreshCw,
+  Upload,
+  X,
+} from "@/components/icons"
 
 export function PdfToHtml() {
   const [pdfFile, setPdfFile] = useState<File | null>(null)

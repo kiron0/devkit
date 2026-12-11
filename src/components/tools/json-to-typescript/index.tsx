@@ -1,7 +1,6 @@
 "use client"
 
 import { useCallback, useState } from "react"
-import { Code, RotateCcw, Upload, Zap } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { useToolControls } from "@/hooks/use-tool-controls"
@@ -17,6 +16,7 @@ import {
   ToolLayout,
   ValidationBadge,
 } from "@/components/common"
+import { Code, RotateCcw, Upload, Zap } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 type TypeAccumulator = Record<string, string>

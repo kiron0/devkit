@@ -1,18 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import {
-  Download,
-  Eye,
-  EyeOff,
-  Key,
-  RefreshCw,
-} from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
-  type GeneratedKeyPair,
   generatePgpKeyPair,
+  type GeneratedKeyPair,
   type PgpAlgorithm,
 } from "@/lib/tools/security-tools"
 import { Badge } from "@/components/ui/badge"
@@ -34,6 +27,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Download, Eye, EyeOff, Key, RefreshCw } from "@/components/icons"
 
 function downloadAsc(filename: string, contents: string) {
   const blob = new Blob([contents], { type: "text/plain;charset=utf-8" })

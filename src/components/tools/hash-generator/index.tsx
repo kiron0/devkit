@@ -2,7 +2,6 @@
 
 import { useCallback, useState } from "react"
 import { Config } from "@/config"
-import { FileText, Lock, RefreshCw, Upload } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { toast } from "@/hooks/use-toast"
@@ -18,6 +17,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, Lock, RefreshCw, Upload } from "@/components/icons"
 
 interface HashResult {
   algorithm: string
@@ -518,7 +518,9 @@ export function HashGenerator() {
                 <span>SHA-256/512 are currently secure</span>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-subtle-foreground font-mono text-xs">NOTE</span>
+                <span className="text-subtle-foreground font-mono text-xs">
+                  NOTE
+                </span>
                 <span>Use salts for password hashing</span>
               </div>
             </CardContent>

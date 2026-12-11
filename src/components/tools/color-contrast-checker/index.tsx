@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowLeftRight } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { calculateWcagContrast, parseHexFlexible } from "@/lib/tools/color-lab"
@@ -11,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { ArrowLeftRight } from "@/components/icons"
 
 export function ColorContrastChecker() {
   const [foreground, setForeground] = useState("#0f172a")
@@ -89,8 +89,13 @@ export function ColorContrastChecker() {
               </div>
 
               <div className="bg-secondary/30 flex items-center justify-between rounded-lg border p-4">
-                <span className="text-muted-foreground text-sm">Contrast Ratio</span>
-                <span data-testid="wcag-ratio" className="font-mono text-3xl font-bold">
+                <span className="text-muted-foreground text-sm">
+                  Contrast Ratio
+                </span>
+                <span
+                  data-testid="wcag-ratio"
+                  className="font-mono text-3xl font-bold"
+                >
                   {report.ratioFormatted}
                 </span>
               </div>
@@ -99,7 +104,10 @@ export function ColorContrastChecker() {
                 {[
                   { label: "AA Normal Text (>= 4.5:1)", pass: report.aaNormal },
                   { label: "AA Large Text (>= 3.0:1)", pass: report.aaLarge },
-                  { label: "AAA Normal Text (>= 7.0:1)", pass: report.aaaNormal },
+                  {
+                    label: "AAA Normal Text (>= 7.0:1)",
+                    pass: report.aaaNormal,
+                  },
                   { label: "AAA Large Text (>= 4.5:1)", pass: report.aaaLarge },
                 ].map((row) => (
                   <div
@@ -129,7 +137,9 @@ export function ColorContrastChecker() {
                   Large Heading Sample (20px Bold)
                 </div>
                 <p className="text-sm leading-relaxed">
-                  Body copy sample at 14px regular weight. Accessible contrast ensures UI labels, documentation, and error feedback stay legible across lighting conditions.
+                  Body copy sample at 14px regular weight. Accessible contrast
+                  ensures UI labels, documentation, and error feedback stay
+                  legible across lighting conditions.
                 </p>
               </div>
             </CardContent>

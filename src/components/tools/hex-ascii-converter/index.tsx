@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -27,6 +26,12 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  AlertCircle,
+  ArrowLeftRight,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
 export function HexAsciiConverter() {
   const [mode, setMode] = useState<"text-to-hex" | "hex-to-text">("text-to-hex")
@@ -108,7 +113,11 @@ export function HexAsciiConverter() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -118,7 +127,9 @@ export function HexAsciiConverter() {
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">
-                {mode === "text-to-hex" ? "ASCII / UTF-8 Text" : "Hexadecimal Input"}
+                {mode === "text-to-hex"
+                  ? "ASCII / UTF-8 Text"
+                  : "Hexadecimal Input"}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-0">

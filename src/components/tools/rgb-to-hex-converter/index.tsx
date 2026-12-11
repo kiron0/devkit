@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-
 import { colorUtils } from "@/utils/colors"
+
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { rgbaToHex } from "@/lib/tools/color-lab"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -109,7 +109,10 @@ export function RgbToHexConverter() {
                 />
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="flex items-center justify-between rounded-md border px-3 py-1.5">
-                    <span className="font-mono text-lg font-semibold" data-testid="hex-result">
+                    <span
+                      className="font-mono text-lg font-semibold"
+                      data-testid="hex-result"
+                    >
                       {hex}
                     </span>
                     <CopyButton text={hex} size="sm" variant="ghost" />

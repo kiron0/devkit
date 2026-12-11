@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { RotateCcw, Type, Upload } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { FONT_PRESETS } from "@/lib/tools/font-tools"
@@ -24,6 +23,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { RotateCcw, Type, Upload } from "@/components/icons"
 
 const DEFAULT_PANGRAM =
   "Sphinx of black quartz, judge my vow — 0123456789 !@#$%^&*()"
@@ -46,7 +46,10 @@ export function FontPreviewer() {
   const handleUploadFont = async (file?: File) => {
     if (!file) return
     const family = file.name.replace(/\.(ttf|otf|woff2?)$/i, "")
-    if (typeof FontFace !== "undefined" && typeof document.fonts !== "undefined") {
+    if (
+      typeof FontFace !== "undefined" &&
+      typeof document.fonts !== "undefined"
+    ) {
       try {
         const buffer = await file.arrayBuffer()
         const face = new FontFace(family, buffer)
@@ -129,7 +132,7 @@ export function FontPreviewer() {
             </Select>
           </div>
 
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-[8px] border border-border bg-card px-3 py-1.5 text-sm font-medium hover:bg-accent">
+          <label className="border-border bg-card hover:bg-accent inline-flex cursor-pointer items-center gap-2 rounded-[8px] border px-3 py-1.5 text-sm font-medium">
             <Upload className="h-4 w-4" />
             <span>Load Font File</span>
             <input
@@ -191,7 +194,9 @@ export function FontPreviewer() {
                   min={-0.1}
                   max={0.4}
                   value={letterSpacing}
-                  onChange={(e) => setLetterSpacing(Number(e.target.value) || 0)}
+                  onChange={(e) =>
+                    setLetterSpacing(Number(e.target.value) || 0)
+                  }
                 />
               </div>
             </div>
@@ -205,7 +210,7 @@ export function FontPreviewer() {
 
             <div
               data-testid="font-preview-stage"
-              className="rounded-xl border bg-muted/20 p-6"
+              className="bg-muted/20 rounded-xl border p-6"
               style={{
                 fontFamily: activeFamily,
                 fontSize: `${fontSize}px`,

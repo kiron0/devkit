@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -19,6 +18,12 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  AlertCircle,
+  ArrowLeftRight,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
 const SAMPLE_REPETITIVE =
   "DevKit compression benchmark DevKit compression benchmark DevKit compression benchmark! Repeating phrases compress tightly with dictionary coding."
@@ -114,7 +119,9 @@ export function TextCompressor() {
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">
-                {mode === "compress" ? "Plain Text Input" : "Compressed Base64 Input"}
+                {mode === "compress"
+                  ? "Plain Text Input"
+                  : "Compressed Base64 Input"}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-0">
@@ -135,12 +142,14 @@ export function TextCompressor() {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">
-                  {mode === "compress" ? "Compressed Base64 Output" : "Decompressed Text"}
+                  {mode === "compress"
+                    ? "Compressed Base64 Output"
+                    : "Decompressed Text"}
                 </CardTitle>
                 <CopyButton text={output} />
               </div>
             </CardHeader>
-            <CardContent className="pt-0 space-y-3">
+            <CardContent className="space-y-3 pt-0">
               <Textarea
                 readOnly
                 value={output}

@@ -1,13 +1,12 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Search } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
   getGlyphsInBlock,
-  type GlyphInfo,
   UNICODE_BLOCKS,
+  type GlyphInfo,
 } from "@/lib/tools/font-tools"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -26,6 +25,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Search } from "@/components/icons"
 
 export function FontGlyphViewer() {
   const [blockId, setBlockId] = useState("arrows")
@@ -37,9 +37,10 @@ export function FontGlyphViewer() {
     [blockId, query]
   )
 
-  const activeGlyph = selected && glyphs.some((g) => g.codePoint === selected.codePoint)
-    ? selected
-    : glyphs[0] ?? null
+  const activeGlyph =
+    selected && glyphs.some((g) => g.codePoint === selected.codePoint)
+      ? selected
+      : (glyphs[0] ?? null)
 
   const features = getCommonFeatures(["REAL_TIME", "COPY_READY", "PRIVACY"])
 
@@ -68,8 +69,8 @@ export function FontGlyphViewer() {
             </Select>
           </div>
 
-          <div className="relative flex flex-1 min-w-[180px] items-center">
-            <Search className="pointer-events-none absolute left-2.5 h-4 w-4 text-muted-foreground" />
+          <div className="relative flex min-w-[180px] flex-1 items-center">
+            <Search className="text-muted-foreground pointer-events-none absolute left-2.5 h-4 w-4" />
             <Input
               aria-label="Filter glyphs"
               value={query}
@@ -89,7 +90,7 @@ export function FontGlyphViewer() {
             </CardHeader>
             <CardContent className="pt-0">
               {glyphs.length === 0 ? (
-                <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
+                <div className="text-muted-foreground rounded-md border border-dashed p-6 text-center text-sm">
                   No glyphs match &quot;{query}&quot;.
                 </div>
               ) : (
@@ -107,7 +108,7 @@ export function FontGlyphViewer() {
                       }`}
                     >
                       <span>{g.char}</span>
-                      <span className="font-mono text-[9px] text-muted-foreground">
+                      <span className="text-muted-foreground font-mono text-[9px]">
                         {g.hex}
                       </span>
                     </button>
@@ -126,7 +127,7 @@ export function FontGlyphViewer() {
                 <>
                   <div
                     data-testid="glyph-inspector-char"
-                    className="flex h-24 items-center justify-center rounded-xl border bg-muted/30 text-5xl"
+                    className="bg-muted/30 flex h-24 items-center justify-center rounded-xl border text-5xl"
                   >
                     {activeGlyph.char}
                   </div>
@@ -142,7 +143,7 @@ export function FontGlyphViewer() {
                         key={row.label}
                         className="flex items-center justify-between gap-2 rounded border px-3 py-1.5"
                       >
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-muted-foreground text-xs">
                           {row.label}
                         </span>
                         <div className="flex items-center gap-2">

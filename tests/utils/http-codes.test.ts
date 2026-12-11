@@ -1,5 +1,13 @@
-import { COMMON_WORKFLOWS, GIT_FLAGS, GIT_OPERATIONS } from "@/utils/git-commands"
-import { CATEGORY_COLORS, CATEGORY_ICONS, HTTP_STATUSES } from "@/utils/http-codes"
+import {
+  COMMON_WORKFLOWS,
+  GIT_FLAGS,
+  GIT_OPERATIONS,
+} from "@/utils/git-commands"
+import {
+  CATEGORY_COLORS,
+  CATEGORY_ICONS,
+  HTTP_STATUSES,
+} from "@/utils/http-codes"
 
 describe("http-codes and git-commands data", () => {
   test("HTTP_STATUSES covers standard status codes with complete metadata", () => {

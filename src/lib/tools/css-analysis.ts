@@ -46,7 +46,8 @@ export function analyzeZIndexInput(input: string): ZIndexAnalysis {
     }
     if (/transform\s*:\s*(?!none)/i.test(body)) reasons.push("transform")
     if (/filter\s*:\s*(?!none)/i.test(body)) reasons.push("filter")
-    if (/isolation\s*:\s*isolate/i.test(body)) reasons.push("isolation: isolate")
+    if (/isolation\s*:\s*isolate/i.test(body))
+      reasons.push("isolation: isolate")
 
     if (zMatch && zMatch[1].toLowerCase() !== "auto") {
       const zVal = parseInt(zMatch[1], 10)
@@ -68,7 +69,9 @@ export function analyzeZIndexInput(input: string): ZIndexAnalysis {
     // Avoid matching inside CSS property values like z-index
     const token = twMatch[1]
     const rawNum = twMatch[2] ?? token.replace(/^-?z-/, "")
-    const zVal = token.startsWith("-z-") ? -parseInt(rawNum, 10) : parseInt(rawNum, 10)
+    const zVal = token.startsWith("-z-")
+      ? -parseInt(rawNum, 10)
+      : parseInt(rawNum, 10)
     if (Number.isFinite(zVal)) {
       const line = input.slice(0, twMatch.index).split("\n").length
       layers.push({
@@ -288,24 +291,47 @@ export function validateCss(css: string): CssValidationResult {
   }
 
   if (inComment) {
-    errors.push({ line, severity: "error", message: "Unclosed CSS block comment '/*'" })
+    errors.push({
+      line,
+      severity: "error",
+      message: "Unclosed CSS block comment '/*'",
+    })
   }
   if (inString) {
-    errors.push({ line, severity: "error", message: `Unclosed string literal (${inString})` })
+    errors.push({
+      line,
+      severity: "error",
+      message: `Unclosed string literal (${inString})`,
+    })
   }
   if (braceDepth > 0) {
-    errors.push({ line, severity: "error", message: `${braceDepth} unclosed '{' brace(s)` })
+    errors.push({
+      line,
+      severity: "error",
+      message: `${braceDepth} unclosed '{' brace(s)`,
+    })
   }
   if (parenDepth > 0) {
-    errors.push({ line, severity: "error", message: `${parenDepth} unclosed '(' parenthesis` })
+    errors.push({
+      line,
+      severity: "error",
+      message: `${parenDepth} unclosed '(' parenthesis`,
+    })
   }
 
   // Declaration analysis inside rule blocks (mask strings & comments while keeping line count)
   const stripped = css
     .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
-    .replace(/(['"])(?:\\.|(?!\1)[^\\\n])*\1/g, (m) => `"${" ".repeat(Math.max(0, m.length - 2))}"`)
+    .replace(
+      /(['"])(?:\\.|(?!\1)[^\\\n])*\1/g,
+      (m) => `"${" ".repeat(Math.max(0, m.length - 2))}"`
+    )
 
-  const analyzeBlock = (selector: string, body: string, blockStartLine: number) => {
+  const analyzeBlock = (
+    selector: string,
+    body: string,
+    blockStartLine: number
+  ) => {
     ruleCount++
     if (!selector) {
       errors.push({
@@ -363,7 +389,11 @@ export function validateCss(css: string): CssValidationResult {
       declarationCount++
 
       if (!prop) {
-        errors.push({ line: blockStartLine, severity: "error", message: "Empty CSS property name" })
+        errors.push({
+          line: blockStartLine,
+          severity: "error",
+          message: "Empty CSS property name",
+        })
         continue
       }
       if (!val) {
@@ -405,7 +435,9 @@ export function validateCss(css: string): CssValidationResult {
     lastMatchedEnd = blockRe.lastIndex
     const selector = m[1].trim()
     const body = m[2]
-    const blockStartLine = stripped.slice(0, m.index + m[1].length).split("\n").length
+    const blockStartLine = stripped
+      .slice(0, m.index + m[1].length)
+      .split("\n").length
     analyzeBlock(selector, body, blockStartLine)
   }
 
@@ -415,7 +447,9 @@ export function validateCss(css: string): CssValidationResult {
   if (openIdx !== -1) {
     const selector = remainder.slice(0, openIdx).trim()
     const body = remainder.slice(openIdx + 1)
-    const blockStartLine = stripped.slice(0, lastMatchedEnd + openIdx).split("\n").length
+    const blockStartLine = stripped
+      .slice(0, lastMatchedEnd + openIdx)
+      .split("\n").length
     analyzeBlock(selector, body, blockStartLine)
   }
 
@@ -449,10 +483,15 @@ export function formatLess(
   const indentUnit =
     options.indentSize === "tab"
       ? "\t"
-      : " ".repeat(typeof options.indentSize === "number" ? options.indentSize : 2)
+      : " ".repeat(
+          typeof options.indentSize === "number" ? options.indentSize : 2
+        )
 
   // Tokenize cleanly preserving strings, /* */ comments, and // line comments
-  const tokens: Array<{ type: "comment" | "linecomment" | "text" | "brace"; value: string }> = []
+  const tokens: Array<{
+    type: "comment" | "linecomment" | "text" | "brace"
+    value: string
+  }> = []
   let i = 0
   let buf = ""
 
@@ -492,7 +531,11 @@ export function formatLess(
       continue
     }
 
-    if (ch === "/" && next === "/" && (i === 0 || /[\s{};]/.test(trimmed[i - 1]))) {
+    if (
+      ch === "/" &&
+      next === "/" &&
+      (i === 0 || /[\s{};]/.test(trimmed[i - 1]))
+    ) {
       flush()
       const end = trimmed.indexOf("\n", i + 2)
       const comment = end === -1 ? trimmed.slice(i) : trimmed.slice(i, end)
@@ -536,7 +579,11 @@ export function formatLess(
       if (nextTok && nextTok.type === "text" && depth === 0) {
         lines.push("")
       }
-    } else if (tok.type === "text" && nextTok?.type === "brace" && nextTok.value === "{") {
+    } else if (
+      tok.type === "text" &&
+      nextTok?.type === "brace" &&
+      nextTok.value === "{"
+    ) {
       const selector = tok.value.replace(/\s+/g, " ")
       lines.push(`${indent}${selector} {`)
       depth++
@@ -552,5 +599,8 @@ export function formatLess(
     }
   }
 
-  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim()
+  return lines
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
 }

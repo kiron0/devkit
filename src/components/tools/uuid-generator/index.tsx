@@ -1,7 +1,6 @@
 "use client"
 
 import React, { useCallback, useState } from "react"
-import { Download, RefreshCw, Trash2 } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { cn } from "@/lib/utils"
@@ -12,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { Download, RefreshCw, Trash2 } from "@/components/icons"
 
 interface GeneratedUUID {
   id: string

@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { analyzeFontSubset, buildSubsetCss } from "@/lib/tools/font-tools"
@@ -17,6 +16,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_SUBSET_TEXT = "ABCDabcd0123"
@@ -54,7 +54,11 @@ export function FontSubsetter() {
 
           <Button
             variant="outline"
-            onClick={() => setCharsInput("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,!?-")}
+            onClick={() =>
+              setCharsInput(
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,!?-"
+              )
+            }
           >
             ASCII Alphanumeric
           </Button>
@@ -107,7 +111,9 @@ export function FontSubsetter() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">@font-face &amp; pyftsubset Output</CardTitle>
+                <CardTitle className="text-lg">
+                  @font-face &amp; pyftsubset Output
+                </CardTitle>
                 <CopyButton text={css} />
               </div>
             </CardHeader>

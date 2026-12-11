@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Copy, Search } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
@@ -26,6 +25,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { Copy, Search } from "@/components/icons"
 
 interface FontFamily {
   family: string

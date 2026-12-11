@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Eye, EyeOff, Lock, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { decodeBasicAuth, encodeBasicAuth } from "@/lib/tools/security-tools"
@@ -18,13 +17,18 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Eye, EyeOff, Lock, RotateCcw } from "@/components/icons"
 
 export function BasicAuthGenerator() {
   const [username, setUsername] = useState("devkit_admin")
   const [password, setPassword] = useState("s3cr3t_token!")
-  const [targetUrl, setTargetUrl] = useState("https://api.example.com/v1/profile")
+  const [targetUrl, setTargetUrl] = useState(
+    "https://api.example.com/v1/profile"
+  )
   const [showPassword, setShowPassword] = useState(false)
-  const [rawHeader, setRawHeader] = useState("Authorization: Basic YWRtaW46c2VjcmV0")
+  const [rawHeader, setRawHeader] = useState(
+    "Authorization: Basic YWRtaW46c2VjcmV0"
+  )
 
   const encoded = useMemo(
     () => encodeBasicAuth(username, password, targetUrl),
@@ -94,7 +98,9 @@ export function BasicAuthGenerator() {
                         type="button"
                         variant="outline"
                         size="icon"
-                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        aria-label={
+                          showPassword ? "Hide password" : "Show password"
+                        }
                         onClick={() => setShowPassword((v) => !v)}
                       >
                         {showPassword ? (
@@ -124,7 +130,10 @@ export function BasicAuthGenerator() {
                 <CardContent className="space-y-4 pt-0">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <Label htmlFor="ba-header" className="text-xs text-muted-foreground">
+                      <Label
+                        htmlFor="ba-header"
+                        className="text-muted-foreground text-xs"
+                      >
                         HTTP Header
                       </Label>
                       <CopyButton text={encoded.header} />
@@ -139,7 +148,10 @@ export function BasicAuthGenerator() {
 
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <Label htmlFor="ba-token" className="text-xs text-muted-foreground">
+                      <Label
+                        htmlFor="ba-token"
+                        className="text-muted-foreground text-xs"
+                      >
                         Base64 Token
                       </Label>
                       <CopyButton text={encoded.token} />
@@ -154,7 +166,9 @@ export function BasicAuthGenerator() {
 
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs text-muted-foreground">cURL Snippet</Label>
+                      <Label className="text-muted-foreground text-xs">
+                        cURL Snippet
+                      </Label>
                       <CopyButton text={encoded.curlSnippet} />
                     </div>
                     <Textarea
@@ -166,7 +180,9 @@ export function BasicAuthGenerator() {
 
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <Label className="text-xs text-muted-foreground">fetch() Snippet</Label>
+                      <Label className="text-muted-foreground text-xs">
+                        fetch() Snippet
+                      </Label>
                       <CopyButton text={encoded.fetchSnippet} />
                     </div>
                     <Textarea
@@ -201,8 +217,12 @@ export function BasicAuthGenerator() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">Decoded Credentials</CardTitle>
-                    <Badge variant={decoded.valid ? "secondary" : "destructive"}>
+                    <CardTitle className="text-lg">
+                      Decoded Credentials
+                    </CardTitle>
+                    <Badge
+                      variant={decoded.valid ? "secondary" : "destructive"}
+                    >
                       {decoded.valid ? "Valid Token" : "Invalid"}
                     </Badge>
                   </div>
@@ -236,7 +256,7 @@ export function BasicAuthGenerator() {
                       </div>
                     </>
                   ) : (
-                    <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                    <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                       {decoded.error}
                     </div>
                   )}

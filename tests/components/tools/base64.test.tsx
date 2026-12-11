@@ -20,7 +20,9 @@ describe("Base64Tool", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /^Decode$/i }))
 
-    const b64Input = screen.getByPlaceholderText("Paste Base64 string to decode...")
+    const b64Input = screen.getByPlaceholderText(
+      "Paste Base64 string to decode..."
+    )
     fireEvent.change(b64Input, { target: { value: "SGVsbG8sIERldktpdCE=" } })
 
     const plainOutput = screen.getByPlaceholderText(

@@ -1,13 +1,9 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Code2, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
-import {
-  type CodeLanguageMode,
-  countCodeLines,
-} from "@/lib/tools/dev-tools"
+import { countCodeLines, type CodeLanguageMode } from "@/lib/tools/dev-tools"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
@@ -19,11 +15,8 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
-import {
-  FeatureGrid,
-  ToolControls,
-  ToolLayout,
-} from "@/components/common"
+import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { Code2, FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_CODE = `// Calculate item total safely
 export function calcTotal(prices: number[]): number {
@@ -98,7 +91,9 @@ export function CodeLineCounter() {
           ].map((stat) => (
             <Card key={stat.label}>
               <CardContent className="p-4">
-                <div className="text-xs text-muted-foreground">{stat.label}</div>
+                <div className="text-muted-foreground text-xs">
+                  {stat.label}
+                </div>
                 <div
                   data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, "-")}`}
                   className="mt-1 font-mono text-2xl font-semibold"
@@ -117,7 +112,7 @@ export function CodeLineCounter() {
                 <Code2 className="h-5 w-5" />
                 Source Code
               </CardTitle>
-              <div className="flex gap-4 text-xs text-muted-foreground">
+              <div className="text-muted-foreground flex gap-4 text-xs">
                 <span>Comment density: {report.commentRatio}%</span>
                 <span>Longest line: {report.longestLine} chars</span>
                 <span>Characters: {report.characters}</span>

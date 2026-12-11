@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Scale, Upload } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -14,6 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { Scale, Upload } from "@/components/icons"
 
 const SAMPLE_LEFT = `Service Level Agreement v1.0
 Uptime Guarantee: 99.9% monthly availability
@@ -64,7 +64,7 @@ export function ComparePdf() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-[8px] border border-border bg-card px-3 py-1.5 text-sm font-medium hover:bg-accent">
+          <label className="border-border bg-card hover:bg-accent inline-flex cursor-pointer items-center gap-2 rounded-[8px] border px-3 py-1.5 text-sm font-medium">
             <Upload className="h-4 w-4" />
             <span>Load Left PDF</span>
             <input
@@ -75,7 +75,7 @@ export function ComparePdf() {
             />
           </label>
 
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-[8px] border border-border bg-card px-3 py-1.5 text-sm font-medium hover:bg-accent">
+          <label className="border-border bg-card hover:bg-accent inline-flex cursor-pointer items-center gap-2 rounded-[8px] border px-3 py-1.5 text-sm font-medium">
             <Upload className="h-4 w-4" />
             <span>Load Right PDF</span>
             <input
@@ -160,7 +160,11 @@ export function ComparePdf() {
                   }`}
                 >
                   <span className="w-4 shrink-0 font-bold">
-                    {row.type === "added" ? "+" : row.type === "removed" ? "-" : " "}
+                    {row.type === "added"
+                      ? "+"
+                      : row.type === "removed"
+                        ? "-"
+                        : " "}
                   </span>
                   <span className="break-all">{row.text || " "}</span>
                 </div>

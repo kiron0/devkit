@@ -11,7 +11,9 @@ describe("NumberBaseConverter", () => {
     )
     fireEvent.change(input, { target: { value: "255" } })
 
-    const output = screen.getByDisplayValue(/Binary: 11111111/) as HTMLTextAreaElement
+    const output = screen.getByDisplayValue(
+      /Binary: 11111111/
+    ) as HTMLTextAreaElement
     expect(output.value).toContain("Binary: 11111111")
     expect(output.value).toContain("Octal: 377")
     expect(output.value).toContain("Decimal: 255")

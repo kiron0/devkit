@@ -1,14 +1,13 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Lock } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
-  type ChmodState,
   chmodStateToResult,
   parseChmodOctal,
   parseChmodSymbolic,
+  type ChmodState,
 } from "@/lib/tools/dev-tools"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -22,6 +21,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Lock } from "@/components/icons"
 
 const INITIAL_755: ChmodState = {
   setuid: false,
@@ -87,7 +87,7 @@ export function ChmodCalculator() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <span className="text-sm text-muted-foreground">Presets:</span>
+          <span className="text-muted-foreground text-sm">Presets:</span>
           {PRESETS.map((preset) => (
             <Button
               key={preset}
@@ -110,14 +110,14 @@ export function ChmodCalculator() {
             </CardHeader>
             <CardContent className="space-y-4 pt-0">
               <div className="grid grid-cols-4 gap-3 text-sm">
-                <div className="font-medium text-muted-foreground">Scope</div>
+                <div className="text-muted-foreground font-medium">Scope</div>
                 <div className="font-medium">Read (4)</div>
                 <div className="font-medium">Write (2)</div>
                 <div className="font-medium">Exec (1)</div>
 
                 {(["owner", "group", "others"] as const).map((role) => (
                   <div key={role} className="contents">
-                    <div className="capitalize font-medium">{role}</div>
+                    <div className="font-medium capitalize">{role}</div>
                     {(["read", "write", "execute"] as const).map((perm) => (
                       <label
                         key={`${role}-${perm}`}
@@ -171,7 +171,9 @@ export function ChmodCalculator() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Octal, Symbolic & Binary</CardTitle>
+                <CardTitle className="text-lg">
+                  Octal, Symbolic & Binary
+                </CardTitle>
                 <Badge variant="outline" className="font-mono">
                   {result.octal4}
                 </Badge>

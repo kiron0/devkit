@@ -80,7 +80,10 @@ export async function computeHmac(
   }
 }
 
-export function compareHmacSignatures(expected: string, actual: HmacDigest): boolean {
+export function compareHmacSignatures(
+  expected: string,
+  actual: HmacDigest
+): boolean {
   const clean = expected.trim()
   if (!clean) return false
   const candidates = [
@@ -135,7 +138,13 @@ export function decodeBasicAuth(rawInput: string): {
 } {
   const trimmed = rawInput.trim()
   if (!trimmed) {
-    return { valid: false, username: "", password: "", rawToken: "", error: "Input is empty" }
+    return {
+      valid: false,
+      username: "",
+      password: "",
+      rawToken: "",
+      error: "Input is empty",
+    }
   }
 
   const token = trimmed
@@ -260,7 +269,9 @@ export function analyzePasswordStrength(password: string): PasswordAnalysis {
         noCommonPattern: true,
       },
       warnings: [],
-      suggestions: ["Enter a password to evaluate its entropy and crack resistance."],
+      suggestions: [
+        "Enter a password to evaluate its entropy and crack resistance.",
+      ],
       crackTimes: [
         { profile: "Online Throttled (10/sec)", estimate: "Instant (< 1s)" },
         { profile: "Online Unthrottled (1K/sec)", estimate: "Instant (< 1s)" },
@@ -291,16 +302,24 @@ export function analyzePasswordStrength(password: string): PasswordAnalysis {
   }
 
   const uniqueChars = new Set(password).size
-  if (password.length >= 6 && uniqueChars <= Math.ceil(password.length * 0.45)) {
+  if (
+    password.length >= 6 &&
+    uniqueChars <= Math.ceil(password.length * 0.45)
+  ) {
     warnings.push("Low character diversity relative to password length.")
     penaltyBits += 10
   }
 
-  const rawEntropy =
-    poolSize > 0 ? password.length * Math.log2(poolSize) : 0
-  const effectiveEntropy = Math.max(0, Math.round((rawEntropy - penaltyBits) * 10) / 10)
+  const rawEntropy = poolSize > 0 ? password.length * Math.log2(poolSize) : 0
+  const effectiveEntropy = Math.max(
+    0,
+    Math.round((rawEntropy - penaltyBits) * 10) / 10
+  )
 
-  const score = Math.min(100, Math.max(0, Math.round((effectiveEntropy / 85) * 100)))
+  const score = Math.min(
+    100,
+    Math.max(0, Math.round((effectiveEntropy / 85) * 100))
+  )
 
   let label: PasswordAnalysis["label"] = "Very Weak"
   if (score >= 85) label = "Very Strong"
@@ -337,24 +356,36 @@ export function analyzePasswordStrength(password: string): PasswordAnalysis {
     warnings,
     suggestions,
     crackTimes: [
-      { profile: "Online Throttled (10/sec)", estimate: formatDuration(guesses / 10) },
-      { profile: "Online Unthrottled (1K/sec)", estimate: formatDuration(guesses / 1e3) },
-      { profile: "Offline bcrypt/Argon2 (10K/sec)", estimate: formatDuration(guesses / 1e4) },
-      { profile: "GPU Rig (100B MD5/sec)", estimate: formatDuration(guesses / 1e11) },
+      {
+        profile: "Online Throttled (10/sec)",
+        estimate: formatDuration(guesses / 10),
+      },
+      {
+        profile: "Online Unthrottled (1K/sec)",
+        estimate: formatDuration(guesses / 1e3),
+      },
+      {
+        profile: "Offline bcrypt/Argon2 (10K/sec)",
+        estimate: formatDuration(guesses / 1e4),
+      },
+      {
+        profile: "GPU Rig (100B MD5/sec)",
+        estimate: formatDuration(guesses / 1e11),
+      },
     ],
   }
 }
 
 export function generateStrongPassword(
   length = 20,
-  opts: { upper?: boolean; lower?: boolean; digits?: boolean; symbols?: boolean } = {}
+  opts: {
+    upper?: boolean
+    lower?: boolean
+    digits?: boolean
+    symbols?: boolean
+  } = {}
 ): string {
-  const {
-    upper = true,
-    lower = true,
-    digits = true,
-    symbols = true,
-  } = opts
+  const { upper = true, lower = true, digits = true, symbols = true } = opts
   const pools: string[] = []
   if (lower) pools.push("abcdefghijkmnopqrstuvwxyz")
   if (upper) pools.push("ABCDEFGHJKLMNPQRSTUVWXYZ")
@@ -391,39 +422,270 @@ export function generateStrongPassword(
 
 // Curated authentic BIP39 English words (256 entries covering diverse indices)
 export const BIP39_SAMPLE_WORDS = [
-  "abandon", "ability", "able", "about", "above", "absent", "absorb", "abstract",
-  "absurd", "abuse", "access", "accident", "account", "accuse", "achieve", "acid",
-  "acoustic", "acquire", "across", "act", "action", "actor", "actual", "adapt",
-  "add", "addict", "address", "adjust", "admit", "adult", "advance", "advice",
-  "aerobic", "affair", "afford", "afraid", "again", "age", "agent", "agree",
-  "ahead", "aim", "air", "airport", "aisle", "alarm", "album", "alcohol",
-  "alert", "alien", "all", "alley", "allow", "almost", "alone", "alpha",
-  "already", "also", "alter", "always", "amateur", "amazing", "among", "amount",
-  "anchor", "ancient", "anger", "angle", "angry", "animal", "ankle", "announce",
-  "annual", "another", "answer", "antenna", "antique", "anxiety", "any", "apart",
-  "apology", "appear", "apple", "approve", "april", "arch", "arctic", "area",
-  "arena", "argue", "arm", "armed", "armor", "army", "around", "arrange",
-  "arrest", "arrive", "arrow", "art", "artefact", "artist", "artwork", "ask",
-  "aspect", "assault", "asset", "assist", "assume", "asthma", "athlete", "atom",
-  "attack", "attend", "attitude", "attract", "auction", "audit", "august", "aunt",
-  "author", "auto", "autumn", "average", "avocado", "avoid", "awake", "aware",
-  "away", "awesome", "awful", "awkward", "axis", "baby", "bachelor", "bacon",
-  "badge", "bag", "balance", "balcony", "ball", "bamboo", "banana", "banner",
-  "bar", "barely", "bargain", "barrel", "base", "basic", "basket", "battle",
-  "beach", "bean", "beauty", "because", "become", "beef", "before", "begin",
-  "behave", "behind", "believe", "below", "belt", "bench", "benefit", "best",
-  "betray", "better", "between", "beyond", "bicycle", "bid", "bike", "bind",
-  "biology", "bird", "birth", "bitter", "black", "blade", "blame", "blanket",
-  "blast", "bleak", "bless", "blind", "blood", "blossom", "blouse", "blue",
-  "blur", "blush", "board", "boat", "body", "boil", "bomb", "bone",
-  "bonus", "book", "boost", "border", "boring", "borrow", "boss", "bottom",
-  "bounce", "box", "boy", "bracket", "brain", "brand", "brass", "brave",
-  "bread", "breeze", "brick", "bridge", "brief", "bright", "bring", "brisk",
-  "broccoli", "broken", "bronze", "broom", "brother", "brown", "brush", "bubble",
-  "buddy", "budget", "buffalo", "build", "bulb", "bulk", "bullet", "bundle",
-  "bunker", "burden", "burger", "burst", "bus", "business", "busy", "butter",
-  "buyer", "buzz", "cabbage", "cabin", "cable", "cactus", "cage", "cake",
-  "call", "calm", "camera", "camp", "can", "canal", "cancel", "candy",
+  "abandon",
+  "ability",
+  "able",
+  "about",
+  "above",
+  "absent",
+  "absorb",
+  "abstract",
+  "absurd",
+  "abuse",
+  "access",
+  "accident",
+  "account",
+  "accuse",
+  "achieve",
+  "acid",
+  "acoustic",
+  "acquire",
+  "across",
+  "act",
+  "action",
+  "actor",
+  "actual",
+  "adapt",
+  "add",
+  "addict",
+  "address",
+  "adjust",
+  "admit",
+  "adult",
+  "advance",
+  "advice",
+  "aerobic",
+  "affair",
+  "afford",
+  "afraid",
+  "again",
+  "age",
+  "agent",
+  "agree",
+  "ahead",
+  "aim",
+  "air",
+  "airport",
+  "aisle",
+  "alarm",
+  "album",
+  "alcohol",
+  "alert",
+  "alien",
+  "all",
+  "alley",
+  "allow",
+  "almost",
+  "alone",
+  "alpha",
+  "already",
+  "also",
+  "alter",
+  "always",
+  "amateur",
+  "amazing",
+  "among",
+  "amount",
+  "anchor",
+  "ancient",
+  "anger",
+  "angle",
+  "angry",
+  "animal",
+  "ankle",
+  "announce",
+  "annual",
+  "another",
+  "answer",
+  "antenna",
+  "antique",
+  "anxiety",
+  "any",
+  "apart",
+  "apology",
+  "appear",
+  "apple",
+  "approve",
+  "april",
+  "arch",
+  "arctic",
+  "area",
+  "arena",
+  "argue",
+  "arm",
+  "armed",
+  "armor",
+  "army",
+  "around",
+  "arrange",
+  "arrest",
+  "arrive",
+  "arrow",
+  "art",
+  "artefact",
+  "artist",
+  "artwork",
+  "ask",
+  "aspect",
+  "assault",
+  "asset",
+  "assist",
+  "assume",
+  "asthma",
+  "athlete",
+  "atom",
+  "attack",
+  "attend",
+  "attitude",
+  "attract",
+  "auction",
+  "audit",
+  "august",
+  "aunt",
+  "author",
+  "auto",
+  "autumn",
+  "average",
+  "avocado",
+  "avoid",
+  "awake",
+  "aware",
+  "away",
+  "awesome",
+  "awful",
+  "awkward",
+  "axis",
+  "baby",
+  "bachelor",
+  "bacon",
+  "badge",
+  "bag",
+  "balance",
+  "balcony",
+  "ball",
+  "bamboo",
+  "banana",
+  "banner",
+  "bar",
+  "barely",
+  "bargain",
+  "barrel",
+  "base",
+  "basic",
+  "basket",
+  "battle",
+  "beach",
+  "bean",
+  "beauty",
+  "because",
+  "become",
+  "beef",
+  "before",
+  "begin",
+  "behave",
+  "behind",
+  "believe",
+  "below",
+  "belt",
+  "bench",
+  "benefit",
+  "best",
+  "betray",
+  "better",
+  "between",
+  "beyond",
+  "bicycle",
+  "bid",
+  "bike",
+  "bind",
+  "biology",
+  "bird",
+  "birth",
+  "bitter",
+  "black",
+  "blade",
+  "blame",
+  "blanket",
+  "blast",
+  "bleak",
+  "bless",
+  "blind",
+  "blood",
+  "blossom",
+  "blouse",
+  "blue",
+  "blur",
+  "blush",
+  "board",
+  "boat",
+  "body",
+  "boil",
+  "bomb",
+  "bone",
+  "bonus",
+  "book",
+  "boost",
+  "border",
+  "boring",
+  "borrow",
+  "boss",
+  "bottom",
+  "bounce",
+  "box",
+  "boy",
+  "bracket",
+  "brain",
+  "brand",
+  "brass",
+  "brave",
+  "bread",
+  "breeze",
+  "brick",
+  "bridge",
+  "brief",
+  "bright",
+  "bring",
+  "brisk",
+  "broccoli",
+  "broken",
+  "bronze",
+  "broom",
+  "brother",
+  "brown",
+  "brush",
+  "bubble",
+  "buddy",
+  "budget",
+  "buffalo",
+  "build",
+  "bulb",
+  "bulk",
+  "bullet",
+  "bundle",
+  "bunker",
+  "burden",
+  "burger",
+  "burst",
+  "bus",
+  "business",
+  "busy",
+  "butter",
+  "buyer",
+  "buzz",
+  "cabbage",
+  "cabin",
+  "cable",
+  "cactus",
+  "cage",
+  "cake",
+  "call",
+  "calm",
+  "camera",
+  "camp",
+  "can",
+  "canal",
+  "cancel",
+  "candy",
 ] as const
 
 export type Bip39WordCount = 12 | 15 | 18 | 21 | 24
@@ -441,7 +703,12 @@ export function generateBip39Phrase(wordCount: Bip39WordCount = 12): string {
 export async function deriveBip39Seed(
   mnemonic: string,
   passphrase = ""
-): Promise<{ seedHex: string; entropyBits: number; wordCount: number; normalized: string }> {
+): Promise<{
+  seedHex: string
+  entropyBits: number
+  wordCount: number
+  normalized: string
+}> {
   const words = mnemonic.trim().normalize("NFKD").split(/\s+/).filter(Boolean)
   const normalized = words.join(" ")
   const salt = `mnemonic${passphrase.normalize("NFKD")}`
@@ -497,7 +764,10 @@ export async function encryptData(
     throw new Error("Passphrase is required to encrypt data")
   }
   const mode: CipherMode = opts.mode ?? "AES-GCM"
-  const iterations = Math.max(10_000, Math.min(600_000, opts.iterations ?? 100_000))
+  const iterations = Math.max(
+    10_000,
+    Math.min(600_000, opts.iterations ?? 100_000)
+  )
 
   const salt = new Uint8Array(16)
   globalThis.crypto.getRandomValues(salt)
@@ -663,7 +933,9 @@ export async function decryptData(
         iterations: envelope.iter,
       }
     } catch {
-      throw new Error("Decryption failed — wrong passphrase or tampered ciphertext")
+      throw new Error(
+        "Decryption failed — wrong passphrase or tampered ciphertext"
+      )
     }
   }
 
@@ -703,7 +975,9 @@ export async function decryptData(
     macInput
   )
   if (!macOk) {
-    throw new Error("HMAC verification failed — wrong passphrase or tampered data")
+    throw new Error(
+      "HMAC verification failed — wrong passphrase or tampered data"
+    )
   }
 
   try {
@@ -718,7 +992,9 @@ export async function decryptData(
       iterations: envelope.iter,
     }
   } catch {
-    throw new Error("Decryption failed — wrong passphrase or tampered ciphertext")
+    throw new Error(
+      "Decryption failed — wrong passphrase or tampered ciphertext"
+    )
   }
 }
 
@@ -757,7 +1033,11 @@ function crc24(bytes: Uint8Array): string {
     }
   }
   const masked = crc & 0xffffff
-  const out = new Uint8Array([(masked >> 16) & 0xff, (masked >> 8) & 0xff, masked & 0xff])
+  const out = new Uint8Array([
+    (masked >> 16) & 0xff,
+    (masked >> 8) & 0xff,
+    masked & 0xff,
+  ])
   return bytesToBase64(out)
 }
 

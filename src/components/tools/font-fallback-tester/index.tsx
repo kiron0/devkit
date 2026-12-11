@@ -134,7 +134,9 @@ export function FontFallbackTester() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Metric Overrides &amp; Preview</CardTitle>
+                <CardTitle className="text-lg">
+                  Metric Overrides &amp; Preview
+                </CardTitle>
                 <Badge variant={simulateFailure ? "destructive" : "secondary"}>
                   {simulateFailure
                     ? `Fallback Active: ${fallbackFamily}`
@@ -152,7 +154,9 @@ export function FontFallbackTester() {
                     min={70}
                     max={140}
                     value={sizeAdjust}
-                    onChange={(e) => setSizeAdjust(Number(e.target.value) || 100)}
+                    onChange={(e) =>
+                      setSizeAdjust(Number(e.target.value) || 100)
+                    }
                   />
                 </div>
                 <div className="space-y-1">
@@ -207,7 +211,7 @@ export function FontFallbackTester() {
 
               <div
                 data-testid="fallback-stage"
-                className="rounded-lg border bg-muted/20 p-4 text-lg"
+                className="bg-muted/20 rounded-lg border p-4 text-lg"
                 style={{
                   fontFamily: simulateFailure
                     ? `"${fallbackFamily}", sans-serif`
@@ -221,7 +225,9 @@ export function FontFallbackTester() {
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Generated @font-face Fallback CSS</CardTitle>
+              <CardTitle className="text-lg">
+                Generated @font-face Fallback CSS
+              </CardTitle>
             </CardHeader>
             <CardContent className="pt-0">
               <CodeHighlighter language="css">{css}</CodeHighlighter>

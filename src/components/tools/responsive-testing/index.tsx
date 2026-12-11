@@ -3,13 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { DevicePreset, devicePresets } from "@/utils"
-import {
-  ExternalLink,
-  Monitor,
-  RefreshCw,
-  RotateCcw,
-  Smartphone,
-} from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
@@ -25,6 +18,13 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import {
+  ExternalLink,
+  Monitor,
+  RefreshCw,
+  RotateCcw,
+  Smartphone,
+} from "@/components/icons"
 
 export function ResponsiveTestingTool() {
   const [url, setUrl] = useState("https://example.com")
@@ -247,16 +247,16 @@ export function ResponsiveTestingTool() {
               </p>
               <div className="text-muted-foreground space-y-2 text-sm">
                 <p>
-                  <strong>Mobile devices</strong> are too small to
-                  effectively preview other device sizes
+                  <strong>Mobile devices</strong> are too small to effectively
+                  preview other device sizes
                 </p>
                 <p>
                   <strong>Desktop/Tablet</strong> provides optimal testing
                   experience
                 </p>
                 <p>
-                  <strong>Orientation switching</strong> and device presets
-                  work best on larger screens
+                  <strong>Orientation switching</strong> and device presets work
+                  best on larger screens
                 </p>
               </div>
               <div className="pt-4">

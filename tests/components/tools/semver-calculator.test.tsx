@@ -6,7 +6,9 @@ describe("SemverCalculator", () => {
   test("bumps SemVer prereleases/majors, compares precedence, and evaluates caret/tilde/union ranges", () => {
     render(<SemverCalculator />)
 
-    expect(screen.getByTestId("sv-cmp-result")).toHaveTextContent("Greater than")
+    expect(screen.getByTestId("sv-cmp-result")).toHaveTextContent(
+      "Greater than"
+    )
     expect(screen.getByText("Satisfies Range")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "+Prerelease" }))

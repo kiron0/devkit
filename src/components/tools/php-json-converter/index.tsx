@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -18,6 +17,12 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  AlertCircle,
+  ArrowLeftRight,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_JSON = `{
@@ -96,7 +101,11 @@ export function PhpJsonConverter() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -123,7 +132,9 @@ export function PhpJsonConverter() {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">
-                  {direction === "json-to-php" ? "PHP Array Output" : "JSON Output"}
+                  {direction === "json-to-php"
+                    ? "PHP Array Output"
+                    : "JSON Output"}
                 </CardTitle>
                 <CopyButton text={output} />
               </div>

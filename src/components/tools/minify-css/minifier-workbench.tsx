@@ -1,7 +1,6 @@
 "use client"
 
-import { type ReactNode, useMemo, useState } from "react"
-import { AlertCircle, FileText, RotateCcw } from "@/components/icons"
+import { useMemo, useState, type ReactNode } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import type { MinifyResult } from "@/lib/tools/code-optimizers"
@@ -15,6 +14,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { AlertCircle, FileText, RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 interface MinifierWorkbenchProps {
@@ -50,7 +50,11 @@ export function MinifierWorkbench({
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -89,7 +93,7 @@ export function MinifierWorkbench({
                 <CopyButton text={result.output} />
               </div>
             </CardHeader>
-            <CardContent className="pt-0 space-y-3">
+            <CardContent className="space-y-3 pt-0">
               {result.error ? (
                 <div className="border-destructive/40 bg-destructive/10 text-destructive flex items-center gap-2 rounded-md border p-3 text-sm">
                   <AlertCircle className="h-4 w-4 shrink-0" />

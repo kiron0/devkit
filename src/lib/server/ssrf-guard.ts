@@ -72,7 +72,7 @@ const PRIVATE_V4_RANGES = PRIVATE_V4_CIDRS.map(([base, bits]) => {
 function isPrivateIPv4(ip: string): boolean {
   const value = ipv4ToInt(ip)
   return PRIVATE_V4_RANGES.some(
-    ({ network, mask }) => ((value & mask) >>> 0) === network
+    ({ network, mask }) => (value & mask) >>> 0 === network
   )
 }
 
@@ -194,7 +194,9 @@ export async function assertPublicHttpUrl(raw: string): Promise<URL> {
 
   if (isIP(hostname)) {
     if (!isPublicIp(hostname)) {
-      throw new UnsafeUrlError("Private or reserved IP addresses are not allowed")
+      throw new UnsafeUrlError(
+        "Private or reserved IP addresses are not allowed"
+      )
     }
     return url
   }
@@ -215,7 +217,9 @@ export async function assertPublicHttpUrl(raw: string): Promise<URL> {
     addresses.length === 0 ||
     addresses.some(({ address }) => !isPublicIp(address))
   ) {
-    throw new UnsafeUrlError("This host resolves to a private or reserved address")
+    throw new UnsafeUrlError(
+      "This host resolves to a private or reserved address"
+    )
   }
 
   return url

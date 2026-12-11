@@ -8,9 +8,7 @@ describe("AiSentimentAnalyzer", () => {
 
     expect(screen.getByTestId("sentiment-label")).toHaveTextContent(/Positive/)
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Negative Bug Report" })
-    )
+    fireEvent.click(screen.getByRole("button", { name: "Negative Bug Report" }))
     expect(screen.getByTestId("sentiment-label")).toHaveTextContent(/Negative/)
 
     fireEvent.click(screen.getByRole("button", { name: "Mixed / Negation" }))

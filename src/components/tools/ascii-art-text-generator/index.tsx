@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -26,6 +25,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 export function AsciiArtTextGenerator() {
   const [text, setText] = useState("DEVKIT")
@@ -66,7 +66,11 @@ export function AsciiArtTextGenerator() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setText("")} disabled={!text}>
+          <Button
+            variant="outline"
+            onClick={() => setText("")}
+            disabled={!text}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>

@@ -1,12 +1,12 @@
 import {
+  decodeHtmlEntities,
+  encodeHtmlEntities,
+} from "@/lib/tools/string-encoders"
+import {
   extractParagraphs,
   extractSentences,
   extractWords,
 } from "@/lib/tools/text-metrics"
-import {
-  decodeHtmlEntities,
-  encodeHtmlEntities,
-} from "@/lib/tools/string-encoders"
 
 export function splitIdentifierWords(input: string): string[] {
   return input
@@ -19,7 +19,8 @@ export function splitIdentifierWords(input: string): string[] {
 export function convertAllCases(input: string) {
   const words = splitIdentifierWords(input)
   const lowerWords = words.map((w) => w.toLowerCase())
-  const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
+  const cap = (w: string) =>
+    w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
 
   const alternating = Array.from(input)
     .map((ch, i) => (i % 2 === 0 ? ch.toLowerCase() : ch.toUpperCase()))
@@ -80,7 +81,10 @@ export interface WhitespaceOptions {
   spacesPerTab: number
 }
 
-export function cleanWhitespace(input: string, opts: WhitespaceOptions): string {
+export function cleanWhitespace(
+  input: string,
+  opts: WhitespaceOptions
+): string {
   let out = input
   if (opts.stripZeroWidth) {
     out = out.replace(/[\u200B-\u200D\uFEFF\u00AD]/g, "")
@@ -219,7 +223,9 @@ export function countSyllables(word: string): number {
   const clean = word.toLowerCase().replace(/[^a-z]/g, "")
   if (!clean) return 0
   if (clean.length <= 3) return 1
-  const trimmed = clean.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "").replace(/^y/, "")
+  const trimmed = clean
+    .replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "")
+    .replace(/^y/, "")
   const matches = trimmed.match(/[aeiouy]{1,2}/g)
   return Math.max(1, matches ? matches.length : 1)
 }
@@ -246,8 +252,10 @@ export function analyzeReadingStats(
   const sentences = Math.max(words > 0 ? 1 : 0, sentencesList.length)
   const syllables = wordList.reduce((acc, w) => acc + countSyllables(w), 0)
 
-  const readingSeconds = words > 0 ? Math.max(1, Math.ceil((words / Math.max(1, readWpm)) * 60)) : 0
-  const speakingSeconds = words > 0 ? Math.max(1, Math.ceil((words / Math.max(1, speakWpm)) * 60)) : 0
+  const readingSeconds =
+    words > 0 ? Math.max(1, Math.ceil((words / Math.max(1, readWpm)) * 60)) : 0
+  const speakingSeconds =
+    words > 0 ? Math.max(1, Math.ceil((words / Math.max(1, speakWpm)) * 60)) : 0
 
   let fleschEase = 0
   let gradeLevel = 0
@@ -256,12 +264,19 @@ export function analyzeReadingStats(
   if (words > 0 && sentences > 0) {
     const asl = words / sentences
     const asw = syllables / words
-    fleschEase = Math.max(0, Math.min(100, Number((206.835 - 1.015 * asl - 84.6 * asw).toFixed(1))))
-    gradeLevel = Math.max(0, Number((0.39 * asl + 11.8 * asw - 15.59).toFixed(1)))
+    fleschEase = Math.max(
+      0,
+      Math.min(100, Number((206.835 - 1.015 * asl - 84.6 * asw).toFixed(1)))
+    )
+    gradeLevel = Math.max(
+      0,
+      Number((0.39 * asl + 11.8 * asw - 15.59).toFixed(1))
+    )
 
     if (fleschEase >= 80) readabilityLabel = "Very Easy (Conversational)"
     else if (fleschEase >= 60) readabilityLabel = "Plain English (Standard)"
-    else if (fleschEase >= 40) readabilityLabel = "Moderate (Technical / Editorial)"
+    else if (fleschEase >= 40)
+      readabilityLabel = "Moderate (Technical / Editorial)"
     else readabilityLabel = "Dense (Academic / Legal)"
   }
 
@@ -287,7 +302,9 @@ export interface ParagraphSentenceAnalysis {
   shortestSentence: { text: string; words: number } | null
 }
 
-export function analyzeParagraphsSentences(text: string): ParagraphSentenceAnalysis {
+export function analyzeParagraphsSentences(
+  text: string
+): ParagraphSentenceAnalysis {
   const paragraphsList = extractParagraphs(text)
   const sentencesList = extractSentences(text)
   const wordCount = extractWords(text).length
@@ -310,7 +327,9 @@ export function analyzeParagraphsSentences(text: string): ParagraphSentenceAnaly
     sentences: sentencesList.length,
     words: wordCount,
     avgWordsPerSentence:
-      sentencesList.length > 0 ? Number((wordCount / sentencesList.length).toFixed(1)) : 0,
+      sentencesList.length > 0
+        ? Number((wordCount / sentencesList.length).toFixed(1))
+        : 0,
     avgSentencesPerParagraph:
       paragraphsList.length > 0
         ? Number((sentencesList.length / paragraphsList.length).toFixed(1))
@@ -320,9 +339,13 @@ export function analyzeParagraphsSentences(text: string): ParagraphSentenceAnaly
   }
 }
 
-export type EscapeFormat = "json" | "js" | "html" | "url" | "regex" | "csv" | "sql"
+export type EscapeFormat =
+  "json" | "js" | "html" | "url" | "regex" | "csv" | "sql"
 
-export function escapeTextByFormat(input: string, format: EscapeFormat): string {
+export function escapeTextByFormat(
+  input: string,
+  format: EscapeFormat
+): string {
   switch (format) {
     case "json":
       return JSON.stringify(input).slice(1, -1)
@@ -350,7 +373,10 @@ export function escapeTextByFormat(input: string, format: EscapeFormat): string 
   }
 }
 
-export function unescapeTextByFormat(input: string, format: EscapeFormat): string {
+export function unescapeTextByFormat(
+  input: string,
+  format: EscapeFormat
+): string {
   switch (format) {
     case "json": {
       const wrapped =
@@ -380,13 +406,15 @@ export function unescapeTextByFormat(input: string, format: EscapeFormat): strin
     }
     case "sql": {
       const t = input.trim()
-      const unwrapped = t.startsWith("'") && t.endsWith("'") ? t.slice(1, -1) : t
+      const unwrapped =
+        t.startsWith("'") && t.endsWith("'") ? t.slice(1, -1) : t
       return unwrapped.replace(/''/g, "'")
     }
   }
 }
 
-export type SortMode = "none" | "asc" | "desc" | "natural" | "length-asc" | "length-desc" | "reverse"
+export type SortMode =
+  "none" | "asc" | "desc" | "natural" | "length-asc" | "length-desc" | "reverse"
 
 export interface LineProcessOptions {
   sortMode: SortMode
@@ -433,22 +461,38 @@ export function processLines(input: string, opts: LineProcessOptions) {
   switch (opts.sortMode) {
     case "asc":
       lines = [...lines].sort((a, b) =>
-        opts.caseSensitive ? (a < b ? -1 : a > b ? 1 : 0) : a.toLowerCase().localeCompare(b.toLowerCase())
+        opts.caseSensitive
+          ? a < b
+            ? -1
+            : a > b
+              ? 1
+              : 0
+          : a.toLowerCase().localeCompare(b.toLowerCase())
       )
       break
     case "desc":
       lines = [...lines].sort((a, b) =>
-        opts.caseSensitive ? (b < a ? -1 : b > a ? 1 : 0) : b.toLowerCase().localeCompare(a.toLowerCase())
+        opts.caseSensitive
+          ? b < a
+            ? -1
+            : b > a
+              ? 1
+              : 0
+          : b.toLowerCase().localeCompare(a.toLowerCase())
       )
       break
     case "natural":
       lines = [...lines].sort((a, b) => collator.compare(a, b))
       break
     case "length-asc":
-      lines = [...lines].sort((a, b) => a.length - b.length || a.localeCompare(b))
+      lines = [...lines].sort(
+        (a, b) => a.length - b.length || a.localeCompare(b)
+      )
       break
     case "length-desc":
-      lines = [...lines].sort((a, b) => b.length - a.length || a.localeCompare(b))
+      lines = [...lines].sort(
+        (a, b) => b.length - a.length || a.localeCompare(b)
+      )
       break
     case "reverse":
       lines = [...lines].reverse()

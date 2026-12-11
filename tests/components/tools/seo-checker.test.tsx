@@ -1,13 +1,13 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import axios from "axios"
 
+import { SEOChecker } from "@/components/tools/seo-checker"
+
 vi.mock("axios", () => ({
   default: {
     post: vi.fn(),
   },
 }))
-
-import { SEOChecker } from "@/components/tools/seo-checker"
 
 const MOCK_SEO_RESPONSE = {
   url: "https://example.com",
@@ -31,9 +31,18 @@ const MOCK_SEO_RESPONSE = {
     message: "Meta description present",
   },
   robotsTag: { valid: true, message: "Indexable" },
-  viewportTag: { valid: true, text: "width=device-width", message: "Mobile ready" },
+  viewportTag: {
+    valid: true,
+    text: "width=device-width",
+    message: "Mobile ready",
+  },
   ogTags: { valid: true, count: 3, message: "OG tags found", text: "" },
-  twitterCardTags: { valid: true, count: 2, message: "Twitter tags found", text: "" },
+  twitterCardTags: {
+    valid: true,
+    count: 2,
+    message: "Twitter tags found",
+    text: "",
+  },
   metaTags: { valid: true, count: 5, tags: {}, message: "Meta tags valid" },
   h1Count: { valid: true, count: 1, message: "1 H1 tag", texts: ["Example"] },
   headingCounts: {

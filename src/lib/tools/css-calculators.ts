@@ -1,15 +1,5 @@
 export type CssUnit =
-  | "px"
-  | "rem"
-  | "em"
-  | "%"
-  | "pt"
-  | "pc"
-  | "in"
-  | "cm"
-  | "mm"
-  | "vw"
-  | "vh"
+  "px" | "rem" | "em" | "%" | "pt" | "pc" | "in" | "cm" | "mm" | "vw" | "vh"
 
 export interface CssUnitContext {
   rootPx: number
@@ -117,7 +107,12 @@ export function simplifyAspectRatio(
   width: number,
   height: number
 ): { w: number; h: number; decimal: number } {
-  if (width <= 0 || height <= 0 || !Number.isFinite(width) || !Number.isFinite(height)) {
+  if (
+    width <= 0 ||
+    height <= 0 ||
+    !Number.isFinite(width) ||
+    !Number.isFinite(height)
+  ) {
     return { w: 1, h: 1, decimal: 1 }
   }
   const divisor = gcd(width, height)

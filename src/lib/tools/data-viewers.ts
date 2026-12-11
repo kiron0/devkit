@@ -86,7 +86,8 @@ export function exploreJsonSizes(parsed: unknown): {
       path,
       type,
       bytes: b,
-      percentage: totalBytes > 0 ? Number(((b / totalBytes) * 100).toFixed(1)) : 0,
+      percentage:
+        totalBytes > 0 ? Number(((b / totalBytes) * 100).toFixed(1)) : 0,
     })
   }
 
@@ -193,7 +194,9 @@ export function computeLineDiff(
 
   const m = leftLines.length
   const n = rightLines.length
-  const dp: number[][] = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0))
+  const dp: number[][] = Array.from({ length: m + 1 }, () =>
+    Array(n + 1).fill(0)
+  )
 
   for (let i = m - 1; i >= 0; i--) {
     for (let j = n - 1; j >= 0; j--) {

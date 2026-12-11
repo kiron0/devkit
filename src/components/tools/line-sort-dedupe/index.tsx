@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { processLines, type SortMode } from "@/lib/tools/text-transforms"
@@ -25,6 +24,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_LIST = `item-10
 item-2
@@ -55,7 +55,16 @@ export function LineSortDedupe() {
         prefix,
         suffix,
       }),
-    [input, sortMode, dedupe, caseSensitive, trimLines, removeEmpty, prefix, suffix]
+    [
+      input,
+      sortMode,
+      dedupe,
+      caseSensitive,
+      trimLines,
+      removeEmpty,
+      prefix,
+      suffix,
+    ]
   )
 
   const features = getCommonFeatures(["REAL_TIME", "COPY_READY", "PRIVACY"])
@@ -68,7 +77,10 @@ export function LineSortDedupe() {
       <div className="space-y-6">
         <ToolControls>
           <div className="flex items-center gap-2">
-            <Label htmlFor="line-sort-mode" className="text-sm whitespace-nowrap">
+            <Label
+              htmlFor="line-sort-mode"
+              className="text-sm whitespace-nowrap"
+            >
               Sort Order
             </Label>
             <Select
@@ -94,7 +106,11 @@ export function LineSortDedupe() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -112,23 +128,49 @@ export function LineSortDedupe() {
         <Card>
           <CardContent className="grid grid-cols-2 gap-4 pt-6 sm:grid-cols-3 lg:grid-cols-6">
             <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="ls-dedupe" className="text-sm">Deduplicate</Label>
-              <Switch id="ls-dedupe" checked={dedupe} onCheckedChange={setDedupe} />
+              <Label htmlFor="ls-dedupe" className="text-sm">
+                Deduplicate
+              </Label>
+              <Switch
+                id="ls-dedupe"
+                checked={dedupe}
+                onCheckedChange={setDedupe}
+              />
             </div>
             <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="ls-case" className="text-sm">Case Sensitive</Label>
-              <Switch id="ls-case" checked={caseSensitive} onCheckedChange={setCaseSensitive} />
+              <Label htmlFor="ls-case" className="text-sm">
+                Case Sensitive
+              </Label>
+              <Switch
+                id="ls-case"
+                checked={caseSensitive}
+                onCheckedChange={setCaseSensitive}
+              />
             </div>
             <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="ls-trim" className="text-sm">Trim Lines</Label>
-              <Switch id="ls-trim" checked={trimLines} onCheckedChange={setTrimLines} />
+              <Label htmlFor="ls-trim" className="text-sm">
+                Trim Lines
+              </Label>
+              <Switch
+                id="ls-trim"
+                checked={trimLines}
+                onCheckedChange={setTrimLines}
+              />
             </div>
             <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="ls-empty" className="text-sm">Drop Blank</Label>
-              <Switch id="ls-empty" checked={removeEmpty} onCheckedChange={setRemoveEmpty} />
+              <Label htmlFor="ls-empty" className="text-sm">
+                Drop Blank
+              </Label>
+              <Switch
+                id="ls-empty"
+                checked={removeEmpty}
+                onCheckedChange={setRemoveEmpty}
+              />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="ls-prefix" className="text-xs">Line Prefix</Label>
+              <Label htmlFor="ls-prefix" className="text-xs">
+                Line Prefix
+              </Label>
               <Input
                 id="ls-prefix"
                 value={prefix}
@@ -138,7 +180,9 @@ export function LineSortDedupe() {
               />
             </div>
             <div className="space-y-1">
-              <Label htmlFor="ls-suffix" className="text-xs">Line Suffix</Label>
+              <Label htmlFor="ls-suffix" className="text-xs">
+                Line Suffix
+              </Label>
               <Input
                 id="ls-suffix"
                 value={suffix}

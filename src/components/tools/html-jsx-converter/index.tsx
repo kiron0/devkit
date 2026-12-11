@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { htmlToJsx, jsxToHtml } from "@/lib/tools/dev-tools-part2"
@@ -15,6 +14,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_HTML = `<!-- Hero CTA -->
@@ -52,7 +52,9 @@ export function HtmlJsxConverter() {
         <ToolControls>
           <Tabs
             value={direction}
-            onValueChange={(v) => setDirection(v as "html-to-jsx" | "jsx-to-html")}
+            onValueChange={(v) =>
+              setDirection(v as "html-to-jsx" | "jsx-to-html")
+            }
           >
             <TabsList>
               <TabsTrigger value="html-to-jsx">HTML → JSX</TabsTrigger>
@@ -73,7 +75,11 @@ export function HtmlJsxConverter() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>

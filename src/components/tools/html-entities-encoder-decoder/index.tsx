@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -27,6 +26,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_HTML = `<div class="card">5 > 3 & "DevKit" © 2026 — Café 🚀</div>`
 
@@ -68,7 +68,10 @@ export function HtmlEntitiesEncoderDecoder() {
 
           {direction === "encode" && (
             <div className="flex items-center gap-2">
-              <Label htmlFor="entity-mode" className="text-sm whitespace-nowrap">
+              <Label
+                htmlFor="entity-mode"
+                className="text-sm whitespace-nowrap"
+              >
                 Entity Style
               </Label>
               <Select
@@ -79,10 +82,14 @@ export function HtmlEntitiesEncoderDecoder() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="minimal">Minimal (&lt;&gt;&amp;&quot;&#39;)</SelectItem>
+                  <SelectItem value="minimal">
+                    Minimal (&lt;&gt;&amp;&quot;&#39;)
+                  </SelectItem>
                   <SelectItem value="named">Named + Numeric</SelectItem>
                   <SelectItem value="numeric">Decimal (&#123;)</SelectItem>
-                  <SelectItem value="all-non-ascii">Named + Hex (&#x1F;)</SelectItem>
+                  <SelectItem value="all-non-ascii">
+                    Named + Hex (&#x1F;)
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -105,7 +112,11 @@ export function HtmlEntitiesEncoderDecoder() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -115,7 +126,9 @@ export function HtmlEntitiesEncoderDecoder() {
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">
-                {direction === "encode" ? "Plain HTML / Text" : "Encoded Entities"}
+                {direction === "encode"
+                  ? "Plain HTML / Text"
+                  : "Encoded Entities"}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-0">
@@ -132,7 +145,9 @@ export function HtmlEntitiesEncoderDecoder() {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">
-                  {direction === "encode" ? "HTML Entities Output" : "Decoded Text"}
+                  {direction === "encode"
+                    ? "HTML Entities Output"
+                    : "Decoded Text"}
                 </CardTitle>
                 <CopyButton text={output} />
               </div>

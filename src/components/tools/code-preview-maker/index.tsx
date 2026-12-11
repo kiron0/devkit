@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Download } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { buildCodePreviewSvg } from "@/lib/tools/design-tools"
@@ -23,6 +22,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Download } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_SNIPPET = `export function greet(name: string) {
@@ -95,7 +95,9 @@ export function CodePreviewMaker() {
       <div className="space-y-6">
         <ToolControls>
           <div className="flex items-center gap-2">
-            <Label htmlFor="cpm-lang" className="text-sm whitespace-nowrap">Language</Label>
+            <Label htmlFor="cpm-lang" className="text-sm whitespace-nowrap">
+              Language
+            </Label>
             <Select value={language} onValueChange={setLanguage}>
               <SelectTrigger id="cpm-lang" className="w-[140px]">
                 <SelectValue />
@@ -111,7 +113,9 @@ export function CodePreviewMaker() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Label htmlFor="cpm-theme" className="text-sm whitespace-nowrap">Theme</Label>
+            <Label htmlFor="cpm-theme" className="text-sm whitespace-nowrap">
+              Theme
+            </Label>
             <Select value={themeId} onValueChange={setThemeId}>
               <SelectTrigger id="cpm-theme" className="w-[160px]">
                 <SelectValue />
@@ -127,7 +131,9 @@ export function CodePreviewMaker() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Label htmlFor="cpm-title" className="text-sm whitespace-nowrap">Filename</Label>
+            <Label htmlFor="cpm-title" className="text-sm whitespace-nowrap">
+              Filename
+            </Label>
             <Input
               id="cpm-title"
               value={title}
@@ -137,7 +143,9 @@ export function CodePreviewMaker() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Label htmlFor="cpm-pad" className="text-sm whitespace-nowrap">Padding</Label>
+            <Label htmlFor="cpm-pad" className="text-sm whitespace-nowrap">
+              Padding
+            </Label>
             <Input
               id="cpm-pad"
               type="number"
@@ -191,11 +199,15 @@ export function CodePreviewMaker() {
                       <span className="h-3 w-3 rounded-full bg-amber-400" />
                       <span className="h-3 w-3 rounded-full bg-emerald-500" />
                     </div>
-                    <span className="font-mono text-xs text-slate-400">{title}</span>
+                    <span className="font-mono text-xs text-slate-400">
+                      {title}
+                    </span>
                     <span className="w-10" />
                   </div>
                   <div className="p-2">
-                    <CodeHighlighter language={language}>{code}</CodeHighlighter>
+                    <CodeHighlighter language={language}>
+                      {code}
+                    </CodeHighlighter>
                   </div>
                 </div>
               </div>

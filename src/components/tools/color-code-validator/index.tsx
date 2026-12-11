@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, CheckCircle } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { validateColorCode } from "@/lib/tools/color-lab"
@@ -11,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { AlertCircle, CheckCircle } from "@/components/icons"
 
 export function ColorCodeValidator() {
   const [input, setInput] = useState("oklch(0.62 0.21 255)")

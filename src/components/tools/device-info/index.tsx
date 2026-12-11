@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { MonitorSmartphone, RefreshCw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -17,9 +16,12 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { MonitorSmartphone, RefreshCw } from "@/components/icons"
 
 export function DeviceInfo() {
-  const [snap, setSnap] = useState<DeviceSnapshot>(() => collectDeviceSnapshot())
+  const [snap, setSnap] = useState<DeviceSnapshot>(() =>
+    collectDeviceSnapshot()
+  )
 
   useEffect(() => {
     const refresh = () => setSnap(collectDeviceSnapshot())
@@ -64,13 +66,15 @@ export function DeviceInfo() {
             },
             {
               label: "CPU Threads",
-              value: snap.hardwareConcurrency ? String(snap.hardwareConcurrency) : "Hidden",
+              value: snap.hardwareConcurrency
+                ? String(snap.hardwareConcurrency)
+                : "Hidden",
               testId: "di-cores",
             },
           ].map((m) => (
             <Card key={m.label}>
               <CardContent className="p-4">
-                <div className="text-xs text-muted-foreground">{m.label}</div>
+                <div className="text-muted-foreground text-xs">{m.label}</div>
                 <div
                   data-testid={m.testId}
                   className="mt-1 font-mono text-xl font-semibold"
@@ -99,7 +103,9 @@ export function DeviceInfo() {
                 { label: "Touch Points", value: String(snap.maxTouchPoints) },
                 {
                   label: "Device Memory",
-                  value: snap.deviceMemoryGb ? `${snap.deviceMemoryGb} GB` : "Not exposed",
+                  value: snap.deviceMemoryGb
+                    ? `${snap.deviceMemoryGb} GB`
+                    : "Not exposed",
                 },
               ].map((row) => (
                 <div
@@ -115,7 +121,9 @@ export function DeviceInfo() {
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Capabilities &amp; Preferences</CardTitle>
+              <CardTitle className="text-lg">
+                Capabilities &amp; Preferences
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-0">
               <div className="flex flex-wrap gap-2">
@@ -135,7 +143,7 @@ export function DeviceInfo() {
                   WebGL: {snap.webglSupported ? "Supported" : "Unavailable"}
                 </Badge>
               </div>
-              <div className="rounded-lg border bg-muted/40 p-3 font-mono text-xs break-all text-muted-foreground">
+              <div className="bg-muted/40 text-muted-foreground rounded-lg border p-3 font-mono text-xs break-all">
                 {snap.userAgent || "(no user-agent exposed)"}
               </div>
             </CardContent>

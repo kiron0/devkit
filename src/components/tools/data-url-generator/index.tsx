@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { encodeDataUrl, parseDataUrl } from "@/lib/tools/dev-tools-part2"
@@ -25,12 +24,17 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { RotateCcw } from "@/components/icons"
 
 export function DataUrlGenerator() {
-  const [text, setText] = useState('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#2563eb"/></svg>')
+  const [text, setText] = useState(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#2563eb"/></svg>'
+  )
   const [mime, setMime] = useState("image/svg+xml")
   const [asBase64, setAsBase64] = useState(true)
-  const [uriInput, setUriInput] = useState("data:text/plain;base64,SGVsbG8sIERldktpdCE=")
+  const [uriInput, setUriInput] = useState(
+    "data:text/plain;base64,SGVsbG8sIERldktpdCE="
+  )
 
   const encoded = useMemo(
     () => encodeDataUrl(text, mime, asBase64),
@@ -79,7 +83,9 @@ export function DataUrlGenerator() {
                     <SelectItem value="text/plain">text/plain</SelectItem>
                     <SelectItem value="text/html">text/html</SelectItem>
                     <SelectItem value="text/css">text/css</SelectItem>
-                    <SelectItem value="application/json">application/json</SelectItem>
+                    <SelectItem value="application/json">
+                      application/json
+                    </SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -115,9 +121,13 @@ export function DataUrlGenerator() {
               <Card>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">Generated Data URL</CardTitle>
+                    <CardTitle className="text-lg">
+                      Generated Data URL
+                    </CardTitle>
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline">{encoded.byteLength} B raw</Badge>
+                      <Badge variant="outline">
+                        {encoded.byteLength} B raw
+                      </Badge>
                       <CopyButton text={encoded.dataUrl} />
                     </div>
                   </div>
@@ -174,7 +184,7 @@ export function DataUrlGenerator() {
                       className="min-h-[240px] font-mono text-sm"
                     />
                   ) : (
-                    <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                    <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                       {decoded.error}
                     </div>
                   )}

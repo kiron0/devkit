@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Download } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -27,6 +26,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Download } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 function downloadBinary(filename: string, data: Uint8Array, mime: string) {
@@ -59,7 +59,12 @@ export function FaviconGenerator() {
   )
   const htmlTags = useMemo(() => buildFaviconHtmlTags(appName), [appName])
   const manifest = useMemo(
-    () => buildWebManifest({ name: appName, themeColor: bgStart, bgColor: bgStart }),
+    () =>
+      buildWebManifest({
+        name: appName,
+        themeColor: bgStart,
+        bgColor: bgStart,
+      }),
     [appName, bgStart]
   )
 
@@ -170,7 +175,7 @@ export function FaviconGenerator() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-end gap-6 rounded-lg border bg-muted/30 p-4">
+              <div className="bg-muted/30 flex flex-wrap items-end gap-6 rounded-lg border p-4">
                 {[16, 32, 64, 128].map((sz) => (
                   <div key={sz} className="flex flex-col items-center gap-1.5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -180,7 +185,7 @@ export function FaviconGenerator() {
                       width={sz}
                       height={sz}
                     />
-                    <span className="font-mono text-xs text-muted-foreground">
+                    <span className="text-muted-foreground font-mono text-xs">
                       {sz}×{sz}
                     </span>
                   </div>

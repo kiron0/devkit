@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Lock } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { formatCssNum, simplifyAspectRatio } from "@/lib/tools/css-calculators"
@@ -12,6 +11,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { Lock } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const PRESETS = [
@@ -59,7 +59,10 @@ export function AspectRatioCalculator() {
 
   const cssSnippet = `.container {\n  width: ${width}px;\n  height: ${height}px;\n  aspect-ratio: ${simplified.w} / ${simplified.h};\n}`
 
-  const previewScale = Math.min(180 / Math.max(width, 1), 130 / Math.max(height, 1))
+  const previewScale = Math.min(
+    180 / Math.max(width, 1),
+    130 / Math.max(height, 1)
+  )
   const previewW = Math.max(24, Math.round(width * previewScale))
   const previewH = Math.max(24, Math.round(height * previewScale))
 

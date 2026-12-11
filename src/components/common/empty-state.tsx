@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Search } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
+import { Search } from "@/components/icons"
 
 interface EmptyStateProps {
   icon?: React.ReactNode

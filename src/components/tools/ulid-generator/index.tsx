@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useRef, useState } from "react"
-import { Hash, RefreshCw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -22,9 +21,13 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Hash, RefreshCw } from "@/components/icons"
 
 export function UlidGenerator() {
-  const monotonicRef = useRef<UlidMonotonicState>({ lastTime: 0, lastRandom: [] })
+  const monotonicRef = useRef<UlidMonotonicState>({
+    lastTime: 0,
+    lastRandom: [],
+  })
   const [count, setCount] = useState(5)
   const [monotonic, setMonotonic] = useState(true)
   const [ulids, setUlids] = useState<string[]>(() => {
@@ -128,10 +131,12 @@ export function UlidGenerator() {
               </div>
 
               {decoded.valid ? (
-                <div className="space-y-2 rounded-lg border bg-muted/40 p-3 text-sm">
+                <div className="bg-muted/40 space-y-2 rounded-lg border p-3 text-sm">
                   <div className="flex justify-between gap-4">
                     <span className="text-muted-foreground">Canonical</span>
-                    <span className="font-mono font-medium">{decoded.normalized}</span>
+                    <span className="font-mono font-medium">
+                      {decoded.normalized}
+                    </span>
                   </div>
                   <div className="flex justify-between gap-4">
                     <span className="text-muted-foreground">UTC Timestamp</span>
@@ -142,12 +147,14 @@ export function UlidGenerator() {
                     <span className="font-mono">{decoded.timestampMs}</span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-muted-foreground">80-bit Randomness</span>
+                    <span className="text-muted-foreground">
+                      80-bit Randomness
+                    </span>
                     <span className="font-mono">{decoded.randomPart}</span>
                   </div>
                 </div>
               ) : (
-                <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                   {decoded.error}
                 </div>
               )}

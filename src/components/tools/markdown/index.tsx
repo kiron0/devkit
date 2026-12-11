@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { Config } from "@/config"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Button } from "@/components/ui/button"
@@ -14,6 +13,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 import { MarkdownPreview } from "./markdown-preview"
 

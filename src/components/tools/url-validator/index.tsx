@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, AlertTriangle, CheckCircle } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { validateUrlDetails } from "@/lib/tools/validators"
@@ -11,9 +10,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { AlertCircle, AlertTriangle, CheckCircle } from "@/components/icons"
 
 export function UrlValidator() {
-  const [url, setUrl] = useState("https://devkit.kiron.dev:443/tools/uuid?v=4#top")
+  const [url, setUrl] = useState(
+    "https://devkit.kiron.dev:443/tools/uuid?v=4#top"
+  )
 
   const report = useMemo(() => validateUrlDetails(url), [url])
   const features = getCommonFeatures(["REAL_TIME", "PRIVACY", "COPY_READY"])
@@ -94,8 +96,13 @@ export function UrlValidator() {
                     { label: "Pathname", value: report.pathname },
                     { label: "Hash", value: report.hash || "—" },
                   ].map((item) => (
-                    <div key={item.label} className="bg-secondary/20 rounded-md border p-3">
-                      <div className="text-muted-foreground text-xs">{item.label}</div>
+                    <div
+                      key={item.label}
+                      className="bg-secondary/20 rounded-md border p-3"
+                    >
+                      <div className="text-muted-foreground text-xs">
+                        {item.label}
+                      </div>
                       <div className="mt-1 truncate font-mono text-xs font-semibold">
                         {item.value}
                       </div>

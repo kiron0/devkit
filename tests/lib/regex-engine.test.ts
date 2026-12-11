@@ -29,9 +29,9 @@ describe("regex-engine", () => {
     expect(explanations.some((e) => e.type === "anchor")).toBe(true)
     expect(explanations.some((e) => e.type === "group")).toBe(true)
     expect(explanations.some((e) => e.token === "\\d")).toBe(true)
-    expect(
-      explanations.some((e) => e.explanation.includes("exactly 3"))
-    ).toBe(true)
+    expect(explanations.some((e) => e.explanation.includes("exactly 3"))).toBe(
+      true
+    )
     expect(explainRegex("   ")).toEqual([])
   })
 
@@ -52,7 +52,8 @@ describe("regex-engine", () => {
     expect(warnings.some((w) => w.includes("broad pattern"))).toBe(true)
     expect(suggestions.length).toBeGreaterThan(0)
 
-    const { suggestions: classSuggestions } = analyzeRegexIssues("[0-9][a-zA-Z0-9_]")
+    const { suggestions: classSuggestions } =
+      analyzeRegexIssues("[0-9][a-zA-Z0-9_]")
     expect(classSuggestions.some((s) => s.includes("\\d"))).toBe(true)
     expect(classSuggestions.some((s) => s.includes("\\w"))).toBe(true)
   })

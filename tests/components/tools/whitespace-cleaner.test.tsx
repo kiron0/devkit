@@ -13,7 +13,9 @@ describe("WhitespaceCleaner", () => {
     expect(screen.getByText(/Removed:\s*\d+\s*chars/i)).toBeInTheDocument()
 
     // Toggle "Remove blank lines" off and verify blank line returns
-    const input = screen.getByPlaceholderText(/Paste text containing extra whitespace/i)
+    const input = screen.getByPlaceholderText(
+      /Paste text containing extra whitespace/i
+    )
     fireEvent.change(input, { target: { value: "  a   b  \n\n  c  " } })
     expect(output.value).toBe("a b\nc")
 

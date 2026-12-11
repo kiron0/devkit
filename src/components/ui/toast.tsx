@@ -1,11 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { Toast as ToastPrimitives } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
-import { X } from "@/components/icons"
+import { Toast as ToastPrimitives } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { X } from "@/components/icons"
 
 const ToastProvider = ToastPrimitives.Provider
 

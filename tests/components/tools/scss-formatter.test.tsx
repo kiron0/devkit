@@ -13,7 +13,8 @@ describe("ScssFormatter", () => {
 
     fireEvent.change(screen.getByPlaceholderText("Paste SCSS code..."), {
       target: {
-        value: '// keep url\n.hero{background:url("https://example.com/bg.png");color:#fff;}',
+        value:
+          '// keep url\n.hero{background:url("https://example.com/bg.png");color:#fff;}',
       },
     })
     fireEvent.click(screen.getByLabelText("Minify"))

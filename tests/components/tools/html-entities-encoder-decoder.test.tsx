@@ -6,7 +6,9 @@ describe("HtmlEntitiesEncoderDecoder", () => {
   test("encodes HTML characters & symbols to entities and decodes named/decimal/hex entities", () => {
     render(<HtmlEntitiesEncoderDecoder />)
 
-    const inputArea = screen.getByPlaceholderText("Enter text or HTML entities...")
+    const inputArea = screen.getByPlaceholderText(
+      "Enter text or HTML entities..."
+    )
     const outputArea = screen.getByPlaceholderText(
       "Converted output will appear here..."
     ) as HTMLTextAreaElement

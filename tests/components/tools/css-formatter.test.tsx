@@ -18,6 +18,8 @@ describe("CssFormatter", () => {
 
     fireEvent.click(screen.getByLabelText("Minify"))
     const minified = container.querySelector("pre")?.textContent ?? ""
-    expect(minified).toContain(".card{display:flex;padding:16px;border-radius:12px}.card:hover{border-color:#2563eb}")
+    expect(minified).toContain(
+      ".card{display:flex;padding:16px;border-radius:12px}.card:hover{border-color:#2563eb}"
+    )
   })
 })

@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -18,6 +17,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_TEXT = `Developer productivity relies on clear naming, small functions, and deterministic feedback loops.
 
@@ -36,10 +36,7 @@ export function WordCharacterCounter() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <Button
-            variant="outline"
-            onClick={() => setText(SAMPLE_TEXT)}
-          >
+          <Button variant="outline" onClick={() => setText(SAMPLE_TEXT)}>
             <FileText className="h-4 w-4" />
             Sample
           </Button>
@@ -67,7 +64,9 @@ export function WordCharacterCounter() {
           ].map((stat) => (
             <Card key={stat.label}>
               <CardContent className="p-4">
-                <div className="text-muted-foreground text-xs">{stat.label}</div>
+                <div className="text-muted-foreground text-xs">
+                  {stat.label}
+                </div>
                 <div className="mt-1 font-mono text-2xl font-semibold">
                   {stat.value}
                 </div>

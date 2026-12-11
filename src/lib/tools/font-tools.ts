@@ -11,14 +11,62 @@ export interface FontPreset {
 }
 
 export const FONT_PRESETS: FontPreset[] = [
-  { id: "inter", name: "Inter", family: '"Inter", system-ui, sans-serif', category: "sans-serif", weights: [400, 500, 600, 700, 800] },
-  { id: "onest", name: "Onest", family: '"Onest", system-ui, sans-serif', category: "sans-serif", weights: [400, 500, 600, 700] },
-  { id: "playfair", name: "Playfair Display", family: '"Playfair Display", Georgia, serif', category: "serif", weights: [400, 600, 700, 800] },
-  { id: "merriweather", name: "Merriweather", family: '"Merriweather", Georgia, serif', category: "serif", weights: [400, 700] },
-  { id: "jetbrains", name: "JetBrains Mono", family: '"JetBrains Mono", ui-monospace, monospace', category: "monospace", weights: [400, 500, 700] },
-  { id: "geist-mono", name: "Geist Mono", family: '"Geist Mono", ui-monospace, monospace', category: "monospace", weights: [400, 600, 700] },
-  { id: "fira-code", name: "Fira Code", family: '"Fira Code", ui-monospace, monospace', category: "monospace", weights: [400, 500, 700] },
-  { id: "system-ui", name: "System UI", family: "system-ui, -apple-system, sans-serif", category: "sans-serif", weights: [400, 600, 700] },
+  {
+    id: "inter",
+    name: "Inter",
+    family: '"Inter", system-ui, sans-serif',
+    category: "sans-serif",
+    weights: [400, 500, 600, 700, 800],
+  },
+  {
+    id: "onest",
+    name: "Onest",
+    family: '"Onest", system-ui, sans-serif',
+    category: "sans-serif",
+    weights: [400, 500, 600, 700],
+  },
+  {
+    id: "playfair",
+    name: "Playfair Display",
+    family: '"Playfair Display", Georgia, serif',
+    category: "serif",
+    weights: [400, 600, 700, 800],
+  },
+  {
+    id: "merriweather",
+    name: "Merriweather",
+    family: '"Merriweather", Georgia, serif',
+    category: "serif",
+    weights: [400, 700],
+  },
+  {
+    id: "jetbrains",
+    name: "JetBrains Mono",
+    family: '"JetBrains Mono", ui-monospace, monospace',
+    category: "monospace",
+    weights: [400, 500, 700],
+  },
+  {
+    id: "geist-mono",
+    name: "Geist Mono",
+    family: '"Geist Mono", ui-monospace, monospace',
+    category: "monospace",
+    weights: [400, 600, 700],
+  },
+  {
+    id: "fira-code",
+    name: "Fira Code",
+    family: '"Fira Code", ui-monospace, monospace',
+    category: "monospace",
+    weights: [400, 500, 700],
+  },
+  {
+    id: "system-ui",
+    name: "System UI",
+    family: "system-ui, -apple-system, sans-serif",
+    category: "sans-serif",
+    weights: [400, 600, 700],
+  },
 ]
 
 export interface FontPairPreset {
@@ -99,13 +147,48 @@ export interface OpenTypeFeatureInfo {
 }
 
 export const OPENTYPE_FEATURES: OpenTypeFeatureInfo[] = [
-  { tag: "liga", name: "Standard Ligatures", description: "Combines fi, fl, ff glyphs automatically", sample: "fi fl ff ffi ffl" },
-  { tag: "calt", name: "Contextual Alternates", description: "Coding arrows & operators (-> => !== >=)", sample: "-> => !== === >= <=" },
-  { tag: "dlig", name: "Discretionary Ligatures", description: "Stylistic pairs such as ct, st, Th", sample: "ct st Th sp" },
-  { tag: "smcp", name: "Small Caps", description: "Transforms lowercase glyphs into small caps", sample: "Small Caps UI" },
-  { tag: "tnum", name: "Tabular Figures", description: "Uniform digit width for tables & metrics", sample: "0123456789 1,001" },
-  { tag: "zero", name: "Slashed Zero", description: "Distinguishes digit 0 from capital O", sample: "0O0 100.00" },
-  { tag: "ss01", name: "Stylistic Set 1", description: "Alternate single-story or geometric glyphs", sample: "a g 0 1 & @" },
+  {
+    tag: "liga",
+    name: "Standard Ligatures",
+    description: "Combines fi, fl, ff glyphs automatically",
+    sample: "fi fl ff ffi ffl",
+  },
+  {
+    tag: "calt",
+    name: "Contextual Alternates",
+    description: "Coding arrows & operators (-> => !== >=)",
+    sample: "-> => !== === >= <=",
+  },
+  {
+    tag: "dlig",
+    name: "Discretionary Ligatures",
+    description: "Stylistic pairs such as ct, st, Th",
+    sample: "ct st Th sp",
+  },
+  {
+    tag: "smcp",
+    name: "Small Caps",
+    description: "Transforms lowercase glyphs into small caps",
+    sample: "Small Caps UI",
+  },
+  {
+    tag: "tnum",
+    name: "Tabular Figures",
+    description: "Uniform digit width for tables & metrics",
+    sample: "0123456789 1,001",
+  },
+  {
+    tag: "zero",
+    name: "Slashed Zero",
+    description: "Distinguishes digit 0 from capital O",
+    sample: "0O0 100.00",
+  },
+  {
+    tag: "ss01",
+    name: "Stylistic Set 1",
+    description: "Alternate single-story or geometric glyphs",
+    sample: "a g 0 1 & @",
+  },
 ]
 
 export function buildFontFeatureSettings(enabledTags: string[]): string {
@@ -260,10 +343,14 @@ function parseSfntTables(
           : decoder.decode(slice)
 
       if (nameId === 0 && !names.copyright) names.copyright = text
-      if (nameId === 1 && (!names.family || platformId === 3)) names.family = text
-      if (nameId === 2 && (!names.subfamily || platformId === 3)) names.subfamily = text
-      if (nameId === 4 && (!names.fullName || platformId === 3)) names.fullName = text
-      if (nameId === 5 && (!names.version || platformId === 3)) names.version = text
+      if (nameId === 1 && (!names.family || platformId === 3))
+        names.family = text
+      if (nameId === 2 && (!names.subfamily || platformId === 3))
+        names.subfamily = text
+      if (nameId === 4 && (!names.fullName || platformId === 3))
+        names.fullName = text
+      if (nameId === 5 && (!names.version || platformId === 3))
+        names.version = text
       if (nameId === 6 && (!names.postScriptName || platformId === 3)) {
         names.postScriptName = text
       }
@@ -313,7 +400,12 @@ export function parseFontBinary(bytes: Uint8Array): ParsedFontMetadata {
       }
     }
     const numTables = readU16(bytes, 12)
-    const tableDefs: Array<{ tag: string; offset: number; length: number; compLength: number }> = []
+    const tableDefs: Array<{
+      tag: string
+      offset: number
+      length: number
+      compLength: number
+    }> = []
     for (let i = 0; i < numTables; i++) {
       const rec = 44 + i * 20
       if (rec + 20 > bytes.length) break
@@ -555,10 +647,20 @@ export interface UnicodeBlockInfo {
 }
 
 export const UNICODE_BLOCKS: UnicodeBlockInfo[] = [
-  { id: "basic-latin", name: "Basic Latin (Printable)", start: 0x0021, end: 0x007e },
+  {
+    id: "basic-latin",
+    name: "Basic Latin (Printable)",
+    start: 0x0021,
+    end: 0x007e,
+  },
   { id: "latin-1", name: "Latin-1 Supplement", start: 0x00a1, end: 0x00ff },
   { id: "arrows", name: "Arrows", start: 0x2190, end: 0x21ff },
-  { id: "math-ops", name: "Mathematical Operators", start: 0x2200, end: 0x224f },
+  {
+    id: "math-ops",
+    name: "Mathematical Operators",
+    start: 0x2200,
+    end: 0x224f,
+  },
   { id: "geometric", name: "Geometric Shapes", start: 0x25a0, end: 0x25ff },
   { id: "symbols", name: "Misc UI Symbols", start: 0x2600, end: 0x264f },
 ]
@@ -577,7 +679,8 @@ export function getGlyphsInBlock(
   blockId: string,
   searchQuery = ""
 ): GlyphInfo[] {
-  const block = UNICODE_BLOCKS.find((b) => b.id === blockId) ?? UNICODE_BLOCKS[0]
+  const block =
+    UNICODE_BLOCKS.find((b) => b.id === blockId) ?? UNICODE_BLOCKS[0]
   const q = searchQuery.trim().toLowerCase()
   const list: GlyphInfo[] = []
 

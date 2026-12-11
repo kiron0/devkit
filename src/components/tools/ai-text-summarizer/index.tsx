@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlignLeft, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { summarizeText } from "@/lib/tools/pdf-ai-tools"
@@ -17,6 +16,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { AlignLeft, RotateCcw } from "@/components/icons"
 
 const SAMPLE_ARTICLE = `Client-side developer utilities process sensitive code, configuration files, and credentials without uploading anything to third-party servers. By running transformations inside modern browser Web Crypto and WebAssembly APIs, engineering teams reduce security review friction while gaining instant zero-latency feedback. Deterministic offline tooling also remains usable on restricted corporate networks, flights, and air-gapped environments. Clear typography, accessible keyboard navigation, and repeatable automated test suites ensure these utilities stay reliable as software stacks evolve. Adopting local-first architecture protects user privacy by design.`
 
@@ -79,7 +79,11 @@ export function AiTextSummarizer() {
           <Button variant="outline" onClick={() => setText(SAMPLE_ARTICLE)}>
             Sample Article
           </Button>
-          <Button variant="outline" onClick={() => setText("")} disabled={!text}>
+          <Button
+            variant="outline"
+            onClick={() => setText("")}
+            disabled={!text}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -113,7 +117,8 @@ export function AiTextSummarizer() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <CardTitle className="text-lg">Extracted Summary</CardTitle>
                 <Badge variant="secondary" data-testid="sum-stats">
-                  {result.summaryWords} words ({result.compressionPercent}% shorter)
+                  {result.summaryWords} words ({result.compressionPercent}%
+                  shorter)
                 </Badge>
               </div>
             </CardHeader>
@@ -126,7 +131,7 @@ export function AiTextSummarizer() {
               />
               {result.keywords.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs text-muted-foreground">Topics:</span>
+                  <span className="text-muted-foreground text-xs">Topics:</span>
                   {result.keywords.map((kw) => (
                     <Badge key={kw} variant="outline" className="text-xs">
                       {kw}

@@ -52,14 +52,20 @@ export const ToolQrIcon = createIcon("tool-qr", (s) => (
     <circle cx={6.9} cy={6.9} r={1} {...dot} />
     <circle cx={17.1} cy={6.9} r={1} {...dot} />
     <circle cx={6.9} cy={17.1} r={1} {...dot} />
-    <path d="M14 14h2.5v2.5M19.8 14v.8M14 19.8h2.2M19.8 19.8v-2.4h-2.2" {...s} />
+    <path
+      d="M14 14h2.5v2.5M19.8 14v.8M14 19.8h2.2M19.8 19.8v-2.4h-2.2"
+      {...s}
+    />
   </>
 ))
 
 export const ToolJsonToTsIcon = createIcon("tool-json-to-ts", (s) => (
   <>
     <Duo d={squircle(3, 4.5, 18, 15, 3.5)} s={s} />
-    <path d="M8.5 8.5a1.5 1.5 0 0 0-1.5 1.5v1a1.2 1.2 0 0 1-1 1 1.2 1.2 0 0 1 1 1v1a1.5 1.5 0 0 0 1.5 1.5" {...s} />
+    <path
+      d="M8.5 8.5a1.5 1.5 0 0 0-1.5 1.5v1a1.2 1.2 0 0 1-1 1 1.2 1.2 0 0 1 1 1v1a1.5 1.5 0 0 0 1.5 1.5"
+      {...s}
+    />
     <path d="M12.5 9.5h5M15 9.5v5.5" {...s} />
   </>
 ))
@@ -93,7 +99,10 @@ export const ToolGitIcon = createIcon("tool-git", (s) => (
 
 export const ToolResponsiveIcon = createIcon("tool-responsive", (s) => (
   <>
-    <path d="M18 9V6.8A2.8 2.8 0 0 0 15.2 4H5.8A2.8 2.8 0 0 0 3 6.8v7.4A2.8 2.8 0 0 0 5.8 17H11M7.5 20H11" {...s} />
+    <path
+      d="M18 9V6.8A2.8 2.8 0 0 0 15.2 4H5.8A2.8 2.8 0 0 0 3 6.8v7.4A2.8 2.8 0 0 0 5.8 17H11M7.5 20H11"
+      {...s}
+    />
     <Duo d={squircle(14, 10.2, 6.8, 10.5, 2)} s={s} />
     <circle cx={17.4} cy={18.2} r={0.8} {...dot} />
   </>
@@ -150,7 +159,10 @@ export const ToolPromptFillerIcon = createIcon("tool-prompt-filler", (s) => (
 export const ToolMarkdownIcon = createIcon("tool-markdown", (s) => (
   <>
     <Duo d={squircle(3, 5, 18, 14, 3.5)} s={s} />
-    <path d="M6.5 15V9.2l2.6 3.1 2.6-3.1V15M16.2 9.2V15M14.2 13l2 2 2-2" {...s} />
+    <path
+      d="M6.5 15V9.2l2.6 3.1 2.6-3.1V15M16.2 9.2V15M14.2 13l2 2 2-2"
+      {...s}
+    />
   </>
 ))
 
@@ -176,13 +188,16 @@ export const ToolColorIcon = createIcon("tool-color", (s) => (
   </>
 ))
 
-export const ToolImageConverterIcon = createIcon("tool-image-converter", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4, 17, 16, 3.8)} s={s} />
-    <circle cx={8.8} cy={9.2} r={1.5} {...dot} />
-    <path d="m5.2 18 4.8-4.8 3 2.8 3.2-3.5 2.8 3.2" {...s} />
-  </>
-))
+export const ToolImageConverterIcon = createIcon(
+  "tool-image-converter",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4, 17, 16, 3.8)} s={s} />
+      <circle cx={8.8} cy={9.2} r={1.5} {...dot} />
+      <path d="m5.2 18 4.8-4.8 3 2.8 3.2-3.5 2.8 3.2" {...s} />
+    </>
+  )
+)
 
 export const ToolBgRemoverIcon = createIcon("tool-bg-remover", (s) => (
   <>
@@ -215,17 +230,29 @@ export const ToolJsonFormatterIcon = createIcon("tool-json-formatter", (s) => (
   </>
 ))
 
-export const ToolCodeBeautifierIcon = createIcon("tool-code-beautifier", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4.5, 17, 15, 3.5)} s={s} />
-    <path d="m8.2 9.5-2.6 2.5 2.6 2.5M15.8 9.5l2.6 2.5-2.6 2.5M13 8.5l-2 7" {...s} />
-  </>
-))
+export const ToolCodeBeautifierIcon = createIcon(
+  "tool-code-beautifier",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4.5, 17, 15, 3.5)} s={s} />
+      <path
+        d="m8.2 9.5-2.6 2.5 2.6 2.5M15.8 9.5l2.6 2.5-2.6 2.5M13 8.5l-2 7"
+        {...s}
+      />
+    </>
+  )
+)
 
 export const ToolSqlIcon = createIcon("tool-sql", (s) => (
   <>
-    <Duo d="M5 6.8c0-1.6 3.1-2.8 7-2.8s7 1.2 7 2.8v10.4c0 1.6-3.1 2.8-7 2.8s-7-1.2-7-2.8z" s={s} />
-    <path d="M5 6.8c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8" {...s} />
+    <Duo
+      d="M5 6.8c0-1.6 3.1-2.8 7-2.8s7 1.2 7 2.8v10.4c0 1.6-3.1 2.8-7 2.8s-7-1.2-7-2.8z"
+      s={s}
+    />
+    <path
+      d="M5 6.8c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8"
+      {...s}
+    />
   </>
 ))
 
@@ -248,7 +275,11 @@ export const ToolCssAnimationIcon = createIcon("tool-css-animation", (s) => (
 export const ToolBoxShadowIcon = createIcon("tool-box-shadow", (s) => (
   <>
     <path d={squircle(7.5, 7.5, 12.5, 12.5, 3)} {...soft} />
-    <path d={squircle(7.5, 7.5, 12.5, 12.5, 3)} {...s} strokeDasharray="2.5 2.5" />
+    <path
+      d={squircle(7.5, 7.5, 12.5, 12.5, 3)}
+      {...s}
+      strokeDasharray="2.5 2.5"
+    />
     <Duo d={squircle(4, 4, 12.5, 12.5, 3)} s={s} />
   </>
 ))
@@ -280,21 +311,33 @@ export const ToolNumberBaseIcon = createIcon("tool-number-base", (s) => (
   <>
     <Duo d={squircle(4.5, 4, 6, 7.5, 2.2)} s={s} />
     <Duo d={squircle(13.5, 12.5, 6, 7.5, 2.2)} s={s} />
-    <path d="M14.5 5.2 16.5 4v7.5M14.5 11.5h4M5.5 13.7 7.5 12.5V20M5.5 20h4" {...s} />
+    <path
+      d="M14.5 5.2 16.5 4v7.5M14.5 11.5h4M5.5 13.7 7.5 12.5V20M5.5 20h4"
+      {...s}
+    />
   </>
 ))
 
 export const ToolBase64Icon = createIcon("tool-base64", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3.5)} s={s} />
-    <path d="M7.5 9.5h3.5a1.3 1.3 0 0 1 0 2.5H7.5v2.5h3.8a1.3 1.3 0 0 0 0-2.5M7.5 9.5v5M14.5 9.5v5M14.5 12.2h3.2M17.2 9.5v5" {...s} />
+    <path
+      d="M7.5 9.5h3.5a1.3 1.3 0 0 1 0 2.5H7.5v2.5h3.8a1.3 1.3 0 0 0 0-2.5M7.5 9.5v5M14.5 9.5v5M14.5 12.2h3.2M17.2 9.5v5"
+      {...s}
+    />
   </>
 ))
 
 export const ToolUrlEncoderIcon = createIcon("tool-url-encoder", (s) => (
   <>
-    <path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.4-2.4a4.5 4.5 0 0 0-6.4-6.4L11 6.1" {...s} />
-    <path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-2.4 2.4a4.5 4.5 0 0 0 6.4 6.4L13 17.9" {...s} />
+    <path
+      d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.4-2.4a4.5 4.5 0 0 0-6.4-6.4L11 6.1"
+      {...s}
+    />
+    <path
+      d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-2.4 2.4a4.5 4.5 0 0 0 6.4 6.4L13 17.9"
+      {...s}
+    />
   </>
 ))
 
@@ -314,18 +357,27 @@ export const ToolSeoCheckerIcon = createIcon("tool-seo-checker", (s) => (
 
 export const ToolHtmlPdfIcon = createIcon("tool-html-pdf", (s) => (
   <>
-    <Duo d="M14 3.5H8a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8.5z" s={s} />
-    <path d="M14 3.5v3a2 2 0 0 0 2 2h3M9 13.5h6M13 11.5l2 2-2 2M11 15.5l-2-2" {...s} />
+    <Duo
+      d="M14 3.5H8a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8.5z"
+      s={s}
+    />
+    <path
+      d="M14 3.5v3a2 2 0 0 0 2 2h3M9 13.5h6M13 11.5l2 2-2 2M11 15.5l-2-2"
+      {...s}
+    />
   </>
 ))
 
-export const ToolScreenRecorderIcon = createIcon("tool-screen-recorder", (s) => (
-  <>
-    <Duo d={squircle(3, 5.5, 13.5, 13, 3.2)} s={s} />
-    <path d="m16.5 10 4.5-2.5v9L16.5 14" {...s} />
-    <circle cx={8.2} cy={10.5} r={1.4} {...dot} />
-  </>
-))
+export const ToolScreenRecorderIcon = createIcon(
+  "tool-screen-recorder",
+  (s) => (
+    <>
+      <Duo d={squircle(3, 5.5, 13.5, 13, 3.2)} s={s} />
+      <path d="m16.5 10 4.5-2.5v9L16.5 14" {...s} />
+      <circle cx={8.2} cy={10.5} r={1.4} {...dot} />
+    </>
+  )
+)
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Bespoke category icons (23 categories)
@@ -340,7 +392,10 @@ export const CatFormatterIcon = ToolCodeBeautifierIcon
 export const CatCssIcon = ToolCssLayoutIcon
 export const CatValidatorIcon = createIcon("cat-validator", (s) => (
   <>
-    <Duo d="M12 3.2 5 5.8v5.6c0 4.4 2.9 7.8 7 9.4 4.1-1.6 7-5 7-9.4V5.8z" s={s} />
+    <Duo
+      d="M12 3.2 5 5.8v5.6c0 4.4 2.9 7.8 7 9.4 4.1-1.6 7-5 7-9.4V5.8z"
+      s={s}
+    />
     <path d="m9 12.2 2.2 2.2 4-4.2" {...s} />
   </>
 ))
@@ -404,26 +459,35 @@ export const CatAiIcon = createIcon("cat-ai", (s) => (
 ))
 export const CatMathIcon = CatCalculatorIcon
 
-export const ToolWordCharCounterIcon = createIcon("tool-word-char-counter", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4, 17, 16, 3.5)} s={s} />
-    <path d="M7.5 9h9M7.5 12.5h6M7.5 16h3.5" {...s} />
-    <circle cx={15.5} cy={15.5} r={1.3} {...dot} />
-  </>
-))
+export const ToolWordCharCounterIcon = createIcon(
+  "tool-word-char-counter",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4, 17, 16, 3.5)} s={s} />
+      <path d="M7.5 9h9M7.5 12.5h6M7.5 16h3.5" {...s} />
+      <circle cx={15.5} cy={15.5} r={1.3} {...dot} />
+    </>
+  )
+)
 
-export const ToolLineSpaceCounterIcon = createIcon("tool-line-space-counter", (s) => (
-  <>
-    <Duo d={squircle(4, 3.5, 16, 17, 3.2)} s={s} />
-    <path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5" {...s} />
-    <circle cx={15.8} cy={15.5} r={1.1} {...dot} />
-  </>
-))
+export const ToolLineSpaceCounterIcon = createIcon(
+  "tool-line-space-counter",
+  (s) => (
+    <>
+      <Duo d={squircle(4, 3.5, 16, 17, 3.2)} s={s} />
+      <path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5" {...s} />
+      <circle cx={15.8} cy={15.5} r={1.1} {...dot} />
+    </>
+  )
+)
 
 export const ToolByteCounterIcon = createIcon("tool-byte-counter", (s) => (
   <>
     <Duo d={squircle(3.5, 5, 17, 14, 3.2)} s={s} />
-    <path d="M8 9.5v5M11.5 9.5h2.2a1.3 1.3 0 0 1 0 2.5h-2.2m0 0h2.5a1.3 1.3 0 0 1 0 2.5h-2.5" {...s} />
+    <path
+      d="M8 9.5v5M11.5 9.5h2.2a1.3 1.3 0 0 1 0 2.5h-2.2m0 0h2.5a1.3 1.3 0 0 1 0 2.5h-2.5"
+      {...s}
+    />
     <circle cx={17} cy={12} r={1} {...dot} />
   </>
 ))
@@ -439,35 +503,47 @@ export const ToolPomodoroIcon = createIcon("tool-pomodoro", (s) => (
 export const ToolUnitConverterIcon = createIcon("tool-unit-converter", (s) => (
   <>
     <Duo d={squircle(3.5, 5, 17, 14, 3)} s={s} />
-    <path d="M7.5 10h9M14 7.5 16.5 10 14 12.5M16.5 14h-9M10 11.5 7.5 14 10 16.5" {...s} />
+    <path
+      d="M7.5 10h9M14 7.5 16.5 10 14 12.5M16.5 14h-9M10 11.5 7.5 14 10 16.5"
+      {...s}
+    />
   </>
 ))
 
-export const ToolAngleConverterIcon = createIcon("tool-angle-converter", (s) => (
-  <>
-    <path d="M5 18.5h14L5 6.5v12z" {...soft} />
-    <path d="M5 6.5v12h14M5 18.5l11-8.5" {...s} />
-    <path d="M10.5 18.5a5.5 5.5 0 0 0-1.4-3.7" {...s} />
-    <circle cx={5} cy={18.5} r={1.2} {...dot} />
-  </>
-))
+export const ToolAngleConverterIcon = createIcon(
+  "tool-angle-converter",
+  (s) => (
+    <>
+      <path d="M5 18.5h14L5 6.5v12z" {...soft} />
+      <path d="M5 6.5v12h14M5 18.5l11-8.5" {...s} />
+      <path d="M10.5 18.5a5.5 5.5 0 0 0-1.4-3.7" {...s} />
+      <circle cx={5} cy={18.5} r={1.2} {...dot} />
+    </>
+  )
+)
 
-export const ToolTemperatureConverterIcon = createIcon("tool-temperature-converter", (s) => (
-  <>
-    <DuoCircle cx={12} cy={16.8} r={3.4} s={s} />
-    <path d="M10 14V5.5a2 2 0 1 1 4 0V14" {...s} />
-    <path d="M12 9.5v6.5" {...s} />
-    <circle cx={12} cy={16.8} r={1.3} {...dot} />
-  </>
-))
+export const ToolTemperatureConverterIcon = createIcon(
+  "tool-temperature-converter",
+  (s) => (
+    <>
+      <DuoCircle cx={12} cy={16.8} r={3.4} s={s} />
+      <path d="M10 14V5.5a2 2 0 1 1 4 0V14" {...s} />
+      <path d="M12 9.5v6.5" {...s} />
+      <circle cx={12} cy={16.8} r={1.3} {...dot} />
+    </>
+  )
+)
 
-export const ToolWeightConverterIcon = createIcon("tool-weight-converter", (s) => (
-  <>
-    <Duo d="M6.2 9.5h11.6l1.5 10H4.7l1.5-10z" s={s} />
-    <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0" {...s} />
-    <circle cx={12} cy={14.5} r={1.2} {...dot} />
-  </>
-))
+export const ToolWeightConverterIcon = createIcon(
+  "tool-weight-converter",
+  (s) => (
+    <>
+      <Duo d="M6.2 9.5h11.6l1.5 10H4.7l1.5-10z" s={s} />
+      <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0" {...s} />
+      <circle cx={12} cy={14.5} r={1.2} {...dot} />
+    </>
+  )
+)
 
 export const ToolTimeConverterIcon = createIcon("tool-time-converter", (s) => (
   <>
@@ -480,7 +556,10 @@ export const ToolTimeConverterIcon = createIcon("tool-time-converter", (s) => (
 export const ToolBase58Icon = createIcon("tool-base58", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3.5)} s={s} />
-    <path d="M7.8 9.2h2.8a1.4 1.4 0 0 1 0 2.8H7.8v2.8h3a1.4 1.4 0 0 1 0-2.8M15 9.2h-2v2.4a1.6 1.6 0 1 1 1.6 2.8" {...s} />
+    <path
+      d="M7.8 9.2h2.8a1.4 1.4 0 0 1 0 2.8H7.8v2.8h3a1.4 1.4 0 0 1 0-2.8M15 9.2h-2v2.4a1.6 1.6 0 1 1 1.6 2.8"
+      {...s}
+    />
     <circle cx={16.8} cy={14.5} r={1} {...dot} />
   </>
 ))
@@ -488,7 +567,10 @@ export const ToolBase58Icon = createIcon("tool-base58", (s) => (
 export const ToolHtmlEntitiesIcon = createIcon("tool-html-entities", (s) => (
   <>
     <Duo d={squircle(3.5, 5, 17, 14, 3.5)} s={s} />
-    <path d="M8.5 9.5 6 12l2.5 2.5M15.5 9.5 18 12l-2.5 2.5M13 8.8 11 15.2" {...s} />
+    <path
+      d="M8.5 9.5 6 12l2.5 2.5M15.5 9.5 18 12l-2.5 2.5M13 8.8 11 15.2"
+      {...s}
+    />
   </>
 ))
 
@@ -502,7 +584,10 @@ export const ToolAspectRatioIcon = createIcon("tool-aspect-ratio", (s) => (
 export const ToolPxRemIcon = createIcon("tool-px-rem", (s) => (
   <>
     <Duo d={squircle(3.5, 5, 17, 14, 3)} s={s} />
-    <path d="M7 9.5v5M7 10h2a1.4 1.4 0 0 1 0 2.8H7M13.5 14.5l3-5M13.5 9.5l3 5" {...s} />
+    <path
+      d="M7 9.5v5M7 10h2a1.4 1.4 0 0 1 0 2.8H7M13.5 14.5l3-5M13.5 9.5l3 5"
+      {...s}
+    />
   </>
 ))
 
@@ -554,7 +639,10 @@ export const ToolCssValidatorIcon = createIcon("tool-css-validator", (s) => (
 export const ToolLessFormatterIcon = createIcon("tool-less-formatter", (s) => (
   <>
     <Duo d={squircle(3.5, 4, 17, 16, 3.5)} s={s} />
-    <path d="M8.5 8.5a2 2 0 0 0-2 2v1l-1 .5 1 .5v1a2 2 0 0 0 2 2M15.5 8.5a2 2 0 0 1 2 2v1l1 .5-1 .5v1a2 2 0 0 1-2 2" {...s} />
+    <path
+      d="M8.5 8.5a2 2 0 0 0-2 2v1l-1 .5 1 .5v1a2 2 0 0 0 2 2M15.5 8.5a2 2 0 0 1 2 2v1l1 .5-1 .5v1a2 2 0 0 1-2 2"
+      {...s}
+    />
     <circle cx={12} cy={12} r={1.1} {...dot} />
   </>
 ))
@@ -569,7 +657,10 @@ export const ToolAsciiArtIcon = createIcon("tool-ascii-art", (s) => (
 export const ToolTextCaseIcon = createIcon("tool-text-case", (s) => (
   <>
     <Duo d={squircle(3.5, 5, 17, 14, 3.2)} s={s} />
-    <path d="M6.8 14.8 9.2 9.2l2.4 5.6M7.6 13.2h3.2M14.2 13.5a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0M17.8 11.7v3.6" {...s} />
+    <path
+      d="M6.8 14.8 9.2 9.2l2.4 5.6M7.6 13.2h3.2M14.2 13.5a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 1 0-3.6 0M17.8 11.7v3.6"
+      {...s}
+    />
   </>
 ))
 
@@ -591,14 +682,23 @@ export const ToolWhitespaceIcon = createIcon("tool-whitespace", (s) => (
 export const ToolCompressorIcon = createIcon("tool-compressor", (s) => (
   <>
     <Duo d={squircle(4.5, 7, 15, 10, 2.8)} s={s} />
-    <path d="M12 3.2v3.6M9.8 5 12 7.2 14.2 5M12 20.8v-3.6M9.8 19 12 16.8 14.2 19" {...s} />
+    <path
+      d="M12 3.2v3.6M9.8 5 12 7.2 14.2 5M12 20.8v-3.6M9.8 19 12 16.8 14.2 19"
+      {...s}
+    />
   </>
 ))
 
 export const ToolReadingTimeIcon = createIcon("tool-reading-time", (s) => (
   <>
-    <Duo d="M4.5 5.5h5.8a2.2 2.2 0 0 1 2.2 2.2v10.8H6a2 2 0 0 1-1.5-2V5.5z" s={s} />
-    <path d="M19.5 5.5h-5.8a2.2 2.2 0 0 0-2.2 2.2v10.8h6.5a2 2 0 0 0 1.5-2V5.5z" {...s} />
+    <Duo
+      d="M4.5 5.5h5.8a2.2 2.2 0 0 1 2.2 2.2v10.8H6a2 2 0 0 1-1.5-2V5.5z"
+      s={s}
+    />
+    <path
+      d="M19.5 5.5h-5.8a2.2 2.2 0 0 0-2.2 2.2v10.8h6.5a2 2 0 0 0 1.5-2V5.5z"
+      {...s}
+    />
   </>
 ))
 
@@ -609,18 +709,24 @@ export const ToolParaCounterIcon = createIcon("tool-para-counter", (s) => (
   </>
 ))
 
-export const ToolEscapeUnescapeIcon = createIcon("tool-escape-unescape", (s) => (
-  <>
-    <Duo d={squircle(3.5, 5, 17, 14, 3.2)} s={s} />
-    <path d="m7.5 9.2 4 5.6M13.5 9.5h3M13.5 14.5h3" {...s} />
-    <circle cx={15} cy={12} r={1} {...dot} />
-  </>
-))
+export const ToolEscapeUnescapeIcon = createIcon(
+  "tool-escape-unescape",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 5, 17, 14, 3.2)} s={s} />
+      <path d="m7.5 9.2 4 5.6M13.5 9.5h3M13.5 14.5h3" {...s} />
+      <circle cx={15} cy={12} r={1} {...dot} />
+    </>
+  )
+)
 
 export const ToolLineSortIcon = createIcon("tool-line-sort", (s) => (
   <>
     <Duo d={squircle(3.5, 4, 17, 16, 3.2)} s={s} />
-    <path d="M7.5 8.8h5M7.5 12h4M7.5 15.2h3M15.5 8.5v7M13.8 13.8l1.7 1.7 1.7-1.7" {...s} />
+    <path
+      d="M7.5 8.8h5M7.5 12h4M7.5 15.2h3M15.5 8.5v7M13.8 13.8l1.7 1.7 1.7-1.7"
+      {...s}
+    />
   </>
 ))
 
@@ -667,7 +773,12 @@ export const ToolGradientIcon = createIcon("tool-gradient", (s) => (
 export const ToolContrastIcon = createIcon("tool-contrast", (s) => (
   <>
     <circle cx={12} cy={12} r={8.2} {...s} />
-    <path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" fillOpacity={0.35} stroke="none" />
+    <path
+      d="M12 3.8a8.2 8.2 0 0 1 0 16.4z"
+      fill="currentColor"
+      fillOpacity={0.35}
+      stroke="none"
+    />
     <path d="M12 3.8v16.4" {...s} />
   </>
 ))
@@ -682,7 +793,10 @@ export const ToolRelationshipIcon = createIcon("tool-relationship", (s) => (
 
 export const ToolBlindnessIcon = createIcon("tool-blindness", (s) => (
   <>
-    <Duo d="M3.5 12c2.2-3.8 5.2-5.5 8.5-5.5s6.3 1.7 8.5 5.5c-2.2 3.8-5.2 5.5-8.5 5.5S5.7 15.8 3.5 12z" s={s} />
+    <Duo
+      d="M3.5 12c2.2-3.8 5.2-5.5 8.5-5.5s6.3 1.7 8.5 5.5c-2.2 3.8-5.2 5.5-8.5 5.5S5.7 15.8 3.5 12z"
+      s={s}
+    />
     <circle cx={12} cy={12} r={2.3} {...s} />
     <circle cx={12} cy={12} r={1} {...dot} />
   </>
@@ -690,17 +804,23 @@ export const ToolBlindnessIcon = createIcon("tool-blindness", (s) => (
 
 export const ToolColorMeaningIcon = createIcon("tool-color-meaning", (s) => (
   <>
-    <Duo d="M12 3.8c3.6 4.4 5.8 7.4 5.8 10.4a5.8 5.8 0 0 1-11.6 0c0-3 2.2-6 5.8-10.4z" s={s} />
+    <Duo
+      d="M12 3.8c3.6 4.4 5.8 7.4 5.8 10.4a5.8 5.8 0 0 1-11.6 0c0-3 2.2-6 5.8-10.4z"
+      s={s}
+    />
     <circle cx={12} cy={14.5} r={1.3} {...dot} />
   </>
 ))
 
-export const ToolColorValidatorIcon = createIcon("tool-color-validator", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4, 17, 16, 3.5)} s={s} />
-    <path d="m8 12.3 2.6 2.6 5.4-5.6" {...s} />
-  </>
-))
+export const ToolColorValidatorIcon = createIcon(
+  "tool-color-validator",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4, 17, 16, 3.5)} s={s} />
+      <path d="m8 12.3 2.6 2.6 5.4-5.6" {...s} />
+    </>
+  )
+)
 
 export const ToolTriangleIcon = createIcon("tool-triangle", (s) => (
   <>
@@ -727,7 +847,10 @@ export const ToolText3dIcon = createIcon("tool-text-3d", (s) => (
 export const ToolCodePreviewIcon = createIcon("tool-code-preview", (s) => (
   <>
     <Duo d={squircle(3, 4.5, 18, 15, 3)} s={s} />
-    <path d="M3 8.8h18M8.5 13l-2 1.8 2 1.8M15.5 13l2 1.8-2 1.8M13 12.2l-2 5.2" {...s} />
+    <path
+      d="M3 8.8h18M8.5 13l-2 1.8 2 1.8M15.5 13l2 1.8-2 1.8M13 12.2l-2 5.2"
+      {...s}
+    />
   </>
 ))
 
@@ -748,14 +871,20 @@ export const ToolMinifyCssIcon = createIcon("tool-minify-css", (s) => (
 export const ToolMinifyJsIcon = createIcon("tool-minify-js", (s) => (
   <>
     <Duo d={squircle(4, 5, 16, 14, 3)} s={s} />
-    <path d="M10 9.5v4.2a1.6 1.6 0 0 1-3 0M14 9.5h2.2a1.2 1.2 0 0 1 0 2.4h-2a1.2 1.2 0 0 1 0 2.4H16.5" {...s} />
+    <path
+      d="M10 9.5v4.2a1.6 1.6 0 0 1-3 0M14 9.5h2.2a1.2 1.2 0 0 1 0 2.4h-2a1.2 1.2 0 0 1 0 2.4H16.5"
+      {...s}
+    />
   </>
 ))
 
 export const ToolJsonMinifierIcon = createIcon("tool-json-minifier", (s) => (
   <>
     <Duo d={squircle(4, 5, 16, 14, 3)} s={s} />
-    <path d="M9 8.8a1.4 1.4 0 0 0-1.4 1.4v1l-.8.8.8.8v1A1.4 1.4 0 0 0 9 15.2M15 8.8a1.4 1.4 0 0 1 1.4 1.4v1l.8.8-.8.8v1a1.4 1.4 0 0 1-1.4 1.4" {...s} />
+    <path
+      d="M9 8.8a1.4 1.4 0 0 0-1.4 1.4v1l-.8.8.8.8v1A1.4 1.4 0 0 0 9 15.2M15 8.8a1.4 1.4 0 0 1 1.4 1.4v1l.8.8-.8.8v1a1.4 1.4 0 0 1-1.4 1.4"
+      {...s}
+    />
   </>
 ))
 
@@ -777,7 +906,10 @@ export const ToolYamlJsonIcon = createIcon("tool-yaml-json", (s) => (
 export const ToolMdHtmlPlainIcon = createIcon("tool-md-html-plain", (s) => (
   <>
     <Duo d={squircle(3, 5, 18, 14, 3)} s={s} />
-    <path d="M6.5 14.5v-5l2 2.5 2-2.5v5M14 12h4.5M16.5 9.8 18.8 12l-2.3 2.2" {...s} />
+    <path
+      d="M6.5 14.5v-5l2 2.5 2-2.5v5M14 12h4.5M16.5 9.8 18.8 12l-2.3 2.2"
+      {...s}
+    />
   </>
 ))
 
@@ -793,14 +925,20 @@ export const ToolBinaryDecimalIcon = createIcon("tool-binary-decimal", (s) => (
 export const ToolHexAsciiIcon = createIcon("tool-hex-ascii", (s) => (
   <>
     <Duo d={squircle(3.5, 5, 17, 14, 3)} s={s} />
-    <path d="M7.5 9.5v5M11.5 9.5v5M7.5 12h4M14.5 14.5l3-5M14.5 9.5l3 5" {...s} />
+    <path
+      d="M7.5 9.5v5M11.5 9.5v5M7.5 12h4M14.5 14.5l3-5M14.5 9.5l3 5"
+      {...s}
+    />
   </>
 ))
 
 export const ToolPhpJsonIcon = createIcon("tool-php-json", (s) => (
   <>
     <Duo d={squircle(3, 5.5, 18, 13, 3.5)} s={s} />
-    <path d="M8 14.5v-5h2a1.4 1.4 0 0 1 0 2.8H8M14.2 14.5v-5h2a1.4 1.4 0 0 1 0 2.8h-2" {...s} />
+    <path
+      d="M8 14.5v-5h2a1.4 1.4 0 0 1 0 2.8H8M14.2 14.5v-5h2a1.4 1.4 0 0 1 0 2.8h-2"
+      {...s}
+    />
   </>
 ))
 
@@ -850,14 +988,20 @@ export const ToolMdHtmlPreviewIcon = createIcon("tool-md-html-preview", (s) => (
 export const ToolHtmlValidatorIcon = createIcon("tool-html-validator", (s) => (
   <>
     <Duo d={squircle(3.5, 4, 17, 16, 3.2)} s={s} />
-    <path d="M8.5 9.5 6 12l2.5 2.5M15.5 9.5 18 12l-2.5 2.5M10.5 12l1.2 1.4 2.6-2.8" {...s} />
+    <path
+      d="M8.5 9.5 6 12l2.5 2.5M15.5 9.5 18 12l-2.5 2.5M10.5 12l1.2 1.4 2.6-2.8"
+      {...s}
+    />
   </>
 ))
 
 export const ToolJsonValidatorIcon = createIcon("tool-json-validator", (s) => (
   <>
     <Duo d={squircle(3.5, 4, 17, 16, 3.2)} s={s} />
-    <path d="M8.5 8.5a1.5 1.5 0 0 0-1.5 1.5v1l-.8 1 .8 1v1a1.5 1.5 0 0 0 1.5 1.5M15.5 8.5a1.5 1.5 0 0 1 1.5 1.5v1l.8 1-.8 1v1a1.5 1.5 0 0 1-1.5 1.5M10.4 12.2l1.2 1.2 2.4-2.5" {...s} />
+    <path
+      d="M8.5 8.5a1.5 1.5 0 0 0-1.5 1.5v1l-.8 1 .8 1v1a1.5 1.5 0 0 0 1.5 1.5M15.5 8.5a1.5 1.5 0 0 1 1.5 1.5v1l.8 1-.8 1v1a1.5 1.5 0 0 1-1.5 1.5M10.4 12.2l1.2 1.2 2.4-2.5"
+      {...s}
+    />
   </>
 ))
 
@@ -868,17 +1012,23 @@ export const ToolXmlValidatorIcon = createIcon("tool-xml-validator", (s) => (
   </>
 ))
 
-export const ToolEmailValidatorIcon = createIcon("tool-email-validator", (s) => (
-  <>
-    <Duo d={squircle(3, 5.5, 18, 13, 2.8)} s={s} />
-    <path d="m4.5 7 7.5 5 7.5-5" {...s} />
-  </>
-))
+export const ToolEmailValidatorIcon = createIcon(
+  "tool-email-validator",
+  (s) => (
+    <>
+      <Duo d={squircle(3, 5.5, 18, 13, 2.8)} s={s} />
+      <path d="m4.5 7 7.5 5 7.5-5" {...s} />
+    </>
+  )
+)
 
 export const ToolUrlValidatorIcon = createIcon("tool-url-validator", (s) => (
   <>
     <DuoCircle cx={12} cy={12} r={8.2} s={s} />
-    <path d="M3.8 12h16.4M12 3.8a11 11 0 0 1 0 16.4M12 3.8a11 11 0 0 0 0 16.4" {...s} />
+    <path
+      d="M3.8 12h16.4M12 3.8a11 11 0 0 1 0 16.4M12 3.8a11 11 0 0 0 0 16.4"
+      {...s}
+    />
   </>
 ))
 
@@ -889,14 +1039,17 @@ export const ToolCreditCardIcon = createIcon("tool-credit-card", (s) => (
   </>
 ))
 
-export const ToolFaviconCheckerIcon = createIcon("tool-favicon-checker", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="M3.5 9h17" {...s} />
-    <circle cx={6.8} cy={6.8} r={1} {...dot} />
-    <path d="m9.5 14.2 2 2 3.8-4" {...s} />
-  </>
-))
+export const ToolFaviconCheckerIcon = createIcon(
+  "tool-favicon-checker",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+      <path d="M3.5 9h17" {...s} />
+      <circle cx={6.8} cy={6.8} r={1} {...dot} />
+      <path d="m9.5 14.2 2 2 3.8-4" {...s} />
+    </>
+  )
+)
 
 export const ToolSocialShareIcon = createIcon("tool-social-share", (s) => (
   <>
@@ -917,22 +1070,34 @@ export const ToolAltTextIcon = createIcon("tool-alt-text", (s) => (
 
 export const ToolBrokenLinkIcon = createIcon("tool-broken-link", (s) => (
   <>
-    <Duo d="M9.5 14.5 7 17a3 3 0 0 1-4.2-4.2l2.5-2.5M14.5 9.5 17 7a3 3 0 0 1 4.2 4.2l-2.5 2.5" s={s} />
+    <Duo
+      d="M9.5 14.5 7 17a3 3 0 0 1-4.2-4.2l2.5-2.5M14.5 9.5 17 7a3 3 0 0 1 4.2 4.2l-2.5 2.5"
+      s={s}
+    />
     <path d="m9.5 9.5 5 5" {...s} />
   </>
 ))
 
-export const ToolHtmlTagCounterIcon = createIcon("tool-html-tag-counter", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="M8.5 9.8 6 12l2.5 2.2M15.5 9.8 18 12l-2.5 2.2M12 8.8v6.4" {...s} />
-  </>
-))
+export const ToolHtmlTagCounterIcon = createIcon(
+  "tool-html-tag-counter",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+      <path
+        d="M8.5 9.8 6 12l2.5 2.2M15.5 9.8 18 12l-2.5 2.2M12 8.8v6.4"
+        {...s}
+      />
+    </>
+  )
+)
 
 export const ToolHtmlFormatterIcon = createIcon("tool-html-formatter", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="M8.2 9.5 6 12l2.2 2.5M15.8 9.5 18 12l-2.2 2.5M10.5 10h3M10.5 14h3" {...s} />
+    <path
+      d="M8.2 9.5 6 12l2.2 2.5M15.8 9.5 18 12l-2.2 2.5M10.5 10h3M10.5 14h3"
+      {...s}
+    />
   </>
 ))
 
@@ -946,7 +1111,10 @@ export const ToolCssFormatterIcon = createIcon("tool-css-formatter", (s) => (
 export const ToolJsFormatterIcon = createIcon("tool-js-formatter", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="M9 9.5v4.5a1.5 1.5 0 0 1-2.5 0M13 9.5h3M13 12.2h3M13 15h2" {...s} />
+    <path
+      d="M9 9.5v4.5a1.5 1.5 0 0 1-2.5 0M13 9.5h3M13 12.2h3M13 15h2"
+      {...s}
+    />
   </>
 ))
 
@@ -957,12 +1125,15 @@ export const ToolXmlFormatterIcon = createIcon("tool-xml-formatter", (s) => (
   </>
 ))
 
-export const ToolGraphqlFormatterIcon = createIcon("tool-graphql-formatter", (s) => (
-  <>
-    <Duo d="M12 4 19 8v8l-7 4-7-4V8z" s={s} />
-    <path d="m12 4.5 6 10.5H6z" {...s} />
-  </>
-))
+export const ToolGraphqlFormatterIcon = createIcon(
+  "tool-graphql-formatter",
+  (s) => (
+    <>
+      <Duo d="M12 4 19 8v8l-7 4-7-4V8z" s={s} />
+      <path d="m12 4.5 6 10.5H6z" {...s} />
+    </>
+  )
+)
 
 export const ToolCssScssIcon = createIcon("tool-css-scss", (s) => (
   <>
@@ -988,7 +1159,10 @@ export const ToolHamlHtmlIcon = createIcon("tool-haml-html", (s) => (
 
 export const ToolHmacIcon = createIcon("tool-hmac", (s) => (
   <>
-    <Duo d="M12 3.5 18.5 6.2v5.4c0 4.3-2.7 7.6-6.5 9.1-3.8-1.5-6.5-4.8-6.5-9.1V6.2z" s={s} />
+    <Duo
+      d="M12 3.5 18.5 6.2v5.4c0 4.3-2.7 7.6-6.5 9.1-3.8-1.5-6.5-4.8-6.5-9.1V6.2z"
+      s={s}
+    />
     <circle cx={10.5} cy={11.5} r={1.8} {...s} />
     <path d="M12.3 11.5h3.5M14.5 11.5v1.6" {...s} />
   </>
@@ -1010,17 +1184,26 @@ export const ToolBcryptIcon = createIcon("tool-bcrypt", (s) => (
   </>
 ))
 
-export const ToolPasswordStrengthIcon = createIcon("tool-password-strength", (s) => (
-  <>
-    <Duo d="M12 3.5 18.5 6.2v5.4c0 4.3-2.7 7.6-6.5 9.1-3.8-1.5-6.5-4.8-6.5-9.1V6.2z" s={s} />
-    <path d="M8.5 14v-2.2M12 14v-4.2M15.5 14v-6" {...s} />
-  </>
-))
+export const ToolPasswordStrengthIcon = createIcon(
+  "tool-password-strength",
+  (s) => (
+    <>
+      <Duo
+        d="M12 3.5 18.5 6.2v5.4c0 4.3-2.7 7.6-6.5 9.1-3.8-1.5-6.5-4.8-6.5-9.1V6.2z"
+        s={s}
+      />
+      <path d="M8.5 14v-2.2M12 14v-4.2M15.5 14v-6" {...s} />
+    </>
+  )
+)
 
 export const ToolBip39Icon = createIcon("tool-bip39", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="M7.5 9h3.5M13 9h3.5M7.5 12h4.5M14 12h2.5M7.5 15h3M12.5 15h4" {...s} />
+    <path
+      d="M7.5 9h3.5M13 9h3.5M7.5 12h4.5M14 12h2.5M7.5 15h3M12.5 15h4"
+      {...s}
+    />
   </>
 ))
 
@@ -1051,7 +1234,10 @@ export const ToolUlidIcon = createIcon("tool-ulid", (s) => (
 export const ToolQueryJsonIcon = createIcon("tool-query-json", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3.2)} s={s} />
-    <path d="M8.5 9.2c-1 0-1.5.5-1.5 1.3v.8l-.8.7.8.7v.8c0 .8.5 1.3 1.5 1.3M15.5 9.2c1 0 1.5.5 1.5 1.3v.8l.8.7-.8.7v.8c0 .8-.5 1.3-1.5 1.3" {...s} />
+    <path
+      d="M8.5 9.2c-1 0-1.5.5-1.5 1.3v.8l-.8.7.8.7v.8c0 .8.5 1.3 1.5 1.3M15.5 9.2c1 0 1.5.5 1.5 1.3v.8l.8.7-.8.7v.8c0 .8-.5 1.3-1.5 1.3"
+      {...s}
+    />
     <path d="M10.5 12h3M12.3 10.4 14 12l-1.7 1.6" {...s} />
   </>
 ))
@@ -1068,16 +1254,25 @@ export const ToolFakerDataIcon = createIcon("tool-faker-data", (s) => (
 export const ToolChmodIcon = createIcon("tool-chmod", (s) => (
   <>
     <Duo d={squircle(3.5, 5, 17, 14, 3.2)} s={s} />
-    <path d="M7.5 9.5v5M12 9.5v5M16.5 9.5v5M7.5 11.2h2M12 12.8h2M16.5 10.5h2" {...s} />
+    <path
+      d="M7.5 9.5v5M12 9.5v5M16.5 9.5v5M7.5 11.2h2M12 12.8h2M16.5 10.5h2"
+      {...s}
+    />
   </>
 ))
 
-export const ToolCodeLineCounterIcon = createIcon("tool-code-line-counter", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4, 17, 16, 3)} s={s} />
-    <path d="M7 9h1.5M10.5 9h6.5M7 12h1.5M10.5 12h4.5M7 15h1.5M10.5 15h6" {...s} />
-  </>
-))
+export const ToolCodeLineCounterIcon = createIcon(
+  "tool-code-line-counter",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4, 17, 16, 3)} s={s} />
+      <path
+        d="M7 9h1.5M10.5 9h6.5M7 12h1.5M10.5 12h4.5M7 15h1.5M10.5 15h6"
+        {...s}
+      />
+    </>
+  )
+)
 
 export const ToolKeyboardInfoIcon = createIcon("tool-keyboard-info", (s) => (
   <>
@@ -1097,24 +1292,44 @@ export const ToolSlugGeneratorIcon = createIcon("tool-slug-generator", (s) => (
 export const ToolSvgToReactIcon = createIcon("tool-svg-to-react", (s) => (
   <>
     <DuoCircle cx={12} cy={12} r={2.2} s={s} />
-    <ellipse cx={12} cy={12} rx={8.5} ry={3.2} transform="rotate(30 12 12)" {...s} />
-    <ellipse cx={12} cy={12} rx={8.5} ry={3.2} transform="rotate(-30 12 12)" {...s} />
+    <ellipse
+      cx={12}
+      cy={12}
+      rx={8.5}
+      ry={3.2}
+      transform="rotate(30 12 12)"
+      {...s}
+    />
+    <ellipse
+      cx={12}
+      cy={12}
+      rx={8.5}
+      ry={3.2}
+      transform="rotate(-30 12 12)"
+      {...s}
+    />
   </>
 ))
 
-export const ToolCssSpecificityIcon = createIcon("tool-css-specificity", (s) => (
-  <>
-    <Duo d="M12 4 19.5 8 12 12 4.5 8z" s={s} />
-    <path d="m4.5 12 7.5 4 7.5-4M4.5 16l7.5 4 7.5-4" {...s} />
-  </>
-))
+export const ToolCssSpecificityIcon = createIcon(
+  "tool-css-specificity",
+  (s) => (
+    <>
+      <Duo d="M12 4 19.5 8 12 12 4.5 8z" s={s} />
+      <path d="m4.5 12 7.5 4 7.5-4M4.5 16l7.5 4 7.5-4" {...s} />
+    </>
+  )
+)
 
-export const ToolResponsiveFontIcon = createIcon("tool-responsive-font", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="M6.5 15 9 8.5 11.5 15M7.3 13h3.4M14 15l1.8-4.5L17.5 15" {...s} />
-  </>
-))
+export const ToolResponsiveFontIcon = createIcon(
+  "tool-responsive-font",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+      <path d="M6.5 15 9 8.5 11.5 15M7.3 13h3.4M14 15l1.8-4.5L17.5 15" {...s} />
+    </>
+  )
+)
 
 export const ToolDataUrlIcon = createIcon("tool-data-url", (s) => (
   <>
@@ -1133,7 +1348,10 @@ export const ToolHtmlJsxIcon = createIcon("tool-html-jsx", (s) => (
 export const ToolHtmlPreviewIcon = createIcon("tool-html-preview", (s) => (
   <>
     <Duo d={squircle(3, 4.5, 18, 15, 3)} s={s} />
-    <path d="M3 9h18M7.5 14c1.2-1.8 3-2.6 4.5-2.6s3.3.8 4.5 2.6c-1.2 1.8-3 2.6-4.5 2.6S8.7 15.8 7.5 14z" {...s} />
+    <path
+      d="M3 9h18M7.5 14c1.2-1.8 3-2.6 4.5-2.6s3.3.8 4.5 2.6c-1.2 1.8-3 2.6-4.5 2.6S8.7 15.8 7.5 14z"
+      {...s}
+    />
     <circle cx={12} cy={14} r={1} {...dot} />
   </>
 ))
@@ -1141,7 +1359,10 @@ export const ToolHtmlPreviewIcon = createIcon("tool-html-preview", (s) => (
 export const ToolPhpSerializeIcon = createIcon("tool-php-serialize", (s) => (
   <>
     <DuoCircle cx={12} cy={12} r={8.2} s={s} />
-    <path d="M8.5 9.5h2.2a1.3 1.3 0 0 1 0 2.6H8.5v2.9M14.2 9.5h2a1.3 1.3 0 0 1 0 2.6h-2" {...s} />
+    <path
+      d="M8.5 9.5h2.2a1.3 1.3 0 0 1 0 2.6H8.5v2.9M14.2 9.5h2a1.3 1.3 0 0 1 0 2.6h-2"
+      {...s}
+    />
   </>
 ))
 
@@ -1172,17 +1393,23 @@ export const ToolUidDecoderIcon = createIcon("tool-uid-decoder", (s) => (
 export const ToolUrlParserIcon = createIcon("tool-url-parser", (s) => (
   <>
     <DuoCircle cx={12} cy={12} r={8.2} s={s} />
-    <path d="M4.2 12h15.6M12 3.8a11 11 0 0 1 0 16.4M12 3.8a11 11 0 0 0 0 16.4" {...s} />
+    <path
+      d="M4.2 12h15.6M12 3.8a11 11 0 0 1 0 16.4M12 3.8a11 11 0 0 0 0 16.4"
+      {...s}
+    />
   </>
 ))
 
-export const ToolImageCompressorIcon = createIcon("tool-image-compressor", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="m6.5 16.5 4-4.2 3 3 2.5-2.3 2 3.5" {...s} />
-    <path d="M12 2.5v3.5M10 4.5 12 6.5l2-2" {...s} />
-  </>
-))
+export const ToolImageCompressorIcon = createIcon(
+  "tool-image-compressor",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+      <path d="m6.5 16.5 4-4.2 3 3 2.5-2.3 2 3.5" {...s} />
+      <path d="M12 2.5v3.5M10 4.5 12 6.5l2-2" {...s} />
+    </>
+  )
+)
 
 export const ToolSvgOptimizerIcon = createIcon("tool-svg-optimizer", (s) => (
   <>
@@ -1194,7 +1421,10 @@ export const ToolSvgOptimizerIcon = createIcon("tool-svg-optimizer", (s) => (
 export const ToolFaviconGenIcon = createIcon("tool-favicon-gen", (s) => (
   <>
     <Duo d={squircle(4, 4, 16, 16, 4)} s={s} />
-    <path d="M12 7.5 13.4 10.6 16.8 11l-2.5 2.2.7 3.3-3-1.7-3 1.7.7-3.3L7.2 11l3.4-.4z" {...s} />
+    <path
+      d="M12 7.5 13.4 10.6 16.8 11l-2.5 2.2.7 3.3-3-1.7-3 1.7.7-3.3L7.2 11l3.4-.4z"
+      {...s}
+    />
   </>
 ))
 
@@ -1209,30 +1439,48 @@ export const ToolImageBase64OptIcon = createIcon("tool-img-base64-opt", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
     <circle cx={9} cy={9.5} r={1.3} {...dot} />
-    <path d="m6.5 16.5 3.8-4 2.7 2.8M15.5 9.5v6M13.5 11.5 15.5 9.5l2 2" {...s} />
+    <path
+      d="m6.5 16.5 3.8-4 2.7 2.8M15.5 9.5v6M13.5 11.5 15.5 9.5l2 2"
+      {...s}
+    />
   </>
 ))
 
-export const ToolBase64ImageConvIcon = createIcon("tool-base64-img-conv", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="m7.5 10 2.2-2.2M7.5 10l2.2 2.2M7.5 10H16M16.5 14l-2.2-2.2M16.5 14l-2.2 2.2M16.5 14H8" {...s} />
-  </>
-))
+export const ToolBase64ImageConvIcon = createIcon(
+  "tool-base64-img-conv",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+      <path
+        d="m7.5 10 2.2-2.2M7.5 10l2.2 2.2M7.5 10H16M16.5 14l-2.2-2.2M16.5 14l-2.2 2.2M16.5 14H8"
+        {...s}
+      />
+    </>
+  )
+)
 
 export const ToolIconMakerIcon = createIcon("tool-icon-maker", (s) => (
   <>
     <Duo d={squircle(3.5, 3.5, 8, 8, 2)} s={s} />
-    <path d="M13.5 3.5h5a2 2 0 0 1 2 2v5h-7zM3.5 13.5h7v7h-5a2 2 0 0 1-2-2zM13.5 13.5h7v5a2 2 0 0 1-2 2h-5z" {...s} />
+    <path
+      d="M13.5 3.5h5a2 2 0 0 1 2 2v5h-7zM3.5 13.5h7v7h-5a2 2 0 0 1-2-2zM13.5 13.5h7v5a2 2 0 0 1-2 2h-5z"
+      {...s}
+    />
   </>
 ))
 
-export const ToolImageExtractorIcon = createIcon("tool-image-extractor", (s) => (
-  <>
-    <Duo d={squircle(3.5, 5, 17, 14, 3)} s={s} />
-    <path d="m6.5 16.5 3.8-3.8 2.8 2.8M14.5 11.5 17 9M17 9h-2.5M17 9v2.5" {...s} />
-  </>
-))
+export const ToolImageExtractorIcon = createIcon(
+  "tool-image-extractor",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 5, 17, 14, 3)} s={s} />
+      <path
+        d="m6.5 16.5 3.8-3.8 2.8 2.8M14.5 11.5 17 9M17 9h-2.5M17 9v2.5"
+        {...s}
+      />
+    </>
+  )
+)
 
 export const ToolSvgExtractorIcon = createIcon("tool-svg-extractor", (s) => (
   <>
@@ -1254,30 +1502,45 @@ export const ToolTextToSvgIcon = createIcon("tool-text-to-svg", (s) => (
 export const ToolFontPreviewerIcon = createIcon("tool-font-previewer", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="M7.5 15.5 10.5 8l3 7.5M8.5 13.2h4M15.5 15.5v-5m0 2.5a1.5 1.5 0 0 1 3 0v2.5" {...s} />
+    <path
+      d="M7.5 15.5 10.5 8l3 7.5M8.5 13.2h4M15.5 15.5v-5m0 2.5a1.5 1.5 0 0 1 3 0v2.5"
+      {...s}
+    />
   </>
 ))
 
 export const ToolFontLigatureIcon = createIcon("tool-font-ligature", (s) => (
   <>
     <Duo d={squircle(3.5, 5, 17, 14, 3)} s={s} />
-    <path d="M7.5 15.5v-5a2 2 0 0 1 2-2h1.5M7 11.5h4M13.5 8.5v7M13.5 15.5h3" {...s} />
+    <path
+      d="M7.5 15.5v-5a2 2 0 0 1 2-2h1.5M7 11.5h4M13.5 8.5v7M13.5 15.5h3"
+      {...s}
+    />
   </>
 ))
 
 export const ToolFontFallbackIcon = createIcon("tool-font-fallback", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="M7 9.5h6M7 13h4.5M15 9.5v5.5M15 15l-1.5-1.5M15 15l1.5-1.5" {...s} />
+    <path
+      d="M7 9.5h6M7 13h4.5M15 9.5v5.5M15 15l-1.5-1.5M15 15l1.5-1.5"
+      {...s}
+    />
   </>
 ))
 
-export const ToolFontLineHeightIcon = createIcon("tool-font-line-height", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="M6.5 8v8M5.2 9.5 6.5 8l1.3 1.5M5.2 14.5 6.5 16l1.3-1.5M10.5 9h7M10.5 12h7M10.5 15h5" {...s} />
-  </>
-))
+export const ToolFontLineHeightIcon = createIcon(
+  "tool-font-line-height",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+      <path
+        d="M6.5 8v8M5.2 9.5 6.5 8l1.3 1.5M5.2 14.5 6.5 16l1.3-1.5M10.5 9h7M10.5 12h7M10.5 15h5"
+        {...s}
+      />
+    </>
+  )
+)
 
 export const ToolFontMetadataIcon = createIcon("tool-font-metadata", (s) => (
   <>
@@ -1295,12 +1558,18 @@ export const ToolFontGlyphIcon = createIcon("tool-font-glyph", (s) => (
   </>
 ))
 
-export const ToolFontComparisonIcon = createIcon("tool-font-comparison", (s) => (
-  <>
-    <Duo d={squircle(3.5, 4.5, 7.5, 15, 2)} s={s} />
-    <path d="M13 4.5h5.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H13zM6 15l1.2-5L8.4 15M15.2 15l1.2-5 1.2 5" {...s} />
-  </>
-))
+export const ToolFontComparisonIcon = createIcon(
+  "tool-font-comparison",
+  (s) => (
+    <>
+      <Duo d={squircle(3.5, 4.5, 7.5, 15, 2)} s={s} />
+      <path
+        d="M13 4.5h5.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H13zM6 15l1.2-5L8.4 15M15.2 15l1.2-5 1.2 5"
+        {...s}
+      />
+    </>
+  )
+)
 
 export const ToolFontSubsetterIcon = createIcon("tool-font-subsetter", (s) => (
   <>
@@ -1321,7 +1590,10 @@ export const ToolFontConverterIcon = createIcon("tool-font-converter", (s) => (
 export const ToolFontPairIcon = createIcon("tool-font-pair", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
-    <path d="M6.8 15 9 9l2.2 6M7.5 13.2h3M14 15v-4.2m0 2.1a1.4 1.4 0 0 1 2.8 0V15" {...s} />
+    <path
+      d="M6.8 15 9 9l2.2 6M7.5 13.2h3M14 15v-4.2m0 2.1a1.4 1.4 0 0 1 2.8 0V15"
+      {...s}
+    />
   </>
 ))
 
@@ -1345,7 +1617,10 @@ export const ToolUserAgentIcon = createIcon("tool-user-agent", (s) => (
   <>
     <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
     <circle cx={9} cy={10} r={1.8} {...s} />
-    <path d="M6.5 15.5c.7-1.4 1.8-2 2.5-2s1.8.6 2.5 2M14 10h4M14 13.5h3" {...s} />
+    <path
+      d="M6.5 15.5c.7-1.4 1.8-2 2.5-2s1.8.6 2.5 2M14 10h4M14 13.5h3"
+      {...s}
+    />
   </>
 ))
 

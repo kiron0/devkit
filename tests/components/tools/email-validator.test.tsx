@@ -7,7 +7,9 @@ describe("EmailValidator", () => {
     render(<EmailValidator />)
 
     expect(screen.getByText("Valid: 4 / 5")).toBeInTheDocument()
-    expect(screen.getByText(/Did you mean bob@gmail\.com\?/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Did you mean bob@gmail\.com\?/i)
+    ).toBeInTheDocument()
     expect(screen.getByText("Disposable")).toBeInTheDocument()
     expect(screen.getByText("Role Account")).toBeInTheDocument()
     expect(screen.getByText("+Subaddress")).toBeInTheDocument()

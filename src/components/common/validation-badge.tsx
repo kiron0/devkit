@@ -1,6 +1,5 @@
-import { Check, X } from "@/components/icons"
-
 import { cn } from "@/lib/utils"
+import { Check, X } from "@/components/icons"
 
 interface ValidationBadgeProps {
   isValid: boolean | null

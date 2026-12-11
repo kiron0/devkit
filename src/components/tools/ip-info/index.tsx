@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Globe, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { analyzeIpAddress } from "@/lib/tools/debug-tools"
@@ -16,6 +15,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Globe, RotateCcw } from "@/components/icons"
 
 const PRESETS = [
   "192.168.1.42/24",
@@ -89,7 +89,7 @@ export function IpInfo() {
 
             {info.valid ? (
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                <div className="space-y-2 rounded-lg border bg-muted/40 p-3 text-sm">
+                <div className="bg-muted/40 space-y-2 rounded-lg border p-3 text-sm">
                   {[
                     { label: "Canonical", value: info.expandedOrCanonical },
                     { label: "Hex", value: info.hex || "-" },
@@ -98,7 +98,7 @@ export function IpInfo() {
                     { label: "Reverse PTR", value: info.ptrRecord || "-" },
                   ].map((r) => (
                     <div key={r.label} className="flex justify-between gap-3">
-                      <span className="shrink-0 text-muted-foreground">
+                      <span className="text-muted-foreground shrink-0">
                         {r.label}
                       </span>
                       <span className="truncate font-mono">{r.value}</span>
@@ -107,7 +107,7 @@ export function IpInfo() {
                 </div>
 
                 {info.subnet ? (
-                  <div className="space-y-2 rounded-lg border bg-muted/40 p-3 text-sm">
+                  <div className="bg-muted/40 space-y-2 rounded-lg border p-3 text-sm">
                     {[
                       { label: "Network", value: info.subnet.network },
                       { label: "Broadcast", value: info.subnet.broadcast },
@@ -122,7 +122,7 @@ export function IpInfo() {
                       },
                     ].map((r) => (
                       <div key={r.label} className="flex justify-between gap-3">
-                        <span className="shrink-0 text-muted-foreground">
+                        <span className="text-muted-foreground shrink-0">
                           {r.label}
                         </span>
                         <span className="font-mono font-medium">{r.value}</span>
@@ -130,13 +130,14 @@ export function IpInfo() {
                     ))}
                   </div>
                 ) : (
-                  <div className="flex items-center justify-center rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-                    IPv6 /{info.prefix} expanded notation: {info.expandedOrCanonical}
+                  <div className="text-muted-foreground flex items-center justify-center rounded-lg border border-dashed p-4 text-sm">
+                    IPv6 /{info.prefix} expanded notation:{" "}
+                    {info.expandedOrCanonical}
                   </div>
                 )}
               </div>
             ) : (
-              <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+              <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                 {info.error}
               </div>
             )}

@@ -44,7 +44,8 @@ function getBlowfishInit(): { P: Uint32Array; S: Uint32Array[] } {
   const wordsCount = 1042
   const guardWords = 4
   const scale = ONE << BigInt((wordsCount + guardWords) * 32)
-  const pi = SIXTEEN * acotScaled(FIVE, scale) - FOUR * acotScaled(YEAR_239, scale)
+  const pi =
+    SIXTEEN * acotScaled(FIVE, scale) - FOUR * acotScaled(YEAR_239, scale)
   const fracShifted = (pi - THREE * scale) >> BigInt(guardWords * 32)
 
   const readWord = (idx: number): number => {
@@ -261,7 +262,9 @@ export function hashBcrypt(
     /^\$(2[abxy])\$(\d{2})\$([./A-Za-z0-9]{22})(?:[./A-Za-z0-9]{31})?$/
   )
   if (!match) {
-    throw new Error("Invalid bcrypt salt format (expected $2b$10$<22-char-salt>)")
+    throw new Error(
+      "Invalid bcrypt salt format (expected $2b$10$<22-char-salt>)"
+    )
   }
 
   const version = match[1]

@@ -2,7 +2,6 @@
 
 import { useCallback, useMemo, useState } from "react"
 import { colorUtils } from "@/utils"
-import { Palette, RefreshCw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Button } from "@/components/ui/button"
@@ -11,6 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { Palette, RefreshCw } from "@/components/icons"
 
 interface Color {
   hex: string
@@ -127,9 +127,7 @@ export function ColorConverter() {
         baseChroma,
         baseHue
       )
-      colors.push(
-        colorUtils.rgbToHex(lighterRgb.r, lighterRgb.g, lighterRgb.b)
-      )
+      colors.push(colorUtils.rgbToHex(lighterRgb.r, lighterRgb.g, lighterRgb.b))
       const darkerRgb = colorUtils.oklchToRgb(
         Math.max(baseLightness - 0.1, 0),
         baseChroma,
@@ -509,7 +507,7 @@ export function ColorConverter() {
             {presetColors.map((presetColor) => (
               <button
                 key={presetColor}
-                className="h-8 w-8 rounded-[6px] border border-border transition-opacity duration-150 hover:opacity-85"
+                className="border-border h-8 w-8 rounded-[6px] border transition-opacity duration-150 hover:opacity-85"
                 style={{ backgroundColor: presetColor }}
                 onClick={() => updateColorFromHex(presetColor)}
                 title={presetColor}
@@ -535,7 +533,7 @@ export function ColorConverter() {
             {displayPalette.map((paletteColor, index) => (
               <div key={index} className="space-y-2 text-center">
                 <button
-                  className="h-16 w-full rounded-[8px] border border-border transition-opacity duration-150 hover:opacity-85"
+                  className="border-border h-16 w-full rounded-[8px] border transition-opacity duration-150 hover:opacity-85"
                   style={{ backgroundColor: paletteColor }}
                   onClick={() => updateColorFromHex(paletteColor)}
                   title={`Use ${paletteColor}`}

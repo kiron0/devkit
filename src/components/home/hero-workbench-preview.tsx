@@ -3,10 +3,10 @@
 import * as React from "react"
 import { Route } from "next"
 import Link from "next/link"
-import { ArrowUpRight } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { Kbd } from "@/components/common"
+import { ArrowUpRight } from "@/components/icons"
 
 type WorkbenchTab = "regex" | "json" | "jwt"
 
@@ -33,7 +33,12 @@ export function HeroWorkbenchPreview() {
   const [prettyJson, setPrettyJson] = React.useState(true)
 
   const regexMatches = React.useMemo(() => {
-    if (!pattern) return { segments: [{ text: SAMPLE_REGEX_TEXT, match: false }], count: 0, error: null as string | null }
+    if (!pattern)
+      return {
+        segments: [{ text: SAMPLE_REGEX_TEXT, match: false }],
+        count: 0,
+        error: null as string | null,
+      }
     try {
       const re = new RegExp(pattern, "gi")
       const segments: Array<{ text: string; match: boolean }> = []
@@ -56,7 +61,10 @@ export function HeroWorkbenchPreview() {
         count++
       }
       if (lastIndex < SAMPLE_REGEX_TEXT.length) {
-        segments.push({ text: SAMPLE_REGEX_TEXT.slice(lastIndex), match: false })
+        segments.push({
+          text: SAMPLE_REGEX_TEXT.slice(lastIndex),
+          match: false,
+        })
       }
       return { segments, count, error: null as string | null }
     } catch (err) {
@@ -83,7 +91,10 @@ export function HeroWorkbenchPreview() {
     <div className="border-border bg-card text-card-foreground animate-unslop-enter rounded-t-[16px] border border-b-0 shadow-[0_-8px_32px_rgba(0,0,0,0.08)] dark:shadow-none">
       <div className="border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
         <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-1.5 sm:flex" aria-hidden="true">
+          <div
+            className="hidden items-center gap-1.5 sm:flex"
+            aria-hidden="true"
+          >
             <span className="bg-foreground/15 size-2.5 rounded-full" />
             <span className="bg-foreground/15 size-2.5 rounded-full" />
             <span className="bg-foreground/15 size-2.5 rounded-full" />
@@ -136,7 +147,7 @@ export function HeroWorkbenchPreview() {
       </div>
 
       {tab === "regex" && (
-        <div className="grid grid-cols-1 divide-y md:grid-cols-2 md:divide-x md:divide-y-0 border-border">
+        <div className="border-border grid grid-cols-1 divide-y md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="space-y-3 p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <label
@@ -155,7 +166,7 @@ export function HeroWorkbenchPreview() {
               value={pattern}
               onChange={(e) => setPattern(e.target.value)}
               spellCheck={false}
-              className="border-border bg-secondary/50 text-foreground focus:border-brand h-9 w-full rounded-[8px] border px-3 font-mono text-xs outline-none transition-colors duration-150 sm:text-[13px]"
+              className="border-border bg-secondary/50 text-foreground focus:border-brand h-9 w-full rounded-[8px] border px-3 font-mono text-xs transition-colors duration-150 outline-none sm:text-[13px]"
             />
             <div className="text-subtle-foreground flex items-center justify-between font-mono text-xs tabular-nums">
               <span>
@@ -200,13 +211,15 @@ export function HeroWorkbenchPreview() {
       )}
 
       {tab === "json" && (
-        <div className="grid grid-cols-1 divide-y md:grid-cols-2 md:divide-x md:divide-y-0 border-border">
+        <div className="border-border grid grid-cols-1 divide-y md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="space-y-3 p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <span className="text-subtle-foreground font-mono text-xs">
                 Input payload
               </span>
-              <span className="text-positive font-mono text-xs">Valid JSON</span>
+              <span className="text-positive font-mono text-xs">
+                Valid JSON
+              </span>
             </div>
             <pre className="border-border bg-secondary/50 text-muted-foreground overflow-x-auto rounded-[8px] border p-3 font-mono text-xs leading-relaxed break-all whitespace-pre-wrap">
               {SAMPLE_JSON_RAW}
@@ -256,7 +269,7 @@ export function HeroWorkbenchPreview() {
       )}
 
       {tab === "jwt" && (
-        <div className="grid grid-cols-1 divide-y md:grid-cols-2 md:divide-x md:divide-y-0 border-border">
+        <div className="border-border grid grid-cols-1 divide-y md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="space-y-3 p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <span className="text-subtle-foreground font-mono text-xs">
@@ -273,7 +286,9 @@ export function HeroWorkbenchPreview() {
               <span className="text-subtle-foreground font-mono text-xs">
                 Payload claims
               </span>
-              <span className="text-positive font-mono text-xs">Decoded locally</span>
+              <span className="text-positive font-mono text-xs">
+                Decoded locally
+              </span>
             </div>
             <pre className="border-border bg-secondary/40 text-foreground overflow-auto rounded-[8px] border p-3 font-mono text-xs leading-relaxed">
               {JSON.stringify(SAMPLE_JWT.payload, null, 2)}

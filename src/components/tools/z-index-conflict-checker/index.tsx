@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, CheckCircle, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { analyzeZIndexInput } from "@/lib/tools/css-analysis"
@@ -10,6 +9,12 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import {
+  AlertCircle,
+  CheckCircle,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
 const SAMPLE_CSS = `.header {
   position: sticky;
@@ -79,9 +84,16 @@ export function ZIndexConflictChecker() {
             <Card>
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">Conflicts & Diagnostics</CardTitle>
-                  <Badge variant={analysis.conflicts.length > 0 ? "destructive" : "default"}>
-                    {analysis.conflicts.length} issue{analysis.conflicts.length === 1 ? "" : "s"}
+                  <CardTitle className="text-lg">
+                    Conflicts & Diagnostics
+                  </CardTitle>
+                  <Badge
+                    variant={
+                      analysis.conflicts.length > 0 ? "destructive" : "default"
+                    }
+                  >
+                    {analysis.conflicts.length} issue
+                    {analysis.conflicts.length === 1 ? "" : "s"}
                   </Badge>
                 </div>
               </CardHeader>
@@ -89,7 +101,9 @@ export function ZIndexConflictChecker() {
                 {analysis.conflicts.length === 0 ? (
                   <div className="text-muted-foreground flex items-center gap-2 text-sm">
                     <CheckCircle className="h-4 w-4 text-emerald-500" />
-                    <span>No z-index collisions or extreme values detected.</span>
+                    <span>
+                      No z-index collisions or extreme values detected.
+                    </span>
                   </div>
                 ) : (
                   analysis.conflicts.map((conflict, i) => (

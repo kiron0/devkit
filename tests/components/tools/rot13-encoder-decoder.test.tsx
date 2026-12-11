@@ -6,8 +6,12 @@ describe("Rot13EncoderDecoder", () => {
   test("applies reversible ROT13, custom Caesar shift, and ASCII ROT47", () => {
     render(<Rot13EncoderDecoder />)
 
-    const input = screen.getByPlaceholderText("Enter text to shift...") as HTMLTextAreaElement
-    const output = screen.getByPlaceholderText("Transformed text will appear here...") as HTMLTextAreaElement
+    const input = screen.getByPlaceholderText(
+      "Enter text to shift..."
+    ) as HTMLTextAreaElement
+    const output = screen.getByPlaceholderText(
+      "Transformed text will appear here..."
+    ) as HTMLTextAreaElement
 
     fireEvent.change(input, { target: { value: "Hello World!" } })
     expect(output.value).toBe("Uryyb Jbeyq!")

@@ -1,7 +1,6 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Copy, Search } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"
@@ -22,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { Copy, Search } from "@/components/icons"
 
 interface CursorType {
   value: string

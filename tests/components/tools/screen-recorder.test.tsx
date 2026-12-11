@@ -58,7 +58,9 @@ describe("ScreenRecorder", () => {
       render(<ScreenRecorder />)
 
       fireEvent.click(screen.getByRole("button", { name: /Mic Off/i }))
-      expect(screen.getByRole("button", { name: /Mic On/i })).toBeInTheDocument()
+      expect(
+        screen.getByRole("button", { name: /Mic On/i })
+      ).toBeInTheDocument()
 
       fireEvent.click(screen.getByRole("button", { name: /Start Recording/i }))
 

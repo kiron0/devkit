@@ -13,19 +13,21 @@ describe("ImageConverter", () => {
       restore: vi.fn(),
     }
 
-    vi.spyOn(document, "createElement").mockImplementation((tagName: string) => {
-      if (tagName.toLowerCase() === "canvas") {
-        return {
-          width: 0,
-          height: 0,
-          getContext: () => mockCtx,
-          toBlob: (cb: (b: Blob | null) => void, type?: string) => {
-            cb(new Blob(["img-bytes"], { type: type || "image/jpeg" }))
-          },
-        } as unknown as HTMLCanvasElement
+    vi.spyOn(document, "createElement").mockImplementation(
+      (tagName: string) => {
+        if (tagName.toLowerCase() === "canvas") {
+          return {
+            width: 0,
+            height: 0,
+            getContext: () => mockCtx,
+            toBlob: (cb: (b: Blob | null) => void, type?: string) => {
+              cb(new Blob(["img-bytes"], { type: type || "image/jpeg" }))
+            },
+          } as unknown as HTMLCanvasElement
+        }
+        return originalCreateElement(tagName)
       }
-      return originalCreateElement(tagName)
-    })
+    )
 
     // Trigger Image onload automatically in jsdom
     const OriginalImage = globalThis.Image

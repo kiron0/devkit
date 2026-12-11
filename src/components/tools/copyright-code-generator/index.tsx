@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Copy, Download } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"
@@ -25,6 +24,7 @@ import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { Copy, Download } from "@/components/icons"
 
 import { CodeHighlighter } from "../markdown/code-highlighter"
 

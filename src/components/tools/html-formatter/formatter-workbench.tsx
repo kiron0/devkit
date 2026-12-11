@@ -1,7 +1,6 @@
 "use client"
 
-import { type ReactNode, useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
+import { useMemo, useState, type ReactNode } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import type { IndentChoice } from "@/lib/tools/code-formatters"
@@ -23,6 +22,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 interface FormatterWorkbenchProps {
@@ -96,7 +96,11 @@ export function FormatterWorkbench({
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>

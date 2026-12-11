@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 
+import { QRGenerator } from "@/components/tools/qr-generator"
+
 const mockAppend = vi.fn()
 const mockUpdate = vi.fn()
 const mockDownload = vi.fn().mockResolvedValue(undefined)
@@ -15,8 +17,6 @@ vi.mock("qr-code-styling", () => {
     }),
   }
 })
-
-import { QRGenerator } from "@/components/tools/qr-generator"
 
 describe("QRGenerator", () => {
   beforeEach(() => {

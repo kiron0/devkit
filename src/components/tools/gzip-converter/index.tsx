@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { AlertCircle, ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -19,9 +18,14 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  AlertCircle,
+  ArrowLeftRight,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
-const SAMPLE_TEXT =
-  "DevKit client-side GZip compression test. ".repeat(10)
+const SAMPLE_TEXT = "DevKit client-side GZip compression test. ".repeat(10)
 
 export function GzipConverter() {
   const [mode, setMode] = useState<"compress" | "decompress">("compress")
@@ -56,7 +60,9 @@ export function GzipConverter() {
       } catch (err) {
         if (active) {
           setOutput("")
-          setError(err instanceof Error ? err.message : "GZip processing failed")
+          setError(
+            err instanceof Error ? err.message : "GZip processing failed"
+          )
         }
       }
     }
@@ -106,7 +112,11 @@ export function GzipConverter() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -146,7 +156,9 @@ export function GzipConverter() {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">
-                  {mode === "compress" ? "Compressed Output" : "Decompressed Text"}
+                  {mode === "compress"
+                    ? "Compressed Output"
+                    : "Decompressed Text"}
                 </CardTitle>
                 <CopyButton text={output} />
               </div>

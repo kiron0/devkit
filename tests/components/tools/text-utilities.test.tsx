@@ -6,7 +6,9 @@ describe("TextUtilities", () => {
   test("computes word/character counts and transforms case & lines", () => {
     render(<TextUtilities />)
 
-    const input = screen.getByPlaceholderText("Enter or paste your text here...")
+    const input = screen.getByPlaceholderText(
+      "Enter or paste your text here..."
+    )
     fireEvent.change(input, { target: { value: "hello world test" } })
 
     expect(screen.getByText("16")).toBeInTheDocument() // characters

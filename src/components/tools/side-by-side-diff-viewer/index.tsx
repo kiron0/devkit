@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { computeLineDiff } from "@/lib/tools/data-viewers"
@@ -13,6 +12,7 @@ import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_LEFT = `name: devkit
 port: 3000
@@ -96,7 +96,10 @@ export function SideBySideDiffViewer() {
           </Button>
 
           <div className="ml-auto flex gap-2">
-            <Badge variant="outline" className="font-mono text-xs text-emerald-600">
+            <Badge
+              variant="outline"
+              className="font-mono text-xs text-emerald-600"
+            >
               +{diff.added} added
             </Badge>
             <Badge variant="outline" className="font-mono text-xs text-red-600">
@@ -146,7 +149,8 @@ export function SideBySideDiffViewer() {
                   <div
                     className={cn(
                       "flex gap-2 px-3 py-1.5 whitespace-pre-wrap",
-                      row.type === "removed" && "bg-red-500/15 text-red-700 dark:text-red-300"
+                      row.type === "removed" &&
+                        "bg-red-500/15 text-red-700 dark:text-red-300"
                     )}
                   >
                     <span className="text-muted-foreground w-6 shrink-0 select-none">

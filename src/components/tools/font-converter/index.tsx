@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowLeftRight, Download, Upload } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -14,6 +13,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { ArrowLeftRight, Download, Upload } from "@/components/icons"
 
 function triggerFontDownload(filename: string, bytes: Uint8Array) {
   const copy = new Uint8Array(bytes.length)
@@ -88,7 +88,7 @@ export function FontConverter() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-[8px] border border-border bg-card px-3 py-1.5 text-sm font-medium hover:bg-accent">
+          <label className="border-border bg-card hover:bg-accent inline-flex cursor-pointer items-center gap-2 rounded-[8px] border px-3 py-1.5 text-sm font-medium">
             <Upload className="h-4 w-4" />
             <span>Upload Font (.ttf / .otf / .woff)</span>
             <input
@@ -121,7 +121,7 @@ export function FontConverter() {
         </ToolControls>
 
         {error && (
-          <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+          <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
             {error}
           </div>
         )}
@@ -143,7 +143,9 @@ export function FontConverter() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Family</span>
-                <span className="font-mono">{sourceMeta.names.family || "-"}</span>
+                <span className="font-mono">
+                  {sourceMeta.names.family || "-"}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Tables</span>
@@ -167,13 +169,17 @@ export function FontConverter() {
               {convertedBytes && outputMeta ? (
                 <>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Detected Container</span>
+                    <span className="text-muted-foreground">
+                      Detected Container
+                    </span>
                     <span className="font-mono font-medium">
                       {outputMeta.format}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Preserved Family</span>
+                    <span className="text-muted-foreground">
+                      Preserved Family
+                    </span>
                     <span className="font-mono">
                       {outputMeta.names.family || "-"}
                     </span>
@@ -193,7 +199,8 @@ export function FontConverter() {
                 </>
               ) : (
                 <div className="text-muted-foreground">
-                  Click &quot;Convert Font&quot; to produce the target binary container.
+                  Click &quot;Convert Font&quot; to produce the target binary
+                  container.
                 </div>
               )}
             </CardContent>

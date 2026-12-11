@@ -1,8 +1,8 @@
 import * as React from "react"
 import { Slot as SlotPrimitive } from "radix-ui"
-import { ChevronRight, MoreHorizontal } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
+import { ChevronRight, MoreHorizontal } from "@/components/icons"
 
 function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
   return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />

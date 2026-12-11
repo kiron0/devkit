@@ -3,9 +3,9 @@
 import { Route } from "next"
 import Link from "next/link"
 import { Config } from "@/config"
-import { ArrowUp, GitHub } from "@/components/icons"
 
 import { Logo } from "@/components/common"
+import { ArrowUp, GitHub } from "@/components/icons"
 
 export function Footer() {
   const scrollTo = (id: string) => {

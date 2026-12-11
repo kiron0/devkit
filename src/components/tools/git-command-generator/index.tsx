@@ -7,7 +7,6 @@ import {
   GIT_FLAGS,
   GIT_OPERATIONS,
 } from "@/utils"
-import { Copy, GitBranch } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
@@ -31,6 +30,7 @@ import {
 } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { Copy, GitBranch } from "@/components/icons"
 
 export function GitCommandGenerator() {
   const [commandBuilder, setCommandBuilder] = useState<CommandBuilder>({

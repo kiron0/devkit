@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -19,6 +18,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { RotateCcw } from "@/components/icons"
 
 const SAMPLE_DATA_URL =
   "data:image/svg+xml;base64," +
@@ -66,10 +66,7 @@ export function Base64ImageOptimizer() {
           >
             Keep Base64 URI
           </Button>
-          <Button
-            variant="outline"
-            onClick={() => setInput(SAMPLE_DATA_URL)}
-          >
+          <Button variant="outline" onClick={() => setInput(SAMPLE_DATA_URL)}>
             Sample
           </Button>
           <Button
@@ -87,7 +84,9 @@ export function Base64ImageOptimizer() {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">Input Data URL</CardTitle>
-                <Badge variant="outline">{formatBytes(result.originalBytes)}</Badge>
+                <Badge variant="outline">
+                  {formatBytes(result.originalBytes)}
+                </Badge>
               </div>
             </CardHeader>
             <CardContent className="pt-0">
@@ -124,7 +123,7 @@ export function Base64ImageOptimizer() {
                   className="min-h-[240px] font-mono text-xs break-all"
                 />
               ) : (
-                <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                   {result.error}
                 </div>
               )}

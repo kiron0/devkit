@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react"
 import { CATEGORY_COLORS, CATEGORY_ICONS, HTTP_STATUSES } from "@/utils"
-import { Search } from "@/components/icons"
 
 import { Badge } from "@/components/ui/badge"
 import {
@@ -23,6 +22,7 @@ import {
 } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { Search } from "@/components/icons"
 
 export function HTTPStatusLookup() {
   const [searchQuery, setSearchQuery] = useState("")

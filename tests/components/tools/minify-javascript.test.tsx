@@ -14,7 +14,8 @@ describe("MinifyJavascript", () => {
     const input = screen.getByPlaceholderText(/Paste JavaScript code/i)
     fireEvent.change(input, {
       target: {
-        value: 'const url = "https://example.com/a//b"; // trailing comment\nreturn url;',
+        value:
+          'const url = "https://example.com/a//b"; // trailing comment\nreturn url;',
       },
     })
     const out2 = container.querySelector("pre")?.textContent ?? ""

@@ -12,6 +12,8 @@ describe("CssValidator", () => {
     expect(screen.getByText(/Error\(s\)/i)).toBeInTheDocument()
     expect(screen.getByText(/unclosed '\{' brace/i)).toBeInTheDocument()
     expect(screen.getByText(/Missing semicolon ';'/i)).toBeInTheDocument()
-    expect(screen.getByText(/Unrecognized CSS property "colr"/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Unrecognized CSS property "colr"/i)
+    ).toBeInTheDocument()
   })
 })

@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { formatReadableDuration } from "@/lib/tools/text-metrics"
@@ -13,6 +12,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_ARTICLE = `Software architecture succeeds when modules communicate through explicit contracts. Teams ship faster because each piece can be verified on its own without decoding implicit side effects across distant files.
 
@@ -71,7 +71,11 @@ export function ReadingTimeEstimator() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setText("")} disabled={!text}>
+          <Button
+            variant="outline"
+            onClick={() => setText("")}
+            disabled={!text}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -118,7 +122,8 @@ export function ReadingTimeEstimator() {
               <CardTitle className="text-lg">Content</CardTitle>
               <div className="flex flex-wrap gap-2">
                 <Badge variant="outline" className="font-mono text-xs">
-                  {stats.words} words • {stats.sentences} sentences • {stats.syllables} syllables
+                  {stats.words} words • {stats.sentences} sentences •{" "}
+                  {stats.syllables} syllables
                 </Badge>
                 <Badge variant="secondary" className="text-xs">
                   {stats.readabilityLabel}

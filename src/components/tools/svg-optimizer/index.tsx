@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw, Scissors } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { formatBytes, optimizeSvg } from "@/lib/tools/image-tools"
@@ -18,6 +17,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw, Scissors } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_SVG = `<?xml version="1.0" encoding="UTF-8"?>
@@ -127,7 +127,9 @@ export function SvgOptimizer() {
                   <Scissors className="h-5 w-5" />
                   Raw SVG
                 </CardTitle>
-                <Badge variant="outline">{formatBytes(result.originalBytes)}</Badge>
+                <Badge variant="outline">
+                  {formatBytes(result.originalBytes)}
+                </Badge>
               </div>
             </CardHeader>
             <CardContent className="pt-0">
@@ -147,7 +149,8 @@ export function SvgOptimizer() {
                 <CardTitle className="text-lg">Optimized SVG</CardTitle>
                 <div className="flex items-center gap-2">
                   <Badge variant="secondary" data-testid="svgo-savings">
-                    {formatBytes(result.optimizedBytes)} ({result.savedPercent}% saved)
+                    {formatBytes(result.optimizedBytes)} ({result.savedPercent}%
+                    saved)
                   </Badge>
                   <CopyButton text={result.output} />
                 </div>

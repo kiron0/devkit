@@ -37,7 +37,9 @@ export function LineHeightCalculator() {
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">Typography Metrics</CardTitle>
                 <Badge variant={result.meetsWcagBody ? "default" : "secondary"}>
-                  {result.meetsWcagBody ? "WCAG Body Pass (>= 1.5)" : "Heading / Tighten"}
+                  {result.meetsWcagBody
+                    ? "WCAG Body Pass (>= 1.5)"
+                    : "Heading / Tighten"}
                 </Badge>
               </div>
             </CardHeader>
@@ -83,33 +85,43 @@ export function LineHeightCalculator() {
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="bg-secondary/30 rounded-md border p-3">
-                  <div className="text-muted-foreground text-xs">Unitless Ratio</div>
+                  <div className="text-muted-foreground text-xs">
+                    Unitless Ratio
+                  </div>
                   <div className="mt-1 font-mono text-2xl font-semibold">
                     {result.ratio}
                   </div>
                 </div>
                 <div className="bg-secondary/30 rounded-md border p-3">
-                  <div className="text-muted-foreground text-xs">Computed (px)</div>
+                  <div className="text-muted-foreground text-xs">
+                    Computed (px)
+                  </div>
                   <div className="mt-1 font-mono text-2xl font-semibold">
                     {result.lineHeightPx}px
                   </div>
                 </div>
                 <div className="bg-secondary/30 rounded-md border p-3">
-                  <div className="text-muted-foreground text-xs">Computed (rem)</div>
+                  <div className="text-muted-foreground text-xs">
+                    Computed (rem)
+                  </div>
                   <div className="mt-1 font-mono text-2xl font-semibold">
                     {result.lineHeightRem}rem
                   </div>
                 </div>
               </div>
 
-              <p className="text-muted-foreground text-sm">{result.recommendation}</p>
+              <p className="text-muted-foreground text-sm">
+                {result.recommendation}
+              </p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">CSS Output & Live Sample</CardTitle>
+                <CardTitle className="text-lg">
+                  CSS Output & Live Sample
+                </CardTitle>
                 <CopyButton text={cssSnippet} />
               </div>
             </CardHeader>
@@ -122,7 +134,9 @@ export function LineHeightCalculator() {
                 }}
                 className="bg-secondary/20 rounded-md border p-4 text-sm"
               >
-                Readable line height gives the eye a clear track from the end of one line back to the start of the next, reducing visual fatigue during long reading sessions.
+                Readable line height gives the eye a clear track from the end of
+                one line back to the start of the next, reducing visual fatigue
+                during long reading sessions.
               </div>
             </CardContent>
           </Card>

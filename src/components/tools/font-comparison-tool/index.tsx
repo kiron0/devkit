@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Type } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { FONT_PRESETS } from "@/lib/tools/font-tools"
@@ -18,8 +17,10 @@ import {
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { Type } from "@/components/icons"
 
-const DEFAULT_TEXT = "AaBbCcGgRr 0123456789 -> != {}\nDesign systems scale with clear hierarchy."
+const DEFAULT_TEXT =
+  "AaBbCcGgRr 0123456789 -> != {}\nDesign systems scale with clear hierarchy."
 
 export function FontComparisonTool() {
   const [fontA, setFontA] = useState("onest")
@@ -144,7 +145,7 @@ export function FontComparisonTool() {
               <CardContent className="pt-0">
                 <div
                   data-testid={testId}
-                  className="min-h-[160px] whitespace-pre-wrap rounded-lg border bg-muted/20 p-5"
+                  className="bg-muted/20 min-h-[160px] rounded-lg border p-5 whitespace-pre-wrap"
                   style={{
                     fontFamily: preset.family,
                     fontSize: `${fontSize}px`,

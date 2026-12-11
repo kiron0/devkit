@@ -3,10 +3,7 @@
 import { useMemo, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
-import {
-  parseHexFlexible,
-  simulateColorBlindness,
-} from "@/lib/tools/color-lab"
+import { parseHexFlexible, simulateColorBlindness } from "@/lib/tools/color-lab"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -52,7 +49,9 @@ export function ColorBlindnessSimulator() {
                 className="border-border h-9 w-9 rounded-md border"
                 style={{ backgroundColor: safeHex }}
               />
-              <span className="font-mono text-sm">Normal Vision: {safeHex}</span>
+              <span className="font-mono text-sm">
+                Normal Vision: {safeHex}
+              </span>
             </div>
           </CardContent>
         </Card>
@@ -74,7 +73,10 @@ export function ColorBlindnessSimulator() {
                   <div style={{ backgroundColor: sim.hex }} title="Simulated" />
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono font-medium" data-testid={`cvd-${sim.id}`}>
+                  <span
+                    className="font-mono font-medium"
+                    data-testid={`cvd-${sim.id}`}
+                  >
                     {sim.hex}
                   </span>
                   <CopyButton text={sim.hex} size="sm" variant="ghost" />

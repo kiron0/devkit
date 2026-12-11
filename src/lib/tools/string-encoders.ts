@@ -49,7 +49,9 @@ export function decodeBase58ToBytes(str: string): Uint8Array {
   for (let i = zeros; i < cleaned.length; i++) {
     const val = BASE58_MAP.get(cleaned[i])
     if (val === undefined) {
-      throw new Error(`Invalid Base58 character "${cleaned[i]}" at position ${i + 1}`)
+      throw new Error(
+        `Invalid Base58 character "${cleaned[i]}" at position ${i + 1}`
+      )
     }
     let carry = val
     for (let j = 0; j < bytes.length; j++) {
@@ -157,7 +159,13 @@ export function encodeHtmlEntities(
     .map((ch) => {
       const cp = ch.codePointAt(0) ?? 0
       if (mode === "minimal") {
-        if (ch === "&" || ch === "<" || ch === ">" || ch === '"' || ch === "'") {
+        if (
+          ch === "&" ||
+          ch === "<" ||
+          ch === ">" ||
+          ch === '"' ||
+          ch === "'"
+        ) {
           return NAMED_ENCODE_MAP[ch]
         }
         return ch
@@ -190,15 +198,18 @@ export function encodeHtmlEntities(
 
 export function decodeHtmlEntities(input: string): string {
   if (!input) return ""
-  return input.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z0-9]+);/g, (full, body) => {
-    if (body.startsWith("#x") || body.startsWith("#X")) {
-      const cp = parseInt(body.slice(2), 16)
-      return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : full
+  return input.replace(
+    /&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z0-9]+);/g,
+    (full, body) => {
+      if (body.startsWith("#x") || body.startsWith("#X")) {
+        const cp = parseInt(body.slice(2), 16)
+        return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : full
+      }
+      if (body.startsWith("#")) {
+        const cp = parseInt(body.slice(1), 10)
+        return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : full
+      }
+      return NAMED_DECODE_MAP[body] ?? full
     }
-    if (body.startsWith("#")) {
-      const cp = parseInt(body.slice(1), 10)
-      return cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : full
-    }
-    return NAMED_DECODE_MAP[body] ?? full
-  })
+  )
 }

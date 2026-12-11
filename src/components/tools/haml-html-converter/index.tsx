@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { hamlToHtml, htmlToHaml } from "@/lib/tools/code-formatters"
@@ -15,6 +14,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_HAML = `%section#hero.card.featured
@@ -34,13 +34,13 @@ export function HamlHtmlConverter() {
 
   const output = useMemo(() => {
     if (!input.trim()) return ""
-    return direction === "haml-to-html"
-      ? hamlToHtml(input)
-      : htmlToHaml(input)
+    return direction === "haml-to-html" ? hamlToHtml(input) : htmlToHaml(input)
   }, [input, direction])
 
   const swap = () => {
-    setDirection((d) => (d === "haml-to-html" ? "html-to-haml" : "haml-to-html"))
+    setDirection((d) =>
+      d === "haml-to-html" ? "html-to-haml" : "haml-to-html"
+    )
     if (output) setInput(output)
   }
 
@@ -78,7 +78,11 @@ export function HamlHtmlConverter() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>

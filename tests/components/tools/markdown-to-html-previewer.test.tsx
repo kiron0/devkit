@@ -13,7 +13,9 @@ describe("MarkdownToHtmlPreviewer", () => {
     fireEvent.change(screen.getByPlaceholderText("Write Markdown here..."), {
       target: { value: "## Custom Heading\n\n- Alpha\n- Beta" },
     })
-    expect(screen.getByTestId("md-rendered-preview")).toHaveTextContent("Custom Heading")
+    expect(screen.getByTestId("md-rendered-preview")).toHaveTextContent(
+      "Custom Heading"
+    )
 
     const htmlTab = screen.getByRole("tab", { name: /HTML Source/i })
     fireEvent.mouseDown(htmlTab)

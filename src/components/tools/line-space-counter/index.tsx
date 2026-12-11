@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { analyzeLinesAndSpaces } from "@/lib/tools/text-metrics"
@@ -15,6 +14,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_LINES = `function greet(name: string) {
   const message = "Hello, " + name;
@@ -64,7 +64,9 @@ export function LineSpaceCounter() {
           ].map((item) => (
             <Card key={item.label}>
               <CardContent className="p-4">
-                <div className="text-muted-foreground text-xs">{item.label}</div>
+                <div className="text-muted-foreground text-xs">
+                  {item.label}
+                </div>
                 <div className="mt-1 font-mono text-2xl font-semibold">
                   {item.value}
                 </div>
@@ -100,26 +102,34 @@ export function LineSpaceCounter() {
             <CardContent className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Total Whitespace</span>
-                <span className="font-mono font-medium">{stats.totalWhitespace}</span>
+                <span className="font-mono font-medium">
+                  {stats.totalWhitespace}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Newlines</span>
                 <span className="font-mono font-medium">{stats.newlines}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Average Line Length</span>
+                <span className="text-muted-foreground">
+                  Average Line Length
+                </span>
                 <span className="font-mono font-medium">
                   {stats.averageLineLength.toFixed(1)} chars
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Space-Indented Lines</span>
+                <span className="text-muted-foreground">
+                  Space-Indented Lines
+                </span>
                 <span className="font-mono font-medium">
                   {stats.spaceIndentedLines}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Tab-Indented Lines</span>
+                <span className="text-muted-foreground">
+                  Tab-Indented Lines
+                </span>
                 <span className="font-mono font-medium">
                   {stats.tabIndentedLines}
                 </span>

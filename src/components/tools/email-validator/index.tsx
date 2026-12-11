@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, CheckCircle, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { validateEmailAddress } from "@/lib/tools/validators"
@@ -10,6 +9,12 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import {
+  AlertCircle,
+  CheckCircle,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
 const SAMPLE_EMAILS = `alice+work@gmail.com
 bob@gmial.com
@@ -44,7 +49,11 @@ export function EmailValidator() {
             <FileText className="h-4 w-4" />
             Sample Batch
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -76,7 +85,9 @@ export function EmailValidator() {
             </CardHeader>
             <CardContent className="space-y-2.5">
               {results.length === 0 ? (
-                <p className="text-muted-foreground text-sm">Enter an email address to validate.</p>
+                <p className="text-muted-foreground text-sm">
+                  Enter an email address to validate.
+                </p>
               ) : (
                 results.map((r, idx) => (
                   <div
@@ -96,9 +107,15 @@ export function EmailValidator() {
                         <Badge variant={r.valid ? "default" : "destructive"}>
                           {r.valid ? "Valid" : "Invalid"}
                         </Badge>
-                        {r.isDisposable && <Badge variant="secondary">Disposable</Badge>}
-                        {r.isRoleBased && <Badge variant="outline">Role Account</Badge>}
-                        {r.hasSubaddress && <Badge variant="outline">+Subaddress</Badge>}
+                        {r.isDisposable && (
+                          <Badge variant="secondary">Disposable</Badge>
+                        )}
+                        {r.isRoleBased && (
+                          <Badge variant="outline">Role Account</Badge>
+                        )}
+                        {r.hasSubaddress && (
+                          <Badge variant="outline">+Subaddress</Badge>
+                        )}
                       </div>
                     </div>
                     {r.suggestedFix && (
@@ -106,7 +123,9 @@ export function EmailValidator() {
                         Did you mean {r.suggestedFix}?
                       </p>
                     )}
-                    {r.error && <p className="text-destructive text-xs">{r.error}</p>}
+                    {r.error && (
+                      <p className="text-destructive text-xs">{r.error}</p>
+                    )}
                   </div>
                 ))
               )}

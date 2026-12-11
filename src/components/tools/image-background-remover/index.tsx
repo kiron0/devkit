@@ -2,13 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import ImagePreview from "next/image"
-import {
-  Download,
-  Image as ImageIcon,
-  Loader2,
-  Trash2,
-  Upload,
-} from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { toast } from "@/hooks/use-toast"
@@ -21,6 +14,13 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import {
+  Download,
+  Image as ImageIcon,
+  Loader2,
+  Trash2,
+  Upload,
+} from "@/components/icons"
 
 interface ProcessedImage {
   id: string

@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, ArrowDown, ArrowUp, Download, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { jsonToFlatTable } from "@/lib/tools/data-viewers"
@@ -10,6 +9,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import {
+  AlertCircle,
+  ArrowDown,
+  ArrowUp,
+  Download,
+  RotateCcw,
+} from "@/components/icons"
 
 const SAMPLE_ARRAY = `[
   { "id": 1, "name": "Alice", "meta": { "role": "Engineer" }, "active": true },
@@ -105,7 +111,11 @@ export function JsonToTableViewer() {
           <Button variant="outline" onClick={() => setInput(SAMPLE_ARRAY)}>
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -135,7 +145,8 @@ export function JsonToTableViewer() {
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">
-                Table ({filteredRows.length} row{filteredRows.length === 1 ? "" : "s"})
+                Table ({filteredRows.length} row
+                {filteredRows.length === 1 ? "" : "s"})
               </CardTitle>
             </CardHeader>
             <CardContent className="overflow-x-auto pt-0">
@@ -166,7 +177,10 @@ export function JsonToTableViewer() {
                 </thead>
                 <tbody>
                   {filteredRows.map((row, idx) => (
-                    <tr key={idx} className="border-border border-b last:border-0">
+                    <tr
+                      key={idx}
+                      className="border-border border-b last:border-0"
+                    >
                       {data.columns.map((col) => (
                         <td key={col} className="px-3 py-2 font-mono text-xs">
                           {row[col] ?? ""}

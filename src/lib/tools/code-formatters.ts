@@ -84,7 +84,8 @@ export function formatXmlSource(
       .trim()
   }
 
-  const unit = opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
+  const unit =
+    opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
   const tokens = trimmed
     .split(/(<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->|<[^>]+>)/g)
     .filter((t) => t.trim().length > 0)
@@ -150,7 +151,8 @@ export function formatGraphqlSource(
       .trim()
   }
 
-  const unit = opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
+  const unit =
+    opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
   // Tokenize preserving strings, comments, parens, and punctuation
   const normalized = trimmed
     .replace(/,\s*/g, " ")
@@ -212,7 +214,9 @@ export function formatGraphqlSource(
         !current.endsWith(":") &&
         !current.endsWith("...") &&
         !/\bon$/.test(current) &&
-        !/^(query|mutation|subscription|fragment|type|input|interface|union|enum|schema|extend)\b/.test(current)
+        !/^(query|mutation|subscription|fragment|type|input|interface|union|enum|schema|extend)\b/.test(
+          current
+        )
       ) {
         flush()
         continue
@@ -339,7 +343,8 @@ export function formatErbTemplate(
       .trim()
   }
 
-  const unit = opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
+  const unit =
+    opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
   const lines = trimmed
     .replace(/>\s*</g, ">\n<")
     .split(/\r?\n/)
@@ -350,7 +355,8 @@ export function formatErbTemplate(
   let depth = 0
   const rubyMid = /^<%[-=]?\s*(else|elsif|when|rescue|ensure)\b/
   const rubyEnd = /^<%[-=]?\s*end\b/
-  const rubyOpen = /^<%[-=]?\s*(if|unless|case|while|for|begin)\b|\bdo(\s*\|[^|]*\|)?\s*%>$/
+  const rubyOpen =
+    /^<%[-=]?\s*(if|unless|case|while|for|begin)\b|\bdo(\s*\|[^|]*\|)?\s*%>$/
   const htmlVoid = /^<(br|hr|img|input|meta|link)\b/i
 
   for (const line of lines) {
@@ -379,13 +385,20 @@ export function formatErbTemplate(
 export function hamlToHtml(haml: string): string {
   const rawLines = haml
     .split(/\r?\n/)
-    .filter((l) => l.trim().length > 0 && !l.trim().startsWith("-#") && !l.trim().startsWith("/"))
+    .filter(
+      (l) =>
+        l.trim().length > 0 &&
+        !l.trim().startsWith("-#") &&
+        !l.trim().startsWith("/")
+    )
 
   if (rawLines.length === 0) return ""
 
   const parseLine = (trimmed: string) => {
     // e.g. %section#hero.card.dark(data-id="1") Hello world
-    const m = trimmed.match(/^(%[a-zA-Z0-9]+)?((?:[#.][a-zA-Z0-9_-]+)*)(?:\(([^)]*)\))?(?:\s+(.*))?$/)
+    const m = trimmed.match(
+      /^(%[a-zA-Z0-9]+)?((?:[#.][a-zA-Z0-9_-]+)*)(?:\(([^)]*)\))?(?:\s+(.*))?$/
+    )
     if (!m) return { tag: "", attrs: "", text: trimmed }
     const tag = m[1] ? m[1].slice(1) : "div"
     const selectors = m[2] ?? ""
@@ -404,7 +417,11 @@ export function hamlToHtml(haml: string): string {
     if (classes.length > 0) attrParts.push(`class="${classes.join(" ")}"`)
     if (rawParenAttrs) attrParts.push(rawParenAttrs)
 
-    return { tag, attrs: attrParts.length ? ` ${attrParts.join(" ")}` : "", text }
+    return {
+      tag,
+      attrs: attrParts.length ? ` ${attrParts.join(" ")}` : "",
+      text,
+    }
   }
 
   const out: string[] = []
@@ -419,7 +436,11 @@ export function hamlToHtml(haml: string): string {
       out.push(`${" ".repeat(closed.indent)}</${closed.tag}>`)
     }
 
-    if (!trimmed.startsWith("%") && !trimmed.startsWith(".") && !trimmed.startsWith("#")) {
+    if (
+      !trimmed.startsWith("%") &&
+      !trimmed.startsWith(".") &&
+      !trimmed.startsWith("#")
+    ) {
       out.push(`${" ".repeat(indent)}${trimmed}`)
       continue
     }
@@ -497,7 +518,12 @@ export function htmlToHaml(html: string): string {
       const pad = "  ".repeat(depth)
       const next = tokens[i + 1]
       const nextNext = tokens[i + 2]
-      if (!isSelf && next && !next.startsWith("<") && nextNext === `</${tag}>`) {
+      if (
+        !isSelf &&
+        next &&
+        !next.startsWith("<") &&
+        nextNext === `</${tag}>`
+      ) {
         out.push(`${pad}${selector} ${next}`)
         i += 2
       } else {

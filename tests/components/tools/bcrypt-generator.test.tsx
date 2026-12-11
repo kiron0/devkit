@@ -9,10 +9,7 @@ describe("BcryptGenerator & OpenBSD Eksblowfish engine", () => {
       "$2a$06$DCq7YPn5Rq63x1Lad4cll.TV4S6ytwfsfvkgY8jIucDrjc8deX1s."
     )
     expect(
-      hashBcrypt(
-        "abcdefghijklmnopqrstuvwxyz",
-        "$2a$10$fVH8e28OQRj9tqiDXs1e1u"
-      )
+      hashBcrypt("abcdefghijklmnopqrstuvwxyz", "$2a$10$fVH8e28OQRj9tqiDXs1e1u")
     ).toBe("$2a$10$fVH8e28OQRj9tqiDXs1e1uxpsjN0c7II7YPKXua2NAKYvM6iQk7dq")
     expect(
       verifyBcrypt(

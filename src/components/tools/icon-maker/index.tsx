@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Download, Layers } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -27,6 +26,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Download, Layers } from "@/components/icons"
 
 const TARGET_SIZES = [16, 32, 48, 64, 128, 256, 512] as const
 
@@ -51,7 +51,8 @@ export function IconMaker() {
   const [lastExportInfo, setLastExportInfo] = useState("")
 
   const svg512 = useMemo(
-    () => buildMonogramSvg({ text: label, bgStart, bgEnd, fg, shape, size: 512 }),
+    () =>
+      buildMonogramSvg({ text: label, bgStart, bgEnd, fg, shape, size: 512 }),
     [label, bgStart, bgEnd, fg, shape]
   )
 
@@ -134,7 +135,9 @@ export function IconMaker() {
             variant="outline"
             onClick={() => {
               triggerDownload("app.icns", icnsBytes, "image/icns")
-              setLastExportInfo(`Generated app.icns (${icnsBytes.length} bytes)`)
+              setLastExportInfo(
+                `Generated app.icns (${icnsBytes.length} bytes)`
+              )
             }}
           >
             <Download className="h-4 w-4" />
@@ -193,7 +196,7 @@ export function IconMaker() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-end gap-5 rounded-lg border bg-muted/30 p-5">
+            <div className="bg-muted/30 flex flex-wrap items-end gap-5 rounded-lg border p-5">
               {TARGET_SIZES.map((sz) => (
                 <div key={sz} className="flex flex-col items-center gap-1.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -203,7 +206,7 @@ export function IconMaker() {
                     width={Math.min(sz, 128)}
                     height={Math.min(sz, 128)}
                   />
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="text-muted-foreground font-mono text-xs">
                     {sz}px
                   </span>
                 </div>

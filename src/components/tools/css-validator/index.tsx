@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, AlertTriangle, CheckCircle, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { validateCss } from "@/lib/tools/css-analysis"
@@ -10,6 +9,13 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import {
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
 const VALID_SAMPLE = `.card {
   display: flex;
@@ -46,11 +52,7 @@ export function CssValidator() {
             <AlertTriangle className="h-4 w-4" />
             Error Sample
           </Button>
-          <Button
-            variant="outline"
-            onClick={() => setCss("")}
-            disabled={!css}
-          >
+          <Button variant="outline" onClick={() => setCss("")} disabled={!css}>
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -84,9 +86,13 @@ export function CssValidator() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Validation Diagnostics</CardTitle>
+                <CardTitle className="text-lg">
+                  Validation Diagnostics
+                </CardTitle>
                 <Badge variant={report.valid ? "default" : "destructive"}>
-                  {report.valid ? "Valid CSS" : `${report.errors.length} Error(s)`}
+                  {report.valid
+                    ? "Valid CSS"
+                    : `${report.errors.length} Error(s)`}
                 </Badge>
               </div>
             </CardHeader>

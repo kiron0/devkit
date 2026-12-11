@@ -1,13 +1,9 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Code, Play, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
-import {
-  runSandboxedJsAsync,
-  runSandboxedJsSync,
-} from "@/lib/tools/js-sandbox"
+import { runSandboxedJsAsync, runSandboxedJsSync } from "@/lib/tools/js-sandbox"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
@@ -17,6 +13,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Code, Play, RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 export function Playground() {

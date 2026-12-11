@@ -2,9 +2,8 @@
 
 import * as React from "react"
 import { Route } from "next"
-import { useRouter } from "nextjs-toploader/app"
 import { getPlannedTools, getReadyTools, type Tool } from "@/utils"
-import { ArrowRight, Search } from "@/components/icons"
+import { useRouter } from "nextjs-toploader/app"
 
 import { cn } from "@/lib/utils"
 import {
@@ -16,6 +15,7 @@ import {
 } from "@/components/ui/dialog"
 import { Kbd } from "@/components/common/kbd"
 import { ToolIcon } from "@/components/common/tool-icon"
+import { ArrowRight, Search } from "@/components/icons"
 
 interface CommandMenuContextValue {
   open: boolean
@@ -54,13 +54,7 @@ export function CommandMenuProvider({
         return
       }
 
-      if (
-        e.key === "/" &&
-        !e.metaKey &&
-        !e.ctrlKey &&
-        !e.altKey &&
-        !open
-      ) {
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !open) {
         const target = e.target as HTMLElement | null
         const tag = target?.tagName
         if (
@@ -241,9 +235,7 @@ function CommandMenuDialog({
                             toolId={tool.id}
                             category={tool.category}
                             className={
-                              isActive
-                                ? "text-brand"
-                                : "text-subtle-foreground"
+                              isActive ? "text-brand" : "text-subtle-foreground"
                             }
                           />
                           <span className="text-foreground truncate font-medium">

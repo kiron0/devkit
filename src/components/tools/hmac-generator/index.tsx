@@ -1,15 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import {
-  CheckCircle,
-  Eye,
-  EyeOff,
-  FileText,
-  KeyRound,
-  RotateCcw,
-  XCircle,
-} from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -37,6 +28,15 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  CheckCircle,
+  Eye,
+  EyeOff,
+  FileText,
+  KeyRound,
+  RotateCcw,
+  XCircle,
+} from "@/components/icons"
 
 const SAMPLE_MESSAGE = '{"event":"invoice.paid","amount":4900,"currency":"usd"}'
 const SAMPLE_SECRET = "whsec_devkit_demo_signing_key"
@@ -185,7 +185,9 @@ export function HmacGenerator() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Digests & Verification</CardTitle>
+                <CardTitle className="text-lg">
+                  Digests & Verification
+                </CardTitle>
                 {activeDigest && (
                   <Badge variant="outline">
                     {algorithm} · {activeDigest.bits}-bit
@@ -201,14 +203,33 @@ export function HmacGenerator() {
               ) : activeDigest ? (
                 <>
                   {[
-                    { label: "Hex (lowercase)", value: activeDigest.hex, id: "hmac-hex" },
-                    { label: "Hex (UPPERCASE)", value: activeDigest.hexUpper, id: "hmac-hex-upper" },
-                    { label: "Base64", value: activeDigest.base64, id: "hmac-b64" },
-                    { label: "Base64URL", value: activeDigest.base64Url, id: "hmac-b64url" },
+                    {
+                      label: "Hex (lowercase)",
+                      value: activeDigest.hex,
+                      id: "hmac-hex",
+                    },
+                    {
+                      label: "Hex (UPPERCASE)",
+                      value: activeDigest.hexUpper,
+                      id: "hmac-hex-upper",
+                    },
+                    {
+                      label: "Base64",
+                      value: activeDigest.base64,
+                      id: "hmac-b64",
+                    },
+                    {
+                      label: "Base64URL",
+                      value: activeDigest.base64Url,
+                      id: "hmac-b64url",
+                    },
                   ].map((item) => (
                     <div key={item.id} className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <Label htmlFor={item.id} className="text-xs text-muted-foreground">
+                        <Label
+                          htmlFor={item.id}
+                          className="text-muted-foreground text-xs"
+                        >
                           {item.label}
                         </Label>
                         <CopyButton text={item.value} />
@@ -226,7 +247,9 @@ export function HmacGenerator() {
 
               <div className="space-y-2 border-t pt-4">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="hmac-verify">Verify Signature (Hex or Base64)</Label>
+                  <Label htmlFor="hmac-verify">
+                    Verify Signature (Hex or Base64)
+                  </Label>
                   {verified !== null && (
                     <Badge
                       variant={verified ? "secondary" : "destructive"}

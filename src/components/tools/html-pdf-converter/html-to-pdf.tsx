@@ -3,7 +3,6 @@
 import { useCallback, useMemo, useRef, useState } from "react"
 import { Config } from "@/config"
 import * as culori from "culori"
-import { Download, Loader2, RefreshCw } from "@/components/icons"
 
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { toast } from "@/hooks/use-toast"
@@ -28,6 +27,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
+import { Download, Loader2, RefreshCw } from "@/components/icons"
 
 // Convert CSS Color 4 function strings to rgb() where possible
 function normalizeCssColors(input: string): string {
@@ -748,9 +748,7 @@ export function HtmlToPdf() {
                 {pdfStats.pages} Page
                 {pdfStats.pages !== 1 ? "s" : ""}
               </Badge>
-              <Badge variant="secondary">
-                {pdfStats.renderTime} ms Render
-              </Badge>
+              <Badge variant="secondary">{pdfStats.renderTime} ms Render</Badge>
               <Badge variant="secondary">
                 {formatBytes(pdfStats.estimatedSize)} Est. Size
               </Badge>

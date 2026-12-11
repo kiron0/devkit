@@ -10,7 +10,9 @@ describe("ZIndexConflictChecker", () => {
     expect(screen.getByText(/2 rules share z-index 50/i)).toBeInTheDocument()
     expect(screen.getByText(/High magic z-index \(9999\)/i)).toBeInTheDocument()
 
-    const textarea = screen.getByPlaceholderText(/Paste CSS rules or Tailwind markup/i)
+    const textarea = screen.getByPlaceholderText(
+      /Paste CSS rules or Tailwind markup/i
+    )
     fireEvent.change(textarea, {
       target: { value: '<div class="z-10"></div><div class="z-[10]"></div>' },
     })

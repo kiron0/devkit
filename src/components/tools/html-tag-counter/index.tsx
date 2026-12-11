@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { analyzeHtmlTags } from "@/lib/tools/seo-tools"
@@ -11,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_DOC = `<main>
   <header><h1>DevKit</h1><nav><a href="/">Home</a></nav></header>
@@ -40,7 +40,11 @@ export function HtmlTagCounter() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setHtml("")} disabled={!html}>
+          <Button
+            variant="outline"
+            onClick={() => setHtml("")}
+            disabled={!html}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -54,15 +58,32 @@ export function HtmlTagCounter() {
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            { label: "Total Elements", value: stats.totalTags, id: "tag-total" },
+            {
+              label: "Total Elements",
+              value: stats.totalTags,
+              id: "tag-total",
+            },
             { label: "Unique Tags", value: stats.uniqueTags, id: "tag-unique" },
-            { label: "Semantic HTML5", value: stats.semanticCount, id: "tag-semantic" },
-            { label: "Max Nesting Depth", value: stats.maxDepth, id: "tag-depth" },
+            {
+              label: "Semantic HTML5",
+              value: stats.semanticCount,
+              id: "tag-semantic",
+            },
+            {
+              label: "Max Nesting Depth",
+              value: stats.maxDepth,
+              id: "tag-depth",
+            },
           ].map((stat) => (
             <Card key={stat.id}>
               <CardContent className="p-4">
-                <div className="text-muted-foreground text-xs">{stat.label}</div>
-                <div data-testid={stat.id} className="mt-1 font-mono text-2xl font-semibold">
+                <div className="text-muted-foreground text-xs">
+                  {stat.label}
+                </div>
+                <div
+                  data-testid={stat.id}
+                  className="mt-1 font-mono text-2xl font-semibold"
+                >
                   {stat.value}
                 </div>
               </CardContent>
@@ -91,7 +112,9 @@ export function HtmlTagCounter() {
             </CardHeader>
             <CardContent className="space-y-2 pt-0">
               {visible.length === 0 ? (
-                <p className="text-muted-foreground text-sm">No matching tags found.</p>
+                <p className="text-muted-foreground text-sm">
+                  No matching tags found.
+                </p>
               ) : (
                 visible.map((item) => (
                   <div
@@ -99,8 +122,12 @@ export function HtmlTagCounter() {
                     className="bg-secondary/25 flex items-center justify-between rounded-md border px-3 py-2 text-xs"
                   >
                     <div className="flex items-center gap-2">
-                      <code className="font-mono font-semibold">&lt;{item.tag}&gt;</code>
-                      {item.semantic && <Badge variant="secondary">semantic</Badge>}
+                      <code className="font-mono font-semibold">
+                        &lt;{item.tag}&gt;
+                      </code>
+                      {item.semantic && (
+                        <Badge variant="secondary">semantic</Badge>
+                      )}
                     </div>
                     <Badge variant="outline" className="font-mono">
                       {item.count}

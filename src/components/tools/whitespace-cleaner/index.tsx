@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { cleanWhitespace } from "@/lib/tools/text-transforms"
@@ -17,6 +16,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_MESSY = "  Hello    world!\r\n\r\n\tSecond\u200B   line   \r\n   "
 
@@ -84,14 +84,47 @@ export function WhitespaceCleaner() {
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-4 sm:grid-cols-3">
             {[
-              { id: "ws-trim", label: "Trim line edges", checked: trimLines, onChange: setTrimLines },
-              { id: "ws-collapse", label: "Collapse extra spaces", checked: collapseSpaces, onChange: setCollapseSpaces },
-              { id: "ws-empty", label: "Remove blank lines", checked: removeEmptyLines, onChange: setRemoveEmptyLines },
-              { id: "ws-crlf", label: "Normalize CRLF to LF", checked: normalizeLineEndings, onChange: setNormalizeLineEndings },
-              { id: "ws-zwsp", label: "Strip zero-width chars", checked: stripZeroWidth, onChange: setStripZeroWidth },
-              { id: "ws-tabs", label: "Convert tabs to spaces", checked: tabsToSpaces, onChange: setTabsToSpaces },
+              {
+                id: "ws-trim",
+                label: "Trim line edges",
+                checked: trimLines,
+                onChange: setTrimLines,
+              },
+              {
+                id: "ws-collapse",
+                label: "Collapse extra spaces",
+                checked: collapseSpaces,
+                onChange: setCollapseSpaces,
+              },
+              {
+                id: "ws-empty",
+                label: "Remove blank lines",
+                checked: removeEmptyLines,
+                onChange: setRemoveEmptyLines,
+              },
+              {
+                id: "ws-crlf",
+                label: "Normalize CRLF to LF",
+                checked: normalizeLineEndings,
+                onChange: setNormalizeLineEndings,
+              },
+              {
+                id: "ws-zwsp",
+                label: "Strip zero-width chars",
+                checked: stripZeroWidth,
+                onChange: setStripZeroWidth,
+              },
+              {
+                id: "ws-tabs",
+                label: "Convert tabs to spaces",
+                checked: tabsToSpaces,
+                onChange: setTabsToSpaces,
+              },
             ].map((opt) => (
-              <div key={opt.id} className="flex items-center justify-between gap-2">
+              <div
+                key={opt.id}
+                className="flex items-center justify-between gap-2"
+              >
                 <Label htmlFor={opt.id} className="text-sm">
                   {opt.label}
                 </Label>

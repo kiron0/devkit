@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Layers, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { compareCssSelectors } from "@/lib/tools/dev-tools"
@@ -10,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { Layers, RotateCcw } from "@/components/icons"
 
 const SAMPLE_SELECTORS = `#nav .menu > li.active a:hover
 :where(#nav) .btn.primary
@@ -73,7 +73,7 @@ export function CssSpecificityChecker() {
             </CardHeader>
             <CardContent className="space-y-3 pt-0">
               {ranked.length === 0 ? (
-                <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
+                <div className="text-muted-foreground rounded-md border border-dashed p-6 text-center text-sm">
                   Enter one or more selectors to compare their weights.
                 </div>
               ) : (
@@ -87,8 +87,9 @@ export function CssSpecificityChecker() {
                       <div className="truncate font-mono text-sm font-medium">
                         #{idx + 1} · {row.selector}
                       </div>
-                      <div className="text-xs text-muted-foreground">
-                        {row.ids} ID · {row.classes} Class/Attr · {row.elements} Element
+                      <div className="text-muted-foreground text-xs">
+                        {row.ids} ID · {row.classes} Class/Attr · {row.elements}{" "}
+                        Element
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">

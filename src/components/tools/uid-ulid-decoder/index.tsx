@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Fingerprint, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { decodeUniversalId } from "@/lib/tools/dev-tools-part2"
@@ -23,6 +22,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Fingerprint, RotateCcw } from "@/components/icons"
 
 const SAMPLES = [
   { label: "UUID v7", value: "01955c6e-9d1a-7b3c-8f12-3456789abcde" },
@@ -70,7 +70,9 @@ export function UidUlidDecoder() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="1420070400000">Discord (2015)</SelectItem>
-                <SelectItem value="1288834974657">Twitter / X (2010)</SelectItem>
+                <SelectItem value="1288834974657">
+                  Twitter / X (2010)
+                </SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -113,10 +115,12 @@ export function UidUlidDecoder() {
             </div>
 
             {decoded.valid ? (
-              <div className="space-y-2 rounded-lg border bg-muted/40 p-4 text-sm">
+              <div className="bg-muted/40 space-y-2 rounded-lg border p-4 text-sm">
                 <div className="flex justify-between gap-4">
                   <span className="text-muted-foreground">Canonical</span>
-                  <span className="font-mono font-medium">{decoded.canonical}</span>
+                  <span className="font-mono font-medium">
+                    {decoded.canonical}
+                  </span>
                 </div>
                 {decoded.details.map((row) => (
                   <div key={row.label} className="flex justify-between gap-4">
@@ -126,7 +130,7 @@ export function UidUlidDecoder() {
                 ))}
               </div>
             ) : (
-              <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+              <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                 {decoded.error}
               </div>
             )}

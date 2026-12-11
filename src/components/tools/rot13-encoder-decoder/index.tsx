@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { applyCaesarCipher, applyRot47 } from "@/lib/tools/text-transforms"
@@ -17,6 +16,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 export function Rot13EncoderDecoder() {
   const [cipher, setCipher] = useState<"rot13" | "caesar" | "rot47">("rot13")
@@ -52,7 +52,10 @@ export function Rot13EncoderDecoder() {
 
           {cipher === "caesar" && (
             <div className="flex items-center gap-2">
-              <Label htmlFor="caesar-shift" className="text-sm whitespace-nowrap">
+              <Label
+                htmlFor="caesar-shift"
+                className="text-sm whitespace-nowrap"
+              >
                 Shift
               </Label>
               <Input
@@ -75,10 +78,7 @@ export function Rot13EncoderDecoder() {
             <ArrowLeftRight className="h-4 w-4" />
             Swap
           </Button>
-          <Button
-            variant="outline"
-            onClick={() => setInput("Uryyb Jbeyq!")}
-          >
+          <Button variant="outline" onClick={() => setInput("Uryyb Jbeyq!")}>
             <FileText className="h-4 w-4" />
             Sample
           </Button>

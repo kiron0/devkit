@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -19,6 +18,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_MD = `# Release Notes
 
@@ -31,9 +31,9 @@ const SAMPLE_MD = `# Release Notes
 
 export function MarkdownHtmlPlaintextConverter() {
   const [sourceType, setSourceType] = useState<"markdown" | "html">("markdown")
-  const [targetType, setTargetType] = useState<"html" | "markdown" | "plaintext">(
-    "html"
-  )
+  const [targetType, setTargetType] = useState<
+    "html" | "markdown" | "plaintext"
+  >("html")
   const [input, setInput] = useState(SAMPLE_MD)
 
   const output = useMemo(() => {
@@ -100,7 +100,11 @@ export function MarkdownHtmlPlaintextConverter() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>

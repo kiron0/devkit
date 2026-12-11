@@ -36,6 +36,8 @@ describe("SqlFormatterTool", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Clear/i }))
     expect(input.value).toBe("")
-    expect(screen.getByText("Formatted SQL will appear here")).toBeInTheDocument()
+    expect(
+      screen.getByText("Formatted SQL will appear here")
+    ).toBeInTheDocument()
   })
 })

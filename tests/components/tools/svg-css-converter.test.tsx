@@ -13,7 +13,9 @@ describe("SvgCssConverter", () => {
     const maskTab = screen.getByRole("tab", { name: /mask-image/i })
     fireEvent.mouseDown(maskTab)
     fireEvent.click(maskTab)
-    expect(container.querySelector("pre")?.textContent ?? "").toContain("mask: url(")
+    expect(container.querySelector("pre")?.textContent ?? "").toContain(
+      "mask: url("
+    )
 
     const textarea = screen.getByPlaceholderText(/Paste <svg>/i)
     fireEvent.change(textarea, { target: { value: "<div>not svg</div>" } })

@@ -2,13 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react"
 import ImagePreview from "next/image"
-import {
-  Download,
-  Image as ImageIcon,
-  RotateCcw,
-  RotateCw,
-  Upload,
-} from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
@@ -31,6 +24,13 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { Slider } from "@/components/ui/slider"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import {
+  Download,
+  Image as ImageIcon,
+  RotateCcw,
+  RotateCw,
+  Upload,
+} from "@/components/icons"
 
 interface ImageData {
   file: File
@@ -171,7 +171,8 @@ export function ImageConverter() {
             } else {
               toast({
                 title: "Conversion failed",
-                description: "Selected output format is not supported by this browser",
+                description:
+                  "Selected output format is not supported by this browser",
                 variant: "destructive",
               })
             }

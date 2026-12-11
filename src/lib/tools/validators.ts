@@ -43,7 +43,9 @@ export function validateHtmlDocument(html: string): {
     })
   }
 
-  const clean = html.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, " "))
+  const clean = html.replace(/<!--[\s\S]*?-->/g, (m) =>
+    m.replace(/[^\n]/g, " ")
+  )
   const stack: Array<{ tag: string; line: number }> = []
   const seenIds = new Map<string, number>()
 
@@ -166,7 +168,12 @@ export function validateJsonDocument(input: string): {
 } {
   const bytes = new TextEncoder().encode(input).length
   if (!input.trim()) {
-    return { valid: false, error: "Enter JSON to validate", rootType: "none", bytes }
+    return {
+      valid: false,
+      error: "Enter JSON to validate",
+      rootType: "none",
+      bytes,
+    }
   }
   try {
     const parsed = JSON.parse(input) as unknown
@@ -196,7 +203,14 @@ export function validateJsonDocument(input: string): {
       line = parts.length
       column = parts[parts.length - 1].length + 1
     }
-    return { valid: false, error: msg, line, column, rootType: "invalid", bytes }
+    return {
+      valid: false,
+      error: msg,
+      line,
+      column,
+      rootType: "invalid",
+      bytes,
+    }
   }
 }
 
@@ -218,16 +232,22 @@ export function validateXmlDocument(xml: string): {
     .replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, (m) => m.replace(/[^\n]/g, " "))
     .replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, " "))
 
-  if (/<\?xml[^>]*\?>/i.test(masked) && !masked.trimStart().startsWith("<?xml")) {
+  if (
+    /<\?xml[^>]*\?>/i.test(masked) &&
+    !masked.trimStart().startsWith("<?xml")
+  ) {
     errors.push({
       line: 1,
       severity: "error",
-      message: "XML declaration <?xml ...?> must appear at the start of the document",
+      message:
+        "XML declaration <?xml ...?> must appear at the start of the document",
     })
   }
 
   // Flag unescaped '&' outside valid XML entities
-  const textWithoutTags = masked.replace(/<[^>]+>/g, (m) => m.replace(/[^\n]/g, " "))
+  const textWithoutTags = masked.replace(/<[^>]+>/g, (m) =>
+    m.replace(/[^\n]/g, " ")
+  )
   textWithoutTags.split("\n").forEach((lnText, idx) => {
     const ampRe = /&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g
     if (ampRe.test(lnText)) {
@@ -321,7 +341,11 @@ export function validateXmlDocument(xml: string): {
   }
 
   if (elementCount === 0) {
-    warnings.push({ line: 1, severity: "warning", message: "No XML elements found" })
+    warnings.push({
+      line: 1,
+      severity: "warning",
+      message: "No XML elements found",
+    })
   }
 
   return { valid: errors.length === 0, errors, warnings, elementCount }
@@ -391,7 +415,12 @@ export function validateEmailAddress(raw: string): EmailCheckResult {
 
   const emailRe =
     /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/
-  if (localPart.length > 64 || email.length > 254 || /\.\./.test(email) || !emailRe.test(email)) {
+  if (
+    localPart.length > 64 ||
+    email.length > 254 ||
+    /\.\./.test(email) ||
+    !emailRe.test(email)
+  ) {
     return {
       email,
       valid: false,
@@ -460,7 +489,10 @@ export function validateUrlDetails(rawInput: string): UrlCheckResult {
     if (!["http:", "https:", "ws:", "wss:", "ftp:"].includes(u.protocol)) {
       warnings.push(`Non-standard web scheme "${u.protocol}"`)
     }
-    if (u.hostname === "localhost" || /^\d{1,3}(\.\d{1,3}){3}$/.test(u.hostname)) {
+    if (
+      u.hostname === "localhost" ||
+      /^\d{1,3}(\.\d{1,3}){3}$/.test(u.hostname)
+    ) {
       warnings.push("Points to localhost or raw IPv4 address")
     }
 
@@ -573,7 +605,9 @@ export function auditFaviconHead(html: string): FaviconAuditResult {
     {
       id: "icon",
       label: 'Standard <link rel="icon">',
-      found: /<link[^>]*\brel\s*=\s*["'][^"']*\bicon\b[^"']*["'][^>]*>/i.test(html),
+      found: /<link[^>]*\brel\s*=\s*["'][^"']*\bicon\b[^"']*["'][^>]*>/i.test(
+        html
+      ),
       detail: "Primary browser tab icon (SVG or ICO)",
     },
     {
@@ -590,7 +624,7 @@ export function auditFaviconHead(html: string): FaviconAuditResult {
     },
     {
       id: "svg",
-      label: "Vector SVG Favicon (type=\"image/svg+xml\")",
+      label: 'Vector SVG Favicon (type="image/svg+xml")',
       found: /<link[^>]*image\/svg\+xml[^>]*>/i.test(html),
       detail: "Crisp light/dark scaling across HiDPI screens",
     },
@@ -606,11 +640,20 @@ export function auditFaviconHead(html: string): FaviconAuditResult {
   const score = Math.round((passed / checks.length) * 100)
 
   const missingLines: string[] = []
-  if (!checks[0].found) missingLines.push('<link rel="icon" href="/favicon.ico" sizes="any" />')
-  if (!checks[3].found) missingLines.push('<link rel="icon" href="/icon.svg" type="image/svg+xml" />')
-  if (!checks[1].found) missingLines.push('<link rel="apple-touch-icon" href="/apple-touch-icon.png" />')
-  if (!checks[2].found) missingLines.push('<link rel="manifest" href="/manifest.webmanifest" />')
-  if (!checks[4].found) missingLines.push('<meta name="theme-color" content="#0f172a" />')
+  if (!checks[0].found)
+    missingLines.push('<link rel="icon" href="/favicon.ico" sizes="any" />')
+  if (!checks[3].found)
+    missingLines.push(
+      '<link rel="icon" href="/icon.svg" type="image/svg+xml" />'
+    )
+  if (!checks[1].found)
+    missingLines.push(
+      '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />'
+    )
+  if (!checks[2].found)
+    missingLines.push('<link rel="manifest" href="/manifest.webmanifest" />')
+  if (!checks[4].found)
+    missingLines.push('<meta name="theme-color" content="#0f172a" />')
 
   return {
     score,

@@ -11,14 +11,6 @@ import {
   getReadyToolsGroupedByCategory,
   getToolStats,
 } from "@/utils"
-import {
-  ChevronDown,
-  ChevronRight,
-  GitHub,
-  Home,
-  LayoutGrid,
-  Search,
-} from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { Separator } from "@/components/ui/separator"
@@ -36,6 +28,14 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { Kbd, Logo, ToolIcon, useCommandMenu } from "@/components/common"
+import {
+  ChevronDown,
+  ChevronRight,
+  GitHub,
+  Home,
+  LayoutGrid,
+  Search,
+} from "@/components/icons"
 
 interface ToolsSidebarProps {
   selectedTool?: string | null

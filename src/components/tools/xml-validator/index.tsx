@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, AlertTriangle, CheckCircle, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { validateXmlDocument } from "@/lib/tools/validators"
@@ -10,6 +9,13 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import {
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
 const VALID_XML = `<?xml version="1.0" encoding="UTF-8"?>
 <catalog>
@@ -76,7 +82,9 @@ export function XmlValidator() {
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">Well-Formedness Check</CardTitle>
                 <Badge variant={report.valid ? "default" : "destructive"}>
-                  {report.valid ? "Valid XML" : `${report.errors.length} Error(s)`}
+                  {report.valid
+                    ? "Valid XML"
+                    : `${report.errors.length} Error(s)`}
                 </Badge>
               </div>
             </CardHeader>
@@ -94,7 +102,9 @@ export function XmlValidator() {
                   >
                     <AlertCircle className="text-destructive mt-0.5 h-4 w-4 shrink-0" />
                     <div>
-                      <span className="font-mono text-xs font-semibold">Line {e.line}: </span>
+                      <span className="font-mono text-xs font-semibold">
+                        Line {e.line}:{" "}
+                      </span>
                       <span>{e.message}</span>
                     </div>
                   </div>

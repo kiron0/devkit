@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -28,8 +27,17 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
-type PresetDelim = "newline" | "comma" | "comma-space" | "tab" | "pipe" | "semicolon" | "space" | "custom"
+type PresetDelim =
+  | "newline"
+  | "comma"
+  | "comma-space"
+  | "tab"
+  | "pipe"
+  | "semicolon"
+  | "space"
+  | "custom"
 
 function resolveDelimiter(preset: PresetDelim, custom: string): string {
   switch (preset) {
@@ -73,7 +81,17 @@ export function TextDelimiter() {
         ignoreEmpty,
         csvAware,
       }),
-    [input, inPreset, outPreset, customIn, customOut, quoteWrap, trimItems, ignoreEmpty, csvAware]
+    [
+      input,
+      inPreset,
+      outPreset,
+      customIn,
+      customOut,
+      quoteWrap,
+      trimItems,
+      ignoreEmpty,
+      csvAware,
+    ]
   )
 
   const swapDelimiters = () => {
@@ -93,7 +111,11 @@ export function TextDelimiter() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <Button variant="outline" onClick={swapDelimiters} disabled={!result.output}>
+          <Button
+            variant="outline"
+            onClick={swapDelimiters}
+            disabled={!result.output}
+          >
             <ArrowLeftRight className="h-4 w-4" />
             Swap Delimiters
           </Button>
@@ -104,7 +126,11 @@ export function TextDelimiter() {
             <FileText className="h-4 w-4" />
             Sample CSV
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -116,7 +142,9 @@ export function TextDelimiter() {
         <Card>
           <CardContent className="grid grid-cols-1 gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-1.5">
-              <Label htmlFor="td-in" className="text-xs">Input Delimiter</Label>
+              <Label htmlFor="td-in" className="text-xs">
+                Input Delimiter
+              </Label>
               <Select
                 value={inPreset}
                 onValueChange={(v) => setInPreset(v as PresetDelim)}
@@ -145,7 +173,9 @@ export function TextDelimiter() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="td-out" className="text-xs">Output Delimiter</Label>
+              <Label htmlFor="td-out" className="text-xs">
+                Output Delimiter
+              </Label>
               <Select
                 value={outPreset}
                 onValueChange={(v) => setOutPreset(v as PresetDelim)}
@@ -154,7 +184,9 @@ export function TextDelimiter() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="comma-space">Comma + Space (, )</SelectItem>
+                  <SelectItem value="comma-space">
+                    Comma + Space (, )
+                  </SelectItem>
                   <SelectItem value="comma">Comma (,)</SelectItem>
                   <SelectItem value="newline">Newline (\n)</SelectItem>
                   <SelectItem value="tab">Tab (\t)</SelectItem>
@@ -175,7 +207,9 @@ export function TextDelimiter() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="td-quote" className="text-xs">Quote Wrapping</Label>
+              <Label htmlFor="td-quote" className="text-xs">
+                Quote Wrapping
+              </Label>
               <Select
                 value={quoteWrap}
                 onValueChange={(v) => setQuoteWrap(v as QuoteWrap)}
@@ -185,8 +219,12 @@ export function TextDelimiter() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">None</SelectItem>
-                  <SelectItem value="single">Single Quotes (&apos;x&apos;)</SelectItem>
-                  <SelectItem value="double">Double Quotes (&quot;x&quot;)</SelectItem>
+                  <SelectItem value="single">
+                    Single Quotes (&apos;x&apos;)
+                  </SelectItem>
+                  <SelectItem value="double">
+                    Double Quotes (&quot;x&quot;)
+                  </SelectItem>
                   <SelectItem value="backtick">Backticks (`x`)</SelectItem>
                 </SelectContent>
               </Select>
@@ -194,16 +232,34 @@ export function TextDelimiter() {
 
             <div className="space-y-2.5 pt-1">
               <div className="flex items-center justify-between">
-                <Label htmlFor="td-trim" className="text-xs">Trim items</Label>
-                <Switch id="td-trim" checked={trimItems} onCheckedChange={setTrimItems} />
+                <Label htmlFor="td-trim" className="text-xs">
+                  Trim items
+                </Label>
+                <Switch
+                  id="td-trim"
+                  checked={trimItems}
+                  onCheckedChange={setTrimItems}
+                />
               </div>
               <div className="flex items-center justify-between">
-                <Label htmlFor="td-empty" className="text-xs">Ignore empty</Label>
-                <Switch id="td-empty" checked={ignoreEmpty} onCheckedChange={setIgnoreEmpty} />
+                <Label htmlFor="td-empty" className="text-xs">
+                  Ignore empty
+                </Label>
+                <Switch
+                  id="td-empty"
+                  checked={ignoreEmpty}
+                  onCheckedChange={setIgnoreEmpty}
+                />
               </div>
               <div className="flex items-center justify-between">
-                <Label htmlFor="td-csv" className="text-xs">CSV quote-aware</Label>
-                <Switch id="td-csv" checked={csvAware} onCheckedChange={setCsvAware} />
+                <Label htmlFor="td-csv" className="text-xs">
+                  CSV quote-aware
+                </Label>
+                <Switch
+                  id="td-csv"
+                  checked={csvAware}
+                  onCheckedChange={setCsvAware}
+                />
               </div>
             </div>
           </CardContent>

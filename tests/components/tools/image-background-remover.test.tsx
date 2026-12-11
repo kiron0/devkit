@@ -1,12 +1,14 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 
-const mockSegmentImage = vi.fn().mockResolvedValue("data:image/png;base64,CUTOUT")
+import { ImageBackgroundRemover } from "@/components/tools/image-background-remover"
+
+const mockSegmentImage = vi
+  .fn()
+  .mockResolvedValue("data:image/png;base64,CUTOUT")
 
 vi.mock("remove-bg-browser", () => ({
   segmentImage: mockSegmentImage,
 }))
-
-import { ImageBackgroundRemover } from "@/components/tools/image-background-remover"
 
 describe("ImageBackgroundRemover", () => {
   beforeEach(() => {

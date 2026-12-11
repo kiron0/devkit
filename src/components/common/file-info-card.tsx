@@ -1,5 +1,3 @@
-import { FileText, ImageIcon, X } from "@/components/icons"
-
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
@@ -9,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { FileText, ImageIcon, X } from "@/components/icons"
 
 interface FileInfo {
   name: string

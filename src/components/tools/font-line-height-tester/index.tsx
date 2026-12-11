@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlignLeft } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { evaluateTypographyLineHeight } from "@/lib/tools/font-tools"
@@ -15,6 +14,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { AlignLeft } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 export function FontLineHeightTester() {
@@ -97,11 +97,17 @@ export function FontLineHeightTester() {
                   Paragraph Rhythm
                 </CardTitle>
                 <div className="flex gap-2">
-                  <Badge variant="outline">{analysis.computedPx}px leading</Badge>
+                  <Badge variant="outline">
+                    {analysis.computedPx}px leading
+                  </Badge>
                   <Badge
-                    variant={analysis.wcagCompliant ? "secondary" : "destructive"}
+                    variant={
+                      analysis.wcagCompliant ? "secondary" : "destructive"
+                    }
                   >
-                    {analysis.wcagCompliant ? "WCAG 1.4.12 Pass" : "Too Tight (< 1.5)"}
+                    {analysis.wcagCompliant
+                      ? "WCAG 1.4.12 Pass"
+                      : "Too Tight (< 1.5)"}
                   </Badge>
                 </div>
               </div>
@@ -118,7 +124,7 @@ export function FontLineHeightTester() {
 
               <div
                 data-testid="lh-preview-box"
-                className="rounded-lg border bg-muted/20 p-5"
+                className="bg-muted/20 rounded-lg border p-5"
               >
                 <p
                   style={{
@@ -136,8 +142,12 @@ export function FontLineHeightTester() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">CSS &amp; Measure Guide</CardTitle>
-                <Badge variant="outline">Measure: {analysis.measureStatus}</Badge>
+                <CardTitle className="text-lg">
+                  CSS &amp; Measure Guide
+                </CardTitle>
+                <Badge variant="outline">
+                  Measure: {analysis.measureStatus}
+                </Badge>
               </div>
             </CardHeader>
             <CardContent className="pt-0">

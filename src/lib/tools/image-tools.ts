@@ -85,9 +85,15 @@ export function optimizeSvg(
       .replace(/<!DOCTYPE[\s\S]*?>/gi, "")
       .replace(/<(metadata|title|desc)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
       .replace(/\s(?:id|data-name)="Layer_?\d*"/gi, "")
-      .replace(/\sxmlns:(?:xlink|dc|cc|rdf|svg|sodipodi|inkscape)="[^"]*"/gi, "")
+      .replace(
+        /\sxmlns:(?:xlink|dc|cc|rdf|svg|sodipodi|inkscape)="[^"]*"/gi,
+        ""
+      )
       .replace(/<(?:sodipodi|inkscape):[^>]*\/>/gi, "")
-      .replace(/<(?:sodipodi|inkscape):[^>]*>[\s\S]*?<\/(?:sodipodi|inkscape):[^>]*>/gi, "")
+      .replace(
+        /<(?:sodipodi|inkscape):[^>]*>[\s\S]*?<\/(?:sodipodi|inkscape):[^>]*>/gi,
+        ""
+      )
   }
 
   if (opts.removeDimensions) {
@@ -119,7 +125,8 @@ export function optimizeSvg(
   const optimizedBytes = bytesLength(out)
   const savedPercent =
     originalBytes > 0
-      ? Math.round(((originalBytes - optimizedBytes) / originalBytes) * 1000) / 10
+      ? Math.round(((originalBytes - optimizedBytes) / originalBytes) * 1000) /
+        10
       : 0
 
   return { output: out, originalBytes, optimizedBytes, savedPercent }
@@ -203,8 +210,14 @@ export function generateTextSvg(opts: TextToSvgOptions): {
 
   const longestLine = Math.max(...lines.map((l) => l.length), 1)
   const approxCharWidth = fontSize * 0.62 + Math.max(0, letterSpacing)
-  const width = Math.max(64, Math.ceil(longestLine * approxCharWidth + paddingX * 2))
-  const height = Math.max(48, Math.ceil(lines.length * lineHeight + paddingY * 2))
+  const width = Math.max(
+    64,
+    Math.ceil(longestLine * approxCharWidth + paddingX * 2)
+  )
+  const height = Math.max(
+    48,
+    Math.ceil(lines.length * lineHeight + paddingY * 2)
+  )
 
   const bg = opts.background ?? "transparent"
   const radius = Math.max(0, opts.borderRadius ?? 12)
@@ -313,10 +326,7 @@ export function extractImagesFromSource(
   // CSS url(...)
   const cssRe = /url\(\s*(['"]?)([^)'"]+)\1\s*\)/gi
   while ((m = cssRe.exec(source)) !== null) {
-    pushUrl(
-      m[2],
-      m[2].startsWith("data:") ? "data-uri" : "css-url"
-    )
+    pushUrl(m[2], m[2].startsWith("data:") ? "data-uri" : "css-url")
   }
 
   return results
@@ -346,7 +356,9 @@ export function detectImageMimeFromBase64(input: string): {
     }
   }
 
-  const dataMatch = trimmed.match(/^data:(image\/[a-z0-9+.-]+)(?:;[^,]*)?;base64,([\s\S]+)$/i)
+  const dataMatch = trimmed.match(
+    /^data:(image\/[a-z0-9+.-]+)(?:;[^,]*)?;base64,([\s\S]+)$/i
+  )
   const declaredMime = dataMatch?.[1]?.toLowerCase() ?? ""
   const cleanBase64 = (dataMatch ? dataMatch[2] : trimmed).replace(/\s+/g, "")
 
@@ -377,7 +389,12 @@ export function detectImageMimeFromBase64(input: string): {
   ) {
     mime = "image/png"
     ext = "png"
-  } else if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+  } else if (
+    bytes.length >= 3 &&
+    bytes[0] === 0xff &&
+    bytes[1] === 0xd8 &&
+    bytes[2] === 0xff
+  ) {
     mime = "image/jpeg"
     ext = "jpg"
   } else if (
@@ -520,7 +537,10 @@ export async function reencodeImageDataUrl(
   height: number
   bytes: number
 }> {
-  if (opts.format === "image/png" && sourceDataUrl.startsWith("data:image/svg+xml")) {
+  if (
+    opts.format === "image/png" &&
+    sourceDataUrl.startsWith("data:image/svg+xml")
+  ) {
     // Allow fallback in headless jsdom
   }
 
@@ -554,7 +574,8 @@ export async function reencodeImageDataUrl(
       const bytes = detectImageMimeFromBase64(dataUrl).byteLength
       resolve({ dataUrl, width: target.width, height: target.height, bytes })
     }
-    img.onerror = () => reject(new Error("Failed to decode image in browser canvas"))
+    img.onerror = () =>
+      reject(new Error("Failed to decode image in browser canvas"))
     img.src = sourceDataUrl
   })
 }
@@ -573,13 +594,20 @@ export interface MonogramIconOptions {
 export function buildMonogramSvg(opts: MonogramIconOptions): string {
   const size = opts.size ?? 512
   const label = escapeXml((opts.text || "DK").slice(0, 3).toUpperCase())
-  const rx = opts.shape === "circle" ? size / 2 : opts.shape === "rounded" ? Math.round(size * 0.22) : 0
+  const rx =
+    opts.shape === "circle"
+      ? size / 2
+      : opts.shape === "rounded"
+        ? Math.round(size * 0.22)
+        : 0
   const hasGrad = !!opts.bgEnd && opts.bgEnd !== opts.bgStart
   const fillRef = hasGrad ? "url(#dk-grad)" : escapeXml(opts.bgStart)
   const defs = hasGrad
     ? `<defs><linearGradient id="dk-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${escapeXml(opts.bgStart)}"/><stop offset="100%" stop-color="${escapeXml(opts.bgEnd!)}"/></linearGradient></defs>`
     : ""
-  const fontSize = Math.round(size * (label.length >= 3 ? 0.36 : label.length === 2 ? 0.44 : 0.56))
+  const fontSize = Math.round(
+    size * (label.length >= 3 ? 0.36 : label.length === 2 ? 0.44 : 0.56)
+  )
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${defs}<rect width="${size}" height="${size}" rx="${rx}" fill="${fillRef}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="${escapeXml(opts.fg)}" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="${fontSize}">${label}</text></svg>`
 }
@@ -671,8 +699,16 @@ export function buildWebManifest(opts: {
       name: opts.name || "DevKit App",
       short_name: opts.name || "DevKit",
       icons: [
-        { src: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
-        { src: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
+        {
+          src: "/android-chrome-192x192.png",
+          sizes: "192x192",
+          type: "image/png",
+        },
+        {
+          src: "/android-chrome-512x512.png",
+          sizes: "512x512",
+          type: "image/png",
+        },
       ],
       theme_color: opts.themeColor,
       background_color: opts.bgColor,

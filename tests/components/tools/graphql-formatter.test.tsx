@@ -17,9 +17,14 @@ describe("GraphqlFormatter", () => {
     expect(minified).toContain("query GetProject($id:ID!)")
 
     fireEvent.click(screen.getByLabelText("Minify"))
-    const textarea = screen.getByPlaceholderText("Paste GraphQL query or SDL...")
+    const textarea = screen.getByPlaceholderText(
+      "Paste GraphQL query or SDL..."
+    )
     fireEvent.change(textarea, {
-      target: { value: "mutation CreateItem($name:String!){createItem(name:$name){id name}}" },
+      target: {
+        value:
+          "mutation CreateItem($name:String!){createItem(name:$name){id name}}",
+      },
     })
     const formatted = container.querySelector("pre")?.textContent ?? ""
     expect(formatted).toContain("mutation CreateItem($name: String!) {")

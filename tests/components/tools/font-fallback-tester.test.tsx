@@ -10,7 +10,9 @@ describe("FontFallbackTester", () => {
 
     fireEvent.click(screen.getByLabelText(/Simulate Load Failure/i))
     expect(screen.getByText(/Fallback Active: Arial/)).toBeInTheDocument()
-    expect(screen.getByTestId("fallback-stage").style.fontFamily).toContain("Arial")
+    expect(screen.getByTestId("fallback-stage").style.fontFamily).toContain(
+      "Arial"
+    )
 
     fireEvent.change(screen.getByLabelText("size-adjust (%)"), {
       target: { value: "105" },

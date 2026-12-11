@@ -101,7 +101,13 @@ export const devicePresets: DevicePreset[] = [
     category: "tablet",
     icon: "tablet",
   },
-  { name: "iPad", width: 820, height: 1180, category: "tablet", icon: "tablet" },
+  {
+    name: "iPad",
+    width: 820,
+    height: 1180,
+    category: "tablet",
+    icon: "tablet",
+  },
   {
     name: "iPad Air",
     width: 834,
@@ -167,5 +173,11 @@ export const devicePresets: DevicePreset[] = [
     category: "desktop",
     icon: "desktop",
   },
-  { name: "4K", width: 3840, height: 2160, category: "desktop", icon: "desktop" },
+  {
+    name: "4K",
+    width: 3840,
+    height: 2160,
+    category: "desktop",
+    icon: "desktop",
+  },
 ]

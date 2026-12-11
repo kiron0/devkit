@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { convertSvgToReactComponent } from "@/lib/tools/dev-tools"
@@ -17,6 +16,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" class="icon-bolt" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -50,7 +50,10 @@ export function SvgToReactComponent() {
       <div className="space-y-6">
         <ToolControls>
           <div className="flex items-center gap-2">
-            <Label htmlFor="svg-comp-name" className="text-sm whitespace-nowrap">
+            <Label
+              htmlFor="svg-comp-name"
+              className="text-sm whitespace-nowrap"
+            >
               Component Name
             </Label>
             <Input
@@ -112,13 +115,15 @@ export function SvgToReactComponent() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">React Component Output</CardTitle>
+                <CardTitle className="text-lg">
+                  React Component Output
+                </CardTitle>
                 <CopyButton text={result.code} />
               </div>
             </CardHeader>
             <CardContent className="pt-0">
               {result.error ? (
-                <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                <div className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border p-3 text-sm">
                   {result.error}
                 </div>
               ) : (

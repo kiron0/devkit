@@ -1,12 +1,12 @@
 "use client"
 
 import type { RegexExample } from "@/types"
-import { Zap } from "@/components/icons"
 
 import { REGEX_EXAMPLES } from "@/lib/regex-engine"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
+import { Zap } from "@/components/icons"
 
 interface QuickExamplesProps {
   onLoadExample: (example: RegexExample) => void

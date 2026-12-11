@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import ImagePreview from "next/image"
-import { Download, RotateCcw, Upload, X } from "@/components/icons"
 import QRCodeStyling, {
   CornerDotType,
   CornerSquareType,
@@ -46,6 +45,7 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { Download, RotateCcw, Upload, X } from "@/components/icons"
 
 import { GradientControls } from "./gradient-controls"
 

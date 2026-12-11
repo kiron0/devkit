@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { FileText } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Button } from "@/components/ui/button"
@@ -13,6 +12,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText } from "@/components/icons"
 
 function csvToJson(csv: string): string {
   const lines = csv.split(/\r?\n/).filter(Boolean)

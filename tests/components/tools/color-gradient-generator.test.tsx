@@ -11,7 +11,9 @@ describe("ColorGradientGenerator", () => {
     )
 
     fireEvent.click(screen.getByRole("button", { name: /Add Stop/i }))
-    expect(container.querySelector("pre")?.textContent ?? "").toContain("#6366f1 50%")
+    expect(container.querySelector("pre")?.textContent ?? "").toContain(
+      "#6366f1 50%"
+    )
 
     fireEvent.click(screen.getByRole("combobox"))
     fireEvent.click(screen.getByRole("option", { name: "Radial" }))

@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Cpu, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { parseUserAgent } from "@/lib/tools/debug-tools"
@@ -15,6 +14,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Cpu, RotateCcw } from "@/components/icons"
 
 const SAMPLES = [
   {
@@ -96,12 +96,21 @@ export function UserAgentParser() {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {[
-            { label: "Browser", value: parsed.browserName, testId: "ua-browser" },
-            { label: "Version", value: parsed.browserVersion, testId: "ua-bver" },
+            {
+              label: "Browser",
+              value: parsed.browserName,
+              testId: "ua-browser",
+            },
+            {
+              label: "Version",
+              value: parsed.browserVersion,
+              testId: "ua-bver",
+            },
             { label: "Engine", value: parsed.engine, testId: "ua-engine" },
             {
               label: "OS",
-              value: `${parsed.osName} ${parsed.osVersion !== "-" ? parsed.osVersion : ""}`.trim(),
+              value:
+                `${parsed.osName} ${parsed.osVersion !== "-" ? parsed.osVersion : ""}`.trim(),
               testId: "ua-os",
             },
             { label: "Device", value: parsed.deviceType, testId: "ua-device" },
@@ -109,7 +118,9 @@ export function UserAgentParser() {
           ].map((card) => (
             <Card key={card.label}>
               <CardContent className="p-4">
-                <div className="text-xs text-muted-foreground">{card.label}</div>
+                <div className="text-muted-foreground text-xs">
+                  {card.label}
+                </div>
                 <div
                   data-testid={card.testId}
                   className="mt-1 truncate font-mono text-sm font-semibold"
@@ -123,7 +134,9 @@ export function UserAgentParser() {
 
         <div className="flex gap-2">
           <Badge variant={parsed.isBot ? "destructive" : "secondary"}>
-            {parsed.isBot ? "Automated Crawler / Bot" : "Interactive User Browser"}
+            {parsed.isBot
+              ? "Automated Crawler / Bot"
+              : "Interactive User Browser"}
           </Badge>
         </div>
 

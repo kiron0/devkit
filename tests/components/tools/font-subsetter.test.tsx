@@ -6,7 +6,9 @@ describe("FontSubsetter", () => {
   test("deduplicates codepoints and collapses contiguous ranges into CSS unicode-range", () => {
     const { container } = render(<FontSubsetter />)
 
-    expect(screen.getByTestId("fsub-count")).toHaveTextContent("12 unique glyphs")
+    expect(screen.getByTestId("fsub-count")).toHaveTextContent(
+      "12 unique glyphs"
+    )
     const rangeInput = screen.getByLabelText(
       "Collapsed CSS unicode-range"
     ) as HTMLInputElement
@@ -16,7 +18,9 @@ describe("FontSubsetter", () => {
     fireEvent.change(screen.getByLabelText("Characters to Retain"), {
       target: { value: "AAABBB" },
     })
-    expect(screen.getByTestId("fsub-count")).toHaveTextContent("2 unique glyphs")
+    expect(screen.getByTestId("fsub-count")).toHaveTextContent(
+      "2 unique glyphs"
+    )
     expect(container.querySelector("pre")?.textContent).toContain("U+0041-0042")
   })
 })

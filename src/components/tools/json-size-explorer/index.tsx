@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { exploreJsonSizes } from "@/lib/tools/data-viewers"
@@ -10,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { AlertCircle, FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_JSON = `{
   "smallFlag": true,
@@ -24,7 +24,8 @@ export function JsonSizeExplorer() {
   const [input, setInput] = useState(SAMPLE_JSON)
 
   const { result, error } = useMemo(() => {
-    if (!input.trim()) return { result: { totalBytes: 0, entries: [] }, error: "" }
+    if (!input.trim())
+      return { result: { totalBytes: 0, entries: [] }, error: "" }
     try {
       const parsed = JSON.parse(input) as unknown
       return { result: exploreJsonSizes(parsed), error: "" }
@@ -49,7 +50,11 @@ export function JsonSizeExplorer() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -93,7 +98,9 @@ export function JsonSizeExplorer() {
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-mono font-medium">
                         {entry.path}{" "}
-                        <span className="text-muted-foreground">({entry.type})</span>
+                        <span className="text-muted-foreground">
+                          ({entry.type})
+                        </span>
                       </span>
                       <span className="font-mono">
                         {entry.bytes} B ({entry.percentage}%)

@@ -25,7 +25,11 @@ describe("DataEncryptDecrypt", () => {
 
     await waitFor(() => {
       expect(
-        (screen.getByPlaceholderText(/Verified plaintext appears here/i) as HTMLTextAreaElement).value
+        (
+          screen.getByPlaceholderText(
+            /Verified plaintext appears here/i
+          ) as HTMLTextAreaElement
+        ).value
       ).toBe("top-secret-payload")
     })
 

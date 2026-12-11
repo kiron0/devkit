@@ -1,4 +1,5 @@
 import { Config } from "@/config"
+
 import { Keyboard, Share2, ShieldCheck, Wrench } from "@/components/icons"
 
 const FEATURE_ICONS: Record<string, typeof Wrench> = {

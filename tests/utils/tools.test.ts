@@ -56,14 +56,18 @@ describe("tools registry", () => {
       expect(featured[i].featured).toBe(true)
       expect(isToolCompleted(featured[i])).toBe(true)
       if (i > 0) {
-        expect(featured[i - 1].title.localeCompare(featured[i].title)).toBeLessThanOrEqual(0)
+        expect(
+          featured[i - 1].title.localeCompare(featured[i].title)
+        ).toBeLessThanOrEqual(0)
       }
     }
   })
 
   test("getToolById, getToolsByCategory, searchTools, and grouping helpers work", () => {
     expect(getToolById("regex-tester")?.title).toBe("Regex Tester")
-    expect(getToolById("font-pairing-suggestions")?.title).toBe("Font Pair Previewer")
+    expect(getToolById("font-pairing-suggestions")?.title).toBe(
+      "Font Pair Previewer"
+    )
     expect(getToolById("non-existent-id")).toBeUndefined()
 
     const cssTools = getToolsByCategory("CSS Tools")
@@ -77,8 +81,14 @@ describe("tools registry", () => {
     const planned = getPlannedTools()
     const readyGrouped = getReadyToolsGroupedByCategory()
     const plannedGrouped = getPlannedToolsGroupedByCategory()
-    const readySum = Object.values(readyGrouped).reduce((n, arr) => n + arr.length, 0)
-    const plannedSum = Object.values(plannedGrouped).reduce((n, arr) => n + arr.length, 0)
+    const readySum = Object.values(readyGrouped).reduce(
+      (n, arr) => n + arr.length,
+      0
+    )
+    const plannedSum = Object.values(plannedGrouped).reduce(
+      (n, arr) => n + arr.length,
+      0
+    )
     expect(readySum).toBe(ready.length)
     expect(plannedSum).toBe(planned.length)
 

@@ -6,7 +6,9 @@ describe("QueryStringJsonConverter", () => {
   test("parses full URL query parameters with repeated keys and type coercion, and swaps back", () => {
     render(<QueryStringJsonConverter />)
 
-    const output = screen.getByLabelText("Converter Output") as HTMLTextAreaElement
+    const output = screen.getByLabelText(
+      "Converter Output"
+    ) as HTMLTextAreaElement
     const parsed = JSON.parse(output.value)
     expect(parsed).toEqual({
       q: "mechanical keyboard",

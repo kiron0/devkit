@@ -7,7 +7,9 @@ const decoder = new TextDecoder()
 
 // ─── 1. Responsive Font Checker ─────────────────────────────────────────────
 
-export const FONT_BREAKPOINTS = [320, 375, 640, 768, 1024, 1280, 1440, 1920] as const
+export const FONT_BREAKPOINTS = [
+  320, 375, 640, 768, 1024, 1280, 1440, 1920,
+] as const
 
 function evalLengthToken(
   token: string,
@@ -43,7 +45,9 @@ function evalSingleUnit(
   vh: number,
   rootPx: number
 ): number | null {
-  const m = unitExpr.trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+))(px|rem|em|vw|vh|%)$/i)
+  const m = unitExpr
+    .trim()
+    .match(/^([+-]?(?:\d+\.?\d*|\.\d+))(px|rem|em|vw|vh|%)$/i)
   if (!m) {
     const plain = Number(unitExpr)
     return Number.isFinite(plain) ? plain : null
@@ -146,7 +150,8 @@ export function buildResponsiveFontTable(
       return {
         rows: [],
         isFluid: false,
-        error: "Unsupported CSS size expression (try 16px, 1.25rem, or clamp(1rem, 2.5vw, 2rem))",
+        error:
+          "Unsupported CSS size expression (try 16px, 1.25rem, or clamp(1rem, 2.5vw, 2rem))",
       }
     }
     const px = Math.round(computed * 100) / 100
@@ -155,7 +160,13 @@ export function buildResponsiveFontTable(
     if (px < 12) warning = "Below 12px readability threshold"
     else if (px < 16) warning = "Small for body copy on touchscreens (< 16px)"
 
-    rows.push({ viewport: vp, label: labels[vp] ?? `${vp}px`, px, rem, warning })
+    rows.push({
+      viewport: vp,
+      label: labels[vp] ?? `${vp}px`,
+      px,
+      rem,
+      warning,
+    })
   }
 
   const minPx = rows[0]?.px ?? 0
@@ -286,7 +297,19 @@ const HTML_TO_JSX_ATTRS: Record<string, string> = {
 }
 
 const VOID_TAGS = [
-  "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr",
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "source",
+  "track",
+  "wbr",
 ]
 
 function cssPropToCamel(prop: string): string {
@@ -311,7 +334,10 @@ export function htmlToJsx(html: string): string {
         const idx = decl.indexOf(":")
         if (idx === -1) return ""
         const k = cssPropToCamel(decl.slice(0, idx))
-        const v = decl.slice(idx + 1).trim().replace(/"/g, "'")
+        const v = decl
+          .slice(idx + 1)
+          .trim()
+          .replace(/"/g, "'")
         return `${k}: "${v}"`
       })
       .filter(Boolean)
@@ -342,8 +368,13 @@ export function jsxToHtml(jsx: string): string {
       .map((pair) => {
         const idx = pair.indexOf(":")
         if (idx === -1) return ""
-        const prop = camelToKebab(pair.slice(0, idx).trim().replace(/['"]/g, ""))
-        const val = pair.slice(idx + 1).trim().replace(/^['"]|['"]$/g, "")
+        const prop = camelToKebab(
+          pair.slice(0, idx).trim().replace(/['"]/g, "")
+        )
+        const val = pair
+          .slice(idx + 1)
+          .trim()
+          .replace(/^['"]|['"]$/g, "")
         return `${prop}: ${val}`
       })
       .filter(Boolean)
@@ -360,11 +391,7 @@ export function jsxToHtml(jsx: string): string {
 
 // ─── 4. HTML Previewer ──────────────────────────────────────────────────────
 
-export function buildSandboxedHtmlDoc(
-  html: string,
-  css = "",
-  js = ""
-): string {
+export function buildSandboxedHtmlDoc(html: string, css = "", js = ""): string {
   const safeJs = js.trim() ? `<script>\n${js}\n<\/script>` : ""
   return `<!doctype html>
 <html lang="en">
@@ -396,7 +423,9 @@ export function phpSerialize(value: unknown): string {
     return `s:${byteLen}:"${value}";`
   }
   if (Array.isArray(value)) {
-    const entries = value.map((item, idx) => `${phpSerialize(idx)}${phpSerialize(item)}`).join("")
+    const entries = value
+      .map((item, idx) => `${phpSerialize(idx)}${phpSerialize(item)}`)
+      .join("")
     return `a:${value.length}:{${entries}}`
   }
   if (typeof value === "object") {
@@ -428,7 +457,9 @@ export function phpUnserialize(input: string): unknown {
       state.pos++
     }
     if (state.pos >= utf8.length) {
-      throw new Error(`Unexpected end of serialized PHP stream at offset ${start}`)
+      throw new Error(
+        `Unexpected end of serialized PHP stream at offset ${start}`
+      )
     }
     const slice = decoder.decode(utf8.subarray(start, state.pos))
     state.pos++ // skip delimiter
@@ -505,7 +536,12 @@ export function phpUnserialize(input: string): unknown {
         const key = parseValue()
         const val = parseValue()
         if (key !== i) isSeq = false
-        entries.push([typeof key === "number" || typeof key === "string" ? key : String(key), val])
+        entries.push([
+          typeof key === "number" || typeof key === "string"
+            ? key
+            : String(key),
+          val,
+        ])
       }
       expectChar("}")
       if (isSeq) {
@@ -584,7 +620,8 @@ export function formatScssSource(
       .trim()
   }
 
-  const unit = opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
+  const unit =
+    opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
   const lines: string[] = []
   let depth = 0
   let buf = ""
@@ -696,13 +733,22 @@ export function parseSemver(input: string): ParsedSemver | null {
     : []
   const build = m[5] ? m[5].split(".") : []
   const formatted = `${major}.${minor}.${patch}${prerelease.length ? `-${prerelease.join(".")}` : ""}`
-  return { major, minor, patch, prerelease, build, raw: input.trim(), formatted }
+  return {
+    major,
+    minor,
+    patch,
+    prerelease,
+    build,
+    raw: input.trim(),
+    formatted,
+  }
 }
 
 export function compareSemver(aStr: string, bStr: string): number {
   const a = parseSemver(aStr)
   const b = parseSemver(bStr)
-  if (!a || !b) throw new Error("Both versions must be valid SemVer 2.0.0 strings")
+  if (!a || !b)
+    throw new Error("Both versions must be valid SemVer 2.0.0 strings")
 
   if (a.major !== b.major) return a.major > b.major ? 1 : -1
   if (a.minor !== b.minor) return a.minor > b.minor ? 1 : -1
@@ -806,23 +852,38 @@ function matchSingleComparator(ver: ParsedSemver, comp: string): boolean {
   if (opMatch) {
     const cmp = compareSemver(ver.formatted, opMatch[2])
     switch (opMatch[1]) {
-      case ">=": return cmp >= 0
-      case "<=": return cmp <= 0
-      case ">": return cmp > 0
-      case "<": return cmp < 0
-      case "=": return cmp === 0
+      case ">=":
+        return cmp >= 0
+      case "<=":
+        return cmp <= 0
+      case ">":
+        return cmp > 0
+      case "<":
+        return cmp < 0
+      case "=":
+        return cmp === 0
     }
   }
 
   // Partial or wildcard match like 1.x or 1.2
-  const wild = c.match(/^[vV]?(0|[1-9]\d*)(?:\.(0|[1-9]\d*|[xX*]))?(?:\.(0|[1-9]\d*|[xX*]))?$/)
+  const wild = c.match(
+    /^[vV]?(0|[1-9]\d*)(?:\.(0|[1-9]\d*|[xX*]))?(?:\.(0|[1-9]\d*|[xX*]))?$/
+  )
   if (wild) {
     const maj = Number(wild[1])
     if (ver.major !== maj) return false
-    if (wild[2] !== undefined && !/^[xX*]$/.test(wild[2]) && ver.minor !== Number(wild[2])) {
+    if (
+      wild[2] !== undefined &&
+      !/^[xX*]$/.test(wild[2]) &&
+      ver.minor !== Number(wild[2])
+    ) {
       return false
     }
-    if (wild[3] !== undefined && !/^[xX*]$/.test(wild[3]) && ver.patch !== Number(wild[3])) {
+    if (
+      wild[3] !== undefined &&
+      !/^[xX*]$/.test(wild[3]) &&
+      ver.patch !== Number(wild[3])
+    ) {
       return false
     }
     return true
@@ -835,7 +896,10 @@ function matchSingleComparator(ver: ParsedSemver, comp: string): boolean {
 export function satisfiesSemverRange(version: string, range: string): boolean {
   const ver = parseSemver(version)
   if (!ver) return false
-  const clauses = range.split("||").map((r) => r.trim()).filter(Boolean)
+  const clauses = range
+    .split("||")
+    .map((r) => r.trim())
+    .filter(Boolean)
   if (clauses.length === 0) return false
 
   return clauses.some((clause) => {
@@ -865,7 +929,8 @@ export interface DecodedUniversalId {
   error?: string
 }
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const OBJECTID_RE = /^[0-9a-f]{24}$/i
 const SNOWFLAKE_RE = /^\d{15,20}$/
 
@@ -969,7 +1034,10 @@ export function decodeUniversalId(
       details: [
         { label: "UTC Timestamp", value: isoDate },
         { label: "Random Value (5 bytes)", value: lower.slice(8, 18) },
-        { label: "Counter (3 bytes)", value: String(parseInt(lower.slice(18, 24), 16)) },
+        {
+          label: "Counter (3 bytes)",
+          value: String(parseInt(lower.slice(18, 24), 16)),
+        },
       ],
     }
   }
@@ -1006,7 +1074,8 @@ export function decodeUniversalId(
     valid: false,
     canonical: trimmed,
     details: [],
-    error: "Unrecognized ID format — expected UUID, 26-char ULID, 24-hex ObjectId, or 64-bit Snowflake",
+    error:
+      "Unrecognized ID format — expected UUID, 26-char ULID, 24-hex ObjectId, or 64-bit Snowflake",
   }
 }
 
@@ -1073,7 +1142,8 @@ export function parseUrlDetails(raw: string): ParsedUrlBreakdown {
 
   try {
     const u = new URL(candidate)
-    const params: Array<{ key: string; value: string; isTracking: boolean }> = []
+    const params: Array<{ key: string; value: string; isTracking: boolean }> =
+      []
     u.searchParams.forEach((value, key) => {
       params.push({
         key,

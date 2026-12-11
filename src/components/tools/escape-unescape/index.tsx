@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -27,6 +26,12 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  AlertCircle,
+  ArrowLeftRight,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 
 const FORMAT_LABELS: Record<EscapeFormat, string> = {
   json: "JSON String",
@@ -82,7 +87,10 @@ export function EscapeUnescape() {
           </Tabs>
 
           <div className="flex items-center gap-2">
-            <Label htmlFor="escape-format" className="text-sm whitespace-nowrap">
+            <Label
+              htmlFor="escape-format"
+              className="text-sm whitespace-nowrap"
+            >
               Context
             </Label>
             <Select
@@ -133,7 +141,9 @@ export function EscapeUnescape() {
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">
-                {mode === "escape" ? "Raw Input" : `Escaped (${FORMAT_LABELS[format]})`}
+                {mode === "escape"
+                  ? "Raw Input"
+                  : `Escaped (${FORMAT_LABELS[format]})`}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-0">
@@ -150,12 +160,14 @@ export function EscapeUnescape() {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">
-                  {mode === "escape" ? `Escaped (${FORMAT_LABELS[format]})` : "Unescaped Output"}
+                  {mode === "escape"
+                    ? `Escaped (${FORMAT_LABELS[format]})`
+                    : "Unescaped Output"}
                 </CardTitle>
                 <CopyButton text={output} />
               </div>
             </CardHeader>
-            <CardContent className="pt-0 space-y-3">
+            <CardContent className="space-y-3 pt-0">
               <Textarea
                 readOnly
                 value={output}

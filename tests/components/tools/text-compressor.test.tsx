@@ -25,8 +25,12 @@ describe("TextCompressor", () => {
     expect(output.value).toBe(sample)
 
     // Corrupted payload shows error
-    const decompInput = screen.getByPlaceholderText(/Paste compressed Base64 payload/i)
+    const decompInput = screen.getByPlaceholderText(
+      /Paste compressed Base64 payload/i
+    )
     fireEvent.change(decompInput, { target: { value: "not-valid-payload" } })
-    expect(screen.getByText(/Unrecognized compressed payload header|Invalid Base64/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Unrecognized compressed payload header|Invalid Base64/i)
+    ).toBeInTheDocument()
   })
 })

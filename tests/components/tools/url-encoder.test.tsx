@@ -45,8 +45,11 @@ describe("URLEncoder", () => {
     fireEvent.click(screen.getByRole("button", { name: /Generate URL/i }))
 
     expect(
-      (screen.getByPlaceholderText("Enter URL to encode...") as HTMLTextAreaElement)
-        .value
+      (
+        screen.getByPlaceholderText(
+          "Enter URL to encode..."
+        ) as HTMLTextAreaElement
+      ).value
     ).toContain("?sort=desc")
   })
 })

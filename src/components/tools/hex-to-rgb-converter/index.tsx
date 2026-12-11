@@ -1,15 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import { AlertCircle } from "@/components/icons"
-
 import { colorUtils } from "@/utils/colors"
+
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { parseHexFlexible } from "@/lib/tools/color-lab"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { AlertCircle } from "@/components/icons"
 
 export function HexToRgbConverter() {
   const [hex, setHex] = useState("#2563eb")
@@ -36,7 +36,9 @@ export function HexToRgbConverter() {
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="space-y-1.5">
-                <Label htmlFor="hex-input">HEX Code (#RGB, #RRGGBB, #RRGGBBAA)</Label>
+                <Label htmlFor="hex-input">
+                  HEX Code (#RGB, #RRGGBB, #RRGGBBAA)
+                </Label>
                 <Input
                   id="hex-input"
                   value={hex}
@@ -49,7 +51,9 @@ export function HexToRgbConverter() {
               {!parsed && hex.trim() && (
                 <div className="border-destructive/40 bg-destructive/10 text-destructive flex items-center gap-2 rounded-md border px-3 py-2 text-sm">
                   <AlertCircle className="h-4 w-4 shrink-0" />
-                  <span>Enter a valid 3, 4, 6, or 8-digit hexadecimal color.</span>
+                  <span>
+                    Enter a valid 3, 4, 6, or 8-digit hexadecimal color.
+                  </span>
                 </div>
               )}
             </CardContent>
@@ -65,19 +69,27 @@ export function HexToRgbConverter() {
                   <div className="grid grid-cols-4 gap-3">
                     <div className="bg-secondary/30 rounded-md border p-2.5">
                       <div className="text-muted-foreground text-xs">R</div>
-                      <div className="font-mono text-xl font-semibold">{parsed.r}</div>
+                      <div className="font-mono text-xl font-semibold">
+                        {parsed.r}
+                      </div>
                     </div>
                     <div className="bg-secondary/30 rounded-md border p-2.5">
                       <div className="text-muted-foreground text-xs">G</div>
-                      <div className="font-mono text-xl font-semibold">{parsed.g}</div>
+                      <div className="font-mono text-xl font-semibold">
+                        {parsed.g}
+                      </div>
                     </div>
                     <div className="bg-secondary/30 rounded-md border p-2.5">
                       <div className="text-muted-foreground text-xs">B</div>
-                      <div className="font-mono text-xl font-semibold">{parsed.b}</div>
+                      <div className="font-mono text-xl font-semibold">
+                        {parsed.b}
+                      </div>
                     </div>
                     <div className="bg-secondary/30 rounded-md border p-2.5">
                       <div className="text-muted-foreground text-xs">Alpha</div>
-                      <div className="font-mono text-xl font-semibold">{parsed.a}</div>
+                      <div className="font-mono text-xl font-semibold">
+                        {parsed.a}
+                      </div>
                     </div>
                   </div>
                   <div className="space-y-2 text-sm">
@@ -91,7 +103,8 @@ export function HexToRgbConverter() {
                     </div>
                     {hsl && (
                       <div className="text-muted-foreground font-mono text-xs">
-                        Normalized: {parsed.hex6} • hsl({hsl.h}, {hsl.s}%, {hsl.l}%)
+                        Normalized: {parsed.hex6} • hsl({hsl.h}, {hsl.s}%,{" "}
+                        {hsl.l}%)
                       </div>
                     )}
                   </div>

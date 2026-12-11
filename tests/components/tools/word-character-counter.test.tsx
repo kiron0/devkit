@@ -11,8 +11,7 @@ describe("WordCharacterCounter", () => {
     )
     fireEvent.change(input, {
       target: {
-        value:
-          "Alpha beta alpha!\n\nGamma delta?",
+        value: "Alpha beta alpha!\n\nGamma delta?",
       },
     })
 
@@ -25,7 +24,9 @@ describe("WordCharacterCounter", () => {
     expect(screen.getByText(/2x/)).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: /^Sample$/i }))
-    expect((input as HTMLTextAreaElement).value).toContain("Developer productivity")
+    expect((input as HTMLTextAreaElement).value).toContain(
+      "Developer productivity"
+    )
 
     fireEvent.click(screen.getByRole("button", { name: /^Clear$/i }))
     expect((input as HTMLTextAreaElement).value).toBe("")

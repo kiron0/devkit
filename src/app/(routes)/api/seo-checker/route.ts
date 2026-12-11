@@ -374,16 +374,10 @@ export async function POST(request: NextRequest) {
       fileSize = bodyResult.byteLength
     } catch (fetchError) {
       if (fetchError instanceof UnsafeUrlError) {
-        return NextResponse.json(
-          { error: fetchError.message },
-          { status: 400 }
-        )
+        return NextResponse.json({ error: fetchError.message }, { status: 400 })
       }
       if (fetchError instanceof PayloadTooLargeError) {
-        return NextResponse.json(
-          { error: fetchError.message },
-          { status: 413 }
-        )
+        return NextResponse.json({ error: fetchError.message }, { status: 413 })
       }
       if (fetchError instanceof Error) {
         if (fetchError.name === "AbortError") {
@@ -468,7 +462,8 @@ export async function POST(request: NextRequest) {
 
       // Check description
       const descriptionMeta = document.querySelector('meta[name="description"]')
-      const descriptionText = descriptionMeta?.getAttribute("content")?.trim() || ""
+      const descriptionText =
+        descriptionMeta?.getAttribute("content")?.trim() || ""
       const descriptionValid = descriptionText.length > 0
       const descriptionLength = descriptionText.length
       const descriptionMessage =
@@ -817,9 +812,7 @@ export async function POST(request: NextRequest) {
         "WWW redirect check requires implementation of navigation check"
 
       // Check for schema.org markup
-      const schemaMarkup = document.querySelectorAll(
-        '[itemtype*="schema.org"]'
-      )
+      const schemaMarkup = document.querySelectorAll('[itemtype*="schema.org"]')
       const schemaValid = schemaMarkup.length > 0
       const schemaMessage = schemaValid
         ? `${schemaMarkup.length} schema.org markup elements found - Great for structured data`

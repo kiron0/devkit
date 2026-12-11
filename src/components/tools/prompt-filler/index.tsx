@@ -2,14 +2,6 @@
 
 import { useState } from "react"
 import { Config } from "@/config"
-import {
-  Copy,
-  Download,
-  FileText,
-  MessageSquare,
-  Save,
-  Settings,
-} from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
@@ -26,6 +18,14 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import {
+  Copy,
+  Download,
+  FileText,
+  MessageSquare,
+  Save,
+  Settings,
+} from "@/components/icons"
 
 interface PromptTemplate {
   id: string

@@ -1,7 +1,7 @@
 import Link from "next/link"
-import { ArrowRight } from "@/components/icons"
 
 import { buttonVariants } from "@/components/ui/button"
+import { ArrowRight } from "@/components/icons"
 
 export function NotFound() {
   return (

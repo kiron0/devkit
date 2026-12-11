@@ -23,6 +23,8 @@ describe("AsciiArtTextGenerator", () => {
     ).toBe(3)
 
     fireEvent.click(screen.getByRole("button", { name: /^Clear$/i }))
-    expect(screen.getByText(/Enter text above to generate ASCII art/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Enter text above to generate ASCII art/i)
+    ).toBeInTheDocument()
   })
 })

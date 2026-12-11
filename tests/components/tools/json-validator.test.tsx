@@ -7,10 +7,14 @@ describe("JsonValidator", () => {
     render(<JsonValidator />)
 
     expect(screen.getByText("Valid JSON")).toBeInTheDocument()
-    const textarea = screen.getByPlaceholderText(/Paste JSON payload/i) as HTMLTextAreaElement
+    const textarea = screen.getByPlaceholderText(
+      /Paste JSON payload/i
+    ) as HTMLTextAreaElement
 
     fireEvent.click(screen.getByRole("button", { name: /^Minify$/i }))
-    expect(textarea.value).toBe('{"service":"devkit","version":"2.0.0","features":["validators","formatters"]}')
+    expect(textarea.value).toBe(
+      '{"service":"devkit","version":"2.0.0","features":["validators","formatters"]}'
+    )
 
     fireEvent.click(screen.getByRole("button", { name: /^Format$/i }))
     expect(textarea.value).toContain('\n  "service": "devkit"')

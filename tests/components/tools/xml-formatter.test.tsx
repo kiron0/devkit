@@ -8,7 +8,7 @@ describe("XmlFormatter", () => {
 
     const initial = container.querySelector("pre")?.textContent ?? ""
     expect(initial).toContain('<?xml version="1.0" encoding="UTF-8"?>')
-    expect(initial).toContain("  <book id=\"1\">")
+    expect(initial).toContain('  <book id="1">')
     expect(initial).toContain("    <title>DevKit Guide</title>")
     expect(initial).toContain("    <available/>")
 
@@ -25,6 +25,8 @@ describe("XmlFormatter", () => {
     fireEvent.click(screen.getByLabelText("Minify"))
     const minified = container.querySelector("pre")?.textContent ?? ""
     expect(minified).not.toContain("\n")
-    expect(minified).toContain("<root><!-- note --><item><![CDATA[<raw/>]]></item></root>")
+    expect(minified).toContain(
+      "<root><!-- note --><item><![CDATA[<raw/>]]></item></root>"
+    )
   })
 })

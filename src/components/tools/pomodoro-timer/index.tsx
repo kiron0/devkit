@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Pause, Play, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Badge } from "@/components/ui/badge"
@@ -10,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { Pause, Play, RotateCcw } from "@/components/icons"
 
 type TimerMode = "focus" | "short" | "long"
 
@@ -95,7 +95,11 @@ export function PomodoroTimer() {
                 <CardTitle className="text-lg">Timer</CardTitle>
                 <div className="flex items-center gap-2">
                   <Badge variant={isRunning ? "default" : "secondary"}>
-                    {isRunning ? "Running" : secondsLeft === 0 ? "Completed" : "Paused"}
+                    {isRunning
+                      ? "Running"
+                      : secondsLeft === 0
+                        ? "Completed"
+                        : "Paused"}
                   </Badge>
                   <Badge variant="outline" className="font-mono">
                     Sessions: {completedSessions}
@@ -167,7 +171,9 @@ export function PomodoroTimer() {
                   min={1}
                   max={120}
                   value={durations.focus}
-                  onChange={(e) => updateDuration("focus", Number(e.target.value))}
+                  onChange={(e) =>
+                    updateDuration("focus", Number(e.target.value))
+                  }
                   className="font-mono"
                 />
               </div>
@@ -179,7 +185,9 @@ export function PomodoroTimer() {
                   min={1}
                   max={60}
                   value={durations.short}
-                  onChange={(e) => updateDuration("short", Number(e.target.value))}
+                  onChange={(e) =>
+                    updateDuration("short", Number(e.target.value))
+                  }
                   className="font-mono"
                 />
               </div>
@@ -191,7 +199,9 @@ export function PomodoroTimer() {
                   min={1}
                   max={90}
                   value={durations.long}
-                  onChange={(e) => updateDuration("long", Number(e.target.value))}
+                  onChange={(e) =>
+                    updateDuration("long", Number(e.target.value))
+                  }
                   className="font-mono"
                 />
               </div>

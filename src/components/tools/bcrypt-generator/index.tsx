@@ -1,20 +1,9 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import {
-  CheckCircle,
-  KeyRound,
-  RefreshCw,
-  ShieldCheck,
-  XCircle,
-} from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
-import {
-  hashBcrypt,
-  parseBcryptHash,
-  verifyBcrypt,
-} from "@/lib/tools/bcrypt"
+import { hashBcrypt, parseBcryptHash, verifyBcrypt } from "@/lib/tools/bcrypt"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -33,6 +22,13 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  CheckCircle,
+  KeyRound,
+  RefreshCw,
+  ShieldCheck,
+  XCircle,
+} from "@/components/icons"
 
 export function BcryptGenerator() {
   const [password, setPassword] = useState("correct-horse-battery-staple")
@@ -76,7 +72,10 @@ export function BcryptGenerator() {
             <Label htmlFor="bcrypt-cost" className="text-sm whitespace-nowrap">
               Cost Rounds
             </Label>
-            <Select value={String(cost)} onValueChange={(v) => setCost(Number(v))}>
+            <Select
+              value={String(cost)}
+              onValueChange={(v) => setCost(Number(v))}
+            >
               <SelectTrigger id="bcrypt-cost" className="w-[125px]">
                 <SelectValue />
               </SelectTrigger>
@@ -91,7 +90,10 @@ export function BcryptGenerator() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Label htmlFor="bcrypt-prefix" className="text-sm whitespace-nowrap">
+            <Label
+              htmlFor="bcrypt-prefix"
+              className="text-sm whitespace-nowrap"
+            >
               Version
             </Label>
             <Select
@@ -136,7 +138,9 @@ export function BcryptGenerator() {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="bcrypt-output-hash">Generated Bcrypt Hash</Label>
+                  <Label htmlFor="bcrypt-output-hash">
+                    Generated Bcrypt Hash
+                  </Label>
                   <CopyButton text={generatedHash} />
                 </div>
                 <Input
@@ -200,10 +204,12 @@ export function BcryptGenerator() {
               </div>
 
               {parsed.valid && (
-                <div className="grid grid-cols-3 gap-2 rounded-lg border bg-muted/40 p-3 text-xs">
+                <div className="bg-muted/40 grid grid-cols-3 gap-2 rounded-lg border p-3 text-xs">
                   <div>
                     <div className="text-muted-foreground">Version</div>
-                    <div className="font-mono font-medium">${parsed.version}$</div>
+                    <div className="font-mono font-medium">
+                      ${parsed.version}$
+                    </div>
                   </div>
                   <div>
                     <div className="text-muted-foreground">Cost</div>

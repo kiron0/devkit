@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, ArrowLeftRight, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { parseYaml, serializeYaml } from "@/lib/tools/data-converters"
@@ -15,6 +14,12 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  AlertCircle,
+  ArrowLeftRight,
+  FileText,
+  RotateCcw,
+} from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_YAML = `app: devkit
@@ -58,7 +63,9 @@ export function YamlJsonConverter() {
   }, [input, direction])
 
   const swapDirection = () => {
-    setDirection((d) => (d === "yaml-to-json" ? "json-to-yaml" : "yaml-to-json"))
+    setDirection((d) =>
+      d === "yaml-to-json" ? "json-to-yaml" : "yaml-to-json"
+    )
     if (output) setInput(output)
   }
 

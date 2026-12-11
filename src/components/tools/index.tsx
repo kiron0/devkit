@@ -3,18 +3,13 @@
 import * as React from "react"
 import { Route } from "next"
 import Link from "next/link"
-import {
-  getToolStats,
-  isToolCompleted,
-  TOOL_CATEGORIES,
-  TOOLS,
-} from "@/utils"
-import { ArrowRight, Braces, Lock, Regex, Search, X } from "@/components/icons"
+import { getToolStats, isToolCompleted, TOOL_CATEGORIES, TOOLS } from "@/utils"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { CategoryIcon, Kbd, ToolIcon } from "@/components/common"
+import { ArrowRight, Braces, Lock, Regex, Search, X } from "@/components/icons"
 
 type StatusFilter = "ready" | "all" | "planned"
 
@@ -202,7 +197,7 @@ export function Tools() {
               "h-8 cursor-pointer rounded-[8px] border px-3 text-xs font-medium transition-colors duration-150",
               selectedCategory === null
                 ? "border-foreground/20 bg-secondary text-foreground"
-                : "border-border bg-transparent text-muted-foreground hover:text-foreground"
+                : "border-border text-muted-foreground hover:text-foreground bg-transparent"
             )}
           >
             All categories
@@ -216,7 +211,7 @@ export function Tools() {
                 "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium transition-colors duration-150",
                 selectedCategory === category
                   ? "border-foreground/20 bg-secondary text-foreground"
-                  : "border-border bg-transparent text-muted-foreground hover:text-foreground"
+                  : "border-border text-muted-foreground hover:text-foreground bg-transparent"
               )}
             >
               <CategoryIcon

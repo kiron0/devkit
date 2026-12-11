@@ -14,7 +14,9 @@ describe("ColorPickerPaletteGenerator", () => {
     })
 
     expect(screen.getByText("255, 0, 0")).toBeInTheDocument()
-    expect(container.querySelector("pre")?.textContent ?? "").toContain("--accent-500:")
+    expect(container.querySelector("pre")?.textContent ?? "").toContain(
+      "--accent-500:"
+    )
 
     fireEvent.click(screen.getByRole("button", { name: /Save Favorite/i }))
     expect(screen.getByText("Saved Favorites (3)")).toBeInTheDocument()

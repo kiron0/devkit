@@ -1,10 +1,10 @@
 "use client"
 
 import type { RegexTestResult } from "@/types"
-import { SearchX } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { EmptyState, LoadingSpinner } from "@/components/common"
+import { SearchX } from "@/components/icons"
 
 interface MatchDisplayProps {
   result: RegexTestResult

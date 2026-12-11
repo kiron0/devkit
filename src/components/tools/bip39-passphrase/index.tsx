@@ -1,13 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { RefreshCw, ShieldCheck } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
-  type Bip39WordCount,
   deriveBip39Seed,
   generateBip39Phrase,
+  type Bip39WordCount,
 } from "@/lib/tools/security-tools"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -28,6 +27,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { RefreshCw, ShieldCheck } from "@/components/icons"
 
 export function Bip39Passphrase() {
   const [wordCount, setWordCount] = useState<Bip39WordCount>(12)
@@ -123,9 +123,9 @@ export function Bip39Passphrase() {
                 {words.map((word, idx) => (
                   <div
                     key={`${idx}-${word}`}
-                    className="flex items-center gap-2 rounded-md border bg-muted/40 px-2.5 py-1.5 text-sm"
+                    className="bg-muted/40 flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-sm"
                   >
-                    <span className="w-5 text-xs text-muted-foreground">
+                    <span className="text-muted-foreground w-5 text-xs">
                       {idx + 1}.
                     </span>
                     <span className="font-mono font-medium">{word}</span>
@@ -134,7 +134,9 @@ export function Bip39Passphrase() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="bip39-editable">Mnemonic Phrase (editable)</Label>
+                <Label htmlFor="bip39-editable">
+                  Mnemonic Phrase (editable)
+                </Label>
                 <Textarea
                   id="bip39-editable"
                   value={mnemonic}
@@ -168,7 +170,9 @@ export function Bip39Passphrase() {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="bip39-seed">Derived Seed (128 hex chars)</Label>
+                  <Label htmlFor="bip39-seed">
+                    Derived Seed (128 hex chars)
+                  </Label>
                   <CopyButton text={effectiveSeedInfo.seedHex} />
                 </div>
                 <Textarea

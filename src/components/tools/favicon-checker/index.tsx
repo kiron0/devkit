@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { CheckCircle, FileText, RotateCcw, XCircle } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { auditFaviconHead } from "@/lib/tools/validators"
@@ -15,6 +14,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { CheckCircle, FileText, RotateCcw, XCircle } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const SAMPLE_HEAD = `<head>
@@ -40,7 +40,11 @@ export function FaviconChecker() {
             <FileText className="h-4 w-4" />
             Sample &lt;head&gt;
           </Button>
-          <Button variant="outline" onClick={() => setHeadHtml("")} disabled={!headHtml}>
+          <Button
+            variant="outline"
+            onClick={() => setHeadHtml("")}
+            disabled={!headHtml}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -76,7 +80,9 @@ export function FaviconChecker() {
                 >
                   <div>
                     <div className="font-medium">{c.label}</div>
-                    <div className="text-muted-foreground text-xs">{c.detail}</div>
+                    <div className="text-muted-foreground text-xs">
+                      {c.detail}
+                    </div>
                   </div>
                   {c.found ? (
                     <Badge variant="default" className="shrink-0 gap-1">
@@ -98,12 +104,16 @@ export function FaviconChecker() {
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-lg">Recommended Missing Tags</CardTitle>
+              <CardTitle className="text-lg">
+                Recommended Missing Tags
+              </CardTitle>
               <CopyButton text={audit.recommendedHeadSnippet} />
             </div>
           </CardHeader>
           <CardContent className="pt-0">
-            <CodeHighlighter language="html">{audit.recommendedHeadSnippet}</CodeHighlighter>
+            <CodeHighlighter language="html">
+              {audit.recommendedHeadSnippet}
+            </CodeHighlighter>
           </CardContent>
         </Card>
 

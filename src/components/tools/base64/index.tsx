@@ -2,14 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Config } from "@/config"
-import {
-  ArrowDown,
-  ArrowUp,
-  Download,
-  FileText,
-  RotateCcw,
-  Upload,
-} from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { cn } from "@/lib/utils"
@@ -26,6 +18,14 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import {
+  ArrowDown,
+  ArrowUp,
+  Download,
+  FileText,
+  RotateCcw,
+  Upload,
+} from "@/components/icons"
 
 export function Base64Tool() {
   const [textInput, setTextInput] = useState("")

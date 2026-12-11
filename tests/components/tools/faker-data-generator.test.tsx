@@ -14,7 +14,9 @@ describe("FakerDataGenerator", () => {
     expect(rows[0].email).toContain("@example.com")
 
     fireEvent.change(screen.getByLabelText("Rows"), { target: { value: "3" } })
-    const updated = JSON.parse(container.querySelector("pre")?.textContent ?? "")
+    const updated = JSON.parse(
+      container.querySelector("pre")?.textContent ?? ""
+    )
     expect(updated).toHaveLength(3)
 
     const csv = generateFakeDataset(

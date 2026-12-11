@@ -10,7 +10,9 @@ describe("TimestampConverter", () => {
     fireEvent.change(input, { target: { value: "1704067200" } })
 
     expect(screen.getByText("✓ Valid")).toBeInTheDocument()
-    expect(screen.getAllByText("2024-01-01T00:00:00.000Z").length).toBeGreaterThan(0)
+    expect(
+      screen.getAllByText("2024-01-01T00:00:00.000Z").length
+    ).toBeGreaterThan(0)
     expect(screen.getAllByText("1704067200000").length).toBeGreaterThan(0)
 
     fireEvent.click(screen.getByRole("button", { name: /^Milliseconds$/i }))

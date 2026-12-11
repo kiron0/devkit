@@ -112,8 +112,10 @@ export function analyzeWordCharacters(text: string): WordCharacterMetrics {
   const averageWordLength =
     normalizedWords.length > 0 ? totalAlphaLen / normalizedWords.length : 0
 
-  const readingTimeSeconds = words > 0 ? Math.max(1, Math.ceil((words / 200) * 60)) : 0
-  const speakingTimeSeconds = words > 0 ? Math.max(1, Math.ceil((words / 130) * 60)) : 0
+  const readingTimeSeconds =
+    words > 0 ? Math.max(1, Math.ceil((words / 200) * 60)) : 0
+  const speakingTimeSeconds =
+    words > 0 ? Math.max(1, Math.ceil((words / 130) * 60)) : 0
 
   const topKeywords: KeywordCount[] = Array.from(freq.entries())
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -256,7 +258,9 @@ export function analyzeBytes(text: string): ByteMetrics {
   }
 
   const base64Bytes = utf8Bytes === 0 ? 0 : Math.ceil(utf8Bytes / 3) * 4
-  const urlEncodedBytes = new TextEncoder().encode(encodeURIComponent(text)).length
+  const urlEncodedBytes = new TextEncoder().encode(
+    encodeURIComponent(text)
+  ).length
 
   return {
     utf8Bytes,

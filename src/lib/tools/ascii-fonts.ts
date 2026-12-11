@@ -53,7 +53,7 @@ const FONT_5X5_PATTERNS: Record<string, string[]> = {
   "9": ["01110", "10001", "01111", "00001", "01110"],
   " ": ["000", "000", "000", "000", "000"],
   "-": ["0000", "0000", "1111", "0000", "0000"],
-  "_": ["00000", "00000", "00000", "00000", "11111"],
+  _: ["00000", "00000", "00000", "00000", "11111"],
   "!": ["010", "010", "010", "000", "010"],
   "?": ["01110", "10001", "00110", "00000", "00100"],
   ".": ["00", "00", "00", "00", "10"],
@@ -107,7 +107,10 @@ const FONT_MINI_PATTERNS: Record<string, string[]> = {
   ".": [" ", " ", "."],
 }
 
-export function renderAsciiArt(text: string, font: AsciiFontId = "standard"): string {
+export function renderAsciiArt(
+  text: string,
+  font: AsciiFontId = "standard"
+): string {
   const clean = text.trim()
   if (!clean) return ""
 
@@ -136,7 +139,8 @@ export function renderAsciiArt(text: string, font: AsciiFontId = "standard"): st
           .split("")
           .map((bit) => (bit === "1" ? fillChar : " "))
           .join("")
-        rows[r] += (font === "slant" && chars[0] === ch ? skew : "") + rendered + "  "
+        rows[r] +=
+          (font === "slant" && chars[0] === ch ? skew : "") + rendered + "  "
       }
     }
     return rows.map((r) => r.replace(/\s+$/, "")).join("\n")

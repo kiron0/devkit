@@ -1,7 +1,6 @@
 "use client"
 
 import { useCallback, useState } from "react"
-import { Eye, EyeOff, History, RefreshCw, Shield, Zap } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { toast } from "@/hooks/use-toast"
@@ -13,6 +12,14 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import {
+  Eye,
+  EyeOff,
+  History,
+  RefreshCw,
+  Shield,
+  Zap,
+} from "@/components/icons"
 
 interface PasswordOptions {
   length: number

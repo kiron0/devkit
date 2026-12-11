@@ -84,19 +84,25 @@ export function GridColumnWidthCalculator() {
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="bg-secondary/30 rounded-md border p-3">
-                <div className="text-muted-foreground text-xs">1 Column Width</div>
+                <div className="text-muted-foreground text-xs">
+                  1 Column Width
+                </div>
                 <div className="mt-1 font-mono text-2xl font-semibold">
                   {grid.columnWidth}px
                 </div>
               </div>
               <div className="bg-secondary/30 rounded-md border p-3">
-                <div className="text-muted-foreground text-xs">Usable Inner Width</div>
+                <div className="text-muted-foreground text-xs">
+                  Usable Inner Width
+                </div>
                 <div className="mt-1 font-mono text-2xl font-semibold">
                   {grid.usableWidth}px
                 </div>
               </div>
               <div className="bg-secondary/30 rounded-md border p-3">
-                <div className="text-muted-foreground text-xs">Total Gutter Width</div>
+                <div className="text-muted-foreground text-xs">
+                  Total Gutter Width
+                </div>
                 <div className="mt-1 font-mono text-2xl font-semibold">
                   {grid.totalGutterWidth}px
                 </div>
@@ -133,7 +139,9 @@ export function GridColumnWidthCalculator() {
               </div>
             </CardHeader>
             <CardContent className="pt-0">
-              <CodeHighlighter language="css">{grid.cssSnippet}</CodeHighlighter>
+              <CodeHighlighter language="css">
+                {grid.cssSnippet}
+              </CodeHighlighter>
             </CardContent>
           </Card>
         </div>

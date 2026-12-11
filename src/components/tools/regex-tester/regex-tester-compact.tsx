@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ExternalLink, Hash, Mail, Phone, Regex } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { useRegex } from "@/hooks/use-regex"
@@ -10,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { EmptyState } from "@/components/common"
+import { ExternalLink, Hash, Mail, Phone, Regex } from "@/components/icons"
 
 import { MatchDisplay } from "./match-display"
 import { MatchStats } from "./match-stats"
@@ -61,7 +61,11 @@ export function RegexTesterCompact({
             <span>Quick regex tester</span>
           </div>
           <Link href="/tools/regex-tester">
-            <Button variant="outline" size="sm" className="gap-1.5 font-mono text-xs">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1.5 font-mono text-xs"
+            >
               Open full tester
               <ExternalLink className="size-3.5 stroke-[1.5]" />
             </Button>

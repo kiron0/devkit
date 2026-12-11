@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Download, ImageIcon, RotateCcw, Upload } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -23,6 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { Download, ImageIcon, RotateCcw, Upload } from "@/components/icons"
 
 const SAMPLE_SVG_DATA =
   "data:image/svg+xml;base64," +
@@ -36,9 +36,9 @@ export function ImageCompressor() {
   const [origWidth, setOrigWidth] = useState(640)
   const [origHeight, setOrigHeight] = useState(400)
 
-  const [format, setFormat] = useState<"image/webp" | "image/jpeg" | "image/png">(
-    "image/webp"
-  )
+  const [format, setFormat] = useState<
+    "image/webp" | "image/jpeg" | "image/png"
+  >("image/webp")
   const [quality, setQuality] = useState(80)
   const [maxWidth, setMaxWidth] = useState(640)
   const [maxHeight, setMaxHeight] = useState(400)
@@ -196,7 +196,7 @@ export function ImageCompressor() {
               </div>
             </CardHeader>
             <CardContent className="space-y-4 pt-0">
-              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-4 text-sm text-muted-foreground hover:bg-muted/40">
+              <label className="text-muted-foreground hover:bg-muted/40 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-4 text-sm">
                 <Upload className="h-4 w-4" />
                 <span>Upload PNG / JPG / WebP / SVG</span>
                 <input
@@ -208,7 +208,7 @@ export function ImageCompressor() {
               </label>
 
               {sourceUrl && (
-                <div className="flex items-center justify-center rounded-lg border bg-muted/20 p-4">
+                <div className="bg-muted/20 flex items-center justify-center rounded-lg border p-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={sourceUrl}
@@ -245,11 +245,11 @@ export function ImageCompressor() {
             </CardHeader>
             <CardContent className="space-y-4 pt-0">
               {status && (
-                <div className="text-sm text-muted-foreground">{status}</div>
+                <div className="text-muted-foreground text-sm">{status}</div>
               )}
               {compressedUrl ? (
                 <>
-                  <div className="flex items-center justify-center rounded-lg border bg-muted/20 p-4">
+                  <div className="bg-muted/20 flex items-center justify-center rounded-lg border p-4">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={compressedUrl}
@@ -269,8 +269,9 @@ export function ImageCompressor() {
                   </a>
                 </>
               ) : (
-                <div className="flex min-h-[220px] items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground">
-                  Click &quot;Compress Now&quot; to encode at {quality}% quality.
+                <div className="text-muted-foreground flex min-h-[220px] items-center justify-center rounded-lg border border-dashed text-sm">
+                  Click &quot;Compress Now&quot; to encode at {quality}%
+                  quality.
                 </div>
               )}
             </CardContent>

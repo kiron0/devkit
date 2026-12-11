@@ -5,11 +5,15 @@ describe("cron utils", () => {
     expect(describeCron("*", "*", "*", "*", "*")).toBe("Every minute")
     expect(describeCron("*/5", "*", "*", "*", "*")).toBe("Every 5 minutes")
     expect(describeCron("*/15", "*", "*", "*", "*")).toBe("Every 15 minutes")
-    expect(describeCron("15", "*", "*", "*", "*")).toBe("Every hour at minute 15")
+    expect(describeCron("15", "*", "*", "*", "*")).toBe(
+      "Every hour at minute 15"
+    )
     expect(describeCron("30", "14", "*", "*", "*")).toBe("Every day at 14:30")
     expect(describeCron("0", "0", "*", "*", "*")).toBe("Every day at 00:00")
     expect(describeCron("0", "9", "*", "*", "1-5")).toBe("Weekdays at 09:00")
-    expect(describeCron("0", "0", "*", "*", "0")).toBe("Every Sunday at midnight")
+    expect(describeCron("0", "0", "*", "*", "0")).toBe(
+      "Every Sunday at midnight"
+    )
     expect(describeCron("0", "0", "1", "*", "*")).toBe(
       "Every month on the 1st at midnight"
     )
@@ -22,7 +26,9 @@ describe("cron utils", () => {
     expect(desc).toContain("month 6")
     expect(desc).toContain("ons Monday, Wednesday, Friday")
 
-    expect(describeCron("*/10", "*", "*", "*", "*")).toContain("Every 10 minutes")
+    expect(describeCron("*/10", "*", "*", "*", "*")).toContain(
+      "Every 10 minutes"
+    )
   })
 
   test("isValidField validates cron field syntax", () => {

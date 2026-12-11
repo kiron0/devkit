@@ -6,7 +6,9 @@ describe("HashGenerator", () => {
   test("computes accurate SHA-1 and SHA-256 digests for known vectors", async () => {
     render(<HashGenerator />)
 
-    const input = screen.getByPlaceholderText("Enter text to generate hashes...")
+    const input = screen.getByPlaceholderText(
+      "Enter text to generate hashes..."
+    )
     fireEvent.change(input, { target: { value: "hello" } })
 
     await waitFor(() => {

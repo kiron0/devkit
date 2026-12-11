@@ -1,7 +1,5 @@
 "use client"
 
-import { ArrowLeftRight } from "@/components/icons"
-
 import {
   convertByUnits,
   formatConvertedNumber,
@@ -19,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { CopyButton } from "@/components/common"
+import { ArrowLeftRight } from "@/components/icons"
 
 interface UnitConversionBoardProps {
   units: UnitDef[]
@@ -157,7 +156,9 @@ export function UnitConversionBoard({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {units.map((unit) => {
               const val = valid
-                ? formatConvertedNumber(convertByUnits(numeric, fromUnit, unit.id, units))
+                ? formatConvertedNumber(
+                    convertByUnits(numeric, fromUnit, unit.id, units)
+                  )
                 : "0"
               return (
                 <div
@@ -166,10 +167,14 @@ export function UnitConversionBoard({
                 >
                   <div>
                     <div className="text-sm font-medium">{unit.label}</div>
-                    <div className="text-muted-foreground text-xs">{unit.symbol}</div>
+                    <div className="text-muted-foreground text-xs">
+                      {unit.symbol}
+                    </div>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-sm font-semibold">{val}</span>
+                    <span className="font-mono text-sm font-semibold">
+                      {val}
+                    </span>
                     <CopyButton text={val} size="sm" variant="ghost" />
                   </div>
                 </div>

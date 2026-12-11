@@ -15,6 +15,8 @@ describe("ColorCodeValidator", () => {
 
     fireEvent.change(input, { target: { value: "not-a-valid-color()" } })
     expect(screen.getByText("Invalid")).toBeInTheDocument()
-    expect(screen.getByText(/Unrecognized or malformed color syntax/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Unrecognized or malformed color syntax/i)
+    ).toBeInTheDocument()
   })
 })

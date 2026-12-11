@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 
+import { HtmlPdfConverter } from "@/components/tools/html-pdf-converter"
+
 const mockAddImage = vi.fn()
 const mockAddPage = vi.fn()
 const mockSave = vi.fn()
@@ -42,8 +44,6 @@ vi.mock("pdfjs-dist", () => ({
     }),
   })),
 }))
-
-import { HtmlPdfConverter } from "@/components/tools/html-pdf-converter"
 
 describe("HtmlPdfConverter", () => {
   beforeEach(() => {

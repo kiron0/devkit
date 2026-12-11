@@ -1,7 +1,6 @@
 "use client"
 
 import type { RegexAnalysis, RegexFlags, RegexTestResult } from "@/types"
-import { Download, ExternalLink, FileText } from "@/components/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -13,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { CopyButton } from "@/components/common"
+import { Download, ExternalLink, FileText } from "@/components/icons"
 
 interface ExportDialogProps {
   isOpen: boolean

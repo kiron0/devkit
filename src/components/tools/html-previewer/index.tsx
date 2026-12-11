@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Eye, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { buildSandboxedHtmlDoc } from "@/lib/tools/dev-tools-part2"
@@ -15,6 +14,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { Eye, FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_HTML = `<main class="card">
   <h1>Sandboxed HTML Preview</h1>
@@ -36,7 +36,9 @@ export function HtmlPreviewer() {
   const [html, setHtml] = useState(SAMPLE_HTML)
   const [css, setCss] = useState(SAMPLE_CSS)
   const [js, setJs] = useState(SAMPLE_JS)
-  const [viewportWidth, setViewportWidth] = useState<"100%" | "768px" | "375px">("100%")
+  const [viewportWidth, setViewportWidth] = useState<
+    "100%" | "768px" | "375px"
+  >("100%")
 
   const srcDoc = useMemo(
     () => buildSandboxedHtmlDoc(html, css, js),

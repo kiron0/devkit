@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { AlertCircle, ArrowLeftRight } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -22,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
+import { AlertCircle, ArrowLeftRight } from "@/components/icons"
 
 export function TemperatureConverter() {
   const [amount, setAmount] = useState("100")
@@ -50,10 +50,22 @@ export function TemperatureConverter() {
               <CardTitle className="text-lg">Converter</CardTitle>
               <div className="flex flex-wrap gap-2">
                 {[
-                  { label: "Absolute Zero", value: "-273.15", unit: "C" as TempUnitId },
-                  { label: "Water Freezing", value: "0", unit: "C" as TempUnitId },
+                  {
+                    label: "Absolute Zero",
+                    value: "-273.15",
+                    unit: "C" as TempUnitId,
+                  },
+                  {
+                    label: "Water Freezing",
+                    value: "0",
+                    unit: "C" as TempUnitId,
+                  },
                   { label: "Body Temp", value: "37", unit: "C" as TempUnitId },
-                  { label: "Water Boiling", value: "100", unit: "C" as TempUnitId },
+                  {
+                    label: "Water Boiling",
+                    value: "100",
+                    unit: "C" as TempUnitId,
+                  },
                 ].map((preset) => (
                   <Button
                     key={preset.label}
@@ -88,7 +100,10 @@ export function TemperatureConverter() {
                     value={fromUnit}
                     onValueChange={(v) => setFromUnit(v as TempUnitId)}
                   >
-                    <SelectTrigger aria-label="From temperature unit" className="w-[170px]">
+                    <SelectTrigger
+                      aria-label="From temperature unit"
+                      className="w-[170px]"
+                    >
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -127,7 +142,10 @@ export function TemperatureConverter() {
                     value={toUnit}
                     onValueChange={(v) => setToUnit(v as TempUnitId)}
                   >
-                    <SelectTrigger aria-label="To temperature unit" className="w-[170px]">
+                    <SelectTrigger
+                      aria-label="To temperature unit"
+                      className="w-[170px]"
+                    >
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -147,7 +165,8 @@ export function TemperatureConverter() {
               <div className="border-destructive/40 bg-destructive/10 text-destructive flex items-center gap-2 rounded-lg border px-3 py-2 text-sm">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 <span>
-                  Value is below absolute zero (0 K / -273.15 °C). Physically impossible temperature shown mathematically.
+                  Value is below absolute zero (0 K / -273.15 °C). Physically
+                  impossible temperature shown mathematically.
                 </span>
               </div>
             )}
@@ -157,7 +176,9 @@ export function TemperatureConverter() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TEMPERATURE_UNITS.map((u) => {
             const val = valid
-              ? formatConvertedNumber(convertTemperature(numeric, fromUnit, u.id))
+              ? formatConvertedNumber(
+                  convertTemperature(numeric, fromUnit, u.id)
+                )
               : "0"
             return (
               <Card key={u.id}>

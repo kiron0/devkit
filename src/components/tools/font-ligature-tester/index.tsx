@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
@@ -28,6 +27,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 const DEFAULT_SAMPLE =
@@ -116,7 +116,7 @@ export function FontLigatureTester() {
                         </Badge>
                         <span>{feat.name}</span>
                       </div>
-                      <div className="mt-1 text-xs text-muted-foreground">
+                      <div className="text-muted-foreground mt-1 text-xs">
                         {feat.description} ·{" "}
                         <span className="font-mono">{feat.sample}</span>
                       </div>
@@ -134,7 +134,9 @@ export function FontLigatureTester() {
 
           <Card className="lg:col-span-7">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Live Comparison &amp; CSS</CardTitle>
+              <CardTitle className="text-lg">
+                Live Comparison &amp; CSS
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-0">
               <Textarea
@@ -146,12 +148,12 @@ export function FontLigatureTester() {
 
               <div className="grid grid-cols-1 gap-3">
                 <div className="rounded-lg border p-4">
-                  <div className="mb-1 text-xs font-medium text-muted-foreground">
+                  <div className="text-muted-foreground mb-1 text-xs font-medium">
                     With Features Enabled
                   </div>
                   <div
                     data-testid="ligature-enabled-stage"
-                    className="whitespace-pre-wrap text-xl"
+                    className="text-xl whitespace-pre-wrap"
                     style={{
                       fontFamily: font.family,
                       fontFeatureSettings: featureCssValue,
@@ -160,12 +162,12 @@ export function FontLigatureTester() {
                     {sample}
                   </div>
                 </div>
-                <div className="rounded-lg border bg-muted/30 p-4">
-                  <div className="mb-1 text-xs font-medium text-muted-foreground">
+                <div className="bg-muted/30 rounded-lg border p-4">
+                  <div className="text-muted-foreground mb-1 text-xs font-medium">
                     Baseline (Features Off)
                   </div>
                   <div
-                    className="whitespace-pre-wrap text-xl"
+                    className="text-xl whitespace-pre-wrap"
                     style={{
                       fontFamily: font.family,
                       fontFeatureSettings: '"liga" 0, "calt" 0',

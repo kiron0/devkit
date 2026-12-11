@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { auditHtmlAltText } from "@/lib/tools/seo-tools"
@@ -10,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_HTML = `<div>
   <img src="/hero.png" alt="Architecture diagram of DevKit client modules" />
@@ -35,7 +35,11 @@ export function AltTextChecker() {
             <FileText className="h-4 w-4" />
             Sample HTML
           </Button>
-          <Button variant="outline" onClick={() => setHtml("")} disabled={!html}>
+          <Button
+            variant="outline"
+            onClick={() => setHtml("")}
+            disabled={!html}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -95,9 +99,13 @@ export function AltTextChecker() {
                         {item.status}
                       </Badge>
                     </div>
-                    <div className="text-muted-foreground text-xs">{item.note}</div>
+                    <div className="text-muted-foreground text-xs">
+                      {item.note}
+                    </div>
                     {item.alt !== null && item.alt !== "" && (
-                      <div className="font-mono text-xs">alt=&quot;{item.alt}&quot;</div>
+                      <div className="font-mono text-xs">
+                        alt=&quot;{item.alt}&quot;
+                      </div>
                     )}
                   </div>
                 ))

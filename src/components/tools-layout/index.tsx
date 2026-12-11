@@ -5,7 +5,6 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { getToolById, isToolCompleted } from "@/utils"
 import { useRouter } from "nextjs-toploader/app"
-import { LayoutGrid, Search } from "@/components/icons"
 
 import {
   Breadcrumb,
@@ -27,6 +26,7 @@ import {
   ToolIcon,
   useCommandMenu,
 } from "@/components/common"
+import { LayoutGrid, Search } from "@/components/icons"
 
 import { ToolsSidebar } from "./tools-sidebar"
 

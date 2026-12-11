@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { AlertCircle, FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { analyzeJsonKeys } from "@/lib/tools/data-viewers"
@@ -11,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { AlertCircle, FileText, RotateCcw } from "@/components/icons"
 
 const SAMPLE_JSON = `{
   "users": [
@@ -71,7 +71,11 @@ export function JsonKeyCounter() {
             <FileText className="h-4 w-4" />
             Sample
           </Button>
-          <Button variant="outline" onClick={() => setInput("")} disabled={!input}>
+          <Button
+            variant="outline"
+            onClick={() => setInput("")}
+            disabled={!input}
+          >
             <RotateCcw className="h-4 w-4" />
             Clear
           </Button>
@@ -86,24 +90,39 @@ export function JsonKeyCounter() {
         <div className="grid grid-cols-3 gap-4">
           <Card>
             <CardContent className="p-4">
-              <div className="text-muted-foreground text-xs">Total Key Occurrences</div>
-              <div className="mt-1 font-mono text-2xl font-semibold" data-testid="total-keys">
+              <div className="text-muted-foreground text-xs">
+                Total Key Occurrences
+              </div>
+              <div
+                className="mt-1 font-mono text-2xl font-semibold"
+                data-testid="total-keys"
+              >
                 {analysis.totalKeys}
               </div>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4">
-              <div className="text-muted-foreground text-xs">Unique Key Names</div>
-              <div className="mt-1 font-mono text-2xl font-semibold" data-testid="unique-keys">
+              <div className="text-muted-foreground text-xs">
+                Unique Key Names
+              </div>
+              <div
+                className="mt-1 font-mono text-2xl font-semibold"
+                data-testid="unique-keys"
+              >
                 {analysis.uniqueKeys}
               </div>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4">
-              <div className="text-muted-foreground text-xs">Max Nesting Depth</div>
-              <div className="mt-1 font-mono text-2xl font-semibold" data-testid="max-depth">
+              <div className="text-muted-foreground text-xs">
+                Max Nesting Depth
+              </div>
+              <div
+                className="mt-1 font-mono text-2xl font-semibold"
+                data-testid="max-depth"
+              >
                 {analysis.maxDepth}
               </div>
             </CardContent>
@@ -139,7 +158,11 @@ export function JsonKeyCounter() {
                 <>
                   <div className="flex flex-wrap gap-1.5">
                     {Object.entries(analysis.typeCounts).map(([t, cnt]) => (
-                      <Badge key={t} variant="secondary" className="font-mono text-xs">
+                      <Badge
+                        key={t}
+                        variant="secondary"
+                        className="font-mono text-xs"
+                      >
                         {t}: {cnt}
                       </Badge>
                     ))}

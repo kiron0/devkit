@@ -12,8 +12,12 @@ import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
 
 export function SocialShareLinkGenerator() {
   const [url, setUrl] = useState("https://devkit.kiron.dev")
-  const [title, setTitle] = useState("DevKit — Fast Client-Side Developer Utilities")
-  const [description, setDescription] = useState("160+ privacy-first utilities running locally in your browser.")
+  const [title, setTitle] = useState(
+    "DevKit — Fast Client-Side Developer Utilities"
+  )
+  const [description, setDescription] = useState(
+    "160+ privacy-first utilities running locally in your browser."
+  )
   const [hashtags, setHashtags] = useState("webdev,typescript")
 
   const links = useMemo(
@@ -79,12 +83,20 @@ export function SocialShareLinkGenerator() {
                   <CardTitle className="text-base">{item.platform}</CardTitle>
                   <div className="flex gap-1.5">
                     <CopyButton text={item.url} size="sm" variant="outline" />
-                    <CopyButton text={item.htmlAnchor} size="sm" variant="ghost" />
+                    <CopyButton
+                      text={item.htmlAnchor}
+                      size="sm"
+                      variant="ghost"
+                    />
                   </div>
                 </div>
               </CardHeader>
               <CardContent className="space-y-1.5 pt-0">
-                <Input readOnly value={item.url} className="font-mono text-xs" />
+                <Input
+                  readOnly
+                  value={item.url}
+                  className="font-mono text-xs"
+                />
                 <div className="text-muted-foreground truncate font-mono text-[11px]">
                   {item.htmlAnchor}
                 </div>

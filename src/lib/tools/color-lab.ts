@@ -1,6 +1,5 @@
-import { formatHex, formatHsl, formatRgb, parse } from "culori"
-
 import { colorUtils } from "@/utils/colors"
+import { formatHex, formatHsl, formatRgb, parse } from "culori"
 
 export interface ParsedHex {
   r: number
@@ -54,7 +53,9 @@ export function rgbaToHex(r: number, g: number, b: number, a = 1): string {
   return `${hex6}${alphaByte}`
 }
 
-export function generateScale50to950(hex: string): Array<{ step: string; hex: string }> {
+export function generateScale50to950(
+  hex: string
+): Array<{ step: string; hex: string }> {
   const rgb = colorUtils.hexToRgb(hex) ?? { r: 59, g: 130, b: 246 }
   const { h, s } = colorUtils.rgbToHsl(rgb.r, rgb.g, rgb.b)
   const stops: Array<{ step: string; lightness: number }> = [
@@ -95,7 +96,10 @@ export interface WcagContrastReport {
   aaaLarge: boolean
 }
 
-export function calculateWcagContrast(fgHex: string, bgHex: string): WcagContrastReport {
+export function calculateWcagContrast(
+  fgHex: string,
+  bgHex: string
+): WcagContrastReport {
   const fg = parseHexFlexible(fgHex)
   const bg = parseHexFlexible(bgHex)
   if (!fg || !bg) {
@@ -138,14 +142,19 @@ export function generateColorHarmonies(hex: string): ColorHarmonyGroup[] {
 
   const fromHsl = (hue: number, sat = s, lig = l) => {
     const wrappedH = ((hue % 360) + 360) % 360
-    const rgb = colorUtils.hslToRgb(wrappedH, Math.max(0, Math.min(100, sat)), Math.max(5, Math.min(95, lig)))
+    const rgb = colorUtils.hslToRgb(
+      wrappedH,
+      Math.max(0, Math.min(100, sat)),
+      Math.max(5, Math.min(95, lig))
+    )
     return colorUtils.rgbToHex(rgb.r, rgb.g, rgb.b)
   }
 
   return [
     {
       name: "Complementary",
-      description: "Opposite side of the color wheel (180°) for high visual contrast",
+      description:
+        "Opposite side of the color wheel (180°) for high visual contrast",
       colors: [fromHsl(h), fromHsl(h + 180)],
     },
     {
@@ -279,7 +288,10 @@ export function simulateColorBlindness(hex: string): CvdSimulationResult[] {
   }
   const toSrgb = (v: number) => {
     const clamped = Math.max(0, Math.min(1, v))
-    const s = clamped <= 0.0031308 ? clamped * 12.92 : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055
+    const s =
+      clamped <= 0.0031308
+        ? clamped * 12.92
+        : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055
     return Math.round(s * 255)
   }
 
@@ -315,14 +327,21 @@ export function analyzeColorMeaning(hex: string): ColorMeaningProfile {
   const { h, s, l } = colorUtils.rgbToHsl(rgb.r, rgb.g, rgb.b)
 
   let family = "Neutral / Grayscale"
-  let associations = ["Balance", "Clarity", "Precision", "Typography & Surfaces"]
-  let uiRole = "Neutral background, borders, muted labels, and primary structural surfaces."
+  let associations = [
+    "Balance",
+    "Clarity",
+    "Precision",
+    "Typography & Surfaces",
+  ]
+  let uiRole =
+    "Neutral background, borders, muted labels, and primary structural surfaces."
 
   if (s >= 12 && l > 6 && l < 96) {
     if (h < 18 || h >= 340) {
       family = "Red / Crimson"
       associations = ["Urgency", "Energy", "Passion", "Destructive States"]
-      uiRole = "Error states, destructive CTAs, high-priority badges, and live indicators."
+      uiRole =
+        "Error states, destructive CTAs, high-priority badges, and live indicators."
     } else if (h < 45) {
       family = "Orange / Amber"
       associations = ["Warmth", "Caution", "Enthusiasm", "Action"]
@@ -334,11 +353,13 @@ export function analyzeColorMeaning(hex: string): ColorMeaningProfile {
     } else if (h <= 168) {
       family = "Green / Emerald"
       associations = ["Growth", "Verification", "Success", "Safety"]
-      uiRole = "Success banners, passing checks, uptime status, and financial gains."
+      uiRole =
+        "Success banners, passing checks, uptime status, and financial gains."
     } else if (h < 200) {
       family = "Teal / Cyan"
       associations = ["Freshness", "Technical Precision", "Clarity", "Calm"]
-      uiRole = "Data visualizations, documentation callouts, and developer accents."
+      uiRole =
+        "Data visualizations, documentation callouts, and developer accents."
     } else if (h < 255) {
       family = "Blue / Cobalt"
       associations = ["Trust", "Reliability", "Focus", "Engineering"]
@@ -354,8 +375,14 @@ export function analyzeColorMeaning(hex: string): ColorMeaningProfile {
     }
   }
 
-  const onWhite = calculateWcagContrast("#ffffff", colorUtils.rgbToHex(rgb.r, rgb.g, rgb.b))
-  const onBlack = calculateWcagContrast("#000000", colorUtils.rgbToHex(rgb.r, rgb.g, rgb.b))
+  const onWhite = calculateWcagContrast(
+    "#ffffff",
+    colorUtils.rgbToHex(rgb.r, rgb.g, rgb.b)
+  )
+  const onBlack = calculateWcagContrast(
+    "#000000",
+    colorUtils.rgbToHex(rgb.r, rgb.g, rgb.b)
+  )
 
   return {
     family,
@@ -385,7 +412,8 @@ export function validateColorCode(input: string): ColorValidationOutput {
       hex: "",
       rgb: "",
       hsl: "",
-      error: "Enter a color value (HEX, rgb(), hsl(), oklch(), or CSS color name)",
+      error:
+        "Enter a color value (HEX, rgb(), hsl(), oklch(), or CSS color name)",
     }
   }
 

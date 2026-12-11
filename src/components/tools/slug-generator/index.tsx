@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { FileText, Link2, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { generateSlug } from "@/lib/tools/dev-tools"
@@ -24,6 +23,7 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
+import { FileText, Link2, RotateCcw } from "@/components/icons"
 
 const SAMPLE_TITLES = `Café & Bakery: What's New in the City of Lights!
 Building a Fast REST API in 2026

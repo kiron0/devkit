@@ -31,7 +31,10 @@ function parseYamlScalar(raw: string): unknown {
     for (const pair of inner.split(",")) {
       const idx = pair.indexOf(":")
       if (idx !== -1) {
-        const k = pair.slice(0, idx).trim().replace(/^['"]|['"]$/g, "")
+        const k = pair
+          .slice(0, idx)
+          .trim()
+          .replace(/^['"]|['"]$/g, "")
         obj[k] = parseYamlScalar(pair.slice(idx + 1))
       }
     }
@@ -53,7 +56,12 @@ function stripYamlComment(line: string): string {
     const c = line[i]
     if (c === "'" && !inDouble) inSingle = !inSingle
     else if (c === '"' && !inSingle) inDouble = !inDouble
-    else if (c === "#" && !inSingle && !inDouble && (i === 0 || /\s/.test(line[i - 1]))) {
+    else if (
+      c === "#" &&
+      !inSingle &&
+      !inDouble &&
+      (i === 0 || /\s/.test(line[i - 1]))
+    ) {
       return line.slice(0, i)
     }
   }
@@ -80,7 +88,11 @@ export function parseYaml(yaml: string): unknown {
     const first = lines[pos]
     if (first.text.startsWith("- ") || first.text === "-") {
       const arr: unknown[] = []
-      while (pos < lines.length && lines[pos].indent === minIndent && (lines[pos].text.startsWith("- ") || lines[pos].text === "-")) {
+      while (
+        pos < lines.length &&
+        lines[pos].indent === minIndent &&
+        (lines[pos].text.startsWith("- ") || lines[pos].text === "-")
+      ) {
         const cur = lines[pos]
         const afterDash = cur.text.slice(1).trim()
         pos++
@@ -94,7 +106,10 @@ export function parseYaml(yaml: string): unknown {
           // Inline object starting after `- key: val`
           const obj: Record<string, unknown> = {}
           const colon = afterDash.indexOf(":")
-          const k = afterDash.slice(0, colon).trim().replace(/^['"]|['"]$/g, "")
+          const k = afterDash
+            .slice(0, colon)
+            .trim()
+            .replace(/^['"]|['"]$/g, "")
           const vRaw = afterDash.slice(colon + 1).trim()
           const itemIndent = minIndent + 2
           if (vRaw) {
@@ -104,11 +119,18 @@ export function parseYaml(yaml: string): unknown {
           } else {
             obj[k] = null
           }
-          while (pos < lines.length && lines[pos].indent >= itemIndent && !lines[pos].text.startsWith("- ")) {
+          while (
+            pos < lines.length &&
+            lines[pos].indent >= itemIndent &&
+            !lines[pos].text.startsWith("- ")
+          ) {
             const sub = lines[pos]
             const cIdx = sub.text.indexOf(":")
             if (cIdx === -1) break
-            const sk = sub.text.slice(0, cIdx).trim().replace(/^['"]|['"]$/g, "")
+            const sk = sub.text
+              .slice(0, cIdx)
+              .trim()
+              .replace(/^['"]|['"]$/g, "")
             const sv = sub.text.slice(cIdx + 1).trim()
             pos++
             if (sv) {
@@ -134,16 +156,25 @@ export function parseYaml(yaml: string): unknown {
         if (cur.text.startsWith("- ")) break
         const colon = cur.text.indexOf(":")
         if (colon === -1) {
-          throw new Error(`Invalid YAML mapping at line ${cur.lineNo}: "${cur.text}"`)
+          throw new Error(
+            `Invalid YAML mapping at line ${cur.lineNo}: "${cur.text}"`
+          )
         }
-        const key = cur.text.slice(0, colon).trim().replace(/^['"]|['"]$/g, "")
+        const key = cur.text
+          .slice(0, colon)
+          .trim()
+          .replace(/^['"]|['"]$/g, "")
         const rest = cur.text.slice(colon + 1).trim()
         pos++
         if (rest) {
           obj[key] = parseYamlScalar(rest)
         } else if (pos < lines.length && lines[pos].indent > minIndent) {
           obj[key] = parseBlock(lines[pos].indent)
-        } else if (pos < lines.length && lines[pos].indent === minIndent && lines[pos].text.startsWith("- ")) {
+        } else if (
+          pos < lines.length &&
+          lines[pos].indent === minIndent &&
+          lines[pos].text.startsWith("- ")
+        ) {
           obj[key] = parseBlock(minIndent)
         } else {
           obj[key] = null
@@ -162,7 +193,8 @@ export function parseYaml(yaml: string): unknown {
 export function serializeYaml(value: unknown, indent = 0): string {
   const pad = "  ".repeat(indent)
   if (value === null || value === undefined) return "null"
-  if (typeof value === "boolean" || typeof value === "number") return String(value)
+  if (typeof value === "boolean" || typeof value === "number")
+    return String(value)
   if (typeof value === "string") {
     if (
       value === "" ||
@@ -193,7 +225,8 @@ export function serializeYaml(value: unknown, indent = 0): string {
       const safeKey = /[:#\s"']/.test(k) ? JSON.stringify(k) : k
       if (v !== null && typeof v === "object") {
         if (Array.isArray(v) && v.length === 0) return `${pad}${safeKey}: []`
-        if (!Array.isArray(v) && Object.keys(v).length === 0) return `${pad}${safeKey}: {}`
+        if (!Array.isArray(v) && Object.keys(v).length === 0)
+          return `${pad}${safeKey}: {}`
         return `${pad}${safeKey}:\n${serializeYaml(v, indent + 1)}`
       }
       return `${pad}${safeKey}: ${serializeYaml(v, indent + 1)}`
@@ -243,7 +276,9 @@ export function convertMarkdownToHtml(md: string): string {
         inCode = true
         codeLines = []
       } else {
-        out.push(`<pre><code>${escapeHtmlBasic(codeLines.join("\n"))}</code></pre>`)
+        out.push(
+          `<pre><code>${escapeHtmlBasic(codeLines.join("\n"))}</code></pre>`
+        )
         inCode = false
       }
       continue
@@ -263,13 +298,17 @@ export function convertMarkdownToHtml(md: string): string {
     if (headingMatch) {
       closeList()
       const level = headingMatch[1].length
-      out.push(`<h${level}>${renderInlineMarkdown(headingMatch[2])}</h${level}>`)
+      out.push(
+        `<h${level}>${renderInlineMarkdown(headingMatch[2])}</h${level}>`
+      )
       continue
     }
 
     if (trimmed.startsWith("> ")) {
       closeList()
-      out.push(`<blockquote><p>${renderInlineMarkdown(trimmed.slice(2))}</p></blockquote>`)
+      out.push(
+        `<blockquote><p>${renderInlineMarkdown(trimmed.slice(2))}</p></blockquote>`
+      )
       continue
     }
 
@@ -278,7 +317,9 @@ export function convertMarkdownToHtml(md: string): string {
         out.push("<ul>")
         inList = true
       }
-      out.push(`  <li>${renderInlineMarkdown(trimmed.replace(/^[-*+]\s+/, ""))}</li>`)
+      out.push(
+        `  <li>${renderInlineMarkdown(trimmed.replace(/^[-*+]\s+/, ""))}</li>`
+      )
       continue
     }
 
@@ -317,7 +358,10 @@ export function convertHtmlToMarkdown(html: string): string {
   out = out.replace(/<b[^>]*>([\s\S]*?)<\/b>/gi, "**$1**")
   out = out.replace(/<em[^>]*>([\s\S]*?)<\/em>/gi, "*$1*")
   out = out.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, "`$1`")
-  out = out.replace(/<a[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, "[$2]($1)")
+  out = out.replace(
+    /<a[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
+    "[$2]($1)"
+  )
   out = out.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, "- $1\n")
   out = out.replace(/<\/?(ul|ol|p|div|blockquote)[^>]*>/gi, "\n")
   return convertHtmlToPlainText(out)
@@ -421,7 +465,10 @@ export function convertBinaryDecimal(
 
 export type HexDelimiter = " " | "" | ":" | "0x"
 
-export function textToHexFormatted(text: string, delimiter: HexDelimiter = " "): string {
+export function textToHexFormatted(
+  text: string,
+  delimiter: HexDelimiter = " "
+): string {
   const bytes = new TextEncoder().encode(text)
   const parts = Array.from(bytes).map((b) => b.toString(16).padStart(2, "0"))
   if (delimiter === "0x") return parts.map((p) => `0x${p}`).join(" ")
@@ -435,7 +482,9 @@ export function hexToTextSafe(hex: string): string {
     .replace(/[:,\s-]+/g, "")
   if (!cleaned) return ""
   if (cleaned.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(cleaned)) {
-    throw new Error("Invalid hex byte sequence (must have even count of hex digits)")
+    throw new Error(
+      "Invalid hex byte sequence (must have even count of hex digits)"
+    )
   }
   const bytes = new Uint8Array(cleaned.length / 2)
   for (let i = 0; i < bytes.length; i++) {
@@ -460,7 +509,9 @@ export function jsonValueToPhp(value: unknown, indent = 0): string {
   }
   if (Array.isArray(value)) {
     if (value.length === 0) return "[]"
-    const rows = value.map((item) => `${innerPad}${jsonValueToPhp(item, indent + 1)}`)
+    const rows = value.map(
+      (item) => `${innerPad}${jsonValueToPhp(item, indent + 1)}`
+    )
     return `[\n${rows.join(",\n")},\n${pad}]`
   }
   const entries = Object.entries(value as Record<string, unknown>)
@@ -475,7 +526,10 @@ export function jsonValueToPhp(value: unknown, indent = 0): string {
 export function parsePhpArrayToJson(phpCode: string): unknown {
   let src = phpCode.trim()
   if (!src) return {}
-  src = src.replace(/^<\?php\s*/i, "").replace(/;\s*$/, "").trim()
+  src = src
+    .replace(/^<\?php\s*/i, "")
+    .replace(/;\s*$/, "")
+    .trim()
   if (src.startsWith("return ")) src = src.slice(7).trim()
 
   // Tokenizer for PHP array literals ([], array(), 'str', "str", =>, null, true, false, numbers)
@@ -577,7 +631,9 @@ export function parsePhpArrayToJson(phpCode: string): unknown {
         i++
         break
       }
-      throw new Error(`Expected ',' or '${closing}' near "${src.slice(i, i + 12)}"`)
+      throw new Error(
+        `Expected ',' or '${closing}' near "${src.slice(i, i + 12)}"`
+      )
     }
 
     if (pairs.length === 0) return []
@@ -661,7 +717,9 @@ export async function gzipCompressString(input: string): Promise<{
   return { base64: compressTextLzwBase64(input), method: "lzw-fallback" }
 }
 
-export async function gzipDecompressString(base64Input: string): Promise<string> {
+export async function gzipDecompressString(
+  base64Input: string
+): Promise<string> {
   const trimmed = base64Input.trim()
   if (!trimmed) return ""
 

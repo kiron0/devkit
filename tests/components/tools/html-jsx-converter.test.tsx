@@ -20,6 +20,8 @@ describe("HtmlJsxConverter", () => {
     expect(htmlOut).toContain("<!-- Hero CTA -->")
     expect(htmlOut).toContain('for="email"')
     expect(htmlOut).toContain('class="field-label"')
-    expect(htmlOut).toContain('style="border-color: #2563eb; padding-left: 12px"')
+    expect(htmlOut).toContain(
+      'style="border-color: #2563eb; padding-left: 12px"'
+    )
   })
 })

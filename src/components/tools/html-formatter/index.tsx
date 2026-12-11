@@ -2,7 +2,10 @@
 
 import { useCallback } from "react"
 
-import { formatHtmlSource, type IndentChoice } from "@/lib/tools/code-formatters"
+import {
+  formatHtmlSource,
+  type IndentChoice,
+} from "@/lib/tools/code-formatters"
 
 import { FormatterWorkbench } from "./formatter-workbench"
 

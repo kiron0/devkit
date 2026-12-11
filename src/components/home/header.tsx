@@ -4,7 +4,6 @@ import * as React from "react"
 import { Route } from "next"
 import Link from "next/link"
 import { Config } from "@/config"
-import { GitHub, Menu, Search } from "@/components/icons"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
@@ -15,6 +14,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { Kbd, Logo, ThemeSwitcher, useCommandMenu } from "@/components/common"
+import { GitHub, Menu, Search } from "@/components/icons"
 
 export function Header() {
   const [isOpen, setIsOpen] = React.useState(false)
