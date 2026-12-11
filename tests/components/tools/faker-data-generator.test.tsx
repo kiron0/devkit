@@ -30,5 +30,8 @@ describe("FakerDataGenerator", () => {
     )
     expect(csv.split("\n")).toHaveLength(3)
     expect(csv).toContain("fullName,price")
+
+    const scrollBox = container.querySelector(".markdown-preview")
+    expect(scrollBox).toHaveClass("overflow-auto", "min-w-0", "max-h-[420px]")
   })
 })

@@ -75,7 +75,7 @@ export function BrokenLinkChecker() {
                 Audited Links ({audit.entries.length})
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2.5 pt-0">
+            <CardContent className="max-h-[360px] space-y-2.5 overflow-y-auto pt-0 pr-1">
               {audit.entries.length === 0 ? (
                 <p className="text-muted-foreground text-sm">
                   No links detected.

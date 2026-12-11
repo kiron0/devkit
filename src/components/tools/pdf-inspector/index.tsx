@@ -267,7 +267,7 @@ export function PdfInspector() {
                 Per-Page Text Breakdown ({insights.pageSummaries.length})
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2.5 pt-0">
+            <CardContent className="max-h-[380px] space-y-2.5 overflow-y-auto pt-0 pr-1">
               {insights.pageSummaries.map((pg) => (
                 <div
                   key={pg.page}

@@ -145,16 +145,19 @@ export function FakerDataGenerator() {
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="space-y-3 pt-0">
+            <CardContent className="max-h-[420px] space-y-3 overflow-y-auto pt-0">
               {fields.map((field, idx) => (
-                <div key={field.id} className="flex items-center gap-2">
+                <div
+                  key={field.id}
+                  className="flex min-w-0 items-center gap-2"
+                >
                   <Input
                     aria-label={`Field ${idx + 1} name`}
                     value={field.name}
                     onChange={(e) =>
                       updateField(field.id, { name: e.target.value })
                     }
-                    className="font-mono text-sm"
+                    className="min-w-0 flex-1 font-mono text-sm"
                   />
                   <Select
                     value={field.type}
@@ -162,7 +165,7 @@ export function FakerDataGenerator() {
                       updateField(field.id, { type: v as FakerFieldType })
                     }
                   >
-                    <SelectTrigger className="w-[155px]">
+                    <SelectTrigger className="w-[140px] shrink-0">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -177,6 +180,7 @@ export function FakerDataGenerator() {
                     type="button"
                     size="icon"
                     variant="ghost"
+                    className="shrink-0"
                     aria-label={`Remove ${field.name}`}
                     onClick={() => removeField(field.id)}
                     disabled={fields.length <= 1}

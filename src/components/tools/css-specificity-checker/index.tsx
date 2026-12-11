@@ -71,7 +71,7 @@ export function CssSpecificityChecker() {
                 Ranked Specificity Breakdown
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3 pt-0">
+            <CardContent className="max-h-[360px] space-y-3 overflow-y-auto pt-0 pr-1">
               {ranked.length === 0 ? (
                 <div className="text-muted-foreground rounded-md border border-dashed p-6 text-center text-sm">
                   Enter one or more selectors to compare their weights.

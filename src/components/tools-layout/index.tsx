@@ -61,7 +61,7 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
         onToolSelect={handleToolSelect}
       />
 
-      <SidebarInset className="bg-background min-h-screen">
+      <SidebarInset className="bg-background min-h-screen min-w-0">
         <header className="border-border bg-background/90 sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b px-4 backdrop-blur-md">
           <div className="flex min-w-0 items-center gap-2">
             <SidebarTrigger className="text-muted-foreground hover:text-foreground -ml-1 size-8" />
@@ -129,7 +129,7 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <div className="flex flex-1 flex-col">{children}</div>
+        <div className="flex min-w-0 flex-1 flex-col">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   )

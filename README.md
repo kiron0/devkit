@@ -1,86 +1,86 @@
-<h1 align="center">DevKit</h1>
+# DevKit
 
-<p align="center">
-  Essential Tools for Modern Developers
-</p>
+Browser-based developer workbench with **202 utilities across 23 categories**. Every tool executes locally in the browser using Web APIs (`crypto`, Canvas 2D, Web Audio, Web Speech, `FileReader`), TypeScript parsers, and client libraries—no accounts, telemetry, or remote file uploads required.
 
-<p align="center">
-  <a href="https://github.com/kiron0/devkit/stargazers">
-    <img alt="GitHub Stars" src="https://img.shields.io/github/stars/kiron0/devkit?style=social">
-  </a>
-  <a href="https://github.com/kiron0/devkit/network/members">
-    <img alt="GitHub Forks" src="https://img.shields.io/github/forks/kiron0/devkit?style=social">
-  </a>
-</p>
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
+[![React 19](https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)](https://github.com/kiron0/devkit/blob/main/LICENSE)
 
 ---
 
-## 🚀 Overview
+## Tool Coverage
 
-`devkit` is your go-to collection of essential tools designed to streamline and enhance the modern developer's workflow. Built with a focus on efficiency, reusability, and developer experience, `devkit` provides a robust foundation for building high-quality applications across various platforms.
+| Domain | Highlights |
+| --- | --- |
+| **Developer & Debug** | UUID/ULID generators & decoders, JWT debugger, Regex tester, Cron calculator, Chmod calculator, Faker dataset builder, Git command builder, User-Agent/URL/Query parsers, Device/IP inspector |
+| **Code & Data** | Formatters & minifiers (JSON, JS, TS, HTML, CSS, SCSS, LESS, XML, SQL, GraphQL, ERB, HAML), JSON→TypeScript, JSON/CSV/YAML/PHP converters, Table & size explorers, Diff viewer |
+| **Text, Readability & SEO** | Readability & CEFR scoring (Flesch-Kincaid, SMOG, Fog, ARI), Keyword & N-gram density, SERP headline analyzer, Passive voice / plain-language / typo / accessibility checkers, Markdown editor, Meta/Alt/Broken-link/HTML-tag audits |
+| **Color & Design** | Palette generator, Image palette extractor, Contrast (WCAG AA/AAA), Colorblindness simulator, Color harmonies, CSS Layout/Shadow/Animation/Triangle/Glassmorphism generators, Logo/SVG maker, Pixel art editor |
+| **Image, Font & PDF** | Image compressor, resizer, rotator, animated GIF89a encoder, EXIF/PNG inspector, Laplacian sharpness analyzer, Canvas redactor, Font preview/subset/glyph tools, PDF merger, splitter, comparator, HTML↔PDF, PDF entity inspector |
+| **Security & Encoding** | Bcrypt, HMAC, Hash suite, PGP key generator, BIP39 passphrase, Web Crypto AES-GCM encrypt/decrypt, Basic Auth, Base64/Base58/URL/HTML Entities/Morse/ROT13 |
+| **Math & Productivity** | Unit/temperature/weight/angle/time/CSS calculators, Golden ratio, Compound interest, Savings goal, Tip splitter, Invoice PDF builder, Countdown timer, Metronome, Tuner, Text-to-Speech, DFT visualizer, Game of Life |
 
-From rapid prototyping to performance optimization, `devkit` aims to simplify complex tasks, boost productivity, and make your development journey smoother and more enjoyable.
-
-## ✨ Features
-
-`devkit` comes packed with a growing set of powerful utilities and functionalities:
-
-*   **⚡️ Accelerated Development**: Quickly kickstart projects and integrate common functionalities with ease.
-*   **🧩 Modular & Reusable**: A curated library of versatile, well-tested components and functions ready for your next project.
-*   **🧪 Robust Testing Utilities**: Simplify your testing setup with helper functions and configurations.
-*   **⚙️ Intuitive Configuration**: Manage project settings effortlessly with clear and consistent patterns.
-*   **📈 Performance-Oriented**: Tools and guidelines to help you write performant and optimized code.
-*   **🔒 Security Conscious**: Built-in helpers and patterns that promote secure coding practices.
-*   **📖 Comprehensive Documentation**: Every tool is thoroughly documented to ensure clear understanding and straightforward usage.
-*   **Platform Agnostic Design**: Engineered for adaptability across different development environments and frameworks.
-
-## 🤝 Contributing
-
-We heartily welcome contributions from the community to make `devkit` even better! Your input, bug reports, feature requests, and code contributions are invaluable.
-
-To contribute, please follow these general steps:
-
-1.  **Fork** the `kiron0/devkit` repository to your GitHub account.
-2.  **Clone** your forked repository to your local machine:
-    ```bash
-    git clone https://github.com/kiron0/devkit.git
-    cd devkit
-    ```
-3.  **Create a new branch** for your feature or bug fix:
-    ```bash
-    git checkout -b feature/your-awesome-feature
-    # or
-    git checkout -b fix/resolve-bug-description
-    ```
-4.  **Implement your changes**, ensuring that existing tests pass and adding new tests for new features.
-5.  **Commit your changes** with a descriptive message (e.g., using Conventional Commits):
-    ```bash
-    git commit -m "feat: Add new utility for string manipulation"
-    ```
-6.  **Push your branch** to your forked repository:
-    ```bash
-    git push origin feature/your-awesome-feature
-    ```
-7.  **Open a Pull Request** from your branch to the `main` branch of the original `kiron0/devkit` repository.
-
-Please ensure your code adheres to our style guidelines (enforced by Prettier) and passes all automated checks.
-
-## 📄 License
-
-DevKit is an open-source project released under the **MIT License**. This means you are free to use, modify, and distribute the software, provided you include the original copyright and license notice.
-
-<p align="center">
-  <a href="https://github.com/kiron0/devkit/blob/main/LICENSE" target="_blank">
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT">
-  </a>
-</p>
-
-## 📧 Contact & Support
-
-We're here to help and eager to hear your feedback!
-
-*   **Official Website**: [https://devkit.kiron.dev](https://devkit.kiron.dev)
-*   **Email Support**: For general inquiries or private discussions, please reach out to `hello@kiron.dev`.
-*   **GitHub Issues**: For bug reports, feature requests, or public discussions, please open an issue on our [GitHub Issues page](https://github.com/kiron0/devkit/issues).
+> One optional server route (`/api/seo-checker`) fetches external HTML `<head>` metadata for the Meta Tag Checker with private-IP/SSRF DNS blocking and protocol checks.
 
 ---
+
+## Quick Start
+
+```bash
+git clone https://github.com/kiron0/devkit.git
+cd devkit
+bun install
+bun dev
+```
+
+Open `http://localhost:3000` (or `http://localhost:3000/tools`).
+
+---
+
+## Scripts
+
+| Command | Action |
+| --- | --- |
+| `bun dev` | Start Next.js development server |
+| `bun run typecheck` | Run TypeScript compiler (`tsc --noEmit`) |
+| `bun run lint` | Run ESLint across the repository (`eslint .`) |
+| `bun run test` | Run Vitest unit and component suite (`vitest run`) |
+| `bunx next build --webpack` | Build production static routes and server bundle |
+| `bun run format` | Format source files with Prettier |
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/                   Next.js App Router pages and /api/seo-checker route
+├── components/
+│   ├── common/            Shared ToolLayout, ToolControls, CommandMenu, CopyButton
+│   ├── icons/             SVG tool and UI icon set
+│   ├── tools/             202 dynamic client-side tool views
+│   ├── tools-layout/      Sidebar workbench shell and breadcrumb navigation
+│   └── ui/                shadcn/ui primitives (Button, Card, Input, Slider, ColorPicker, Select)
+├── lib/tools/             Pure TypeScript engines (codecs, parsers, DSP, PDF, finance, NLP)
+└── utils/
+    ├── tools.ts           Tool metadata catalog (202 entries, 23 categories)
+    └── tool-components.tsx Dynamic component registry mapped by tool id
+tests/                     Vitest + Testing Library unit, component, and route specs
+docs/                      justbuildthings.com parity matrix and implementation checklist
+```
+
+---
+
+## Contributing
+
+1. Fork the repository and create a topic branch from `main`.
+2. Register new utilities cleanly across `src/utils/tools.ts`, `src/utils/tool-components.tsx`, `src/components/tools/<tool-id>/index.tsx`, and `tests/components/tools/<tool-id>.test.tsx`.
+3. Keep tool logic deterministic and local-first where feasible, using shadcn/ui primitives from `src/components/ui/`.
+4. Verify zero errors across `bun run typecheck`, `bun run lint`, and `bun run test` before opening a pull request.
+
+---
+
+## License
+
+Released under the [MIT License](https://github.com/kiron0/devkit/blob/main/LICENSE).

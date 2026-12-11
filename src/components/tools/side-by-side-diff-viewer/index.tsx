@@ -142,13 +142,13 @@ export function SideBySideDiffViewer() {
           <CardHeader className="pb-3">
             <CardTitle className="text-lg">Diff Result</CardTitle>
           </CardHeader>
-          <CardContent className="overflow-x-auto pt-0">
+          <CardContent className="max-h-[420px] overflow-auto pt-0">
             <div className="border-border divide-y rounded-lg border font-mono text-xs">
               {diff.rows.map((row, idx) => (
                 <div key={idx} className="grid grid-cols-2 divide-x">
                   <div
                     className={cn(
-                      "flex gap-2 px-3 py-1.5 whitespace-pre-wrap",
+                      "flex min-w-0 gap-2 px-3 py-1.5 whitespace-pre-wrap",
                       row.type === "removed" &&
                         "bg-red-500/15 text-red-700 dark:text-red-300"
                     )}
@@ -156,11 +156,11 @@ export function SideBySideDiffViewer() {
                     <span className="text-muted-foreground w-6 shrink-0 select-none">
                       {row.leftLine ?? ""}
                     </span>
-                    <span>{row.leftText}</span>
+                    <span className="min-w-0 break-all">{row.leftText}</span>
                   </div>
                   <div
                     className={cn(
-                      "flex gap-2 px-3 py-1.5 whitespace-pre-wrap",
+                      "flex min-w-0 gap-2 px-3 py-1.5 whitespace-pre-wrap",
                       row.type === "added" &&
                         "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                     )}
@@ -168,7 +168,7 @@ export function SideBySideDiffViewer() {
                     <span className="text-muted-foreground w-6 shrink-0 select-none">
                       {row.rightLine ?? ""}
                     </span>
-                    <span>{row.rightText}</span>
+                    <span className="min-w-0 break-all">{row.rightText}</span>
                   </div>
                 </div>
               ))}

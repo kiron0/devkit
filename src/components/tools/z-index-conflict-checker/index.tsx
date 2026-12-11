@@ -97,7 +97,7 @@ export function ZIndexConflictChecker() {
                   </Badge>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-2">
+              <CardContent className="max-h-[340px] space-y-2 overflow-y-auto pr-1">
                 {analysis.conflicts.length === 0 ? (
                   <div className="text-muted-foreground flex items-center gap-2 text-sm">
                     <CheckCircle className="h-4 w-4 text-emerald-500" />
@@ -130,7 +130,7 @@ export function ZIndexConflictChecker() {
                   Stacking Order ({analysis.layers.length})
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-2">
+              <CardContent className="max-h-[340px] space-y-2 overflow-y-auto pr-1">
                 {analysis.layers.length === 0 ? (
                   <p className="text-muted-foreground text-sm">
                     No z-index declarations found.

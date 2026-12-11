@@ -82,7 +82,7 @@ export function JsonSizeExplorer() {
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Byte Breakdown by Key</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2.5 pt-0">
+            <CardContent className="max-h-[340px] space-y-2.5 overflow-y-auto pt-0 pr-1">
               {error ? (
                 <div className="border-destructive/40 bg-destructive/10 text-destructive flex items-center gap-2 rounded-md border p-3 text-sm">
                   <AlertCircle className="h-4 w-4 shrink-0" />
@@ -95,14 +95,14 @@ export function JsonSizeExplorer() {
               ) : (
                 result.entries.map((entry) => (
                   <div key={entry.path} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono font-medium">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="min-w-0 font-mono font-medium break-all">
                         {entry.path}{" "}
                         <span className="text-muted-foreground">
                           ({entry.type})
                         </span>
                       </span>
-                      <span className="font-mono">
+                      <span className="shrink-0 font-mono">
                         {entry.bytes} B ({entry.percentage}%)
                       </span>
                     </div>

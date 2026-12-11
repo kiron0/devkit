@@ -110,7 +110,7 @@ export function HtmlTagCounter() {
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Tag Frequency</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2 pt-0">
+            <CardContent className="max-h-[360px] space-y-2 overflow-y-auto pt-0 pr-1">
               {visible.length === 0 ? (
                 <p className="text-muted-foreground text-sm">
                   No matching tags found.

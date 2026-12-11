@@ -115,7 +115,7 @@ export function AiSentimentAnalyzer() {
                 ))}
               </div>
 
-              <div className="space-y-2">
+              <div className="max-h-[280px] space-y-2 overflow-y-auto pr-1">
                 {analysis.sentences.map((s, idx) => (
                   <div
                     key={idx}

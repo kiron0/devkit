@@ -443,16 +443,19 @@ export function ResponsiveTestingTool() {
 
           <Card className="lg:col-span-2">
             <CardHeader>
-              <CardTitle className="flex items-center justify-between">
+              <CardTitle className="flex flex-wrap items-center justify-between gap-2">
                 <span>Website Preview</span>
                 {currentUrl && (
-                  <Badge variant="outline" className="font-mono text-xs">
+                  <Badge
+                    variant="outline"
+                    className="max-w-xs truncate font-mono text-xs"
+                  >
                     {currentUrl}
                   </Badge>
                 )}
               </CardTitle>
             </CardHeader>
-            <CardContent className="flex items-center justify-center">
+            <CardContent className="flex items-center justify-center overflow-x-auto">
               <div
                 className="relative overflow-hidden rounded-lg border shadow-lg"
                 style={{

@@ -72,7 +72,7 @@ export function AltTextChecker() {
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Image Alt Audit</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2.5 pt-0">
+            <CardContent className="max-h-[360px] space-y-2.5 overflow-y-auto pt-0 pr-1">
               {audit.items.length === 0 ? (
                 <p className="text-muted-foreground text-sm">
                   No &lt;img&gt; elements detected.

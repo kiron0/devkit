@@ -29,8 +29,13 @@ export function CodeHighlighter({
   }, [currentTheme])
 
   return (
-    <div className={cn("markdown-preview rounded-lg border", className)}>
-      <div className="overflow-auto p-4">
+    <div
+      className={cn(
+        "markdown-preview max-h-[520px] max-w-full min-w-0 overflow-auto rounded-lg border",
+        className
+      )}
+    >
+      <div className="min-w-0">
         <SyntaxHighlighter
           language={language}
           style={style}
@@ -41,8 +46,6 @@ export function CodeHighlighter({
             lineHeight: "1.5",
             borderRadius: "0",
             minWidth: "100%",
-            maxWidth: "100%",
-            overflow: "auto",
           }}
           showLineNumbers={false}
           wrapLines={false}

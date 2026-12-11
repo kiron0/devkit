@@ -100,7 +100,7 @@ export function ImageExtractor() {
                 </Badge>
               </div>
             </CardHeader>
-            <CardContent className="space-y-2.5 pt-0">
+            <CardContent className="max-h-[360px] space-y-2.5 overflow-y-auto pt-0 pr-1">
               {items.length === 0 ? (
                 <div className="text-muted-foreground rounded-md border border-dashed p-6 text-center text-sm">
                   No image URLs found in the source.
