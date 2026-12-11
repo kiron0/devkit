@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Slider } from "@/components/ui/slider"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
 import {
   ArrowDown,
@@ -232,15 +233,16 @@ export function ImageToGif() {
                     onChange={(e) => setHeight(Number(e.target.value) || 160)}
                   />
                 </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="gif-fps">FPS</Label>
-                  <Input
+                <div className="space-y-3">
+                  <Label htmlFor="gif-fps">FPS ({fps})</Label>
+                  <Slider
                     id="gif-fps"
-                    type="number"
+                    aria-label="FPS"
                     min={1}
                     max={30}
-                    value={fps}
-                    onChange={(e) => setFps(Number(e.target.value) || 4)}
+                    step={1}
+                    value={[fps]}
+                    onValueChange={([v]) => setFps(v)}
                   />
                 </div>
                 <div className="space-y-1.5">

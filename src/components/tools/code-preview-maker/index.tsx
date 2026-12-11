@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
+import { Slider } from "@/components/ui/slider"
 import {
   CopyButton,
   FeatureGrid,
@@ -142,18 +143,19 @@ export function CodePreviewMaker() {
             />
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Label htmlFor="cpm-pad" className="text-sm whitespace-nowrap">
-              Padding
+              Padding ({padding}px)
             </Label>
-            <Input
+            <Slider
               id="cpm-pad"
-              type="number"
+              aria-label="Padding"
               min={16}
               max={64}
-              value={padding}
-              onChange={(e) => setPadding(Number(e.target.value) || 24)}
-              className="w-20 font-mono text-xs"
+              step={2}
+              value={[padding]}
+              onValueChange={([v]) => setPadding(v)}
+              className="w-28"
             />
           </div>
 

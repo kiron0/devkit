@@ -7,7 +7,6 @@ import { FONT_PRESETS } from "@/lib/tools/font-tools"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
   Select,
@@ -17,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
+import { Slider } from "@/components/ui/slider"
 import {
   CopyButton,
   FeatureGrid,
@@ -95,18 +95,19 @@ export function FontPreviewer() {
             </Select>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Label htmlFor="fp-size" className="text-sm whitespace-nowrap">
               Size ({fontSize}px)
             </Label>
-            <Input
+            <Slider
               id="fp-size"
-              type="range"
+              aria-label={`Size (${fontSize}px)`}
               min={12}
               max={72}
-              value={fontSize}
-              onChange={(e) => setFontSize(Number(e.target.value))}
-              className="w-[110px]"
+              step={1}
+              value={[fontSize]}
+              onValueChange={([v]) => setFontSize(v)}
+              className="w-[120px]"
             />
           </div>
 
@@ -172,29 +173,31 @@ export function FontPreviewer() {
           </CardHeader>
           <CardContent className="space-y-4 pt-0">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <Label htmlFor="fp-lh">Line Height ({lineHeight})</Label>
-                <Input
+                <Slider
                   id="fp-lh"
-                  type="number"
+                  aria-label="Line Height"
                   step={0.05}
                   min={0.9}
                   max={2.4}
-                  value={lineHeight}
-                  onChange={(e) => setLineHeight(Number(e.target.value) || 1.4)}
+                  value={[lineHeight]}
+                  onValueChange={([v]) => setLineHeight(Number(v.toFixed(2)))}
                 />
               </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="fp-ls">Letter Spacing (em)</Label>
-                <Input
+              <div className="space-y-2">
+                <Label htmlFor="fp-ls">
+                  Letter Spacing ({letterSpacing}em)
+                </Label>
+                <Slider
                   id="fp-ls"
-                  type="number"
+                  aria-label="Letter Spacing"
                   step={0.01}
                   min={-0.1}
                   max={0.4}
-                  value={letterSpacing}
-                  onChange={(e) =>
-                    setLetterSpacing(Number(e.target.value) || 0)
+                  value={[letterSpacing]}
+                  onValueChange={([v]) =>
+                    setLetterSpacing(Number(v.toFixed(2)))
                   }
                 />
               </div>

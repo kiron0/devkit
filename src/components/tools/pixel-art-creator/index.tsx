@@ -5,7 +5,7 @@ import { useMemo, useState } from "react"
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Label } from "@/components/ui/label"
 import {
   Select,
@@ -237,17 +237,15 @@ export function PixelArtCreator() {
             <CardContent className="space-y-4">
               <div className="flex items-center gap-3">
                 <Label htmlFor="pixel-color">Active Color</Label>
-                <Input
+                <ColorPicker
                   id="pixel-color"
-                  type="color"
+                  aria-label="Active Color"
                   value={activeColor}
-                  onChange={(e) => {
-                    setActiveColor(e.target.value)
+                  onChange={(next) => {
+                    setActiveColor(next)
                     setTool("pencil")
                   }}
-                  className="h-9 w-16 cursor-pointer p-1"
                 />
-                <span className="font-mono text-xs">{activeColor}</span>
               </div>
 
               <div className="grid grid-cols-6 gap-2">

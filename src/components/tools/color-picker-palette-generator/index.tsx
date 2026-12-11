@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
 import { Star, Trash2 } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
@@ -53,12 +54,13 @@ export function ColorPickerPaletteGenerator() {
                   <Label htmlFor="cp-picker" className="text-xs">
                     Picker
                   </Label>
-                  <input
+                  <ColorPicker
                     id="cp-picker"
-                    type="color"
+                    aria-label="HEX color picker"
                     value={validHex}
-                    onChange={(e) => setHexInput(e.target.value)}
-                    className="border-border h-10 w-14 cursor-pointer rounded-md border bg-transparent p-1"
+                    onChange={setHexInput}
+                    showHexLabel={false}
+                    className="h-10"
                   />
                 </div>
                 <div className="flex-1 space-y-1.5">

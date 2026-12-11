@@ -13,6 +13,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
@@ -513,13 +514,14 @@ export function CSSBoxShadowGenerator() {
                       <div className="space-y-2">
                         <Label className="text-xs">Color</Label>
                         <div className="flex gap-2">
-                          <Input
-                            type="color"
+                          <ColorPicker
+                            aria-label="Shadow color picker"
                             value={shadow.color}
-                            onChange={(e) =>
-                              updateShadow(shadow.id, "color", e.target.value)
+                            onChange={(next) =>
+                              updateShadow(shadow.id, "color", next)
                             }
-                            className="h-10 w-16"
+                            showHexLabel={false}
+                            className="h-10"
                           />
                           <div className="flex-1">
                             <Input

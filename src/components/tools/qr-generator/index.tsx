@@ -31,6 +31,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -688,19 +689,20 @@ export function QRGenerator() {
               ) : (
                 <div className="flex items-center gap-2">
                   <Label className="min-w-20">Color</Label>
-                  <input
-                    type="color"
+                  <ColorPicker
+                    aria-label="Dots color"
                     value={options.dotsOptions.color}
-                    onChange={(e) =>
+                    onChange={(next) =>
                       setOptions((prev) => ({
                         ...prev,
                         dotsOptions: {
                           ...prev.dotsOptions,
-                          color: e.target.value,
+                          color: next,
                         },
                       }))
                     }
-                    className="h-10 w-20 cursor-pointer rounded border"
+                    showHexLabel={false}
+                    className="h-10"
                   />
                   <Input
                     value={options.dotsOptions.color}
@@ -792,19 +794,20 @@ export function QRGenerator() {
               ) : (
                 <div className="flex items-center gap-2">
                   <Label className="min-w-20">Color</Label>
-                  <input
-                    type="color"
+                  <ColorPicker
+                    aria-label="Corners square color"
                     value={options.cornersSquareOptions.color}
-                    onChange={(e) =>
+                    onChange={(next) =>
                       setOptions((prev) => ({
                         ...prev,
                         cornersSquareOptions: {
                           ...prev.cornersSquareOptions,
-                          color: e.target.value,
+                          color: next,
                         },
                       }))
                     }
-                    className="h-10 w-20 cursor-pointer rounded border"
+                    showHexLabel={false}
+                    className="h-10"
                   />
                   <Input
                     value={options.cornersSquareOptions.color}
@@ -899,19 +902,20 @@ export function QRGenerator() {
               ) : (
                 <div className="flex items-center gap-2">
                   <Label className="min-w-20">Color</Label>
-                  <input
-                    type="color"
+                  <ColorPicker
+                    aria-label="Corners dot color"
                     value={options.cornersDotOptions.color}
-                    onChange={(e) =>
+                    onChange={(next) =>
                       setOptions((prev) => ({
                         ...prev,
                         cornersDotOptions: {
                           ...prev.cornersDotOptions,
-                          color: e.target.value,
+                          color: next,
                         },
                       }))
                     }
-                    className="h-10 w-20 cursor-pointer rounded border"
+                    showHexLabel={false}
+                    className="h-10"
                   />
                   <Input
                     value={options.cornersDotOptions.color}
@@ -988,19 +992,20 @@ export function QRGenerator() {
               ) : (
                 <div className="flex items-center gap-2">
                   <Label className="min-w-20">Color</Label>
-                  <input
-                    type="color"
+                  <ColorPicker
+                    aria-label="Background color"
                     value={options.backgroundOptions.color}
-                    onChange={(e) =>
+                    onChange={(next) =>
                       setOptions((prev) => ({
                         ...prev,
                         backgroundOptions: {
                           ...prev.backgroundOptions,
-                          color: e.target.value,
+                          color: next,
                         },
                       }))
                     }
-                    className="h-10 w-20 cursor-pointer rounded border"
+                    showHexLabel={false}
+                    className="h-10"
                   />
                   <Input
                     value={options.backgroundOptions.color}

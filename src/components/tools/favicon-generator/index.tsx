@@ -11,6 +11,7 @@ import {
 } from "@/lib/tools/image-tools"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -145,32 +146,29 @@ export function FaviconGenerator() {
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
                   <Label htmlFor="fav-bg1">Start Color</Label>
-                  <Input
+                  <ColorPicker
                     id="fav-bg1"
-                    type="color"
                     value={bgStart}
-                    onChange={(e) => setBgStart(e.target.value)}
-                    className="h-9 p-1"
+                    onChange={setBgStart}
+                    className="w-full"
                   />
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor="fav-bg2">End Color</Label>
-                  <Input
+                  <ColorPicker
                     id="fav-bg2"
-                    type="color"
                     value={bgEnd}
-                    onChange={(e) => setBgEnd(e.target.value)}
-                    className="h-9 p-1"
+                    onChange={setBgEnd}
+                    className="w-full"
                   />
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor="fav-fg">Text Color</Label>
-                  <Input
+                  <ColorPicker
                     id="fav-fg"
-                    type="color"
                     value={fg}
-                    onChange={(e) => setFg(e.target.value)}
-                    className="h-9 p-1"
+                    onChange={setFg}
+                    className="w-full"
                   />
                 </div>
               </div>

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Switch } from "@/components/ui/switch"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
 import { Palette, RefreshCw } from "@/components/icons"
@@ -214,12 +215,11 @@ export function ColorConverter() {
                 className="h-32 w-full rounded-lg border shadow-inner"
                 style={{ backgroundColor: color.hex }}
               />
-              <div className="text-center">
-                <input
-                  type="color"
+              <div className="flex justify-center">
+                <ColorPicker
+                  aria-label="Interactive color picker"
                   value={color.hex}
-                  onChange={(e) => updateColorFromHex(e.target.value)}
-                  className="h-16 w-16 cursor-pointer rounded-lg border"
+                  onChange={updateColorFromHex}
                 />
               </div>
               <div className="flex gap-2">

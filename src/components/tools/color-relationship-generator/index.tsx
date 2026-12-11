@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
 
 export function ColorRelationshipGenerator() {
@@ -33,12 +34,12 @@ export function ColorRelationshipGenerator() {
             <CardTitle className="text-lg">Base Seed Color</CardTitle>
           </CardHeader>
           <CardContent className="flex items-end gap-3">
-            <input
-              type="color"
+            <ColorPicker
               aria-label="Seed color picker"
               value={safeHex}
-              onChange={(e) => setHex(e.target.value)}
-              className="border-border h-10 w-14 cursor-pointer rounded-md border bg-transparent p-1"
+              onChange={setHex}
+              showHexLabel={false}
+              className="h-10"
             />
             <div className="w-48 space-y-1.5">
               <Label htmlFor="rel-hex">Base HEX</Label>

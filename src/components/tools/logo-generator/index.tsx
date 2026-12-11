@@ -5,6 +5,7 @@ import { useMemo, useState } from "react"
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -267,32 +268,29 @@ export function LogoGenerator() {
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="logo-start">Start Color</Label>
-                  <Input
+                  <ColorPicker
                     id="logo-start"
-                    type="color"
                     value={bgStart}
-                    onChange={(e) => setBgStart(e.target.value)}
-                    className="h-9 cursor-pointer p-1"
+                    onChange={setBgStart}
+                    className="w-full"
                   />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="logo-end">End Color</Label>
-                  <Input
+                  <ColorPicker
                     id="logo-end"
-                    type="color"
                     value={bgEnd}
-                    onChange={(e) => setBgEnd(e.target.value)}
-                    className="h-9 cursor-pointer p-1"
+                    onChange={setBgEnd}
+                    className="w-full"
                   />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="logo-fg">Foreground</Label>
-                  <Input
+                  <ColorPicker
                     id="logo-fg"
-                    type="color"
                     value={fgColor}
-                    onChange={(e) => setFgColor(e.target.value)}
-                    className="h-9 cursor-pointer p-1"
+                    onChange={setFgColor}
+                    className="w-full"
                   />
                 </div>
               </div>

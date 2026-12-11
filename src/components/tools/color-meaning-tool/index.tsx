@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { FeatureGrid, ToolLayout } from "@/components/common"
 
 export function ColorMeaningTool() {
@@ -30,12 +31,12 @@ export function ColorMeaningTool() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-end gap-3">
-                <input
-                  type="color"
+                <ColorPicker
                   aria-label="Color picker"
                   value={safeHex}
-                  onChange={(e) => setHex(e.target.value)}
-                  className="border-border h-10 w-14 cursor-pointer rounded-md border bg-transparent p-1"
+                  onChange={setHex}
+                  showHexLabel={false}
+                  className="h-10"
                 />
                 <div className="flex-1 space-y-1.5">
                   <Label htmlFor="cm-hex">HEX Color</Label>

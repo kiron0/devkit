@@ -2,6 +2,7 @@
 
 import { Gradient } from "qr-code-styling"
 
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -81,18 +82,19 @@ export function GradientControls({
       ) : null}
       <div className="flex items-center gap-2">
         <Label className="min-w-20">Start</Label>
-        <input
-          type="color"
+        <ColorPicker
+          aria-label="Gradient start color"
           value={start}
-          onChange={(e) =>
+          onChange={(next) =>
             emit({
               colorStops: [
-                { offset: 0, color: e.target.value },
+                { offset: 0, color: next },
                 { offset: 1, color: end },
               ],
             })
           }
-          className="h-10 w-20 cursor-pointer rounded border"
+          showHexLabel={false}
+          className="h-10"
         />
         <Input
           value={start}
@@ -109,18 +111,19 @@ export function GradientControls({
       </div>
       <div className="flex items-center gap-2">
         <Label className="min-w-20">End</Label>
-        <input
-          type="color"
+        <ColorPicker
+          aria-label="Gradient end color"
           value={end}
-          onChange={(e) =>
+          onChange={(next) =>
             emit({
               colorStops: [
                 { offset: 0, color: start },
-                { offset: 1, color: e.target.value },
+                { offset: 1, color: next },
               ],
             })
           }
-          className="h-10 w-20 cursor-pointer rounded border"
+          showHexLabel={false}
+          className="h-10"
         />
         <Input
           value={end}

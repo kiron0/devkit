@@ -21,6 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Slider } from "@/components/ui/slider"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
 import { Download, ImageIcon, RotateCcw, Upload } from "@/components/icons"
 
@@ -126,17 +127,18 @@ export function ImageCompressor() {
             </Select>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Label htmlFor="ic-quality" className="text-sm whitespace-nowrap">
               Quality ({quality}%)
             </Label>
-            <Input
+            <Slider
               id="ic-quality"
-              type="range"
+              aria-label={`Quality (${quality}%)`}
               min={10}
               max={100}
-              value={quality}
-              onChange={(e) => setQuality(Number(e.target.value))}
+              step={1}
+              value={[quality]}
+              onValueChange={([v]) => setQuality(v)}
               className="w-[120px]"
             />
           </div>

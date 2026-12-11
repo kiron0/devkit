@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { ColorPicker } from "@/components/ui/color-picker"
 import {
   Select,
   SelectContent,
@@ -126,14 +127,11 @@ export function ColorGradientGenerator() {
               <div className="space-y-2.5">
                 {stops.map((stop, idx) => (
                   <div key={stop.id} className="flex items-center gap-2">
-                    <input
-                      type="color"
+                    <ColorPicker
                       aria-label={`Stop ${idx + 1} color`}
                       value={stop.color}
-                      onChange={(e) =>
-                        updateStop(stop.id, { color: e.target.value })
-                      }
-                      className="border-border h-9 w-11 cursor-pointer rounded border bg-transparent p-0.5"
+                      onChange={(next) => updateStop(stop.id, { color: next })}
+                      showHexLabel={false}
                     />
                     <Input
                       aria-label={`Stop ${idx + 1} hex`}

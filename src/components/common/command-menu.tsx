@@ -13,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/common/kbd"
 import { ToolIcon } from "@/components/common/tool-icon"
 import { ArrowRight, Search } from "@/components/icons"
@@ -182,7 +183,7 @@ function CommandMenuDialog({
             className="text-subtle-foreground size-4 shrink-0 stroke-[1.5]"
             aria-hidden="true"
           />
-          <input
+          <Input
             ref={inputRef}
             type="text"
             value={query}
@@ -192,7 +193,7 @@ function CommandMenuDialog({
             }}
             placeholder="Search utilities"
             aria-label="Search utilities"
-            className="text-foreground placeholder:text-subtle-foreground flex-1 bg-transparent text-sm outline-none"
+            className="h-auto flex-1 border-0 bg-transparent px-0 py-0 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent dark:shadow-none"
           />
           <Kbd>Esc</Kbd>
         </div>

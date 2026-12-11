@@ -7,7 +7,7 @@ import { generateTextSvg } from "@/lib/tools/image-tools"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Label } from "@/components/ui/label"
 import {
   Select,
@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
+import { Slider } from "@/components/ui/slider"
 import {
   CopyButton,
   FeatureGrid,
@@ -83,18 +84,19 @@ export function TextToSvgConverter() {
             </Select>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Label htmlFor="ttsvg-size" className="text-sm whitespace-nowrap">
-              Size (px)
+              Size ({fontSize}px)
             </Label>
-            <Input
+            <Slider
               id="ttsvg-size"
-              type="number"
+              aria-label="Size"
               min={12}
               max={180}
-              value={fontSize}
-              onChange={(e) => setFontSize(Number(e.target.value) || 48)}
-              className="w-[75px]"
+              step={2}
+              value={[fontSize]}
+              onValueChange={([v]) => setFontSize(v)}
+              className="w-28"
             />
           </div>
 
@@ -149,22 +151,20 @@ export function TextToSvgConverter() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <Label htmlFor="ttsvg-color">Text Color</Label>
-                  <Input
+                  <ColorPicker
                     id="ttsvg-color"
-                    type="color"
                     value={color}
-                    onChange={(e) => setColor(e.target.value)}
-                    className="h-9 p-1"
+                    onChange={setColor}
+                    className="w-full"
                   />
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor="ttsvg-bg">Background Color</Label>
-                  <Input
+                  <ColorPicker
                     id="ttsvg-bg"
-                    type="color"
                     value={background}
-                    onChange={(e) => setBackground(e.target.value)}
-                    className="h-9 p-1"
+                    onChange={setBackground}
+                    className="w-full"
                   />
                 </div>
               </div>

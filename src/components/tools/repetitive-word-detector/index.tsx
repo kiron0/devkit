@@ -6,8 +6,8 @@ import { getCommonFeatures } from "@/lib/tool-patterns"
 import { analyzeRepetitiveWords } from "@/lib/tools/writing-analysis"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Slider } from "@/components/ui/slider"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
 import { RefreshCw } from "@/components/icons"
 import {
@@ -43,25 +43,19 @@ export function RepetitiveWordDetector() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Label htmlFor="rw-window" className="text-sm whitespace-nowrap">
-              Echo Window (words)
+              Echo Window ({windowWords} words)
             </Label>
-            <Input
+            <Slider
               id="rw-window"
-              type="number"
+              aria-label="Echo Window"
               min={5}
               max={60}
-              value={windowWords}
-              onChange={(e) => {
-                const parsed = Number(e.target.value)
-                setWindowWords(
-                  Number.isFinite(parsed) && parsed >= 5
-                    ? Math.min(60, Math.floor(parsed))
-                    : 20
-                )
-              }}
-              className="w-20 font-mono"
+              step={1}
+              value={[windowWords]}
+              onValueChange={([v]) => setWindowWords(v)}
+              className="w-32"
             />
           </div>
           <Badge variant="outline">

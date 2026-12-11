@@ -14,9 +14,9 @@ describe("FontPreviewer", () => {
     })
     expect(stage).toHaveTextContent("Custom Typography Specimen")
 
-    fireEvent.change(screen.getByLabelText(/Size \(32px\)/i), {
-      target: { value: "48" },
-    })
-    expect(stage.style.fontSize).toBe("48px")
+    const slider = screen.getByRole("slider", { name: /Size \(32px\)/i })
+    slider.focus()
+    fireEvent.keyDown(slider, { key: "ArrowRight" })
+    expect(stage.style.fontSize).toBe("33px")
   })
 })

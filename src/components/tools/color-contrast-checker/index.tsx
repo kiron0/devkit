@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { FeatureGrid, ToolLayout } from "@/components/common"
 import { ArrowLeftRight } from "@/components/icons"
 
@@ -52,12 +53,11 @@ export function ColorContrastChecker() {
                 <div className="space-y-1.5">
                   <Label htmlFor="wcag-fg">Foreground Text</Label>
                   <div className="flex gap-2">
-                    <input
-                      type="color"
+                    <ColorPicker
                       aria-label="Foreground color picker"
                       value={fgSafe}
-                      onChange={(e) => setForeground(e.target.value)}
-                      className="border-border h-9 w-11 cursor-pointer rounded border bg-transparent p-0.5"
+                      onChange={setForeground}
+                      showHexLabel={false}
                     />
                     <Input
                       id="wcag-fg"
@@ -71,12 +71,11 @@ export function ColorContrastChecker() {
                 <div className="space-y-1.5">
                   <Label htmlFor="wcag-bg">Background Surface</Label>
                   <div className="flex gap-2">
-                    <input
-                      type="color"
+                    <ColorPicker
                       aria-label="Background color picker"
                       value={bgSafe}
-                      onChange={(e) => setBackground(e.target.value)}
-                      className="border-border h-9 w-11 cursor-pointer rounded border bg-transparent p-0.5"
+                      onChange={setBackground}
+                      showHexLabel={false}
                     />
                     <Input
                       id="wcag-bg"

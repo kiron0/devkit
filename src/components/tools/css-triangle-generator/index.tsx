@@ -8,6 +8,7 @@ import {
   type TriangleDirection,
 } from "@/lib/tools/design-tools"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -82,12 +83,11 @@ export function CssTriangleGenerator() {
                 <div className="space-y-1.5">
                   <Label htmlFor="tri-color">Color</Label>
                   <div className="flex gap-2">
-                    <input
-                      type="color"
+                    <ColorPicker
                       aria-label="Triangle color picker"
                       value={color}
-                      onChange={(e) => setColor(e.target.value)}
-                      className="border-border h-9 w-11 cursor-pointer rounded border bg-transparent p-0.5"
+                      onChange={setColor}
+                      showHexLabel={false}
                     />
                     <Input
                       id="tri-color"

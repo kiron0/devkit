@@ -7,8 +7,8 @@ import { formatBytes, optimizeSvg } from "@/lib/tools/image-tools"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import {
@@ -57,18 +57,19 @@ export function SvgOptimizer() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Label htmlFor="svgo-prec" className="text-sm whitespace-nowrap">
-              Decimals
+              Decimals ({precision})
             </Label>
-            <Input
+            <Slider
               id="svgo-prec"
-              type="number"
+              aria-label="Decimals"
               min={0}
               max={6}
-              value={precision}
-              onChange={(e) => setPrecision(Number(e.target.value) || 0)}
-              className="w-[70px]"
+              step={1}
+              value={[precision]}
+              onValueChange={([v]) => setPrecision(v)}
+              className="w-24"
             />
           </div>
 

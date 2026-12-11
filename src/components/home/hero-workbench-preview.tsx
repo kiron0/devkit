@@ -5,6 +5,7 @@ import { Route } from "next"
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
+import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/common"
 import { ArrowUpRight } from "@/components/icons"
 
@@ -160,13 +161,13 @@ export function HeroWorkbenchPreview() {
                 flags: gi
               </span>
             </div>
-            <input
+            <Input
               id="hero-regex-pattern"
               type="text"
               value={pattern}
               onChange={(e) => setPattern(e.target.value)}
               spellCheck={false}
-              className="border-border bg-secondary/50 text-foreground focus:border-brand h-9 w-full rounded-[8px] border px-3 font-mono text-xs transition-colors duration-150 outline-none sm:text-[13px]"
+              className="border-border bg-secondary/50 text-foreground focus-visible:border-brand h-9 font-mono text-xs sm:text-[13px]"
             />
             <div className="text-subtle-foreground flex items-center justify-between font-mono text-xs tabular-nums">
               <span>

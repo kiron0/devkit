@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
+import { Slider } from "@/components/ui/slider"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
 import { Download, ImageIcon, Lock, RotateCcw, Upload } from "@/components/icons"
 
@@ -303,19 +304,16 @@ export function ImageResizer() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-3">
                   <Label htmlFor="resize-quality">Quality ({quality}%)</Label>
-                  <Input
+                  <Slider
                     id="resize-quality"
-                    type="number"
+                    aria-label="Quality"
                     min={10}
                     max={100}
-                    value={quality}
-                    onChange={(e) =>
-                      setQuality(
-                        Math.min(100, Math.max(10, Number(e.target.value) || 85))
-                      )
-                    }
+                    step={1}
+                    value={[quality]}
+                    onValueChange={([v]) => setQuality(v)}
                   />
                 </div>
               </div>
