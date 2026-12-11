@@ -681,6 +681,86 @@ const TOOL_LOADERS: Record<
     import("@/components/tools/ai-sentiment-analyzer").then((m) => ({
       default: m.AiSentimentAnalyzer,
     })),
+  "image-resizer": () =>
+    import("@/components/tools/image-resizer").then((m) => ({
+      default: m.ImageResizer,
+    })),
+  "image-rotator": () =>
+    import("@/components/tools/image-rotator").then((m) => ({
+      default: m.ImageRotator,
+    })),
+  "image-to-gif": () =>
+    import("@/components/tools/image-to-gif").then((m) => ({
+      default: m.ImageToGif,
+    })),
+  "logo-generator": () =>
+    import("@/components/tools/logo-generator").then((m) => ({
+      default: m.LogoGenerator,
+    })),
+  "pixel-art-creator": () =>
+    import("@/components/tools/pixel-art-creator").then((m) => ({
+      default: m.PixelArtCreator,
+    })),
+  "golden-ratio-calculator": () =>
+    import("@/components/tools/golden-ratio-calculator").then((m) => ({
+      default: m.GoldenRatioCalculator,
+    })),
+  "pdf-merger": () =>
+    import("@/components/tools/pdf-merger").then((m) => ({
+      default: m.PdfMerger,
+    })),
+  "pdf-splitter": () =>
+    import("@/components/tools/pdf-splitter").then((m) => ({
+      default: m.PdfSplitter,
+    })),
+  "compound-interest-calculator": () =>
+    import("@/components/tools/compound-interest-calculator").then((m) => ({
+      default: m.CompoundInterestCalculator,
+    })),
+  "savings-goal-calculator": () =>
+    import("@/components/tools/savings-goal-calculator").then((m) => ({
+      default: m.SavingsGoalCalculator,
+    })),
+  "tip-bill-splitter": () =>
+    import("@/components/tools/tip-bill-splitter").then((m) => ({
+      default: m.TipBillSplitter,
+    })),
+  "countdown-timer": () =>
+    import("@/components/tools/countdown-timer").then((m) => ({
+      default: m.CountdownTimer,
+    })),
+  "invoice-generator": () =>
+    import("@/components/tools/invoice-generator").then((m) => ({
+      default: m.InvoiceGenerator,
+    })),
+  "text-to-speech": () =>
+    import("@/components/tools/text-to-speech").then((m) => ({
+      default: m.TextToSpeech,
+    })),
+  "spin-the-wheel": () =>
+    import("@/components/tools/spin-the-wheel").then((m) => ({
+      default: m.SpinTheWheel,
+    })),
+  "dice-coin-roller": () =>
+    import("@/components/tools/dice-coin-roller").then((m) => ({
+      default: m.DiceCoinRoller,
+    })),
+  metronome: () =>
+    import("@/components/tools/metronome").then((m) => ({
+      default: m.Metronome,
+    })),
+  "guitar-tuner": () =>
+    import("@/components/tools/guitar-tuner").then((m) => ({
+      default: m.GuitarTuner,
+    })),
+  "fourier-transform-visualizer": () =>
+    import("@/components/tools/fourier-transform-visualizer").then((m) => ({
+      default: m.FourierTransformVisualizer,
+    })),
+  "game-of-life": () =>
+    import("@/components/tools/game-of-life").then((m) => ({
+      default: m.GameOfLife,
+    })),
 }
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = Object.fromEntries(
