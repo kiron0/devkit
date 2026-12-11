@@ -1109,6 +1109,148 @@ export const ToolCssSpecificityIcon = createIcon("tool-css-specificity", (s) => 
   </>
 ))
 
+export const ToolResponsiveFontIcon = createIcon("tool-responsive-font", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+    <path d="M6.5 15 9 8.5 11.5 15M7.3 13h3.4M14 15l1.8-4.5L17.5 15" {...s} />
+  </>
+))
+
+export const ToolDataUrlIcon = createIcon("tool-data-url", (s) => (
+  <>
+    <Duo d={squircle(3.5, 5, 17, 14, 3)} s={s} />
+    <path d="M7 9.5h4.5M7 13h10M14.5 9.5H17" {...s} />
+  </>
+))
+
+export const ToolHtmlJsxIcon = createIcon("tool-html-jsx", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+    <path d="m8.2 9.5-2 2.5 2 2.5M15.8 9.5l2 2.5-2 2.5M13 8.5l-2 7" {...s} />
+  </>
+))
+
+export const ToolHtmlPreviewIcon = createIcon("tool-html-preview", (s) => (
+  <>
+    <Duo d={squircle(3, 4.5, 18, 15, 3)} s={s} />
+    <path d="M3 9h18M7.5 14c1.2-1.8 3-2.6 4.5-2.6s3.3.8 4.5 2.6c-1.2 1.8-3 2.6-4.5 2.6S8.7 15.8 7.5 14z" {...s} />
+    <circle cx={12} cy={14} r={1} {...dot} />
+  </>
+))
+
+export const ToolPhpSerializeIcon = createIcon("tool-php-serialize", (s) => (
+  <>
+    <DuoCircle cx={12} cy={12} r={8.2} s={s} />
+    <path d="M8.5 9.5h2.2a1.3 1.3 0 0 1 0 2.6H8.5v2.9M14.2 9.5h2a1.3 1.3 0 0 1 0 2.6h-2" {...s} />
+  </>
+))
+
+export const ToolScssFormatterIcon = createIcon("tool-scss-formatter", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+    <path d="M7.5 9h5M9.5 12h6M9.5 15h4" {...s} />
+    <circle cx={7.5} cy={12} r={0.9} {...dot} />
+  </>
+))
+
+export const ToolSemverIcon = createIcon("tool-semver", (s) => (
+  <>
+    <Duo d={squircle(3.5, 6, 17, 12, 3)} s={s} />
+    <circle cx={7.5} cy={12} r={1.2} {...dot} />
+    <circle cx={12} cy={12} r={1.2} {...dot} />
+    <circle cx={16.5} cy={12} r={1.2} {...dot} />
+  </>
+))
+
+export const ToolUidDecoderIcon = createIcon("tool-uid-decoder", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4, 17, 16, 3)} s={s} />
+    <path d="M7.5 9.5h9M7.5 12.5h5.5M15.5 12.5H17M7.5 15.5h4" {...s} />
+  </>
+))
+
+export const ToolUrlParserIcon = createIcon("tool-url-parser", (s) => (
+  <>
+    <DuoCircle cx={12} cy={12} r={8.2} s={s} />
+    <path d="M4.2 12h15.6M12 3.8a11 11 0 0 1 0 16.4M12 3.8a11 11 0 0 0 0 16.4" {...s} />
+  </>
+))
+
+export const ToolImageCompressorIcon = createIcon("tool-image-compressor", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+    <path d="m6.5 16.5 4-4.2 3 3 2.5-2.3 2 3.5" {...s} />
+    <path d="M12 2.5v3.5M10 4.5 12 6.5l2-2" {...s} />
+  </>
+))
+
+export const ToolSvgOptimizerIcon = createIcon("tool-svg-optimizer", (s) => (
+  <>
+    <Duo d="M12 3.8 19.2 8v8L12 20.2 4.8 16V8z" s={s} />
+    <path d="m8.8 12.2 2.2 2.2 4.2-4.6" {...s} />
+  </>
+))
+
+export const ToolFaviconGenIcon = createIcon("tool-favicon-gen", (s) => (
+  <>
+    <Duo d={squircle(4, 4, 16, 16, 4)} s={s} />
+    <path d="M12 7.5 13.4 10.6 16.8 11l-2.5 2.2.7 3.3-3-1.7-3 1.7.7-3.3L7.2 11l3.4-.4z" {...s} />
+  </>
+))
+
+export const ToolBase64ImageOptIcon = createIcon("tool-base64-img-opt", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+    <path d="M7.5 10h4M7.5 14h3M15.5 8.5v7M13.5 13.5 15.5 15.5l2-2" {...s} />
+  </>
+))
+
+export const ToolImageBase64OptIcon = createIcon("tool-img-base64-opt", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+    <circle cx={9} cy={9.5} r={1.3} {...dot} />
+    <path d="m6.5 16.5 3.8-4 2.7 2.8M15.5 9.5v6M13.5 11.5 15.5 9.5l2 2" {...s} />
+  </>
+))
+
+export const ToolBase64ImageConvIcon = createIcon("tool-base64-img-conv", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+    <path d="m7.5 10 2.2-2.2M7.5 10l2.2 2.2M7.5 10H16M16.5 14l-2.2-2.2M16.5 14l-2.2 2.2M16.5 14H8" {...s} />
+  </>
+))
+
+export const ToolIconMakerIcon = createIcon("tool-icon-maker", (s) => (
+  <>
+    <Duo d={squircle(3.5, 3.5, 8, 8, 2)} s={s} />
+    <path d="M13.5 3.5h5a2 2 0 0 1 2 2v5h-7zM3.5 13.5h7v7h-5a2 2 0 0 1-2-2zM13.5 13.5h7v5a2 2 0 0 1-2 2h-5z" {...s} />
+  </>
+))
+
+export const ToolImageExtractorIcon = createIcon("tool-image-extractor", (s) => (
+  <>
+    <Duo d={squircle(3.5, 5, 17, 14, 3)} s={s} />
+    <path d="m6.5 16.5 3.8-3.8 2.8 2.8M14.5 11.5 17 9M17 9h-2.5M17 9v2.5" {...s} />
+  </>
+))
+
+export const ToolSvgExtractorIcon = createIcon("tool-svg-extractor", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+    <path d="m8 9.5-2 2.5 2 2.5M16 9.5l2 2.5-2 2.5" {...s} />
+    <circle cx={12} cy={12} r={1.5} {...dot} />
+  </>
+))
+
+export const ToolTextToSvgIcon = createIcon("tool-text-to-svg", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+    <path d="M8 9h8M12 9v6.5" {...s} />
+    <circle cx={7.5} cy={16} r={1} {...dot} />
+    <circle cx={16.5} cy={16} r={1} {...dot} />
+  </>
+))
+
 export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "uuid-generator": ToolUuidIcon,
   "regex-tester": ToolRegexIcon,
@@ -1242,6 +1384,25 @@ export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "slug-generator": ToolSlugGeneratorIcon,
   "svg-to-react-component": ToolSvgToReactIcon,
   "css-specificity-checker": ToolCssSpecificityIcon,
+  "responsive-font-checker": ToolResponsiveFontIcon,
+  "data-url-generator": ToolDataUrlIcon,
+  "html-jsx-converter": ToolHtmlJsxIcon,
+  "html-previewer": ToolHtmlPreviewIcon,
+  "php-serialize-unserialize": ToolPhpSerializeIcon,
+  "scss-formatter": ToolScssFormatterIcon,
+  "semver-calculator": ToolSemverIcon,
+  "uid-ulid-decoder": ToolUidDecoderIcon,
+  "url-parser": ToolUrlParserIcon,
+  "image-compressor": ToolImageCompressorIcon,
+  "svg-optimizer": ToolSvgOptimizerIcon,
+  "favicon-generator": ToolFaviconGenIcon,
+  "base64-image-optimizer": ToolBase64ImageOptIcon,
+  "image-base64-optimizer": ToolImageBase64OptIcon,
+  "base64-image-converter": ToolBase64ImageConvIcon,
+  "icon-maker": ToolIconMakerIcon,
+  "image-extractor": ToolImageExtractorIcon,
+  "svg-extractor": ToolSvgExtractorIcon,
+  "text-to-svg-converter": ToolTextToSvgIcon,
 }
 
 export const CATEGORY_ICON_MAP: Record<string, DevKitIcon> = {

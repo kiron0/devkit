@@ -2,6 +2,25 @@ import * as React from "react"
 import { Config } from "@/config"
 
 import { ComingSoon } from "@/components/common/coming-soon"
+import { Base64ImageConverter } from "@/components/tools/base64-image-converter"
+import { Base64ImageOptimizer } from "@/components/tools/base64-image-optimizer"
+import { FaviconGenerator } from "@/components/tools/favicon-generator"
+import { IconMaker } from "@/components/tools/icon-maker"
+import { ImageBase64Optimizer } from "@/components/tools/image-base64-optimizer"
+import { ImageCompressor } from "@/components/tools/image-compressor"
+import { ImageExtractor } from "@/components/tools/image-extractor"
+import { SvgExtractor } from "@/components/tools/svg-extractor"
+import { SvgOptimizer } from "@/components/tools/svg-optimizer"
+import { TextToSvgConverter } from "@/components/tools/text-to-svg-converter"
+import { DataUrlGenerator } from "@/components/tools/data-url-generator"
+import { HtmlJsxConverter } from "@/components/tools/html-jsx-converter"
+import { HtmlPreviewer } from "@/components/tools/html-previewer"
+import { PhpSerializeUnserialize } from "@/components/tools/php-serialize-unserialize"
+import { ResponsiveFontChecker } from "@/components/tools/responsive-font-checker"
+import { ScssFormatter } from "@/components/tools/scss-formatter"
+import { SemverCalculator } from "@/components/tools/semver-calculator"
+import { UidUlidDecoder } from "@/components/tools/uid-ulid-decoder"
+import { UrlParser } from "@/components/tools/url-parser"
 import { ChmodCalculator } from "@/components/tools/chmod-calculator"
 import { CodeLineCounter } from "@/components/tools/code-line-counter"
 import { CssSpecificityChecker } from "@/components/tools/css-specificity-checker"
@@ -707,11 +726,11 @@ export const TOOLS: Tool[] = [
     id: "responsive-font-checker",
     title: "Responsive Font Checker",
     description: "Test font scaling on screens",
-    icon: "tool",
+    icon: "responsive-font-checker",
     category: "Developer Tools",
     path: "/tools/responsive-font-checker",
     featured: false,
-    component: ComingSoon,
+    component: ResponsiveFontChecker,
   },
   {
     id: "copyright-code-generator",
@@ -747,81 +766,81 @@ export const TOOLS: Tool[] = [
     id: "data-url-generator",
     title: "Data URL Generator",
     description: "Encode/decode data: URIs locally",
-    icon: "tool",
+    icon: "data-url-generator",
     category: "Developer Tools",
     path: "/tools/data-url-generator",
     featured: false,
-    component: ComingSoon,
+    component: DataUrlGenerator,
   },
   {
     id: "html-jsx-converter",
     title: "HTML ⇄ JSX Converter",
     description: "HTML ↔ JSX with correct attrs & styles",
-    icon: "tool",
+    icon: "html-jsx-converter",
     category: "Developer Tools",
     path: "/tools/html-jsx-converter",
     featured: false,
-    component: ComingSoon,
+    component: HtmlJsxConverter,
   },
   {
     id: "html-previewer",
     title: "HTML Previewer",
     description: "Sandboxed live HTML preview",
-    icon: "tool",
+    icon: "html-previewer",
     category: "Developer Tools",
     path: "/tools/html-previewer",
     featured: false,
-    component: ComingSoon,
+    component: HtmlPreviewer,
   },
   {
     id: "php-serialize-unserialize",
     title: "PHP Serialize ⇄ Unserialize",
     description: "PHP serialize() ↔ JSON (safe)",
-    icon: "tool",
+    icon: "php-serialize-unserialize",
     category: "Developer Tools",
     path: "/tools/php-serialize-unserialize",
     featured: false,
-    component: ComingSoon,
+    component: PhpSerializeUnserialize,
   },
   {
     id: "scss-formatter",
     title: "SCSS Formatter",
     description: "Beautify & minify SCSS",
-    icon: "tool",
+    icon: "scss-formatter",
     category: "Developer Tools",
     path: "/tools/scss-formatter",
     featured: false,
-    component: ComingSoon,
+    component: ScssFormatter,
   },
   {
     id: "semver-calculator",
     title: "Semver Calculator",
     description: "Parse, compare & bump SemVer",
-    icon: "tool",
+    icon: "semver-calculator",
     category: "Developer Tools",
     path: "/tools/semver-calculator",
     featured: false,
-    component: ComingSoon,
+    component: SemverCalculator,
   },
   {
     id: "uid-ulid-decoder",
     title: "UID / ULID Decoder",
     description: "Decode ULID/UUID/ObjectId",
-    icon: "tool",
+    icon: "uid-ulid-decoder",
     category: "Developer Tools",
     path: "/tools/uid-ulid-decoder",
     featured: false,
-    component: ComingSoon,
+    component: UidUlidDecoder,
   },
   {
     id: "url-parser",
     title: "URL Parser",
     description: "Inspect, clean & rebuild URLs",
-    icon: "tool",
+    icon: "url-parser",
     category: "Developer Tools",
     path: "/tools/url-parser",
     featured: false,
-    component: ComingSoon,
+    component: UrlParser,
   },
 
   // Additional Text Tools from JSON
@@ -1023,72 +1042,72 @@ export const TOOLS: Tool[] = [
     id: "image-compressor",
     title: "Image Compressor",
     description: "Compress images",
-    icon: "tool",
+    icon: "image-compressor",
     category: "Image Tools",
     path: "/tools/image-compressor",
     featured: false,
-    component: ComingSoon,
+    component: ImageCompressor,
   },
   {
     id: "svg-optimizer",
     title: "SVG Optimizer",
     description: "Clean and minify SVG code",
-    icon: "tool",
+    icon: "svg-optimizer",
     category: "Image Tools",
     path: "/tools/svg-optimizer",
     featured: false,
-    component: ComingSoon,
+    component: SvgOptimizer,
   },
   {
     id: "favicon-generator",
     title: "Favicon Generator",
     description: "Favicon from text or image",
-    icon: "tool",
+    icon: "favicon-generator",
     category: "Image Tools",
     path: "/tools/favicon-generator",
     featured: false,
-    component: ComingSoon,
+    component: FaviconGenerator,
   },
   {
     id: "base64-image-optimizer",
     title: "Base64 Image Optimizer",
     description: "Compress base64 image size",
-    icon: "tool",
+    icon: "base64-image-optimizer",
     category: "Image Tools",
     path: "/tools/base64-image-optimizer",
     featured: false,
-    component: ComingSoon,
+    component: Base64ImageOptimizer,
   },
   {
     id: "image-base64-optimizer",
     title: "Image Base64 Optimizer",
     description: "Compress, resize, and optimize Base64 images in your browser",
-    icon: "tool",
+    icon: "image-base64-optimizer",
     category: "Image Tools",
     path: "/tools/image-base64-optimizer",
     featured: false,
-    component: ComingSoon,
+    component: ImageBase64Optimizer,
   },
   {
     id: "base64-image-converter",
     title: "Base64 Image Converter",
     description:
       "Encode images to Base64 and decode Base64 to images — offline",
-    icon: "tool",
+    icon: "base64-image-converter",
     category: "Image Tools",
     path: "/tools/base64-image-converter",
     featured: false,
-    component: ComingSoon,
+    component: Base64ImageConverter,
   },
   {
     id: "icon-maker",
     title: "Icon Maker (ICO/ICNS & Favicon)",
     description: "Generate ICO, ICNS & favicon packs",
-    icon: "tool",
+    icon: "icon-maker",
     category: "Image Tools",
     path: "/tools/icon-maker",
     featured: false,
-    component: ComingSoon,
+    component: IconMaker,
   },
   {
     id: "image-background-remover",
@@ -1107,31 +1126,31 @@ export const TOOLS: Tool[] = [
     id: "image-extractor",
     title: "Image Extractor",
     description: "Extract images from URL/HTML/ZIP",
-    icon: "tool",
+    icon: "image-extractor",
     category: "Image Tools",
     path: "/tools/image-extractor",
     featured: false,
-    component: ComingSoon,
+    component: ImageExtractor,
   },
   {
     id: "svg-extractor",
     title: "SVG Extractor",
     description: "Extract, dedupe & optimize SVGs",
-    icon: "tool",
+    icon: "svg-extractor",
     category: "Image Tools",
     path: "/tools/svg-extractor",
     featured: false,
-    component: ComingSoon,
+    component: SvgExtractor,
   },
   {
     id: "text-to-svg-converter",
     title: "Text to SVG Converter",
     description: "Text → SVG with custom fonts",
-    icon: "tool",
+    icon: "text-to-svg-converter",
     category: "Image Tools",
     path: "/tools/text-to-svg-converter",
     featured: false,
-    component: ComingSoon,
+    component: TextToSvgConverter,
   },
 
   // Additional Security Tools from JSON
