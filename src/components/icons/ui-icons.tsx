@@ -590,12 +590,11 @@ export const Moon = createIcon("moon", (s) => (
   </>
 ))
 
-export const MoreHorizontal = createIcon("more-horizontal", (s) => (
+export const MoreHorizontal = createIcon("more-horizontal", () => (
   <>
-    <Duo d={squircle(2.8, 7.5, 18.4, 9, 4.5)} s={s} />
-    <circle cx={7.5} cy={12} r={1.2} {...dot} />
-    <circle cx={12} cy={12} r={1.2} {...dot} />
-    <circle cx={16.5} cy={12} r={1.2} {...dot} />
+    <circle cx={6} cy={12} r={1.6} {...dot} />
+    <circle cx={12} cy={12} r={1.6} {...dot} />
+    <circle cx={18} cy={12} r={1.6} {...dot} />
   </>
 ))
 

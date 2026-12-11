@@ -58,13 +58,14 @@ describe("Home Header", () => {
     expect(header).toHaveClass("bg-transparent", "border-transparent")
   })
 
-  test("renders modern duotone mobile menu trigger and opens icon-badged mobile drawer", () => {
+  test("renders three-dot mobile menu trigger like examsync and opens icon-badged mobile drawer", () => {
     render(<Header />)
 
     const triggerButton = screen.getByRole("button", { name: "Open menu" })
     const triggerSvg = triggerButton.querySelector("svg")
     expect(triggerSvg).toBeInTheDocument()
-    expect(triggerSvg?.querySelectorAll("path[fill='currentColor']")).toHaveLength(1)
+    expect(triggerSvg?.querySelectorAll("circle")).toHaveLength(3)
+    expect(triggerButton).not.toHaveClass("border")
 
     fireEvent.click(triggerButton)
 
@@ -72,15 +73,16 @@ describe("Home Header", () => {
     expect(screen.getAllByRole("link", { name: /All tools/i }).length).toBeGreaterThanOrEqual(1)
   })
 
-  test("renders duotone primitives on modernized Menu and MoreHorizontal icons", () => {
+  test("renders duotone primitives on modernized Menu and 3-dot MoreHorizontal", () => {
     const menuView = render(<Menu />)
     const moreView = render(<MoreHorizontal />)
 
     expect(
       menuView.container.querySelector("path[fill='currentColor']")
     ).toBeInTheDocument()
+    expect(moreView.container.querySelectorAll("circle")).toHaveLength(3)
     expect(
       moreView.container.querySelector("path[fill='currentColor']")
-    ).toBeInTheDocument()
+    ).not.toBeInTheDocument()
   })
 })

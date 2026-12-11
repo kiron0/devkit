@@ -19,7 +19,7 @@ import {
   ChevronRight,
   GitHub,
   Info,
-  Menu,
+  MoreHorizontal,
   Search,
   ShieldCheck,
   Wrench,
@@ -147,11 +147,11 @@ export function Header() {
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon"
-                className="border-border/80 bg-card/75 text-foreground hover:bg-accent size-8 rounded-[10px] backdrop-blur-xs"
+                className="text-muted-foreground hover:text-foreground size-8 rounded-lg"
               >
-                <Menu className="size-4" />
+                <MoreHorizontal className="size-4" />
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
