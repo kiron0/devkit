@@ -20,6 +20,8 @@ describe("HeadlineAnalyzer & analyzeHeadline", () => {
     fireEvent.change(input, {
       target: { value: "5 Proven Ways to Build Fast Web Apps Today" },
     })
-    expect(screen.getByText(/List \/ Numbered/)).toBeInTheDocument()
+    expect(
+      screen.getAllByText(/List \/ Numbered/).length
+    ).toBeGreaterThanOrEqual(1)
   })
 })

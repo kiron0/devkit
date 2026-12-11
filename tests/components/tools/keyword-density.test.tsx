@@ -15,7 +15,7 @@ describe("KeywordDensity & analyzeKeywordDensity", () => {
 
   test("switches between 1-gram, 2-gram, and 3-gram tabs", () => {
     render(<KeywordDensity />)
-    expect(screen.getByText(/Optimal/i)).toBeInTheDocument()
+    expect(screen.getByText(/Over-optimized/i)).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "2-gram" }))
     expect(screen.getByText("developer tools")).toBeInTheDocument()

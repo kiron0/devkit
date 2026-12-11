@@ -142,17 +142,14 @@ export function countSyllables(rawWord: string): number {
   if (!word) return 0
   if (word.length <= 3) return 1
 
-  const endsWithConsonantLe =
-    /[^aeiouy]le$/.test(word) && !/[^aeiouy]les$/.test(word)
   let stem = word
     .replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "")
+    .replace(/([aeiouy]l)e$/, "$1")
     .replace(/^y/, "")
   if (!stem) stem = word
 
   const matches = stem.match(/[aeiouy]{1,2}/g)
-  let syllables = matches ? matches.length : 1
-  if (endsWithConsonantLe) syllables += 1
-  return Math.max(1, syllables)
+  return Math.max(1, matches ? matches.length : 1)
 }
 
 export interface ReadabilityReport {

@@ -20,7 +20,7 @@ const SAMPLES: TextSampleOption[] = [
   },
   {
     label: "Accessible Copy",
-    text: "Review the Role-Based Access Control (RBAC) guide before updating your allowlist settings. Clear labels help screen readers announce links accurately.",
+    text: "Read the Role-Based Access Control (RBAC) help page before you change your allowlist rules. Clear names help screen readers speak each link.",
   },
 ]
 

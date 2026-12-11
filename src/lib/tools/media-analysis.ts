@@ -496,7 +496,7 @@ export function computePixelHistogram(
     const b = pixels[off + 2]
     const a = pixels[off + 3]
     if (a < 252) hasTransparency = true
-    const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    const luma = (2126 * r + 7152 * g + 722 * b) / 10000
     sumLuma += luma
     sampled += 1
 

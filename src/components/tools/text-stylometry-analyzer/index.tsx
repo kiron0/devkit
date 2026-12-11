@@ -20,7 +20,7 @@ const SAMPLES: TextSampleOption[] = [
   },
   {
     label: "Personal / Bursty",
-    text: "We hit a weird bug on Friday! Our staging queue stalled for six minutes, so I grabbed a quick heap dump. Turns out an unclosed stream sat idle since Tuesday.",
+    text: "We hit a weird bug today! I'm pretty sure our queue stalled, so we grabbed logs and fixed it fast. Now you'll see clean metrics.",
   },
 ]
 
