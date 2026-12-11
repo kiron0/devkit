@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Config } from "@/config"
 
 import { ComingSoon } from "@/components/common/coming-soon"
 import { Base64Tool } from "@/components/tools/base64"
@@ -8,6 +9,7 @@ import { CopyrightGenerator } from "@/components/tools/copyright-code-generator"
 import { CronCalculator } from "@/components/tools/cron-calculator"
 import { CSSAnimationGenerator } from "@/components/tools/css-animation-generator"
 import { CSSBoxShadowGenerator } from "@/components/tools/css-box-shadow-generator"
+import { CSSCursorViewer } from "@/components/tools/css-cursor-viewer"
 import { CSSLayoutGenerator } from "@/components/tools/css-layout-generator"
 import { CsvJsonConverter } from "@/components/tools/csv-json-converter"
 import { FontPairingSuggestions } from "@/components/tools/font-pairing-suggestions"
@@ -15,6 +17,7 @@ import { GitCommandGenerator } from "@/components/tools/git-command-generator"
 import { HashGenerator } from "@/components/tools/hash-generator"
 import { HtmlPdfConverter } from "@/components/tools/html-pdf-converter"
 import { HTTPStatusLookup } from "@/components/tools/http-status-lookup"
+import { ImageBackgroundRemover } from "@/components/tools/image-background-remover"
 import { ImageConverter } from "@/components/tools/image-converter"
 import { JsonFormatter } from "@/components/tools/json-formatter"
 import { JsonToTypescript } from "@/components/tools/json-to-typescript"
@@ -22,6 +25,7 @@ import { JwtDecoder } from "@/components/tools/jwt-decoder"
 import { LoremGenerator } from "@/components/tools/lorem-generator"
 import { MarkdownTool } from "@/components/tools/markdown"
 import { MetaTagGenerator } from "@/components/tools/meta-tag-generator"
+import { MorseCodeTranslator } from "@/components/tools/morse-code-translator"
 import { NumberBaseConverter } from "@/components/tools/number-base-converter"
 import { PasswordGenerator } from "@/components/tools/password-generator"
 import { Playground } from "@/components/tools/playground"
@@ -596,16 +600,6 @@ export const TOOLS: Tool[] = [
     component: ComingSoon,
   },
   {
-    id: "css-cursor-viewer",
-    title: "CSS Cursor Viewer",
-    description: "Live preview of all CSS cursor styles",
-    icon: "👆",
-    category: "Developer Tools",
-    path: "/tools/css-cursor-viewer",
-    featured: false,
-    component: ComingSoon,
-  },
-  {
     id: "css-specificity-checker",
     title: "CSS Specificity Checker",
     description: "Calculate selector specificity",
@@ -634,6 +628,26 @@ export const TOOLS: Tool[] = [
     path: "/tools/copyright-code-generator",
     featured: false,
     component: CopyrightGenerator,
+  },
+  {
+    id: "css-cursor-viewer",
+    title: "CSS Cursor Viewer",
+    description: "Live preview & copy tool for CSS cursor types",
+    icon: "🖱️",
+    category: "CSS Tools",
+    path: "/tools/css-cursor-viewer",
+    featured: false,
+    component: CSSCursorViewer,
+  },
+  {
+    id: "morse-code-translator",
+    title: "Morse Code Translator",
+    description: "Encode & decode text to Morse code instantly",
+    icon: "📡",
+    category: "Text Tools",
+    path: "/tools/morse-code-translator",
+    featured: false,
+    component: MorseCodeTranslator,
   },
   {
     id: "data-url-generator",
@@ -744,16 +758,6 @@ export const TOOLS: Tool[] = [
     icon: "🔄",
     category: "Text Tools",
     path: "/tools/rot13-encoder-decoder",
-    featured: false,
-    component: ComingSoon,
-  },
-  {
-    id: "morse-code-translator",
-    title: "Morse Code Translator",
-    description: "Text to Morse and Morse to Text",
-    icon: "📡",
-    category: "Text Tools",
-    path: "/tools/morse-code-translator",
     featured: false,
     component: ComingSoon,
   },
@@ -1000,7 +1004,10 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/image-background-remover",
     featured: false,
-    component: ComingSoon,
+    component:
+      Config.env.nodeEnv === "development"
+        ? ImageBackgroundRemover
+        : ComingSoon,
   },
   {
     id: "image-extractor",
@@ -1692,7 +1699,8 @@ export const TOOLS: Tool[] = [
     category: "PDF Tools",
     path: "/tools/html-pdf-converter",
     featured: true,
-    component: HtmlPdfConverter,
+    component:
+      Config.env.nodeEnv === "development" ? HtmlPdfConverter : ComingSoon,
   },
 
   // Productivity Tools from JSON

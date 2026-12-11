@@ -60,12 +60,7 @@ interface XMLNode {
 
 // Flexible type for parsed data that can handle the various data structures
 type FlexibleData =
-  | Record<string, unknown>
-  | unknown[]
-  | string
-  | number
-  | boolean
-  | null
+  Record<string, unknown> | unknown[] | string | number | boolean | null
 
 export function JsonFormatter() {
   const [inputData, setInputData] = useState("")

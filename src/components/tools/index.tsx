@@ -92,7 +92,7 @@ export function Tools() {
       </div>
 
       <div className="grid auto-rows-min gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        <Card className="group border-accent/10 bg-card/50 hover:border-accent/30 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
+        <Card className="group border-muted bg-card/50 hover:border-muted-foreground/20 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
           <CardContent className="p-6">
             <div className="text-center">
               <div className="mb-2 text-3xl transition-transform group-hover:scale-110">
@@ -108,7 +108,7 @@ export function Tools() {
           </CardContent>
         </Card>
 
-        <Card className="group border-accent/10 bg-card/50 hover:border-accent/30 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
+        <Card className="group border-muted bg-card/50 hover:border-muted-foreground/20 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
           <CardContent className="p-6">
             <div className="text-center">
               <div className="mb-2 text-3xl transition-transform group-hover:scale-110">
@@ -124,7 +124,7 @@ export function Tools() {
           </CardContent>
         </Card>
 
-        <Card className="group border-secondary/10 bg-card/50 hover:border-secondary/30 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
+        <Card className="group border-muted bg-card/50 hover:border-muted-foreground/20 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
           <CardContent className="p-6">
             <div className="text-center">
               <div className="mb-2 text-3xl transition-transform group-hover:scale-110">
