@@ -1,5 +1,8 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 
+import { extractPdfInsights } from "@/lib/tools/media-analysis"
+import { PdfInspector } from "@/components/tools/pdf-inspector"
+
 vi.mock("pdfjs-dist", () => ({
   version: "4.0.0",
   GlobalWorkerOptions: { workerSrc: "" },
@@ -29,9 +32,6 @@ vi.mock("pdfjs-dist", () => ({
     }),
   })),
 }))
-
-import { extractPdfInsights } from "@/lib/tools/media-analysis"
-import { PdfInspector } from "@/components/tools/pdf-inspector"
 
 describe("PdfInspector & extractPdfInsights", () => {
   test("extracts emails, URLs, dates, currency amounts, and top terms", () => {

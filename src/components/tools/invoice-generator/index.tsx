@@ -15,7 +15,12 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
-import { CopyButton, FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import {
+  CopyButton,
+  FeatureGrid,
+  ToolControls,
+  ToolLayout,
+} from "@/components/common"
 import { Download, Plus, Trash2 } from "@/components/icons"
 
 interface InvoiceLine {
@@ -40,12 +45,24 @@ export function InvoiceGenerator() {
   const [currency, setCurrency] = useState("USD")
   const [fromName, setFromName] = useState("DevKit Studio\nhello@devkit.local")
   const [toName, setToName] = useState("Acme Corporation\nbilling@acme.example")
-  const [notes, setNotes] = useState("Thank you for your business. Payment due within 14 days.")
+  const [notes, setNotes] = useState(
+    "Thank you for your business. Payment due within 14 days."
+  )
   const [taxRate, setTaxRate] = useState(10)
   const [discountRate, setDiscountRate] = useState(0)
   const [items, setItems] = useState<InvoiceLine[]>([
-    { id: "line-1", description: "Web Engineering & Architecture", quantity: 10, rate: 120 },
-    { id: "line-2", description: "UI Design System Audit", quantity: 4, rate: 95 },
+    {
+      id: "line-1",
+      description: "Web Engineering & Architecture",
+      quantity: 10,
+      rate: 120,
+    },
+    {
+      id: "line-2",
+      description: "UI Design System Audit",
+      quantity: 4,
+      rate: 95,
+    },
   ])
   const lineIdRef = useRef(2)
 
@@ -67,12 +84,19 @@ export function InvoiceGenerator() {
   const addItem = () => {
     setItems((prev) => [
       ...prev,
-      { id: `line-${++lineIdRef.current}`, description: "New Service", quantity: 1, rate: 100 },
+      {
+        id: `line-${++lineIdRef.current}`,
+        description: "New Service",
+        quantity: 1,
+        rate: 100,
+      },
     ])
   }
 
   const updateItem = (id: string, patch: Partial<InvoiceLine>) => {
-    setItems((prev) => prev.map((it) => (it.id === id ? { ...it, ...patch } : it)))
+    setItems((prev) =>
+      prev.map((it) => (it.id === id ? { ...it, ...patch } : it))
+    )
   }
 
   const removeItem = (id: string) => {
@@ -118,7 +142,11 @@ export function InvoiceGenerator() {
     doc.text(`Subtotal: ${fmt(totals.subtotal)}`, 390, y)
     y += 16
     if (totals.discountAmount > 0) {
-      doc.text(`Discount (${discountRate}%): -${fmt(totals.discountAmount)}`, 390, y)
+      doc.text(
+        `Discount (${discountRate}%): -${fmt(totals.discountAmount)}`,
+        390,
+        y
+      )
       y += 16
     }
     doc.text(`Tax (${taxRate}%): ${fmt(totals.taxAmount)}`, 390, y)

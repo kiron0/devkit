@@ -352,8 +352,7 @@ export function ScreenRecorder() {
       ) {
         try {
           mediaRecorderRef.current.stop()
-        } catch {
-        }
+        } catch {}
       }
       stopMediaResources()
       if (timerRef.current) {

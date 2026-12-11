@@ -74,9 +74,15 @@ export function SentenceVarietyAnalyzer() {
                     {report.sentences.slice(0, 36).map((s, idx) => {
                       const barW = Math.max(
                         4,
-                        Math.floor(340 / Math.max(1, report.sentences.slice(0, 36).length)) - 3
+                        Math.floor(
+                          340 /
+                            Math.max(1, report.sentences.slice(0, 36).length)
+                        ) - 3
                       )
-                      const barH = Math.max(6, Math.round((s.words / maxLen) * 86))
+                      const barH = Math.max(
+                        6,
+                        Math.round((s.words / maxLen) * 86)
+                      )
                       const x = 10 + idx * (barW + 3)
                       const y = 98 - barH
                       const fill =

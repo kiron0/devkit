@@ -108,8 +108,8 @@ export function TextStylometryAnalyzer() {
 
               <p className="text-muted-foreground text-xs">
                 These metrics are transparent statistical style measurements
-                (burstiness, vocabulary spread, hedging, and cliché markers), not
-                a black-box authorship classifier.
+                (burstiness, vocabulary spread, hedging, and cliché markers),
+                not a black-box authorship classifier.
               </p>
             </CardContent>
           </Card>

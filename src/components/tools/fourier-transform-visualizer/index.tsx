@@ -112,7 +112,10 @@ export function FourierTransformVisualizer() {
             </CardHeader>
             <CardContent className="space-y-5">
               {harmonics.map((h, i) => (
-                <div key={i} className="space-y-2 border-b pb-3 last:border-b-0">
+                <div
+                  key={i}
+                  className="space-y-2 border-b pb-3 last:border-b-0"
+                >
                   <div className="flex items-center justify-between">
                     <Label>Harmonic {i + 1}</Label>
                     <Badge variant="outline" className="font-mono">

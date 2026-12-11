@@ -56,7 +56,9 @@ export function DiceCoinRoller() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Polyhedral Dice Roller</CardTitle>
+                <CardTitle className="text-lg">
+                  Polyhedral Dice Roller
+                </CardTitle>
                 <Badge variant="outline" className="font-mono">
                   {diceCount}d{sides}
                   {modifier >= 0 ? `+${modifier}` : modifier}

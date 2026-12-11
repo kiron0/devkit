@@ -15,6 +15,8 @@ describe("SavingsGoalCalculator", () => {
 
     render(<SavingsGoalCalculator />)
     fireEvent.click(screen.getByRole("button", { name: "12 months" }))
-    expect(screen.getByText("12 months", { selector: "span,div" })).toBeInTheDocument()
+    expect(
+      screen.getByText("12 months", { selector: "span,div" })
+    ).toBeInTheDocument()
   })
 })

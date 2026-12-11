@@ -16,7 +16,9 @@ describe("CompoundInterestCalculator", () => {
     expect(res.totalInterest).toBeCloseTo(210, 1)
 
     render(<CompoundInterestCalculator />)
-    fireEvent.change(screen.getByLabelText("Years"), { target: { value: "10" } })
+    fireEvent.change(screen.getByLabelText("Years"), {
+      target: { value: "10" },
+    })
     expect(screen.getByText("Year 10")).toBeInTheDocument()
   })
 })

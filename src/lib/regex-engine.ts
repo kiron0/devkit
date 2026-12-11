@@ -210,8 +210,7 @@ export function tokenizeRegex(
     if (char === "\\" && i + 1 < pattern.length) {
       token = char + pattern[i + 1]
       i += 2
-    }
-    else if (char === "{") {
+    } else if (char === "{") {
       let j = i
       while (j < pattern.length && pattern[j] !== "}") j++
       if (j < pattern.length) {
@@ -221,8 +220,7 @@ export function tokenizeRegex(
         token = char
         i++
       }
-    }
-    else if (char === "[") {
+    } else if (char === "[") {
       let j = i + 1
       if (j < pattern.length && pattern[j] === "^") {
         j++
@@ -238,8 +236,7 @@ export function tokenizeRegex(
         token = char
         i++
       }
-    }
-    else if (char === "(" && i + 1 < pattern.length) {
+    } else if (char === "(" && i + 1 < pattern.length) {
       if (pattern[i + 1] === "?") {
         if (i + 2 < pattern.length) {
           const nextChar = pattern[i + 2]
@@ -272,16 +269,14 @@ export function tokenizeRegex(
         token = char
         i++
       }
-    }
-    else if (
+    } else if (
       (char === "*" || char === "+" || char === "?") &&
       i + 1 < pattern.length &&
       pattern[i + 1] === "?"
     ) {
       token = char + "?"
       i += 2
-    }
-    else {
+    } else {
       token = char
       i++
     }

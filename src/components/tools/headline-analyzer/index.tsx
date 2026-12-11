@@ -15,7 +15,13 @@ import {
   ToolControls,
   ToolLayout,
 } from "@/components/common"
-import { AlertCircle, CheckCircle, Eye, RotateCcw, TrendingUp } from "@/components/icons"
+import {
+  AlertCircle,
+  CheckCircle,
+  Eye,
+  RotateCcw,
+  TrendingUp,
+} from "@/components/icons"
 
 const SAMPLE_HEADLINES = [
   "7 Practical Tips to Speed Up Your Next.js Production Build",
@@ -88,9 +94,7 @@ export function HeadlineAnalyzer() {
             <div className="text-muted-foreground flex flex-wrap gap-4 font-mono text-xs">
               <span>{report.characters} chars</span>
               <span>{report.words} words</span>
-              <span>
-                Est. SERP width: {report.serpPixelWidth}px / 600px
-              </span>
+              <span>Est. SERP width: {report.serpPixelWidth}px / 600px</span>
             </div>
           </CardContent>
         </Card>

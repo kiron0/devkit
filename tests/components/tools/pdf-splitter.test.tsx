@@ -1,5 +1,8 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 
+import { parsePageRanges } from "@/lib/tools/finance-math"
+import { PdfSplitter } from "@/components/tools/pdf-splitter"
+
 vi.mock("pdfjs-dist", () => ({
   version: "4.0.0",
   GlobalWorkerOptions: { workerSrc: "" },
@@ -9,9 +12,6 @@ vi.mock("pdfjs-dist", () => ({
     }),
   })),
 }))
-
-import { parsePageRanges } from "@/lib/tools/finance-math"
-import { PdfSplitter } from "@/components/tools/pdf-splitter"
 
 describe("PdfSplitter & parsePageRanges", () => {
   test("parses ranges and single pages cleanly", () => {

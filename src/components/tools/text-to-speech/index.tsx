@@ -35,8 +35,7 @@ export function TextToSpeech() {
   const [volume, setVolume] = useState(1)
   const [status, setStatus] = useState<"idle" | "speaking" | "paused">("idle")
 
-  const supported =
-    typeof window !== "undefined" && "speechSynthesis" in window
+  const supported = typeof window !== "undefined" && "speechSynthesis" in window
 
   useEffect(() => {
     if (!supported) return
@@ -99,7 +98,11 @@ export function TextToSpeech() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <Button type="button" onClick={speak} disabled={!supported || !text.trim()}>
+          <Button
+            type="button"
+            onClick={speak}
+            disabled={!supported || !text.trim()}
+          >
             <Play className="h-4 w-4" />
             Speak
           </Button>
@@ -146,7 +149,8 @@ export function TextToSpeech() {
               />
               {!supported && (
                 <p className="text-muted-foreground text-xs">
-                  Browser SpeechSynthesis API is unavailable in this environment.
+                  Browser SpeechSynthesis API is unavailable in this
+                  environment.
                 </p>
               )}
             </CardContent>

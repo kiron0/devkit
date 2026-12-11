@@ -23,6 +23,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { ColorPicker } from "@/components/ui/color-picker"
 import {
   Dialog,
   DialogContent,
@@ -31,7 +32,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { ColorPicker } from "@/components/ui/color-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -312,8 +312,7 @@ export function QRGenerator() {
           setCroppedImage(url)
           setOptions((prev) => ({ ...prev, image: url }))
         }
-      } catch {
-      }
+      } catch {}
     }
     update()
     return () => {
@@ -341,8 +340,7 @@ export function QRGenerator() {
     if (qrCodeRef.current) {
       try {
         qrCodeRef.current.update({ image: "" } as unknown as QROptions)
-      } catch {
-      }
+      } catch {}
     }
   }
 

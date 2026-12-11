@@ -32,6 +32,8 @@ describe("ImageColorPalette & extractImagePalette", () => {
     render(<ImageColorPalette />)
     expect(screen.getByText("#0f172a")).toBeInTheDocument()
     expect(screen.getByText(/CSS Custom Properties/i)).toBeInTheDocument()
-    fireEvent.click(screen.getByLabelText("Upload image for palette extraction"))
+    fireEvent.click(
+      screen.getByLabelText("Upload image for palette extraction")
+    )
   })
 })

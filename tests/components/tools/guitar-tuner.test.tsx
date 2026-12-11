@@ -1,6 +1,9 @@
 import { render, screen } from "@testing-library/react"
 
-import { detectPitchHz, frequencyToNoteInfo } from "@/lib/tools/interactive-tools"
+import {
+  detectPitchHz,
+  frequencyToNoteInfo,
+} from "@/lib/tools/interactive-tools"
 import { GuitarTuner } from "@/components/tools/guitar-tuner"
 
 describe("GuitarTuner & pitch helpers", () => {

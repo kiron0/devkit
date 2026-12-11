@@ -11,9 +11,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { ColorPicker } from "@/components/ui/color-picker"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
 
 export function ColorRelationshipGenerator() {

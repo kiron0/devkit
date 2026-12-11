@@ -48,7 +48,10 @@ export function Metronome() {
           isDownbeat && accentDownbeat ? 1200 : 800,
           ctx.currentTime
         )
-        gain.gain.setValueAtTime(isDownbeat && accentDownbeat ? 0.35 : 0.2, ctx.currentTime)
+        gain.gain.setValueAtTime(
+          isDownbeat && accentDownbeat ? 0.35 : 0.2,
+          ctx.currentTime
+        )
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06)
         osc.connect(gain)
         gain.connect(ctx.destination)

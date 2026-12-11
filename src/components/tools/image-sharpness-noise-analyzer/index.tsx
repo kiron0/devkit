@@ -36,7 +36,9 @@ export function ImageSharpnessNoiseAnalyzer() {
   const [imageUrl, setImageUrl] = useState(SAMPLE_SHARPNESS_SVG)
   const [fileName, setFileName] = useState("sample-focus-chart.svg")
   const [metrics, setMetrics] = useState(INITIAL_REPORT)
-  const [edgeDims, setEdgeDims] = useState<{ w: number; h: number } | null>(null)
+  const [edgeDims, setEdgeDims] = useState<{ w: number; h: number } | null>(
+    null
+  )
   const [edgeBuffer, setEdgeBuffer] = useState<Uint8ClampedArray | null>(null)
   const [status, setStatus] = useState("")
   const canvasRef = useRef<HTMLCanvasElement | null>(null)

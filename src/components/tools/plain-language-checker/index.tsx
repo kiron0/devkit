@@ -11,11 +11,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import {
-  FeatureGrid,
-  ToolControls,
-  ToolLayout,
-} from "@/components/common"
+import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
 import { Check, CheckCircle } from "@/components/icons"
 import {
   TextAnalyzerCard,

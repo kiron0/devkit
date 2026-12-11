@@ -791,7 +791,8 @@ export const TOOLS: Tool[] = [
   {
     id: "typo-grammar-checker",
     title: "Typo & Consistency Proofreader",
-    description: "Catch misspellings, a/an errors, mixed US/UK spelling, and spacing",
+    description:
+      "Catch misspellings, a/an errors, mixed US/UK spelling, and spacing",
     icon: "typo-grammar-checker",
     category: "Text Tools",
     path: "/tools/typo-grammar-checker",
@@ -800,7 +801,8 @@ export const TOOLS: Tool[] = [
   {
     id: "text-accessibility-checker",
     title: "Text Accessibility Checker",
-    description: "Audit WCAG AAA readability, CTAs, acronyms, and inclusive copy",
+    description:
+      "Audit WCAG AAA readability, CTAs, acronyms, and inclusive copy",
     icon: "text-accessibility-checker",
     category: "Text Tools",
     path: "/tools/text-accessibility-checker",
@@ -1001,7 +1003,8 @@ export const TOOLS: Tool[] = [
   {
     id: "image-rotator",
     title: "Image Rotator & Flipper",
-    description: "Rotate by any angle and flip images horizontally or vertically",
+    description:
+      "Rotate by any angle and flip images horizontally or vertically",
     icon: "image-rotator",
     category: "Image Tools",
     path: "/tools/image-rotator",
@@ -1798,7 +1801,8 @@ export const TOOLS: Tool[] = [
   {
     id: "text-stylometry-analyzer",
     title: "Tone & Stylometry Analyzer",
-    description: "Measure sentence burstiness, vocabulary richness, and formality",
+    description:
+      "Measure sentence burstiness, vocabulary richness, and formality",
     icon: "text-stylometry-analyzer",
     category: "AI Client-side Tools",
     path: "/tools/text-stylometry-analyzer",

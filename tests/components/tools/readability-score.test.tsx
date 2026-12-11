@@ -1,6 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 
-import { analyzeReadability, countSyllables } from "@/lib/tools/writing-analysis"
+import {
+  analyzeReadability,
+  countSyllables,
+} from "@/lib/tools/writing-analysis"
 import { ReadabilityScore } from "@/components/tools/readability-score"
 
 describe("ReadabilityScore & analyzeReadability", () => {

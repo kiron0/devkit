@@ -15,8 +15,19 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
-import { CopyButton, FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
-import { Download, Grid3X3, Palette, RotateCcw, Trash2 } from "@/components/icons"
+import {
+  CopyButton,
+  FeatureGrid,
+  ToolControls,
+  ToolLayout,
+} from "@/components/common"
+import {
+  Download,
+  Grid3X3,
+  Palette,
+  RotateCcw,
+  Trash2,
+} from "@/components/icons"
 
 type DrawTool = "pencil" | "eraser" | "fill" | "eyedropper"
 
@@ -125,7 +136,9 @@ export function PixelArtCreator() {
       if (!color) return
       const x = i % gridSize
       const y = Math.floor(i / gridSize)
-      rects.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${color}"/>`)
+      rects.push(
+        `<rect x="${x}" y="${y}" width="1" height="1" fill="${color}"/>`
+      )
     })
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${gridSize} ${gridSize}" shape-rendering="crispEdges">${rects.join("")}</svg>`
   }, [pixels, gridSize])
@@ -210,7 +223,9 @@ export function PixelArtCreator() {
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => setPixels(new Array<string>(gridSize * gridSize).fill(""))}
+            onClick={() =>
+              setPixels(new Array<string>(gridSize * gridSize).fill(""))
+            }
           >
             <Trash2 className="h-4 w-4" />
             Clear
@@ -260,7 +275,9 @@ export function PixelArtCreator() {
                     }}
                     style={{ backgroundColor: c }}
                     className={`h-8 rounded border ${
-                      activeColor === c ? "ring-primary ring-2 ring-offset-1" : ""
+                      activeColor === c
+                        ? "ring-primary ring-2 ring-offset-1"
+                        : ""
                     }`}
                   />
                 ))}
@@ -298,7 +315,7 @@ export function PixelArtCreator() {
               <div
                 role="grid"
                 aria-label="Pixel art canvas"
-                className="grid w-full max-w-[384px] touch-none select-none rounded border"
+                className="grid w-full max-w-[384px] touch-none rounded border select-none"
                 style={{
                   gridTemplateColumns: `repeat(${gridSize}, minmax(0, 1fr))`,
                   aspectRatio: "1 / 1",
@@ -314,7 +331,10 @@ export function PixelArtCreator() {
                       applyAtCell(idx)
                     }}
                     onPointerEnter={() => {
-                      if (isDrawing && (tool === "pencil" || tool === "eraser")) {
+                      if (
+                        isDrawing &&
+                        (tool === "pencil" || tool === "eraser")
+                      ) {
                         applyAtCell(idx)
                       }
                     }}

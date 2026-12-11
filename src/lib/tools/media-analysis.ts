@@ -1,4 +1,5 @@
 import { colorUtils } from "@/utils/colors"
+
 import { calculateWcagContrast } from "@/lib/tools/color-lab"
 
 export interface ExtractedSwatch {
@@ -372,7 +373,11 @@ export function inspectImageBinaryMetadata(
         result.width = view.getUint16(segStart + 3, false)
         const comps = bytes[segStart + 5]
         result.colorMode =
-          comps === 1 ? "Grayscale" : comps === 3 ? "YCbCr (RGB)" : `${comps}-ch`
+          comps === 1
+            ? "Grayscale"
+            : comps === 3
+              ? "YCbCr (RGB)"
+              : `${comps}-ch`
         result.chunksOrMarkers.push(`SOF${marker - 0xc0}`)
       } else if (marker === 0xe0 && segLen >= 16) {
         const ident = readAscii(bytes, segStart, 4)
@@ -508,13 +513,7 @@ export function computePixelHistogram(
     luminance[binIdx(luma)] += 1
   }
 
-  const maxCount = Math.max(
-    1,
-    ...red,
-    ...green,
-    ...blue,
-    ...luminance
-  )
+  const maxCount = Math.max(1, ...red, ...green, ...blue, ...luminance)
   const norm = (arr: number[]) =>
     arr.map((v) => Math.round((v / maxCount) * 100))
 
@@ -556,9 +555,7 @@ export function analyzeImageSharpnessAndExposure(
   for (let i = 0; i < count; i++) {
     const off = i * 4
     const luma =
-      0.2126 * pixels[off] +
-      0.7152 * pixels[off + 1] +
-      0.0722 * pixels[off + 2]
+      0.2126 * pixels[off] + 0.7152 * pixels[off + 1] + 0.0722 * pixels[off + 2]
     gray[i] = luma
     if (luma <= 8) crushedShadows += 1
     if (luma >= 247) blownHighlights += 1
@@ -690,9 +687,7 @@ export function extractPdfInsights(
   const emails = dedupe(
     combined.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) ?? []
   )
-  const urls = dedupe(
-    combined.match(/https?:\/\/[^\s)>"']+/gi) ?? []
-  )
+  const urls = dedupe(combined.match(/https?:\/\/[^\s)>"']+/gi) ?? [])
   const dates = dedupe(
     combined.match(
       /\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{4})\b/gi

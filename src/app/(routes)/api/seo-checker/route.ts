@@ -662,8 +662,7 @@ export async function POST(request: NextRequest) {
               nofollowExternalCount++
             }
           }
-        } catch {
-        }
+        } catch {}
       }
 
       const linkCountsValid = links.length > 0

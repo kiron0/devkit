@@ -15,8 +15,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
 import { Slider } from "@/components/ui/slider"
+import { Textarea } from "@/components/ui/textarea"
 import {
   CopyButton,
   FeatureGrid,
@@ -55,8 +55,7 @@ export function FontPreviewer() {
         const face = new FontFace(family, buffer)
         await face.load()
         document.fonts.add(face)
-      } catch {
-      }
+      } catch {}
     }
     setCustomFontName(family)
   }

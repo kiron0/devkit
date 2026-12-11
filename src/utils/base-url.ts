@@ -34,8 +34,7 @@ export async function getBaseURL(): Promise<string> {
         hdrs.get("x-forwarded-proto") || (isLocal ? "http" : "https")
       return `${proto === "http" ? "http" : "https"}://${host}`
     }
-  } catch {
-  }
+  } catch {}
 
   return "http://localhost:3000"
 }

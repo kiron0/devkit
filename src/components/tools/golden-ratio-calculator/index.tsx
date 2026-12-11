@@ -49,7 +49,9 @@ export function GoldenRatioCalculator() {
     })
     const css = `:root {\n${steps
       .map((s) => `  --phi-${s.label}: ${formatCssNum(s.value)}${unit};`)
-      .join("\n")}\n  --layout-primary: ${formatCssNum(Number(major.toFixed(1)))}px;\n  --layout-sidebar: ${formatCssNum(Number(minor.toFixed(1)))}px;\n}`
+      .join(
+        "\n"
+      )}\n  --layout-primary: ${formatCssNum(Number(major.toFixed(1)))}px;\n  --layout-sidebar: ${formatCssNum(Number(minor.toFixed(1)))}px;\n}`
     return {
       majorSegment: Number(major.toFixed(2)),
       minorSegment: Number(minor.toFixed(2)),

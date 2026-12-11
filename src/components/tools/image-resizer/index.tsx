@@ -16,10 +16,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Switch } from "@/components/ui/switch"
 import { Slider } from "@/components/ui/slider"
+import { Switch } from "@/components/ui/switch"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
-import { Download, ImageIcon, Lock, RotateCcw, Upload } from "@/components/icons"
+import {
+  Download,
+  ImageIcon,
+  Lock,
+  RotateCcw,
+  Upload,
+} from "@/components/icons"
 
 const SAMPLE_SVG_DATA =
   "data:image/svg+xml;base64," +
@@ -320,7 +326,8 @@ export function ImageResizer() {
 
               <div className="flex flex-wrap gap-2 text-xs">
                 <Badge variant="outline">
-                  Original: {origWidth}×{origHeight} ({formatBytes(sourceBytes)})
+                  Original: {origWidth}×{origHeight} ({formatBytes(sourceBytes)}
+                  )
                 </Badge>
                 <Badge variant="secondary">
                   Target: {targetWidth}×{targetHeight}

@@ -121,7 +121,9 @@ export function TipBillSplitter() {
 
               <div className="space-y-3 pt-1">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="tip-pretax">Calculate tip on pre-tax subtotal</Label>
+                  <Label htmlFor="tip-pretax">
+                    Calculate tip on pre-tax subtotal
+                  </Label>
                   <Switch
                     id="tip-pretax"
                     checked={tipOnPreTax}
@@ -160,19 +162,31 @@ export function TipBillSplitter() {
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between border-b pb-2">
                   <span className="text-muted-foreground">Subtotal</span>
-                  <span className="font-mono">{fmtCurrency(result.subtotal)}</span>
+                  <span className="font-mono">
+                    {fmtCurrency(result.subtotal)}
+                  </span>
                 </div>
                 <div className="flex justify-between border-b pb-2">
-                  <span className="text-muted-foreground">Tax ({taxPercent}%)</span>
-                  <span className="font-mono">{fmtCurrency(result.taxAmount)}</span>
+                  <span className="text-muted-foreground">
+                    Tax ({taxPercent}%)
+                  </span>
+                  <span className="font-mono">
+                    {fmtCurrency(result.taxAmount)}
+                  </span>
                 </div>
                 <div className="flex justify-between border-b pb-2">
-                  <span className="text-muted-foreground">Tip ({tipPercent}%)</span>
-                  <span className="font-mono">{fmtCurrency(result.tipAmount)}</span>
+                  <span className="text-muted-foreground">
+                    Tip ({tipPercent}%)
+                  </span>
+                  <span className="font-mono">
+                    {fmtCurrency(result.tipAmount)}
+                  </span>
                 </div>
                 <div className="flex justify-between font-semibold">
                   <span>Grand Total</span>
-                  <span className="font-mono">{fmtCurrency(result.totalAmount)}</span>
+                  <span className="font-mono">
+                    {fmtCurrency(result.totalAmount)}
+                  </span>
                 </div>
               </div>
             </CardContent>

@@ -147,10 +147,7 @@ export function FakerDataGenerator() {
             </CardHeader>
             <CardContent className="max-h-[420px] space-y-3 overflow-y-auto pt-0">
               {fields.map((field, idx) => (
-                <div
-                  key={field.id}
-                  className="flex min-w-0 items-center gap-2"
-                >
+                <div key={field.id} className="flex min-w-0 items-center gap-2">
                   <Input
                     aria-label={`Field ${idx + 1} name`}
                     value={field.name}

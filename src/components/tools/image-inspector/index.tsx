@@ -16,19 +16,21 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { CopyButton, FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import {
+  CopyButton,
+  FeatureGrid,
+  ToolControls,
+  ToolLayout,
+} from "@/components/common"
 import { ImageIcon, Info, Upload } from "@/components/icons"
 
 const SAMPLE_PNG_BYTES = new Uint8Array([
-  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
-  0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
-  0x00, 0x00, 0x04, 0xb0, 0x00, 0x00, 0x02, 0x76,
-  0x08, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-  0x00, 0x00, 0x00, 0x09, 0x70, 0x48, 0x59, 0x73,
-  0x00, 0x00, 0x0b, 0x13, 0x00, 0x00, 0x0b, 0x13, 0x01,
-  0x00, 0x00, 0x00, 0x00,
-  0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44,
-  0xae, 0x42, 0x60, 0x82,
+  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49,
+  0x48, 0x44, 0x52, 0x00, 0x00, 0x04, 0xb0, 0x00, 0x00, 0x02, 0x76, 0x08, 0x06,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x09, 0x70, 0x48,
+  0x59, 0x73, 0x00, 0x00, 0x0b, 0x13, 0x00, 0x00, 0x0b, 0x13, 0x01, 0x00, 0x00,
+  0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60,
+  0x82,
 ])
 
 const INITIAL_HISTOGRAM: PixelHistogramReport = {
@@ -136,7 +138,7 @@ export function ImageInspector() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-0">
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 text-xs">
+              <div className="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-3">
                 <div className="bg-muted/30 rounded border p-2.5">
                   <div className="text-muted-foreground">Format</div>
                   <div className="mt-1 font-mono font-semibold">
@@ -174,19 +176,30 @@ export function ImageInspector() {
                 <div className="bg-muted/30 rounded border p-2.5">
                   <div className="text-muted-foreground">Alpha Channel</div>
                   <div className="mt-1 font-mono font-semibold">
-                    {histogram.hasTransparency ? "Transparent pixels" : "Opaque"}
+                    {histogram.hasTransparency
+                      ? "Transparent pixels"
+                      : "Opaque"}
                   </div>
                 </div>
               </div>
 
               {printSizes.length > 0 && (
                 <div className="space-y-1.5 text-xs">
-                  <div className="font-medium">Physical Print Size Estimates</div>
+                  <div className="font-medium">
+                    Physical Print Size Estimates
+                  </div>
                   <div className="grid grid-cols-3 gap-2">
                     {printSizes.map((row) => (
-                      <div key={row.dpi} className="bg-muted/20 rounded border p-2">
-                        <div className="font-mono font-semibold">{row.dpi} DPI</div>
-                        <div className="text-muted-foreground">{row.inches}</div>
+                      <div
+                        key={row.dpi}
+                        className="bg-muted/20 rounded border p-2"
+                      >
+                        <div className="font-mono font-semibold">
+                          {row.dpi} DPI
+                        </div>
+                        <div className="text-muted-foreground">
+                          {row.inches}
+                        </div>
                         <div className="text-muted-foreground">{row.cm}</div>
                       </div>
                     ))}

@@ -18,7 +18,9 @@ describe("ColorPicker", () => {
     fireEvent.change(hexInput, { target: { value: "#ef4444" } })
     expect(onChange).toHaveBeenCalledWith("#ef4444")
 
-    fireEvent.click(screen.getByRole("button", { name: "Select color #10b981" }))
+    fireEvent.click(
+      screen.getByRole("button", { name: "Select color #10b981" })
+    )
     expect(onChange).toHaveBeenCalledWith("#10b981")
   })
 })

@@ -683,8 +683,7 @@ export async function gzipCompressString(input: string): Promise<{
         >
       )
       return { base64: uint8ToBase64(compressed), method: "gzip" }
-    } catch {
-    }
+    } catch {}
   }
 
   return { base64: compressTextLzwBase64(input), method: "lzw-fallback" }

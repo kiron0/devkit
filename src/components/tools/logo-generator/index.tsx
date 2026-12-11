@@ -17,7 +17,12 @@ import {
 } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { CopyButton, FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import {
+  CopyButton,
+  FeatureGrid,
+  ToolControls,
+  ToolLayout,
+} from "@/components/common"
 import { Download, RotateCcw } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
@@ -76,7 +81,13 @@ function buildLogoSvg(opts: {
   }
 
   const hasMotif = opts.motif !== "none"
-  const textY = hasMotif ? (safeTag ? s * 0.62 : s * 0.68) : safeTag ? s * 0.48 : s * 0.54
+  const textY = hasMotif
+    ? safeTag
+      ? s * 0.62
+      : s * 0.68
+    : safeTag
+      ? s * 0.48
+      : s * 0.54
   const fontSize = Math.round(
     s * (safeText.length <= 2 ? 0.32 : safeText.length <= 4 ? 0.22 : 0.16)
   )
@@ -124,12 +135,22 @@ export function LogoGenerator() {
         radius,
         showRing,
       }),
-    [text, tagline, shape, motif, bgStart, bgEnd, fgColor, size, radius, showRing]
+    [
+      text,
+      tagline,
+      shape,
+      motif,
+      bgStart,
+      bgEnd,
+      fgColor,
+      size,
+      radius,
+      showRing,
+    ]
   )
 
   const svgDataUrl = useMemo(
-    () =>
-      `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgCode)}`,
+    () => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgCode)}`,
     [svgCode]
   )
 

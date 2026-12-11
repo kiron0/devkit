@@ -21,8 +21,6 @@ describe("KeywordDensity & analyzeKeywordDensity", () => {
     expect(screen.getByText("developer tools")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "3-gram" }))
-    expect(
-      screen.getByText("client-side developer tools")
-    ).toBeInTheDocument()
+    expect(screen.getByText("client-side developer tools")).toBeInTheDocument()
   })
 })

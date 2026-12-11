@@ -4,7 +4,10 @@ import { useMemo, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { formatBytes } from "@/lib/tools/image-tools"
-import { extractPdfInsights, type PdfEntityReport } from "@/lib/tools/media-analysis"
+import {
+  extractPdfInsights,
+  type PdfEntityReport,
+} from "@/lib/tools/media-analysis"
 import { buildSamplePdfBytes } from "@/lib/tools/pdf-ai-tools"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -27,12 +30,12 @@ const INITIAL_SAMPLE_PAGES = [
 export function PdfInspector() {
   const [fileName, setFileName] = useState("sample-invoice.pdf")
   const [fileSize, setFileSize] = useState(0)
-  const [metadata, setMetadata] = useState<Array<{ key: string; value: string }>>(
-    [
-      { key: "Title", value: "Sample Invoice Document" },
-      { key: "Producer", value: "DevKit Client PDF" },
-    ]
-  )
+  const [metadata, setMetadata] = useState<
+    Array<{ key: string; value: string }>
+  >([
+    { key: "Title", value: "Sample Invoice Document" },
+    { key: "Producer", value: "DevKit Client PDF" },
+  ])
   const [pages, setPages] = useState(INITIAL_SAMPLE_PAGES)
   const [isLoading, setIsLoading] = useState(false)
   const [status, setStatus] = useState("")

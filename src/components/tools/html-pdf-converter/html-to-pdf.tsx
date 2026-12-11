@@ -167,8 +167,7 @@ async function captureElementCanvas(
                 htmlElement.style.setProperty(prop, normalized, "important")
               }
             })
-          } catch {
-          }
+          } catch {}
         })
       },
     })

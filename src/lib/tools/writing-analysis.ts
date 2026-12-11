@@ -269,7 +269,10 @@ export function analyzeReadability(text: string): ReadabilityReport {
     Math.max(0, 0.4 * (avgWPS + 100 * (polysyllables / wordCount)))
   )
   const smog = roundTo(
-    Math.max(0, 1.043 * Math.sqrt(polysyllables * (30 / sentenceCount)) + 3.1291)
+    Math.max(
+      0,
+      1.043 * Math.sqrt(polysyllables * (30 / sentenceCount)) + 3.1291
+    )
   )
   const lMetric = (letters / wordCount) * 100
   const sMetric = (sentenceCount / wordCount) * 100
@@ -293,7 +296,9 @@ export function analyzeReadability(text: string): ReadabilityReport {
       const reasons: string[] = []
       if (sWords.length > 24) reasons.push(`Long (${sWords.length} words)`)
       if (sWords.length >= 10 && polyRatio >= 0.3) {
-        reasons.push(`Dense (${Math.round(polyRatio * 100)}% 3+ syllable words)`)
+        reasons.push(
+          `Dense (${Math.round(polyRatio * 100)}% 3+ syllable words)`
+        )
       }
       return reasons.length > 0
         ? {
@@ -362,7 +367,10 @@ function buildNGramTable(
   for (let i = 0; i <= tokens.length - n; i++) {
     const slice = tokens.slice(i, i + n)
     if (excludeStopwords) {
-      if (n === 1 && (EXTENDED_STOPWORDS.has(slice[0]) || slice[0].length < 2)) {
+      if (
+        n === 1 &&
+        (EXTENDED_STOPWORDS.has(slice[0]) || slice[0].length < 2)
+      ) {
         continue
       }
       if (
@@ -393,7 +401,9 @@ export function analyzeKeywordDensity(
   options: { excludeStopwords?: boolean; targetKeyword?: string } = {}
 ): KeywordDensityReport {
   const excludeStopwords = options.excludeStopwords ?? true
-  const tokens = (text.toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g) ?? [])
+  const tokens = (
+    text.toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g) ?? []
+  )
     .map((t) => t.replace(/^['’-]+|['’-]+$/g, ""))
     .filter(Boolean)
 
@@ -404,8 +414,7 @@ export function analyzeKeywordDensity(
   let targetCheck: KeywordDensityReport["targetCheck"] = null
 
   if (targetRaw) {
-    const targetTokens =
-      targetRaw.match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g) ?? []
+    const targetTokens = targetRaw.match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g) ?? []
     let count = 0
     if (targetTokens.length > 0 && tokens.length >= targetTokens.length) {
       for (let i = 0; i <= tokens.length - targetTokens.length; i++) {
@@ -989,9 +998,7 @@ export function analyzePassiveVoice(text: string): PassiveVoiceReport {
   const totalSentences = sentences.length
   const passiveSentences = items.length
   const passivePercent =
-    totalSentences > 0
-      ? roundTo((passiveSentences / totalSentences) * 100)
-      : 0
+    totalSentences > 0 ? roundTo((passiveSentences / totalSentences) * 100) : 0
 
   return {
     totalSentences,
@@ -1003,10 +1010,7 @@ export function analyzePassiveVoice(text: string): PassiveVoiceReport {
 }
 
 export type PlainIssueCategory =
-  | "buzzword"
-  | "redundancy"
-  | "filler"
-  | "nominalization"
+  "buzzword" | "redundancy" | "filler" | "nominalization"
 
 interface PlainRule {
   pattern: string
@@ -1382,8 +1386,12 @@ export function analyzeRepetitiveWords(
     }
   }
 
-  proximityEchoes.sort((a, b) => a.minGap - b.minGap || b.positions.length - a.positions.length)
-  overusedWords.sort((a, b) => b.count - a.count || a.word.localeCompare(b.word))
+  proximityEchoes.sort(
+    (a, b) => a.minGap - b.minGap || b.positions.length - a.positions.length
+  )
+  overusedWords.sort(
+    (a, b) => b.count - a.count || a.word.localeCompare(b.word)
+  )
 
   const starterCounts = new Map<string, number>()
   for (const s of extractSentences(text)) {
@@ -1683,7 +1691,8 @@ const A_CONSONANT_VOWEL_PREFIXES = [
 
 export interface ProofreadIssue {
   id: string
-  kind: "Typo" | "Repeated Word" | "Article" | "Spacing" | "Consistency" | "Bracket"
+  kind:
+    "Typo" | "Repeated Word" | "Article" | "Spacing" | "Consistency" | "Bracket"
   excerpt: string
   suggestion: string
   detail: string
@@ -1795,7 +1804,8 @@ export function checkTyposAndConsistency(text: string): ProofreadReport {
       id: "locale-mix",
       kind: "Consistency",
       excerpt: `US (${usHits.slice(0, 3).join(", ")}) + UK (${ukHits.slice(0, 3).join(", ")})`,
-      suggestion: usCount >= ukCount ? "Standardize to US" : "Standardize to UK",
+      suggestion:
+        usCount >= ukCount ? "Standardize to US" : "Standardize to UK",
       detail: "Mixed US and UK spelling variants in the same text",
     })
   }
@@ -1919,9 +1929,7 @@ export function analyzeTextAccessibility(
     }
   }
 
-  const allCaps = Array.from(
-    new Set(text.match(/\b[A-Z]{5,}\b/g) ?? [])
-  )
+  const allCaps = Array.from(new Set(text.match(/\b[A-Z]{5,}\b/g) ?? []))
   if (allCaps.length > 0) {
     issues.push({
       category: "ALL CAPS",
@@ -1934,7 +1942,9 @@ export function analyzeTextAccessibility(
 
   const acronyms = Array.from(
     new Set(text.match(/\b[A-Z]{2,4}\b/g) ?? [])
-  ).filter((acr) => !["HTML", "CSS", "URL", "PDF", "FAQ", "USA", "UK"].includes(acr))
+  ).filter(
+    (acr) => !["HTML", "CSS", "URL", "PDF", "FAQ", "USA", "UK"].includes(acr)
+  )
   for (const acr of acronyms) {
     const hasExpansion = new RegExp(`\\(${acr}\\)|${acr}\\s*\\([^)]+\\)`).test(
       text
@@ -2042,7 +2052,9 @@ export interface StylometryReport {
 }
 
 export function analyzeTextStylometry(text: string): StylometryReport {
-  const words = (text.toLowerCase().match(/[a-z0-9'’-]+/g) ?? []).filter(Boolean)
+  const words = (text.toLowerCase().match(/[a-z0-9'’-]+/g) ?? []).filter(
+    Boolean
+  )
   const sentences = extractSentences(text)
   const wordCount = words.length
 

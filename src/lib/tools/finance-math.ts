@@ -88,12 +88,14 @@ export function calculateSavingsGoal(opts: {
   }
 
   const roundedMonthly = Math.round(requiredMonthly * 100) / 100
-  const totalDeposits = Math.round((initial + roundedMonthly * months) * 100) / 100
+  const totalDeposits =
+    Math.round((initial + roundedMonthly * months) * 100) / 100
   const projectedFinal =
     r === 0
       ? totalDeposits
       : Math.round(
-          (futureInitial + roundedMonthly * ((Math.pow(1 + r, months) - 1) / r)) *
+          (futureInitial +
+            roundedMonthly * ((Math.pow(1 + r, months) - 1) / r)) *
             100
         ) / 100
 

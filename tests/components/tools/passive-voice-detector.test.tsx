@@ -16,7 +16,9 @@ describe("PassiveVoiceDetector & analyzePassiveVoice", () => {
 
   test("renders passive breakdown and reacts to active sample button", () => {
     render(<PassiveVoiceDetector />)
-    expect(screen.getByTestId("passive-percent").textContent).toContain("% passive")
+    expect(screen.getByTestId("passive-percent").textContent).toContain(
+      "% passive"
+    )
 
     fireEvent.click(screen.getByRole("button", { name: "Active Voice" }))
     expect(screen.getByTestId("passive-percent").textContent).toContain(

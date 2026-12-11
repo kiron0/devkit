@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
-import { detectPitchHz, frequencyToNoteInfo } from "@/lib/tools/interactive-tools"
+import {
+  detectPitchHz,
+  frequencyToNoteInfo,
+} from "@/lib/tools/interactive-tools"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -243,15 +246,21 @@ export function GuitarTuner() {
                   {noteInfo ? `${noteInfo.note}${noteInfo.octave}` : "—"}
                 </div>
                 <div className="text-muted-foreground mt-2 font-mono text-sm">
-                  {detectedHz ? `${detectedHz} Hz` : "Click Start Mic Tuner or play a reference string"}
+                  {detectedHz
+                    ? `${detectedHz} Hz`
+                    : "Click Start Mic Tuner or play a reference string"}
                 </div>
                 {noteInfo && (
                   <div className="mt-2 font-mono text-xs">
                     {Math.abs(noteInfo.cents) <= 5 ? (
-                      <Badge variant="default">In Tune ({noteInfo.cents}¢)</Badge>
+                      <Badge variant="default">
+                        In Tune ({noteInfo.cents}¢)
+                      </Badge>
                     ) : (
                       <Badge variant="secondary">
-                        {noteInfo.cents > 0 ? `+${noteInfo.cents}¢ sharp` : `${noteInfo.cents}¢ flat`}
+                        {noteInfo.cents > 0
+                          ? `+${noteInfo.cents}¢ sharp`
+                          : `${noteInfo.cents}¢ flat`}
                       </Badge>
                     )}
                   </div>

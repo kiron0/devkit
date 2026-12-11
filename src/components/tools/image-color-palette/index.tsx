@@ -283,7 +283,9 @@ export function ImageColorPalette() {
 
               <div className="space-y-2 pt-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium">CSS Custom Properties</span>
+                  <span className="text-xs font-medium">
+                    CSS Custom Properties
+                  </span>
                   <CopyButton text={jsonOutput} />
                 </div>
                 <pre className="bg-muted/30 overflow-x-auto rounded-md border p-3 font-mono text-xs">

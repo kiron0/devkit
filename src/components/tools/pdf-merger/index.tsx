@@ -33,7 +33,10 @@ export function PdfMerger() {
   const [status, setStatus] = useState("")
   const idCounterRef = useRef(0)
 
-  const readPdfInfo = async (name: string, bytes: Uint8Array): Promise<PdfItem> => {
+  const readPdfInfo = async (
+    name: string,
+    bytes: Uint8Array
+  ): Promise<PdfItem> => {
     const pdfjsLib = await import("pdfjs-dist")
     pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`
     const doc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise
@@ -70,11 +73,29 @@ export function PdfMerger() {
   }
 
   const loadSamplePdfs = async () => {
-    const a = buildSamplePdfBytes(["Document 1 - Cover Page", "Prepared by DevKit"])
-    const b = buildSamplePdfBytes(["Document 2 - Appendix", "Client-side PDF merge"])
+    const a = buildSamplePdfBytes([
+      "Document 1 - Cover Page",
+      "Prepared by DevKit",
+    ])
+    const b = buildSamplePdfBytes([
+      "Document 2 - Appendix",
+      "Client-side PDF merge",
+    ])
     setFiles([
-      { id: `pdf-${++idCounterRef.current}`, name: "cover.pdf", size: a.byteLength, pageCount: 1, bytes: a },
-      { id: `pdf-${++idCounterRef.current}`, name: "appendix.pdf", size: b.byteLength, pageCount: 1, bytes: b },
+      {
+        id: `pdf-${++idCounterRef.current}`,
+        name: "cover.pdf",
+        size: a.byteLength,
+        pageCount: 1,
+        bytes: a,
+      },
+      {
+        id: `pdf-${++idCounterRef.current}`,
+        name: "appendix.pdf",
+        size: b.byteLength,
+        pageCount: 1,
+        bytes: b,
+      },
     ])
     setStatus("")
   }
@@ -125,7 +146,8 @@ export function PdfMerger() {
           await page.render({ canvasContext: ctx, viewport: renderVp, canvas })
             .promise
           const imgData = canvas.toDataURL("image/jpeg", 0.92)
-          const orientation = baseVp.width > baseVp.height ? "landscape" : "portrait"
+          const orientation =
+            baseVp.width > baseVp.height ? "landscape" : "portrait"
 
           if (!pdf) {
             pdf = new jsPDF({

@@ -296,8 +296,12 @@ export function ImageRotator() {
                 <Badge variant="outline">
                   Source: {dimensions.width}×{dimensions.height}
                 </Badge>
-                <Badge variant="secondary">Flip H: {flipH ? "Yes" : "No"}</Badge>
-                <Badge variant="secondary">Flip V: {flipV ? "Yes" : "No"}</Badge>
+                <Badge variant="secondary">
+                  Flip H: {flipH ? "Yes" : "No"}
+                </Badge>
+                <Badge variant="secondary">
+                  Flip V: {flipV ? "Yes" : "No"}
+                </Badge>
               </div>
 
               <Button

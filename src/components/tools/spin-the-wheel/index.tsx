@@ -77,8 +77,7 @@ export function SpinTheWheel() {
     const sliceDeg = 360 / entries.length
     const sliceCenter = idx * sliceDeg + sliceDeg / 2
     const targetMod = (360 - sliceCenter) % 360
-    const nextRotation =
-      rotation - (rotation % 360) + 360 * 5 + targetMod
+    const nextRotation = rotation - (rotation % 360) + 360 * 5 + targetMod
 
     setIsSpinning(true)
     setRotation(nextRotation)
@@ -146,7 +145,12 @@ export function SpinTheWheel() {
                     <circle cx="150" cy="150" r="140" fill="#334155" />
                   ) : entries.length === 1 ? (
                     <g>
-                      <circle cx="150" cy="150" r="140" fill={SLICE_COLORS[0]} />
+                      <circle
+                        cx="150"
+                        cy="150"
+                        r="140"
+                        fill={SLICE_COLORS[0]}
+                      />
                       <text
                         x="150"
                         y="154"

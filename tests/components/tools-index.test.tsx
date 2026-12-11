@@ -1,7 +1,7 @@
+import { getReadyToolsGroupedByCategory, getToolStats } from "@/utils"
 import { render, screen } from "@testing-library/react"
 
 import { Tools } from "@/components/tools"
-import { getReadyToolsGroupedByCategory, getToolStats } from "@/utils"
 
 describe("Tools directory", () => {
   test("displays tool counts beside All categories and each category button", () => {

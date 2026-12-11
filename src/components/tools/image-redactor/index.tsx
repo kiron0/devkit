@@ -19,7 +19,13 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
-import { Download, RotateCcw, ShieldCheck, Trash2, Upload } from "@/components/icons"
+import {
+  Download,
+  RotateCcw,
+  ShieldCheck,
+  Trash2,
+  Upload,
+} from "@/components/icons"
 
 type RedactStyle = "blackout" | "pixelate" | "blur"
 

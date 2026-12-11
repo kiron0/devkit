@@ -12,7 +12,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
-import { Download, FileText, Loader2, Scissors, Upload } from "@/components/icons"
+import {
+  Download,
+  FileText,
+  Loader2,
+  Scissors,
+  Upload,
+} from "@/components/icons"
 
 export function PdfSplitter() {
   const [fileName, setFileName] = useState("")
@@ -67,7 +73,8 @@ export function PdfSplitter() {
         import("jspdf"),
       ])
       pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`
-      const doc = await pdfjsLib.getDocument({ data: fileBytes.slice() }).promise
+      const doc = await pdfjsLib.getDocument({ data: fileBytes.slice() })
+        .promise
 
       const baseName = fileName.replace(/\.pdf$/i, "") || "document"
 
@@ -84,7 +91,8 @@ export function PdfSplitter() {
           await page.render({ canvasContext: ctx, viewport: renderVp, canvas })
             .promise
           const pdf = new jsPDF({
-            orientation: baseVp.width > baseVp.height ? "landscape" : "portrait",
+            orientation:
+              baseVp.width > baseVp.height ? "landscape" : "portrait",
             unit: "pt",
             format: [baseVp.width, baseVp.height],
           })
@@ -194,7 +202,8 @@ export function PdfSplitter() {
               <CardTitle className="text-lg">Page Selection</CardTitle>
               {fileBytes && (
                 <Badge variant="secondary">
-                  {fileName} · {totalPages} pages ({formatBytes(fileBytes.byteLength)})
+                  {fileName} · {totalPages} pages (
+                  {formatBytes(fileBytes.byteLength)})
                 </Badge>
               )}
             </div>

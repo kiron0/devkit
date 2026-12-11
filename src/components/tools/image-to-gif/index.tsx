@@ -34,9 +34,21 @@ function makeSampleFrame(label: string, bg: string, xOffset: number): string {
 }
 
 const DEFAULT_FRAMES: GifFrameItem[] = [
-  { id: "sample-1", name: "frame-1.svg", dataUrl: makeSampleFrame("Frame 1", "#1d4ed8", 0) },
-  { id: "sample-2", name: "frame-2.svg", dataUrl: makeSampleFrame("Frame 2", "#7c3aed", 60) },
-  { id: "sample-3", name: "frame-3.svg", dataUrl: makeSampleFrame("Frame 3", "#059669", 120) },
+  {
+    id: "sample-1",
+    name: "frame-1.svg",
+    dataUrl: makeSampleFrame("Frame 1", "#1d4ed8", 0),
+  },
+  {
+    id: "sample-2",
+    name: "frame-2.svg",
+    dataUrl: makeSampleFrame("Frame 2", "#7c3aed", 60),
+  },
+  {
+    id: "sample-3",
+    name: "frame-3.svg",
+    dataUrl: makeSampleFrame("Frame 3", "#059669", 120),
+  },
 ]
 
 export function ImageToGif() {
@@ -61,7 +73,9 @@ export function ImageToGif() {
 
   const handleUpload = (fileList: FileList | null) => {
     if (!fileList) return
-    const files = Array.from(fileList).filter((f) => f.type.startsWith("image/"))
+    const files = Array.from(fileList).filter((f) =>
+      f.type.startsWith("image/")
+    )
     if (files.length === 0) {
       setStatus("Please upload image files")
       return
@@ -105,7 +119,10 @@ export function ImageToGif() {
     try {
       const outW = Math.max(32, Math.min(800, Math.round(width || 240)))
       const outH = Math.max(32, Math.min(800, Math.round(height || 160)))
-      const delayCs = Math.max(2, Math.round(100 / Math.max(1, Math.min(30, fps || 4))))
+      const delayCs = Math.max(
+        2,
+        Math.round(100 / Math.max(1, Math.min(30, fps || 4)))
+      )
 
       const canvas = document.createElement("canvas")
       canvas.width = outW

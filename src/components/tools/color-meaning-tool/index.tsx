@@ -6,9 +6,9 @@ import { getCommonFeatures } from "@/lib/tool-patterns"
 import { analyzeColorMeaning, parseHexFlexible } from "@/lib/tools/color-lab"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { ColorPicker } from "@/components/ui/color-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { ColorPicker } from "@/components/ui/color-picker"
 import { FeatureGrid, ToolLayout } from "@/components/common"
 
 export function ColorMeaningTool() {

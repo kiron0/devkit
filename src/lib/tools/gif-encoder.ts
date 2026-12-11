@@ -147,7 +147,10 @@ export function encodeAnimatedGif(
 
   const pixelCount = width * height
   for (const frame of frames) {
-    const delayCs = Math.max(1, Math.min(65535, Math.round(frame.delayCs ?? 20)))
+    const delayCs = Math.max(
+      1,
+      Math.min(65535, Math.round(frame.delayCs ?? 20))
+    )
     bytes.push(0x21, 0xf9, 0x04, 0x00)
     pushU16(delayCs)
     bytes.push(0x00, 0x00)

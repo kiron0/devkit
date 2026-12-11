@@ -34,7 +34,7 @@ function renderHighlightedSentence(sentence: string, phrases: string[]) {
     phrases.some((p) => p.toLowerCase() === part.toLowerCase()) ? (
       <mark
         key={`${part}-${idx}`}
-        className="rounded bg-amber-500/25 px-1 font-medium text-foreground"
+        className="text-foreground rounded bg-amber-500/25 px-1 font-medium"
       >
         {part}
       </mark>
@@ -92,7 +92,7 @@ export function PassiveVoiceDetector() {
             </CardHeader>
             <CardContent className="space-y-3 pt-0">
               {report.items.length === 0 ? (
-                <div className="bg-muted/30 rounded-md border p-4 text-sm text-muted-foreground">
+                <div className="bg-muted/30 text-muted-foreground rounded-md border p-4 text-sm">
                   No passive voice phrases detected. Aim for ≤15% passive
                   sentences in technical docs and UI copy.
                 </div>

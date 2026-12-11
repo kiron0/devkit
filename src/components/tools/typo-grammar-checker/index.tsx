@@ -83,8 +83,8 @@ export function TypoGrammarChecker() {
             <CardContent className="pt-0">
               {report.issues.length === 0 ? (
                 <p className="text-muted-foreground text-sm">
-                  No deterministic spelling, spacing, article, or bracket
-                  issues detected.
+                  No deterministic spelling, spacing, article, or bracket issues
+                  detected.
                 </p>
               ) : (
                 <div className="max-h-[320px] space-y-2 overflow-y-auto pr-1">
