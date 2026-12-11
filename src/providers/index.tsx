@@ -2,8 +2,8 @@ import { Analytics } from "@vercel/analytics/next"
 import NextTopLoader from "nextjs-toploader"
 
 import { Toaster } from "@/components/ui/toaster"
-import { ScrollToTop } from "@/components/common/scroll-to-top"
 import { CommandMenuProvider } from "@/components/common/command-menu"
+import { ScrollToTop } from "@/components/common/scroll-to-top"
 
 import { ThemeProvider } from "@/providers/theme-provider"
 

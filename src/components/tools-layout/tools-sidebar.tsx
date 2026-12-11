@@ -32,7 +32,6 @@ import {
   ChevronDown,
   ChevronRight,
   GitHub,
-  Home,
   LayoutGrid,
   Search,
 } from "@/components/icons"
