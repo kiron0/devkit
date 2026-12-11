@@ -1,7 +1,6 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { Badge } from "@/components/ui/badge"
 
 interface StatItem {
   label: string
@@ -18,13 +17,25 @@ export function StatsDisplay({ stats, className }: StatsDisplayProps) {
   if (stats.length === 0) return null
 
   return (
-    <div className={cn("flex flex-wrap gap-3 text-sm", className)}>
+    <div
+      className={cn(
+        "flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs tabular-nums",
+        className
+      )}
+    >
       {stats.map((stat, index) => (
-        <div key={index} className="flex items-center gap-1">
-          <Badge variant={stat.variant || "secondary"} className="text-xs">
+        <div key={index} className="flex items-center gap-1.5">
+          <span
+            className={cn(
+              "font-medium",
+              stat.variant === "destructive"
+                ? "text-destructive"
+                : "text-foreground"
+            )}
+          >
             {stat.value}
-          </Badge>
-          <span className="text-muted-foreground">{stat.label}</span>
+          </span>
+          <span className="text-subtle-foreground">{stat.label}</span>
         </div>
       ))}
     </div>

@@ -60,24 +60,24 @@ export function HTTPStatusLookup() {
       title: "Search by Code, Name, or Description",
       description:
         "Quickly find specific HTTP status codes using the search bar.",
-      icon: "🔎",
+      icon: "tool",
     },
     {
       title: "Filter by Category",
       description:
         "Narrow down results to specific categories like 2xx Success or 4xx Client Error.",
-      icon: "🔍",
+      icon: "tool",
     },
     {
       title: "Common Use Cases and Troubleshooting",
       description:
         "Get practical examples and troubleshooting tips for each status code.",
-      icon: "💡",
+      icon: "tool",
     },
     {
       title: "Quick Reference",
       description: "Common HTTP status code ranges to quickly reference.",
-      icon: "🔍",
+      icon: "tool",
     },
   ]
 

@@ -51,15 +51,15 @@ console.log(greet('World'));
 
 | Feature | Status | Priority |
 |---------|--------|----------|
-| Preview | ✅ | High |
-| Export | 🚧 | Medium |
-| Themes | 📋 | Low |
+| Preview | Ready | High |
+| Export | Planned | Medium |
+| Themes | Planned | Low |
 
 > **Note**: This is a sample markdown document to help you get started.
 
 ---
 
-*Happy coding!* 🚀`
+*Built with Markdown.*`
     setInput(sampleMarkdown)
   }
 

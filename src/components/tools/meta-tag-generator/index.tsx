@@ -380,24 +380,24 @@ export function MetaTagGenerator() {
       title: "SEO Optimization",
       description:
         "Generate essential meta tags for better search engine visibility.",
-      icon: "🔍",
+      icon: "tool",
     },
     {
       title: "Social Media Integration",
       description:
         "Create Open Graph and Twitter Card tags to enhance social media sharing.",
-      icon: "📱",
+      icon: "tool",
     },
     {
       title: "Live Preview",
       description:
         "See how your content will appear on social media platforms.",
-      icon: "👀",
+      icon: "tool",
     },
     {
       title: "Downloadable HTML",
       description: "Download the complete HTML with all meta tags included.",
-      icon: "💾",
+      icon: "tool",
     },
   ]
 

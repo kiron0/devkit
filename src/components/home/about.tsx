@@ -1,68 +1,77 @@
+import { Route } from "next"
+import Link from "next/link"
 import { Config } from "@/config"
-import { Shield } from "lucide-react"
+import { ArrowUpRight, Code2, Cpu, ShieldCheck } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
+const PRINCIPLES = [
+  {
+    icon: Cpu,
+    title: "Zero server round-trips",
+    description:
+      "Parsing, formatting, and validation run directly in memory using Web APIs and dedicated workers",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Private by default",
+    description:
+      "JWT tokens, JSON payloads, and code snippets never leave your browser tab",
+  },
+  {
+    icon: Code2,
+    title: "Open source & inspectable",
+    description:
+      "Every utility lives in a readable TypeScript codebase you can inspect, fork, or self-host",
+  },
+]
 
 export function About() {
   return (
-    <section id="about" className="relative py-20 sm:py-28">
-      <div className="from-background via-muted/10 to-background absolute inset-0 -z-10 bg-gradient-to-b" />
+    <section id="about" className="border-border border-t py-20 sm:py-28">
+      <div className="mx-auto max-w-[1200px] px-6">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="text-foreground text-[28px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[36px]">
+              Local-first by architecture
+            </h2>
+            <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+              DevKit replaces ad-heavy single-purpose converter sites with one
+              consistent, keyboard-navigable workbench
+            </p>
+            <div className="mt-6">
+              <Link
+                href={Config.social.github as Route}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 font-mono text-xs transition-colors duration-150"
+              >
+                <span>Inspect source on GitHub</span>
+                <ArrowUpRight className="size-3.5 stroke-[1.5]" />
+              </Link>
+            </div>
+          </div>
 
-      <div className="container mx-auto px-4">
-        <div className="mx-auto w-full text-center">
-          <Badge
-            variant="outline"
-            className="border-primary/50 bg-primary/5 text-primary hover:bg-primary/10 mb-4 gap-1.5 border-2 px-4 py-1.5 text-sm font-medium transition-all duration-300 hover:scale-105"
-          >
-            <Shield className="h-3.5 w-3.5" />
-            About {Config.title}
-          </Badge>
-          <h2 className="mb-6 text-4xl leading-tight font-bold sm:text-5xl lg:text-6xl">
-            Built for <span className="text-primary">Developers</span>, by
-            Developers
-          </h2>
-          <p className="text-muted-foreground mb-12 text-lg leading-relaxed sm:text-xl lg:text-2xl">
-            A comprehensive suite of professional development tools designed to
-            streamline your workflow and boost productivity.
-          </p>
-
-          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <Card className="group border-border/40 bg-card/50 hover:border-primary/30 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
-              <CardContent className="p-6 text-center">
-                <div className="bg-primary/10 group-hover:bg-primary/20 mb-4 inline-flex h-16 w-16 items-center justify-center rounded-xl text-4xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
-                  🚀
+          <div className="border-border bg-card divide-y overflow-hidden rounded-[12px] border lg:col-span-7">
+            {PRINCIPLES.map((item) => {
+              const Icon = item.icon
+              return (
+                <div key={item.title} className="flex items-start gap-4 p-6">
+                  <div className="border-border bg-secondary/70 flex size-9 shrink-0 items-center justify-center rounded-[8px] border">
+                    <Icon
+                      className="text-subtle-foreground size-4 stroke-[1.5]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-foreground text-[15px] font-medium">
+                      {item.title}
+                    </h3>
+                    <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="mb-2 text-xl font-bold">Fast & Efficient</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  Lightning-fast tools with zero server latency
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="group border-border/40 bg-card/50 hover:border-accent/30 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
-              <CardContent className="p-6 text-center">
-                <div className="bg-accent/10 group-hover:bg-accent/20 mb-4 inline-flex h-16 w-16 items-center justify-center rounded-xl text-4xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
-                  🔒
-                </div>
-                <h3 className="mb-2 text-xl font-bold">Privacy First</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  Your data stays on your device, always
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="group border-border/40 bg-card/50 hover:border-secondary/30 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
-              <CardContent className="p-6 text-center">
-                <div className="bg-secondary/10 group-hover:bg-secondary/20 mb-4 inline-flex h-16 w-16 items-center justify-center rounded-xl text-4xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
-                  💡
-                </div>
-                <h3 className="mb-2 text-xl font-bold">Smart Features</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  AI-powered suggestions and real-time validation
-                </p>
-              </CardContent>
-            </Card>
+              )
+            })}
           </div>
         </div>
       </div>

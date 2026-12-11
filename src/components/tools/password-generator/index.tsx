@@ -245,7 +245,7 @@ export function PasswordGenerator() {
                   </div>
                   <div className="bg-muted h-2 w-full rounded-full">
                     <div
-                      className={`h-2 rounded-full ${strengthInfo.color} transition-all duration-300`}
+                      className={`h-2 rounded-full ${strengthInfo.color} transition-colors duration-200`}
                       style={{
                         width: `${(calculateStrength(password) / 8) * 100}%`,
                       }}

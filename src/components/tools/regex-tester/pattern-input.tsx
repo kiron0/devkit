@@ -34,7 +34,7 @@ export function PatternInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="font-mono text-sm sm:text-base"
+        className="font-mono text-sm"
       />
     </div>
   )

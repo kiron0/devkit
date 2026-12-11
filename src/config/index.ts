@@ -2,10 +2,10 @@ const title = "DevKit"
 
 export const Config = {
   title,
-  slogan: "Essential Tools for Modern Developers",
-  description: `${title} offers a powerful suite of development utilities designed for productivity and efficiency. Access regex testing, JSON formatting, encoding/decoding, generators, and more—all in a sleek, responsive interface powered by Next.js 15 and the latest web technologies.`,
+  slogan: "Local browser utilities for developers",
+  description: `${title} is a local-first workbench of developer utilities—regex testing, JSON formatting, JWT inspection, encoding, CSS generators, and converters—running directly in your browser.`,
   shortDescription:
-    "All-in-one toolkit for web developers: regex, JSON, encoding, generators, and more.",
+    "Local-first browser utilities for regex, JSON, JWT, encoding, CSS, and data conversion",
   keywords: [
     "regex tester",
     "json formatter",
@@ -27,28 +27,28 @@ export const Config = {
   ],
   features: [
     {
-      title: "Comprehensive Toolset",
+      title: "38 working utilities",
       description:
-        "12+ essential tools for regex, JSON, encoding, security, and more—all in one place.",
-      icon: "🛠️",
+        "Regex, JSON, JWT, cron, SQL, CSS layout, QR codes, and image tools ready to use now",
+      icon: "wrench",
     },
     {
-      title: "Modern User Experience",
+      title: "Local execution",
       description:
-        "Intuitive, responsive design that adapts seamlessly to any device.",
-      icon: "✨",
+        "Payloads, tokens, and snippets stay in your browser tab with no server upload",
+      icon: "shield",
     },
     {
-      title: "Privacy First",
+      title: "Keyboard first",
       description:
-        "All processing is done locally in your browser—your data stays private.",
-      icon: "🔒",
+        "Jump to any utility from anywhere with Command+K or filter directly in the workbench",
+      icon: "keyboard",
     },
     {
-      title: "Easy Export & Sharing",
+      title: "Direct export",
       description:
-        "Quickly export results, share via URL, or copy to clipboard. No sign-up required.",
-      icon: "📤",
+        "Copy formatted output, download files, or share state via URL parameters without signing in",
+      icon: "share",
     },
   ],
   author: {

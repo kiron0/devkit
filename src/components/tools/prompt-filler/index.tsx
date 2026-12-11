@@ -72,7 +72,7 @@ export function PromptFiller() {
       id: "social-media-post",
       name: "Social Media Post",
       template:
-        "🚀 [announcement]\n\n[main_message]\n\n[call_to_action]\n\n#[hashtag1] #[hashtag2] #[hashtag3]",
+        "[announcement]\n\n[main_message]\n\n[call_to_action]\n\n#[hashtag1] #[hashtag2] #[hashtag3]",
       variables: [
         "announcement",
         "main_message",
@@ -221,49 +221,49 @@ Generated on: ${new Date().toLocaleString()}`
       title: "Prompt Templates",
       description:
         "Create and save reusable prompt templates with customizable variables and placeholders.",
-      icon: "📝",
+      icon: "tool",
     },
     {
       title: "Variable Management",
       description:
         "Easily manage variables with placeholders, validation, and real-time preview.",
-      icon: "🔧",
+      icon: "tool",
     },
     {
       title: "Smart Detection",
       description:
         "Automatically detect variables in your templates using [variable] syntax.",
-      icon: "🔍",
+      icon: "tool",
     },
     {
       title: "Real-Time Preview",
       description:
         "See your filled prompt in real-time as you type variable values.",
-      icon: "👁️",
+      icon: "tool",
     },
     {
       title: "Export & Share",
       description:
         "Export filled prompts and share templates with others easily.",
-      icon: "📤",
+      icon: "tool",
     },
     {
       title: "Template Library",
       description:
         "Save and organize your favorite prompt templates for quick access.",
-      icon: "📚",
+      icon: "tool",
     },
     {
       title: "Statistics",
       description:
         "Get word count, character count, and estimated token usage for your prompts.",
-      icon: "📊",
+      icon: "tool",
     },
     {
       title: "User-Friendly Interface",
       description:
         "Intuitive interface designed for both beginners and advanced users.",
-      icon: "🖥️",
+      icon: "tool",
     },
   ]
 
@@ -308,7 +308,7 @@ Generated on: ${new Date().toLocaleString()}`
                     className="max-h-[300px] min-h-[300px] resize-none text-base md:text-sm"
                   />
                   <div className="text-muted-foreground text-xs">
-                    💡 Use [variable_name] syntax to create dynamic placeholders
+                    Use [variable_name] syntax to create dynamic placeholders
                   </div>
                 </div>
 
@@ -358,7 +358,7 @@ Generated on: ${new Date().toLocaleString()}`
                     )}
                   </div>
                   <div className="text-muted-foreground text-xs">
-                    🎯 Dynamic fields are highlighted:{" "}
+                    Dynamic fields are highlighted:{" "}
                     <span className="text-red-600 dark:text-red-400">red</span>{" "}
                     for unfilled,{" "}
                     <span className="text-green-600 dark:text-green-400">

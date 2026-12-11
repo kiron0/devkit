@@ -500,7 +500,7 @@ export function ColorConverter() {
             {presetColors.map((presetColor) => (
               <button
                 key={presetColor}
-                className="h-8 w-8 rounded border shadow-sm transition-transform hover:scale-110"
+                className="h-8 w-8 rounded-[6px] border border-border transition-opacity duration-150 hover:opacity-85"
                 style={{ backgroundColor: presetColor }}
                 onClick={() => updateColorFromHex(presetColor)}
                 title={presetColor}
@@ -526,7 +526,7 @@ export function ColorConverter() {
             {palette.map((paletteColor, index) => (
               <div key={index} className="space-y-2 text-center">
                 <button
-                  className="h-16 w-full rounded-lg border shadow-sm transition-transform hover:scale-105"
+                  className="h-16 w-full rounded-[8px] border border-border transition-opacity duration-150 hover:opacity-85"
                   style={{ backgroundColor: paletteColor }}
                   onClick={() => updateColorFromHex(paletteColor)}
                   title={`Use ${paletteColor}`}

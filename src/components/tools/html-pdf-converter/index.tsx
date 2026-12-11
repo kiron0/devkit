@@ -23,34 +23,34 @@ export function HtmlPdfConverter() {
     {
       title: "Bidirectional Conversion",
       description: "Convert HTML to PDF or extract content from PDF to HTML",
-      icon: "🔄",
+      icon: "tool",
     },
     {
       title: "Full Page Control",
       description: "Customize paper size, orientation, margins, DPI, and more",
-      icon: "📄",
+      icon: "tool",
     },
     {
       title: "Headers & Footers",
       description:
         "Add dynamic headers and footers with page numbers and dates",
-      icon: "📋",
+      icon: "tool",
     },
     {
       title: "Live Preview",
       description: "See real-time preview of your PDF with debounced updates",
-      icon: "👁️",
+      icon: "tool",
     },
     {
       title: "Print Backgrounds",
       description: "Option to include or exclude background colors and images",
-      icon: "🎨",
+      icon: "tool",
     },
     {
       title: "Local Processing",
       description:
         "All conversion happens in your browser - completely private",
-      icon: "🔒",
+      icon: "tool",
     },
   ]
 

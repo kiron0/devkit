@@ -5,16 +5,18 @@ import { cn } from "@/lib/utils"
 
 interface LogoProps {
   className?: string
+  priority?: boolean
 }
 
-export function Logo({ className }: LogoProps) {
+export function Logo({ className, priority = false }: LogoProps) {
   return (
     <Image
       src={Config.logo}
-      alt="Logo"
-      width={819}
-      height={819}
-      className={cn("w-10 md:w-12", className)}
+      alt="DevKit mark"
+      width={64}
+      height={64}
+      priority={priority}
+      className={cn("size-6 shrink-0 object-contain", className)}
     />
   )
 }

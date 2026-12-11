@@ -125,22 +125,22 @@ export function GitCommandGenerator() {
     {
       title: "Real-time Command Generation",
       description: "Instantly build Git commands as you select options",
-      icon: "🔧",
+      icon: "tool",
     },
     {
       title: "Common Workflows",
       description: "Access frequently used Git workflows with examples",
-      icon: "📚",
+      icon: "tool",
     },
     {
       title: "Quick Reference",
       description: "View common flags and options for each Git command",
-      icon: "📖",
+      icon: "tool",
     },
     {
       title: "Copy to Clipboard",
       description: "Easily copy generated commands with one click",
-      icon: "📋",
+      icon: "tool",
     },
   ]
 

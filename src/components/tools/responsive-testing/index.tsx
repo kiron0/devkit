@@ -179,32 +179,32 @@ export function ResponsiveTestingTool() {
 
   const features = [
     {
-      icon: "📱",
+      icon: "tool",
       title: "Mobile Testing",
       description: "Test on various mobile device sizes",
     },
     {
-      icon: "📟",
+      icon: "tool",
       title: "Tablet Support",
       description: "Preview on tablet devices and orientations",
     },
     {
-      icon: "🖥️",
+      icon: "tool",
       title: "Desktop Sizes",
       description: "Test desktop and large screen layouts",
     },
     {
-      icon: "🔄",
+      icon: "tool",
       title: "Orientation Toggle",
       description: "Switch between portrait and landscape",
     },
     {
-      icon: "📐",
+      icon: "tool",
       title: "Custom Dimensions",
       description: "Set custom width and height values",
     },
     {
-      icon: "🔗",
+      icon: "tool",
       title: "External Links",
       description: "Open in new tab for full testing",
     },
@@ -232,15 +232,15 @@ export function ResponsiveTestingTool() {
               </p>
               <div className="text-muted-foreground space-y-2 text-sm">
                 <p>
-                  📱 <strong>Mobile devices</strong> are too small to
+                  <strong>Mobile devices</strong> are too small to
                   effectively preview other device sizes
                 </p>
                 <p>
-                  💻 <strong>Desktop/Tablet</strong> provides optimal testing
+                  <strong>Desktop/Tablet</strong> provides optimal testing
                   experience
                 </p>
                 <p>
-                  🔄 <strong>Orientation switching</strong> and device presets
+                  <strong>Orientation switching</strong> and device presets
                   work best on larger screens
                 </p>
               </div>
@@ -306,7 +306,7 @@ export function ResponsiveTestingTool() {
               </div>
             </div>
             <p className="text-muted-foreground text-xs">
-              💡 Tip: Some websites block iframe embedding for security reasons.
+              Note: Some websites block iframe embedding for security reasons.
               If loading fails, try using &quot;Open in New Tab&quot; instead.
             </p>
           </CardContent>
@@ -333,41 +333,38 @@ export function ResponsiveTestingTool() {
                     <SelectItem value="custom">Custom Dimensions</SelectItem>
 
                     {/* Mobile Devices */}
-                    <div className="text-muted-foreground px-2 py-1 text-xs font-semibold">
-                      📱 Mobile Devices
+                    <div className="text-muted-foreground px-2 py-1 text-xs font-medium">
+                      Mobile devices
                     </div>
                     {devicePresets
                       .filter((d) => d.category === "mobile")
                       .map((device) => (
                         <SelectItem key={device.name} value={device.name}>
-                          {device.icon} {device.name} ({device.width}x
-                          {device.height})
+                          {device.name} ({device.width}x{device.height})
                         </SelectItem>
                       ))}
 
                     {/* Tablets */}
-                    <div className="text-muted-foreground px-2 py-1 text-xs font-semibold">
-                      📟 Tablets
+                    <div className="text-muted-foreground px-2 py-1 text-xs font-medium">
+                      Tablets
                     </div>
                     {devicePresets
                       .filter((d) => d.category === "tablet")
                       .map((device) => (
                         <SelectItem key={device.name} value={device.name}>
-                          {device.icon} {device.name} ({device.width}x
-                          {device.height})
+                          {device.name} ({device.width}x{device.height})
                         </SelectItem>
                       ))}
 
                     {/* Desktop */}
-                    <div className="text-muted-foreground px-2 py-1 text-xs font-semibold">
-                      🖥️ Desktop
+                    <div className="text-muted-foreground px-2 py-1 text-xs font-medium">
+                      Desktop
                     </div>
                     {devicePresets
                       .filter((d) => d.category === "desktop")
                       .map((device) => (
                         <SelectItem key={device.name} value={device.name}>
-                          {device.icon} {device.name} ({device.width}x
-                          {device.height})
+                          {device.name} ({device.width}x{device.height})
                         </SelectItem>
                       ))}
                   </SelectContent>

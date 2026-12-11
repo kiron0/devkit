@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ExternalLink, Search } from "lucide-react"
+import { ExternalLink, Hash, Mail, Phone, Regex } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { useRegex } from "@/hooks/use-regex"
@@ -52,71 +52,70 @@ export function RegexTesterCompact({
   }
 
   return (
-    <Card className={cn("mx-auto w-full max-w-4xl", className)}>
-      <CardHeader>
-        <CardTitle className="flex items-center justify-between">
+    <Card className={cn("w-full", className)}>
+      <CardHeader className="border-border border-b pb-4">
+        <CardTitle className="flex flex-wrap items-center justify-between gap-2 text-base font-medium">
           <div className="flex items-center gap-2">
-            <Search className="h-5 w-5" />
-            Quick Regex Tester
+            <Regex className="text-subtle-foreground size-4 stroke-[1.5]" />
+            <span>Quick regex tester</span>
           </div>
           <Link href="/tools/regex-tester">
-            <Button variant="outline" size="sm" className="gap-2">
-              Advanced Mode
-              <ExternalLink className="h-4 w-4" />
+            <Button variant="outline" size="sm" className="gap-1.5 font-mono text-xs">
+              Open full tester
+              <ExternalLink className="size-3.5 stroke-[1.5]" />
             </Button>
           </Link>
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-6 pt-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Input Section */}
           <div className="space-y-4">
             <PatternInput
               value={pattern}
               onChange={handlePatternChange}
-              placeholder="Enter regex pattern (e.g., \\d+)"
+              placeholder="Enter regex pattern (e.g. \d+)"
               showCopyButton={false}
             />
             <TestStringInput
               value={testString}
               onChange={handleTestStringChange}
-              placeholder="Enter text to test..."
-              textareaClassName="resize-none min-h-[105px] font-mono text-sm"
+              placeholder="Enter test string"
+              textareaClassName="resize-none min-h-[112px] font-mono text-sm"
               rows={5}
               showCopyButton={false}
             />
           </div>
 
-          {/* Results Section */}
-          <div className="space-y-4">
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label className="text-sm font-medium">Results</Label>
+              <Label className="text-sm font-medium">Matches</Label>
             </div>
 
             {!showResults ? (
-              <div className="bg-muted/30 rounded-md border p-3">
+              <div className="border-border bg-secondary/40 rounded-[8px] border p-3">
                 <EmptyState
-                  icon="🔍"
-                  title="Enter a pattern to see matches"
-                  className="min-h-[140px] sm:min-h-[150px]"
+                  title="Enter a pattern to inspect matches"
+                  className="min-h-[144px]"
                 />
               </div>
             ) : (
-              <>
+              <div className="space-y-3">
                 <MatchDisplay
                   result={result}
                   isProcessing={isProcessing}
-                  className="min-h-[140px] sm:min-h-[160px]"
+                  showEmptyIcon={false}
+                  className="min-h-[144px]"
                 />
                 <MatchStats result={result} showResults={showResults} />
-              </>
+              </div>
             )}
           </div>
         </div>
 
-        {/* Quick Examples */}
-        <div className="border-t pt-6">
-          <div className="mb-4 text-sm font-medium">Quick Examples:</div>
+        <div className="border-border border-t pt-6">
+          <div className="text-subtle-foreground mb-3 font-mono text-xs">
+            Sample patterns
+          </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <Button
               variant={
@@ -126,14 +125,17 @@ export function RegexTesterCompact({
               onClick={() =>
                 handleLoadExample(
                   "\\b\\w+@\\w+\\.\\w+\\b",
-                  "Contact us at support@example.com or sales@company.org"
+                  "Contact billing@acme-cloud.io or ops@company.org"
                 )
               }
-              className="h-auto p-3"
+              className="h-auto justify-start gap-3 p-3 text-left"
             >
-              <div>
-                <div className="text-xs font-medium">📧 Email</div>
-                <div className="text-xs">Find email addresses</div>
+              <Mail className="size-4 shrink-0 stroke-[1.5]" />
+              <div className="min-w-0">
+                <div className="text-xs font-medium">Email addresses</div>
+                <div className="truncate font-mono text-[11px] opacity-70">
+                  \b\w+@\w+\.\w+\b
+                </div>
               </div>
             </Button>
             <Button
@@ -146,14 +148,17 @@ export function RegexTesterCompact({
               onClick={() =>
                 handleLoadExample(
                   "\\d{3}[-.]?\\d{3}[-.]?\\d{4}",
-                  "Call us at 555-123-4567 or 555.987.6543"
+                  "Primary desk: 555-123-4567, backup: 555.987.6543"
                 )
               }
-              className="h-auto p-3"
+              className="h-auto justify-start gap-3 p-3 text-left"
             >
-              <div>
-                <div className="text-xs font-medium">📞 Phone</div>
-                <div className="text-xs">Match phone numbers</div>
+              <Phone className="size-4 shrink-0 stroke-[1.5]" />
+              <div className="min-w-0">
+                <div className="text-xs font-medium">Phone numbers</div>
+                <div className="truncate font-mono text-[11px] opacity-70">
+                  \d&#123;3&#125;[-.]?\d&#123;3&#125;[-.]?\d&#123;4&#125;
+                </div>
               </div>
             </Button>
             <Button
@@ -162,14 +167,17 @@ export function RegexTesterCompact({
               onClick={() =>
                 handleLoadExample(
                   "\\d+",
-                  "I have 5 apples and 10 oranges, total 15 fruits"
+                  "Processed 42 batches in 180 ms across 4 workers"
                 )
               }
-              className="h-auto p-3"
+              className="h-auto justify-start gap-3 p-3 text-left"
             >
-              <div>
-                <div className="text-xs font-medium">🔢 Numbers</div>
-                <div className="text-xs">Extract numbers</div>
+              <Hash className="size-4 shrink-0 stroke-[1.5]" />
+              <div className="min-w-0">
+                <div className="text-xs font-medium">Integers</div>
+                <div className="truncate font-mono text-[11px] opacity-70">
+                  \d+
+                </div>
               </div>
             </Button>
           </div>

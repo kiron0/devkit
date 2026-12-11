@@ -284,24 +284,24 @@ export function CSSCursorViewer() {
       title: "Live Preview",
       description:
         "See cursor styles in action with interactive previews for each cursor type.",
-      icon: "👁️",
+      icon: "tool",
     },
     {
       title: "One-Click Copy",
       description: "Copy CSS cursor properties instantly with a single click.",
-      icon: "📋",
+      icon: "tool",
     },
     {
       title: "Search & Filter",
       description:
         "Find specific cursor types quickly with search and category filtering.",
-      icon: "🔍",
+      icon: "tool",
     },
     {
       title: "Developer Ready",
       description:
         "Perfect for web developers, UI designers, and students learning CSS.",
-      icon: "💻",
+      icon: "tool",
     },
   ]
 
@@ -413,10 +413,10 @@ export function CSSCursorViewer() {
               {filteredCursors.map((cursor) => (
                 <div
                   key={cursor.value}
-                  className={`cursor-pointer rounded-lg border p-4 transition-all hover:shadow-md ${
+                  className={`cursor-pointer rounded-[8px] border p-4 transition-colors duration-150 ${
                     selectedCursor === cursor.value
-                      ? "border-primary bg-primary/5"
-                      : "border-border hover:border-primary/50"
+                      ? "border-brand bg-secondary/70"
+                      : "border-border hover:border-foreground/25"
                   }`}
                   onClick={() => selectCursor(cursor.value)}
                   style={{ cursor: cursor.value }}

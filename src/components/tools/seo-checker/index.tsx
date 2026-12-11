@@ -433,49 +433,49 @@ ${result.resourceHttpsCheck.message}
       title: "SEO Score",
       description:
         "Comprehensive website SEO analysis with detailed insights, scoring, and actionable recommendations.",
-      icon: "🔍",
+      icon: "tool",
     },
     {
       title: "Quick Overview",
       description:
         "Quick overview of the website's SEO score, response time, file size, word count, and heading count.",
-      icon: "📈",
+      icon: "tool",
     },
     {
       title: "Detailed Analysis",
       description:
         "Detailed analysis of the website's SEO score, response time, file size, word count, and heading count.",
-      icon: "📊",
+      icon: "tool",
     },
     {
       title: "Actionable Insights",
       description:
         "Actionable insights and recommendations to improve your website's SEO performance.",
-      icon: "💡",
+      icon: "tool",
     },
     {
       title: "Export Results",
       description:
         "Export the SEO analysis results as a text file for easy sharing and reporting.",
-      icon: "📄",
+      icon: "tool",
     },
     {
       title: "User-Friendly Interface",
       description:
         "Intuitive and user-friendly interface for easy navigation and understanding of SEO metrics.",
-      icon: "🖥️",
+      icon: "tool",
     },
     {
       title: "Real-Time Analysis",
       description:
         "Real-time analysis of your website's SEO performance with instant feedback.",
-      icon: "⏱️",
+      icon: "tool",
     },
     {
       title: "Multi-Tab View",
       description:
         "Multi-tab view for detailed insights into technical SEO, content, social media, performance, and security.",
-      icon: "📑",
+      icon: "tool",
     },
   ]
 
@@ -506,8 +506,7 @@ ${result.resourceHttpsCheck.message}
                     required
                   />
                   <div className="text-muted-foreground mt-3 text-center text-xs md:mt-6">
-                    💡 Try: https://httpbin.org/html, https://github.com, or any
-                    public website
+                    Example: https://httpbin.org/html or https://github.com
                   </div>
                 </div>
                 <Button type="submit" disabled={isLoading}>
@@ -553,7 +552,7 @@ ${result.resourceHttpsCheck.message}
                     <div className="mb-3 text-sm">{error}</div>
                     <div className="rounded-md bg-red-100 p-3 text-xs text-red-600 dark:bg-red-900/50 dark:text-red-400">
                       <div className="mb-2 font-medium">
-                        💡 Common Solutions:
+                        Common solutions:
                       </div>
                       <ul className="list-inside list-disc space-y-1">
                         <li>Check if the URL is accessible in your browser</li>
@@ -577,16 +576,18 @@ ${result.resourceHttpsCheck.message}
           {result && seoScore && (
             <div className="space-y-6">
               {/* Overall Score Card */}
-              <Card className="border-primary/20 from-primary/5 to-primary/10 border-2 bg-gradient-to-r">
+              <Card className="border-border bg-card">
                 <CardHeader className="text-center">
-                  <CardTitle className="text-3xl font-bold">
+                  <CardTitle className="text-xl font-medium">
                     SEO Score
                   </CardTitle>
                   <div className="flex items-center justify-center gap-4">
-                    <div className="text-primary text-6xl font-bold">
+                    <div className="text-brand font-mono text-6xl font-medium tabular-nums">
                       {seoScore.overall}
                     </div>
-                    <div className="text-muted-foreground text-2xl">/ 100</div>
+                    <div className="text-muted-foreground font-mono text-2xl tabular-nums">
+                      / 100
+                    </div>
                   </div>
                   <div className="flex justify-center">
                     <Badge

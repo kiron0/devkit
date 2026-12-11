@@ -1,83 +1,74 @@
 import { Route } from "next"
 import Link from "next/link"
-import { getFeaturedTools } from "@/utils"
-import { ArrowRight, Code, Sparkles } from "lucide-react"
+import { getFeaturedTools, getReadyTools } from "@/utils"
+import { ArrowRight } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { ToolIcon } from "@/components/common"
 
 export function FeaturedTools() {
   const featuredTools = getFeaturedTools().slice(0, 6)
+  const readyCount = getReadyTools().length
 
   return (
-    <section id="featured-tools" className="relative py-20 sm:py-28">
-      <div className="from-background via-muted/10 to-background absolute inset-0 -z-10 bg-gradient-to-b" />
+    <section
+      id="featured-tools"
+      className="border-border border-t py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-[1200px] px-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="max-w-xl">
+            <h2 className="text-foreground text-[28px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[36px]">
+              Featured utilities
+            </h2>
+            <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+              Six most-used tools from the {readyCount}-utility workbench
+            </p>
+          </div>
 
-      <div className="container mx-auto px-4">
-        <div className="mx-auto mb-16 max-w-4xl text-center">
-          <Badge
-            variant="outline"
-            className="border-primary/50 bg-primary/5 text-primary hover:bg-primary/10 mb-4 gap-1.5 border-2 px-4 py-1.5 text-sm font-medium transition-all duration-300 hover:scale-105"
+          <Link
+            href="/tools"
+            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-150"
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            Featured Tools
-          </Badge>
-          <h2 className="mb-6 text-4xl leading-tight font-bold sm:text-5xl lg:text-6xl">
-            <span className="text-primary">Essential Developer Tools</span>
-          </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed sm:text-xl lg:text-2xl">
-            Professional-grade tools designed for modern development
-          </p>
+            <span>View all {readyCount} tools</span>
+            <ArrowRight className="size-4 stroke-[1.5]" />
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featuredTools.map((tool) => (
-            <Link key={tool.id} href={tool.path as Route}>
-              <Card className="group border-border/40 bg-card/50 hover:border-primary/30 hover:shadow-primary/5 relative h-full overflow-hidden backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                {/* Gradient overlay on hover */}
-                <div className="from-primary/0 via-accent/0 to-secondary/0 absolute inset-0 -z-10 bg-gradient-to-br opacity-0 transition-opacity duration-300 group-hover:opacity-10" />
+            <Link
+              key={tool.id}
+              href={tool.path as Route}
+              className="group border-border bg-card hover:border-foreground/20 flex flex-col justify-between rounded-[12px] border p-6 transition-colors duration-150"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="border-border bg-secondary/70 flex size-9 items-center justify-center rounded-[8px] border">
+                    <ToolIcon
+                      toolId={tool.id}
+                      category={tool.category}
+                      className="text-foreground size-4"
+                    />
+                  </div>
+                  <span className="text-subtle-foreground font-mono text-xs">
+                    {tool.category}
+                  </span>
+                </div>
 
-                <CardHeader className="pb-3">
-                  <div className="bg-primary/10 group-hover:bg-primary/20 mb-3 flex h-14 w-14 items-center justify-center rounded-xl text-3xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
-                    {tool.icon}
-                  </div>
-                  <CardTitle className="group-hover:text-primary text-lg font-bold transition-colors">
-                    {tool.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-muted-foreground mb-4 text-sm leading-relaxed">
-                    {tool.description}
-                  </CardDescription>
-                  <div className="text-primary flex items-center gap-2 text-sm font-semibold transition-transform duration-200 group-hover:translate-x-2">
-                    Try Tool
-                    <ArrowRight className="h-4 w-4" />
-                  </div>
-                </CardContent>
-              </Card>
+                <h3 className="text-foreground mt-5 text-[15px] font-medium">
+                  {tool.title}
+                </h3>
+                <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
+                  {tool.description}
+                </p>
+              </div>
+
+              <div className="text-muted-foreground group-hover:text-foreground mt-6 inline-flex items-center gap-1.5 text-sm transition-colors duration-150">
+                <span>Open tool</span>
+                <ArrowRight className="size-3.5 stroke-[1.5]" />
+              </div>
             </Link>
           ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Link href="/tools">
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-primary/20 hover:bg-primary/5 hover:border-primary/30 group h-12 gap-2 px-8 transition-all duration-300 hover:scale-105 sm:h-14 sm:px-10 sm:text-base"
-            >
-              <Code className="h-5 w-5" />
-              View All Tools
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Button>
-          </Link>
         </div>
       </div>
     </section>

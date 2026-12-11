@@ -171,22 +171,22 @@ export function URLEncoder() {
 
   const features = [
     {
-      icon: "🔄",
+      icon: "tool",
       title: "Bidirectional",
       description: "Encode and decode URLs in both directions",
     },
     {
-      icon: "🔗",
+      icon: "tool",
       title: "Query Parser",
       description: "Extract and analyze URL parameters",
     },
     {
-      icon: "🛠️",
+      icon: "tool",
       title: "Query Builder",
       description: "Build URLs with custom parameters",
     },
     {
-      icon: "📊",
+      icon: "tool",
       title: "Real-time Stats",
       description: "Live analysis and character counting",
     },
@@ -204,14 +204,14 @@ export function URLEncoder() {
             size="sm"
             onClick={() => setMode("encode")}
           >
-            🔒 Encode
+            Encode
           </Button>
           <Button
             variant={mode === "decode" ? "default" : "ghost"}
             size="sm"
             onClick={() => setMode("decode")}
           >
-            🔓 Decode
+            Decode
           </Button>
         </div>
 
@@ -233,7 +233,7 @@ export function URLEncoder() {
       {/* Mode Badge */}
       <div className="mb-4">
         <Badge variant={mode === "encode" ? "default" : "secondary"}>
-          {mode === "encode" ? "🔒 Encoding Mode" : "🔓 Decoding Mode"}
+          {mode === "encode" ? "Encoding mode" : "Decoding mode"}
         </Badge>
       </div>
 
@@ -386,7 +386,7 @@ export function URLEncoder() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">🌐 API Development</CardTitle>
+              <CardTitle className="text-base">API Development</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-2 text-sm">
@@ -399,7 +399,7 @@ export function URLEncoder() {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">🔍 Search URLs</CardTitle>
+              <CardTitle className="text-base">Search URLs</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-2 text-sm">
@@ -412,7 +412,7 @@ export function URLEncoder() {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">📧 Email Links</CardTitle>
+              <CardTitle className="text-base">Email Links</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-2 text-sm">

@@ -511,28 +511,28 @@ export function JsonFormatter() {
     {
       title: "Multi-format Support",
       description: "Supports JSON and XML formats for input and output.",
-      icon: "📄",
+      icon: "tool",
     },
     {
       title: "Validation",
       description: "Validates JSON/XML data for common issues.",
-      icon: "✅",
+      icon: "tool",
     },
     {
       title: "Formatting Options",
       description:
         "Customize indentation, key sorting, comment removal, and compact mode.",
-      icon: "⚙️",
+      icon: "tool",
     },
     {
       title: "Syntax Highlighting",
       description: "Enhanced readability with syntax highlighting.",
-      icon: "🎨",
+      icon: "tool",
     },
     {
       title: "File Upload",
       description: "Upload files directly for processing.",
-      icon: "📂",
+      icon: "tool",
     },
   ]
 

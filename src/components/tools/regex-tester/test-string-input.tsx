@@ -38,7 +38,7 @@ export function TestStringInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className={cn("font-mono text-sm sm:text-base", textareaClassName)}
+        className={cn("font-mono text-sm", textareaClassName)}
         rows={rows}
       />
     </div>

@@ -157,25 +157,25 @@ export function MorseCodeTranslator() {
       title: "Bidirectional Translation",
       description:
         "Convert text to Morse code or decode Morse code to plain text instantly.",
-      icon: "🔄",
+      icon: "tool",
     },
     {
       title: "Real-time Conversion",
       description:
         "See results as you type with debounced conversion for smooth performance.",
-      icon: "⚡",
+      icon: "tool",
     },
     {
       title: "Client-side Security",
       description:
         "All conversions happen in your browser - no data sent to servers.",
-      icon: "🔒",
+      icon: "tool",
     },
     {
       title: "One-click Copy",
       description:
         "Copy results instantly with a single click for use in projects.",
-      icon: "📋",
+      icon: "tool",
     },
   ]
 

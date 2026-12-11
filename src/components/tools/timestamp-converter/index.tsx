@@ -375,7 +375,7 @@ export function TimestampConverter() {
                         mode="single"
                         selected={selectedDate}
                         onSelect={handleDateSelect}
-                        initialFocus
+                        autoFocus
                       />
                     </PopoverContent>
                   </Popover>

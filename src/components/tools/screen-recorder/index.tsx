@@ -317,32 +317,32 @@ export function ScreenRecorder() {
 
   const features = [
     {
-      icon: "🎥",
+      icon: "tool",
       title: "Screen Recording",
       description: "Record full screen, window, or tab with tab audio",
     },
     {
-      icon: "🎙️",
+      icon: "tool",
       title: "Microphone Support",
       description: "Add voice narration mixed with tab audio",
     },
     {
-      icon: "📼",
+      icon: "tool",
       title: "Multiple Formats",
       description: "Export to MP4, WebM, AVI, or MOV format",
     },
     {
-      icon: "🔒",
+      icon: "tool",
       title: "100% Private",
       description: "Everything happens in your browser. No uploads.",
     },
     {
-      icon: "⏸️",
+      icon: "tool",
       title: "Pause & Resume",
       description: "Pause and resume recording anytime",
     },
     {
-      icon: "💾",
+      icon: "tool",
       title: "Instant Export",
       description: "Download your recording immediately after stopping",
     },
@@ -476,7 +476,7 @@ export function ScreenRecorder() {
                 </div>
                 <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-800 dark:bg-blue-950">
                   <p className="text-xs font-medium text-blue-900 dark:text-blue-100">
-                    📢 Important: Audio Capture
+                    Important: Audio capture
                   </p>
                   <p className="mt-1 text-xs text-blue-800 dark:text-blue-200">
                     When the browser dialog appears, make sure to check
@@ -577,11 +577,11 @@ export function ScreenRecorder() {
           <div className="space-y-4">
             <div>
               <h3 className="mb-2 font-semibold">Use Cases</h3>
-              <ul className="text-muted-foreground space-y-2 text-sm">
-                <li>✔ Record tutorials or screen demos</li>
-                <li>✔ Capture bugs or software behavior for debugging</li>
-                <li>✔ Create product walkthroughs and presentations</li>
-                <li>✔ Record gameplay or streaming content</li>
+              <ul className="text-muted-foreground list-inside list-disc space-y-1.5 text-sm">
+                <li>Record tutorials or screen demos</li>
+                <li>Capture bugs or software behavior for debugging</li>
+                <li>Create product walkthroughs and presentations</li>
+                <li>Record gameplay or streaming content</li>
               </ul>
             </div>
 
@@ -594,8 +594,8 @@ export function ScreenRecorder() {
                 privacy is fully protected.
               </p>
               <div className="mt-3 rounded-lg border border-orange-200 bg-orange-50 p-3 dark:border-orange-800 dark:bg-orange-950">
-                <p className="text-xs font-semibold text-orange-900 dark:text-orange-100">
-                  🎵 Recording Audio from YouTube/Tabs:
+                <p className="text-xs font-medium text-orange-900 dark:text-orange-100">
+                  Recording audio from browser tabs:
                 </p>
                 <ol className="mt-2 space-y-1 text-xs text-orange-800 dark:text-orange-200">
                   <li>1. Click &quot;Start Recording&quot;</li>

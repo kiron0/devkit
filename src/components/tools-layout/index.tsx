@@ -1,15 +1,19 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
+import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { getToolById } from "@/utils"
+import { getToolById, isToolCompleted } from "@/utils"
 import { useRouter } from "nextjs-toploader/app"
+import { LayoutGrid, Search } from "lucide-react"
 
 import {
   Breadcrumb,
   BreadcrumbItem,
+  BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
+  BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Separator } from "@/components/ui/separator"
 import {
@@ -17,16 +21,21 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { ThemeSwitcher } from "@/components/common"
+import {
+  Kbd,
+  ThemeSwitcher,
+  ToolIcon,
+  useCommandMenu,
+} from "@/components/common"
 
 import { ToolsSidebar } from "./tools-sidebar"
 
 export function ToolsLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter()
   const pathname = usePathname()
+  const { setOpen: setCommandOpen } = useCommandMenu()
   const [selectedTool, setSelectedTool] = useState<string | null>(null)
 
-  // Get tool from URL path
   useEffect(() => {
     if (pathname) {
       const pathSegments = pathname.split("/")
@@ -46,6 +55,13 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
 
   const handleToolSelect = (toolId: string | null) => {
     setSelectedTool(toolId)
+    if (toolId === null) {
+      return
+    }
+    if (toolId === "") {
+      router.push("/tools")
+      return
+    }
     router.push(`/tools/${toolId}`)
   }
 
@@ -58,45 +74,75 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
         onToolSelect={handleToolSelect}
       />
 
-      <SidebarInset>
-        <header className="bg-background sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-          <div className="flex items-center gap-2 px-4">
-            <SidebarTrigger className="hover:bg-accent -ml-1 rounded-md p-1 transition-colors" />
+      <SidebarInset className="bg-background min-h-screen">
+        <header className="border-border bg-background/90 sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b px-4 backdrop-blur-md">
+          <div className="flex min-w-0 items-center gap-2">
+            <SidebarTrigger className="text-muted-foreground hover:text-foreground -ml-1 size-8" />
             <Separator
               orientation="vertical"
               className="data-[orientation=vertical]:h-4"
             />
             <Breadcrumb>
-              <BreadcrumbList className="flex items-center space-x-1">
+              <BreadcrumbList className="flex items-center gap-1.5 text-sm">
                 <BreadcrumbItem>
-                  <BreadcrumbPage className="flex items-center gap-2">
-                    {currentTool ? (
-                      <>
-                        <span className="size-4">{currentTool.icon}</span>
-                        <span className="font-medium">{currentTool.title}</span>
-                      </>
-                    ) : (
-                      <>
-                        <span className="size-4">🧰</span>
-                        <span className="font-medium">Tools</span>
-                      </>
-                    )}
-                  </BreadcrumbPage>
+                  {currentTool ? (
+                    <BreadcrumbLink asChild>
+                      <Link
+                        href="/tools"
+                        className="text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors duration-150"
+                      >
+                        <LayoutGrid className="size-3.5 stroke-[1.5]" />
+                        <span>Workbench</span>
+                      </Link>
+                    </BreadcrumbLink>
+                  ) : (
+                    <BreadcrumbPage className="text-foreground flex items-center gap-1.5 font-medium">
+                      <LayoutGrid className="text-subtle-foreground size-3.5 stroke-[1.5]" />
+                      <span>Workbench</span>
+                    </BreadcrumbPage>
+                  )}
                 </BreadcrumbItem>
+
+                {currentTool && (
+                  <>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage className="text-foreground flex items-center gap-2 font-medium">
+                        <ToolIcon
+                          toolId={currentTool.id}
+                          category={currentTool.category}
+                          className="text-brand size-4"
+                        />
+                        <span className="truncate">{currentTool.title}</span>
+                        {!isToolCompleted(currentTool) && (
+                          <span className="text-subtle-foreground border-border rounded-[5px] border px-1.5 py-0.5 font-mono text-[11px] font-normal">
+                            Planned
+                          </span>
+                        )}
+                      </BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </>
+                )}
               </BreadcrumbList>
             </Breadcrumb>
           </div>
 
-          {/* Theme Switcher */}
-          <div className="flex items-center gap-2 px-4">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              className="border-border bg-card text-muted-foreground hover:text-foreground hidden h-8 items-center gap-2 rounded-[8px] border px-2.5 text-xs transition-colors duration-150 sm:inline-flex"
+              aria-label="Open quick jump"
+            >
+              <Search className="size-3.5 stroke-[1.5]" />
+              <span>Jump</span>
+              <Kbd>⌘K</Kbd>
+            </button>
             <ThemeSwitcher />
           </div>
         </header>
-        <div className="flex flex-1 flex-col gap-4 pt-0 md:p-4">
-          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min md:p-6">
-            {children}
-          </div>
-        </div>
+
+        <div className="flex flex-1 flex-col">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   )

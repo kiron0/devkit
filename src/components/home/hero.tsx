@@ -1,81 +1,118 @@
-import Link from "next/link"
-import { Config } from "@/config"
-import { TOOLS } from "@/utils"
-import { ArrowRight, Rocket, Sparkles } from "lucide-react"
+"use client"
 
-import { Badge } from "@/components/ui/badge"
+import Image from "next/image"
+import Link from "next/link"
+import { getToolStats } from "@/utils"
+import { ArrowRight } from "lucide-react"
+
 import { buttonVariants } from "@/components/ui/button"
+import { Kbd, useCommandMenu } from "@/components/common"
+
+import { HeroWorkbenchPreview } from "./hero-workbench-preview"
 
 export function Hero() {
+  const { setOpen: setCommandOpen } = useCommandMenu()
+  const stats = getToolStats()
+
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-16">
-      <div className="absolute inset-0 -z-10">
-        <div className="from-primary/20 via-secondary/20 to-primary/20 absolute top-1/2 left-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full bg-gradient-to-r blur-3xl" />
-        <div className="from-primary/10 to-secondary/10 absolute top-1/4 right-1/4 h-[400px] w-[400px] animate-pulse rounded-full bg-gradient-to-r blur-2xl delay-1000" />
-        <div className="from-primary/10 to-secondary/10 absolute bottom-1/4 left-1/4 h-[300px] w-[300px] animate-pulse rounded-full bg-gradient-to-r blur-2xl delay-2000" />
+    <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-16">
+      {/* Dark bench scene blended seamlessly into background */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#141415] opacity-0 dark:opacity-100"
+        aria-hidden="true"
+      >
+        <Image
+          src="/hero-bench.webp"
+          alt="Matte graphite toolkit case with steel caliper and safety-amber bit driver on a dark workbench"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-right opacity-85"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141415] via-[#141415]/85 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141415] via-[#141415]/30 to-transparent" />
       </div>
-      <div className="container mx-auto text-center">
-        <div className="mx-auto max-w-5xl space-y-8 sm:space-y-10">
-          <Badge
-            variant="outline"
-            className="border-primary/50 bg-primary/5 text-primary hover:bg-primary/10 mb-4 gap-1.5 border-2 px-4 py-1.5 text-sm font-medium transition-all duration-300 hover:scale-105"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            Professional Tools Suite
-          </Badge>
-          <h1 className="text-primary text-5xl leading-tight font-bold sm:text-6xl lg:text-7xl xl:text-8xl">
-            {Config.title}
+
+      {/* Subtle top-right bench preview on light mode without sacrificing text contrast */}
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 overflow-hidden dark:hidden lg:block"
+        aria-hidden="true"
+      >
+        <Image
+          src="/hero-bench.webp"
+          alt="Matte graphite toolkit case on dark workbench"
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover object-right opacity-15 grayscale-[15%]"
+        />
+        <div className="from-background via-background/70 absolute inset-0 bg-gradient-to-r to-transparent" />
+        <div className="from-background via-transparent to-background/60 absolute inset-0 bg-gradient-to-t" />
+      </div>
+
+      <div className="mx-auto w-full max-w-[1200px] flex-1 px-6 pt-12 pb-10 sm:pt-16 md:pt-20 md:pb-12">
+        <div className="animate-unslop-enter max-w-2xl">
+          <h1 className="text-foreground text-[38px] leading-[1.04] font-medium tracking-[-0.03em] sm:text-[54px] lg:text-[64px]">
+            Developer utilities that run in your browser
           </h1>
-          <p className="text-muted-foreground mx-auto max-w-3xl text-base leading-relaxed sm:text-lg lg:text-xl">
-            {Config.shortDescription}
+
+          <p className="text-muted-foreground mt-5 max-w-[34rem] text-[17px] leading-[1.5] sm:text-[19px]">
+            Regex testing, JSON formatting, JWT inspection, CSS generators, and{" "}
+            {stats.readyTools - 4} more tools with zero server round-trips and
+            no account required
           </p>
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/tools"
               className={buttonVariants({
+                variant: "default",
                 size: "lg",
-                className:
-                  "transform gap-2 bg-gradient-to-r shadow-lg transition-all duration-200 hover:scale-105 hover:shadow-xl sm:w-auto",
               })}
             >
-              <Rocket className="h-5 w-5" />
-              Explore Tools
-              <ArrowRight className="h-4 w-4" />
+              Open workbench
+              <ArrowRight className="size-4 stroke-[1.5]" />
             </Link>
+            <button
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById("demo")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+              className={buttonVariants({
+                variant: "secondary",
+                size: "lg",
+              })}
+            >
+              Try regex demo
+            </button>
           </div>
-          <div className="mt-16 grid grid-cols-2 gap-8 sm:grid-cols-4 lg:grid-cols-4">
-            <div className="group text-center">
-              <div className="text-primary text-3xl font-bold transition-transform duration-200 group-hover:scale-110 sm:text-4xl">
-                {Math.floor(TOOLS.length / 5) * 5}+
-              </div>
-              <div className="text-muted-foreground text-sm">
-                Developer Tools
-              </div>
-            </div>
-            <div className="group text-center">
-              <div className="text-3xl font-bold text-green-600 transition-transform duration-200 group-hover:scale-110 sm:text-4xl">
-                100%
-              </div>
-              <div className="text-muted-foreground text-sm">
-                Privacy Focused
-              </div>
-            </div>
-            <div className="group text-center">
-              <div className="text-3xl font-bold text-purple-600 transition-transform duration-200 group-hover:scale-110 sm:text-4xl">
-                0ms
-              </div>
-              <div className="text-muted-foreground text-sm">
-                Server Latency
-              </div>
-            </div>
-            <div className="group text-center">
-              <div className="text-3xl font-bold text-orange-600 transition-transform duration-200 group-hover:scale-110 sm:text-4xl">
-                24/7
-              </div>
-              <div className="text-muted-foreground text-sm">Available</div>
-            </div>
+
+          <div className="text-subtle-foreground mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs tabular-nums">
+            <span>
+              <span className="text-brand font-medium">{stats.readyTools}</span>{" "}
+              ready tools
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>100% client-side</span>
+            <span aria-hidden="true">·</span>
+            <span>0 ms server latency</span>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              className="hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 transition-colors duration-150"
+            >
+              <Kbd>⌘K</Kbd>
+              <span>quick jump</span>
+            </button>
           </div>
         </div>
+      </div>
+
+      <div className="mx-auto w-full max-w-[1200px] px-6">
+        <HeroWorkbenchPreview />
       </div>
     </section>
   )

@@ -1,6 +1,7 @@
 "use client"
 
 import type { RegexTestResult } from "@/types"
+import { SearchX } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { EmptyState, LoadingSpinner } from "@/components/common"
@@ -35,7 +36,11 @@ export function MatchDisplay({
         </div>
       ) : result.matches.length === 0 ? (
         <EmptyState
-          icon={showEmptyIcon ? "❌" : undefined}
+          icon={
+            showEmptyIcon ? (
+              <SearchX className="text-subtle-foreground size-4 stroke-[1.5]" />
+            ) : undefined
+          }
           title="No matches found"
           className={className}
         />

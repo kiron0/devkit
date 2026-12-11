@@ -152,7 +152,7 @@ export function Base64Tool() {
   }
 
   const handleSampleData = () => {
-    const sampleText = `Hello, ${Config.title}! 🚀\n\nThis is a sample text with:\n- Unicode characters: café, naïve, résumé\n- Emojis: 😊 🎉 💻\n- Special chars: @#$%^&*()\n\nPerfect for Base64 encoding!`
+    const sampleText = `Hello, ${Config.title}!\n\nThis is a sample text with:\n- Unicode characters: café, naïve, résumé\n- Multilingual text: 東京, القاهرة, Zürich\n- Special chars: @#$%^&*()\n\nReady for Base64 encoding`
     setTextInput(sampleText)
     setBase64Input(encodeToBase64(sampleText))
     setMode("encode")
@@ -229,7 +229,7 @@ export function Base64Tool() {
       {/* Mode Badge */}
       <div className="mb-4">
         <Badge variant={mode === "encode" ? "default" : "secondary"}>
-          {mode === "encode" ? "🔒 Encoding Mode" : "🔓 Decoding Mode"}
+          {mode === "encode" ? "Encoding mode" : "Decoding mode"}
         </Badge>
       </div>
 

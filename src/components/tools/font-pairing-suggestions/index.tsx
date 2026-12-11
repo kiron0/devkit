@@ -350,21 +350,8 @@ module.exports = {
       .join("&")}&display=swap`
   }
 
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case "classic":
-        return "📚"
-      case "modern":
-        return "🚀"
-      case "playful":
-        return "🎨"
-      case "professional":
-        return "💼"
-      case "minimal":
-        return "✨"
-      default:
-        return "🔤"
-    }
+  const getCategoryIcon = (_category: string) => {
+    return null
   }
 
   const features = [
@@ -372,24 +359,24 @@ module.exports = {
       title: "Google Fonts Integration",
       description:
         "Seamlessly browse and select from thousands of Google Fonts.",
-      icon: "🌐",
+      icon: "tool",
     },
     {
       title: "Custom Pairing Builder",
       description: "Create your own font combinations with live preview.",
-      icon: "✏️",
+      icon: "tool",
     },
     {
       title: "Pre-made Suggestions",
       description:
         "Explore curated font pairings for various design styles and categories.",
-      icon: "🎨",
+      icon: "tool",
     },
     {
       title: "Search and Filter",
       description:
         "Quickly find font pairings by name, category, or design style.",
-      icon: "🔍",
+      icon: "tool",
     },
   ]
 

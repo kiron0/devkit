@@ -360,53 +360,40 @@ export function CSSBoxShadowGenerator() {
     }
   }
 
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case "subtle":
-        return "🌱"
-      case "elevated":
-        return "📦"
-      case "dramatic":
-        return "🎭"
-      case "neon":
-        return "✨"
-      case "soft":
-        return "☁️"
-      default:
-        return "🔤"
-    }
+  const getCategoryIcon = (_category: string) => {
+    return null
   }
 
   const features = [
     {
       title: "Visual Shadow Builder",
       description: "Intuitive interface to create complex shadows",
-      icon: "🛠️",
+      icon: "tool",
     },
     {
       title: "Multiple Shadow Layers",
       description: "Add and customize multiple shadow layers",
-      icon: "📊",
+      icon: "tool",
     },
     {
       title: "Preset Shadows",
       description: "Quickly apply predefined shadow styles",
-      icon: "⚡",
+      icon: "tool",
     },
     {
       title: "Live Preview",
       description: "See your shadows in action on different elements",
-      icon: "👀",
+      icon: "tool",
     },
     {
       title: "Copy CSS & Tailwind Classes",
       description: "Easily copy generated CSS or Tailwind classes",
-      icon: "📋",
+      icon: "tool",
     },
     {
       title: "Customizable Colors & Opacity",
       description: "Fine-tune colors and opacity for perfect shadows",
-      icon: "🎨",
+      icon: "tool",
     },
   ]
 
@@ -640,9 +627,11 @@ export function CSSBoxShadowGenerator() {
                   className="cursor-pointer transition-shadow hover:shadow-md"
                 >
                   <CardHeader onClick={() => applyPreset(preset)}>
-                    <div className="flex items-center gap-2">
-                      {getCategoryIcon(preset.category)}
+                    <div className="flex items-center justify-between gap-2">
                       <CardTitle className="text-lg">{preset.name}</CardTitle>
+                      <span className="text-subtle-foreground font-mono text-xs">
+                        {preset.category}
+                      </span>
                     </div>
                     <CardDescription>{preset.description}</CardDescription>
                   </CardHeader>

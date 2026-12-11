@@ -1,8 +1,7 @@
 import { cn } from "@/lib/utils"
-import { Card, CardContent } from "@/components/ui/card"
 
 interface Feature {
-  icon: string
+  icon?: string
   title: string
   description: string
 }
@@ -14,19 +13,26 @@ interface FeatureGridProps {
 
 export function FeatureGrid({ features, className = "" }: FeatureGridProps) {
   return (
-    <div className={cn("mt-12", className)}>
-      <h2 className="mb-6 text-xl font-bold">Features</h2>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className={cn("border-border mt-12 border-t pt-8", className)}>
+      <h2 className="text-subtle-foreground mb-4 text-xs font-medium">
+        Capabilities
+      </h2>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {features.map((feature, index) => (
-          <Card key={index} className="text-center">
-            <CardContent className="pt-6">
-              <div className="mb-2 text-2xl">{feature.icon}</div>
-              <h3 className="mb-1 font-semibold">{feature.title}</h3>
-              <p className="text-muted-foreground text-sm">
-                {feature.description}
-              </p>
-            </CardContent>
-          </Card>
+          <div
+            key={index}
+            className="border-border bg-card rounded-[12px] border p-5"
+          >
+            <div className="text-subtle-foreground font-mono text-xs tabular-nums">
+              {String(index + 1).padStart(2, "0")}
+            </div>
+            <h3 className="text-foreground mt-3 text-sm font-medium">
+              {feature.title}
+            </h3>
+            <p className="text-muted-foreground mt-1 text-[13px] leading-relaxed">
+              {feature.description}
+            </p>
+          </div>
         ))}
       </div>
     </div>

@@ -233,22 +233,22 @@ export function HashGenerator() {
 
   const features = [
     {
-      icon: "🔐",
+      icon: "tool",
       title: "Multiple Algorithms",
       description: "MD5, SHA-1, SHA-256, SHA-512 support",
     },
     {
-      icon: "📁",
+      icon: "tool",
       title: "File Support",
       description: "Upload and hash files directly",
     },
     {
-      icon: "📊",
+      icon: "tool",
       title: "Real-time",
       description: "Instant hash generation as you type",
     },
     {
-      icon: "📋",
+      icon: "tool",
       title: "History",
       description: "Track recently generated hashes",
     },
@@ -506,19 +506,19 @@ export function HashGenerator() {
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <div className="flex items-start gap-2">
-                <span className="text-red-600">⚠️</span>
+                <span className="text-destructive font-mono text-xs">WARN</span>
                 <span>MD5 is not cryptographically secure</span>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-yellow-600">⚠️</span>
+                <span className="text-brand font-mono text-xs">WARN</span>
                 <span>SHA-1 is deprecated for security</span>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-green-600">✓</span>
+                <span className="text-positive font-mono text-xs">OK</span>
                 <span>SHA-256/512 are currently secure</span>
               </div>
               <div className="flex items-start gap-2">
-                <span className="text-blue-600">ℹ️</span>
+                <span className="text-subtle-foreground font-mono text-xs">NOTE</span>
                 <span>Use salts for password hashing</span>
               </div>
             </CardContent>

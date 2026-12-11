@@ -176,22 +176,22 @@ export function ImageConverter() {
     {
       title: "Multiple Formats",
       description: "Convert images to JPG, PNG, WebP, SVG, and more.",
-      icon: "📷",
+      icon: "tool",
     },
     {
       title: "Quality Control",
       description: "Adjust image quality with a simple slider.",
-      icon: "🎚️",
+      icon: "tool",
     },
     {
       title: "Rotation",
       description: "Rotate images by 90-degree increments.",
-      icon: "🔄",
+      icon: "tool",
     },
     {
       title: "Drag & Drop",
       description: "Easily upload images by dragging and dropping.",
-      icon: "📥",
+      icon: "tool",
     },
   ]
 

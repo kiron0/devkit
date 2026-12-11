@@ -393,22 +393,22 @@ ${keyframesCSS}
     {
       title: "Custom Keyframes",
       description: "Define precise keyframes for your animations",
-      icon: "🎨",
+      icon: "tool",
     },
     {
       title: "Animation Presets",
       description: "Quickly apply common animation styles",
-      icon: "⚡",
+      icon: "tool",
     },
     {
       title: "Live Preview",
       description: "See your animations in action instantly",
-      icon: "👀",
+      icon: "tool",
     },
     {
       title: "Copy CSS",
       description: "Easily copy generated CSS code to clipboard",
-      icon: "📋",
+      icon: "tool",
     },
   ]
 

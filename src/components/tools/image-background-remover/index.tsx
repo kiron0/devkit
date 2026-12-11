@@ -365,35 +365,35 @@ export function ImageBackgroundRemover() {
       title: "AI-powered background removal",
       description:
         "Advanced AI models for accurate background removal with high-quality results.",
-      icon: "🤖",
+      icon: "tool",
     },
     {
       title: "Batch image upload and processing",
       description:
         "Upload and process multiple images at once for efficient workflow.",
-      icon: "📦",
+      icon: "tool",
     },
     {
       title: "Choose between quality and speed",
       description:
         "Select from different AI models optimized for speed or quality.",
-      icon: "⚡",
+      icon: "tool",
     },
     {
       title: "Download processed images as PNG",
       description: "Export your processed images with transparent backgrounds.",
-      icon: "💾",
+      icon: "tool",
     },
     {
       title: "Works entirely in your browser",
       description:
         "All processing happens locally - no images sent to servers.",
-      icon: "🔒",
+      icon: "tool",
     },
     {
       title: "No data leaves your device",
       description: "Complete privacy - your images never leave your computer.",
-      icon: "🛡️",
+      icon: "tool",
     },
   ]
 

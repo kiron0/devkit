@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next"
 import NextTopLoader from "nextjs-toploader"
 
 import { Toaster } from "@/components/ui/toaster"
+import { CommandMenuProvider } from "@/components/common/command-menu"
 
 import { ThemeProvider } from "@/providers/theme-provider"
 
@@ -16,10 +17,12 @@ export function Providers({
       defaultTheme="dark"
       disableTransitionOnChange
     >
-      <main>{children}</main>
-      <Toaster />
-      <NextTopLoader showForHashAnchor={false} />
-      <Analytics />
+      <CommandMenuProvider>
+        <main>{children}</main>
+        <Toaster />
+        <NextTopLoader showForHashAnchor={false} />
+        <Analytics />
+      </CommandMenuProvider>
     </ThemeProvider>
   )
 }

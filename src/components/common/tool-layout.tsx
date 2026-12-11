@@ -8,14 +8,16 @@ interface ToolLayoutProps {
 
 export function ToolLayout({ title, description, children }: ToolLayoutProps) {
   return (
-    <div className="from-background via-background to-muted/20 min-h-screen bg-gradient-to-br">
-      <div className="space-y-2 py-6 text-center">
-        <h1 className="text-2xl font-bold md:text-3xl">{title}</h1>
-        <p className="text-muted-foreground text-sm md:text-base">
+    <div className="mx-auto w-full max-w-[1440px]">
+      <div className="border-border border-b px-6 py-6 md:px-8">
+        <h1 className="text-foreground text-2xl leading-[1.15] font-medium tracking-[-0.02em] md:text-[28px]">
+          {title}
+        </h1>
+        <p className="text-muted-foreground mt-1.5 max-w-2xl text-sm leading-relaxed">
           {description}
         </p>
       </div>
-      <div className="container mx-auto px-4 py-4 md:py-6">{children}</div>
+      <div className="px-6 py-6 md:px-8">{children}</div>
     </div>
   )
 }

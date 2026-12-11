@@ -282,22 +282,22 @@ Join thousands of developers who trust ${Config.title} for their daily developme
 
   const features = [
     {
-      icon: "📊",
+      icon: "tool",
       title: "Text Analysis",
       description: "Comprehensive statistics and metrics",
     },
     {
-      icon: "🔄",
+      icon: "tool",
       title: "Case Conversion",
       description: "Multiple case formats and styles",
     },
     {
-      icon: "🔍",
+      icon: "tool",
       title: "Text Comparison",
       description: "Find differences between texts",
     },
     {
-      icon: "⚡",
+      icon: "tool",
       title: "Real-time",
       description: "Instant processing and results",
     },

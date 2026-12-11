@@ -3,36 +3,59 @@
 import * as React from "react"
 import { Route } from "next"
 import Link from "next/link"
-import { Config } from "@/config"
 import {
-  getCategoryIcon,
+  getToolStats,
   isToolCompleted,
   TOOL_CATEGORIES,
   TOOLS,
 } from "@/utils"
-import { ArrowRight, Code, Search, SearchIcon, Sparkles, X } from "lucide-react"
+import { ArrowRight, Braces, Lock, Regex, Search, X } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Logo } from "@/components/common"
+import { CategoryIcon, Kbd, ToolIcon } from "@/components/common"
+
+type StatusFilter = "ready" | "all" | "planned"
 
 export function Tools() {
   const [searchQuery, setSearchQuery] = React.useState("")
   const [selectedCategory, setSelectedCategory] = React.useState<string | null>(
     null
   )
-  const isDevelopment = Config.env.nodeEnv === "development"
+  const [statusFilter, setStatusFilter] = React.useState<StatusFilter>("ready")
+  const searchInputRef = React.useRef<HTMLInputElement>(null)
+
+  const stats = React.useMemo(() => getToolStats(), [])
+
+  const statusScopedTools = React.useMemo(() => {
+    if (statusFilter === "ready") {
+      return TOOLS.filter((tool) => isToolCompleted(tool))
+    }
+    if (statusFilter === "planned") {
+      return TOOLS.filter((tool) => !isToolCompleted(tool))
+    }
+    return TOOLS
+  }, [statusFilter])
+
+  const categoriesForStatus = React.useMemo(() => {
+    const present = new Set(statusScopedTools.map((tool) => tool.category))
+    return TOOL_CATEGORIES.filter((cat) => present.has(cat))
+  }, [statusScopedTools])
+
+  React.useEffect(() => {
+    if (
+      selectedCategory &&
+      !categoriesForStatus.includes(
+        selectedCategory as (typeof TOOL_CATEGORIES)[number]
+      )
+    ) {
+      setSelectedCategory(null)
+    }
+  }, [categoriesForStatus, selectedCategory])
 
   const filteredTools = React.useMemo(() => {
-    let filtered = TOOLS
+    let filtered = statusScopedTools
 
     if (selectedCategory) {
       filtered = filtered.filter((tool) => tool.category === selectedCategory)
@@ -50,7 +73,7 @@ export function Tools() {
     }
 
     return filtered
-  }, [searchQuery, selectedCategory])
+  }, [statusScopedTools, searchQuery, selectedCategory])
 
   const toolsByCategory = React.useMemo(() => {
     const grouped: Record<string, typeof TOOLS> = {}
@@ -73,350 +96,343 @@ export function Tools() {
     return Array.from(new Set(filteredTools.map((tool) => tool.category)))
   }, [filteredTools])
 
-  const clearSearch = () => {
+  const clearFilters = () => {
     setSearchQuery("")
     setSelectedCategory(null)
   }
 
   return (
-    <div className="flex flex-1 flex-col gap-10">
-      <div className="space-y-4 text-center">
-        <div className="group flex flex-col items-center justify-center gap-2">
-          <Logo className="w-20 object-cover transition-transform duration-300 group-hover:scale-110 md:w-24" />
-          <h1 className="text-primary text-3xl font-bold">{Config.title}</h1>
+    <div className="mx-auto w-full max-w-[1440px]">
+      {/* Page header */}
+      <div className="border-border border-b px-6 py-6 md:px-8">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <h1 className="text-foreground text-2xl leading-[1.15] font-medium tracking-[-0.02em] md:text-[28px]">
+              Workbench
+            </h1>
+            <p className="text-muted-foreground mt-1.5 text-sm">
+              Select a local browser utility or press Command+K to jump anywhere
+            </p>
+          </div>
+
+          <div className="text-subtle-foreground flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tabular-nums">
+            <span>
+              <span className="text-brand font-medium">{stats.readyTools}</span>{" "}
+              ready
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{stats.plannedTools} planned</span>
+            <span aria-hidden="true">·</span>
+            <span>{categoriesForStatus.length} categories</span>
+          </div>
         </div>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-base leading-relaxed sm:text-lg">
-          Professional-grade development tools designed to streamline your
-          workflow and boost productivity
-        </p>
       </div>
 
-      <div className="grid auto-rows-min gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        <Card className="group border-muted bg-card/50 hover:border-muted-foreground/20 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
-          <CardContent className="p-6">
-            <div className="text-center">
-              <div className="mb-2 text-3xl transition-transform group-hover:scale-110">
-                🛠️
-              </div>
-              <p className="text-muted-foreground text-sm font-medium">
-                Total Tools
-              </p>
-              <p className="text-primary text-2xl font-bold">
-                {Math.floor(TOOLS.length / 5) * 5}+
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+      {/* Filter & search controls */}
+      <div className="space-y-4 px-6 pt-6 md:px-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative flex-1 sm:max-w-md">
+            <Search
+              className="text-subtle-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2 stroke-[1.5]"
+              aria-hidden="true"
+            />
+            <Input
+              ref={searchInputRef}
+              type="text"
+              placeholder="Search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="h-10 pr-10 pl-9 text-sm"
+            />
+            {searchQuery ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={() => setSearchQuery("")}
+                className="text-muted-foreground hover:text-foreground absolute top-1/2 right-1.5 size-7 -translate-y-1/2"
+                aria-label="Clear search"
+              >
+                <X className="size-3.5 stroke-[1.5]" />
+              </Button>
+            ) : (
+              <span className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 sm:inline-flex">
+                <Kbd>/</Kbd>
+              </span>
+            )}
+          </div>
 
-        <Card className="group border-muted bg-card/50 hover:border-muted-foreground/20 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
-          <CardContent className="p-6">
-            <div className="text-center">
-              <div className="mb-2 text-3xl transition-transform group-hover:scale-110">
-                📊
-              </div>
-              <p className="text-muted-foreground text-sm font-medium">
-                Categories
-              </p>
-              <p className="text-accent-foreground text-2xl font-bold">
-                {TOOL_CATEGORIES.length}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="group border-muted bg-card/50 hover:border-muted-foreground/20 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
-          <CardContent className="p-6">
-            <div className="text-center">
-              <div className="mb-2 text-3xl transition-transform group-hover:scale-110">
-                ⭐
-              </div>
-              <p className="text-muted-foreground text-sm font-medium">
-                Featured
-              </p>
-              <p className="text-primary text-2xl font-bold">
-                {TOOLS.filter((t) => t.featured).length}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="group border-muted bg-card/50 hover:border-muted-foreground/20 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-lg">
-          <CardContent className="p-6">
-            <div className="text-center">
-              <div className="mb-2 text-3xl transition-transform group-hover:scale-110">
-                🚀
-              </div>
-              <p className="text-muted-foreground text-sm font-medium">
-                Popular
-              </p>
-              <p className="text-foreground text-2xl font-bold">
-                {TOOLS.filter((t) => t.featured).length}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="space-y-4">
-        <div className="relative">
-          <SearchIcon className="text-muted-foreground absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2" />
-          <Input
-            type="text"
-            placeholder="Search tools by name, description, or category..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="border-border/50 focus:border-primary/50 focus:ring-primary/20 h-12 pr-12 pl-12 text-base transition-all"
-          />
-          {searchQuery && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={clearSearch}
-              className="hover:bg-destructive/10 hover:text-destructive absolute top-1/2 right-2 h-8 w-8 -translate-y-1/2 rounded-full p-0 transition-all"
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant={selectedCategory === null ? "default" : "outline"}
-            size="sm"
-            onClick={() => setSelectedCategory(null)}
-            className="transition-all hover:scale-105"
+          <div
+            className="bg-secondary/70 border-border inline-flex w-fit items-center gap-0.5 rounded-[8px] border p-0.5"
+            role="tablist"
+            aria-label="Utility status"
           >
-            All Categories
-          </Button>
-          {TOOL_CATEGORIES.map((category) => (
-            <Button
+            {(
+              [
+                { id: "ready", label: "Ready", count: stats.readyTools },
+                { id: "all", label: "All", count: stats.totalTools },
+                { id: "planned", label: "Planned", count: stats.plannedTools },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={statusFilter === tab.id}
+                onClick={() => setStatusFilter(tab.id)}
+                className={cn(
+                  "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 text-xs font-medium transition-colors duration-150",
+                  statusFilter === tab.id
+                    ? "bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <span>{tab.label}</span>
+                <span className="text-subtle-foreground font-mono text-[11px] tabular-nums">
+                  {tab.count}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Category filter bar */}
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory(null)}
+            className={cn(
+              "h-8 cursor-pointer rounded-[8px] border px-3 text-xs font-medium transition-colors duration-150",
+              selectedCategory === null
+                ? "border-foreground/20 bg-secondary text-foreground"
+                : "border-border bg-transparent text-muted-foreground hover:text-foreground"
+            )}
+          >
+            All categories
+          </button>
+          {categoriesForStatus.map((category) => (
+            <button
               key={category}
-              variant={selectedCategory === category ? "default" : "outline"}
-              size="sm"
+              type="button"
               onClick={() => setSelectedCategory(category)}
-              className="border-border/50 hover:border-primary/30 gap-1.5 transition-all hover:scale-105"
+              className={cn(
+                "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium transition-colors duration-150",
+                selectedCategory === category
+                  ? "border-foreground/20 bg-secondary text-foreground"
+                  : "border-border bg-transparent text-muted-foreground hover:text-foreground"
+              )}
             >
-              <span className="text-base">{getCategoryIcon(category)}</span>
+              <CategoryIcon
+                category={category}
+                className="text-subtle-foreground size-3.5"
+              />
               <span>{category}</span>
-            </Button>
+            </button>
           ))}
         </div>
 
         {(searchQuery || selectedCategory) && (
-          <div className="text-muted-foreground flex items-center justify-center gap-2 text-center text-sm">
-            <Badge variant="secondary" className="px-3 py-1">
-              {filteredTools.length} tool
-              {filteredTools.length !== 1 ? "s" : ""} found
-            </Badge>
-            {selectedCategory && (
-              <span className="text-xs">
-                in <span className="font-semibold">{selectedCategory}</span>
-              </span>
-            )}
-            {searchQuery && (
-              <span className="text-xs">
-                matching{" "}
-                <span className="font-semibold">
-                  &ldquo;{searchQuery}&rdquo;
-                </span>
-              </span>
-            )}
+          <div className="text-subtle-foreground flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums">
+            <span>
+              {filteredTools.length}{" "}
+              {filteredTools.length === 1 ? "utility" : "utilities"}
+            </span>
+            {selectedCategory && <span>in {selectedCategory}</span>}
+            {searchQuery && <span>matching &ldquo;{searchQuery}&rdquo;</span>}
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="text-muted-foreground hover:text-foreground ml-1 cursor-pointer underline underline-offset-4"
+            >
+              Reset
+            </button>
           </div>
         )}
       </div>
 
-      {filteredTools.length > 0 ? (
-        <div className="space-y-10">
-          <div className="text-center">
-            <h2 className="mb-2 text-2xl font-bold md:text-3xl">
-              {searchQuery ? "Search Results" : "Tools by Category"}
-            </h2>
-            <p className="text-muted-foreground text-sm sm:text-base">
-              {searchQuery
-                ? `Found ${filteredTools.length} tool${filteredTools.length !== 1 ? "s" : ""}`
-                : "Organized by functionality for easy discovery"}
-            </p>
-          </div>
-
-          {searchQuery ? (
-            <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filteredTools.map((tool) => (
-                <Link key={tool.id} href={tool.path as Route}>
-                  <Card className="group border-border/40 bg-card/50 hover:border-primary/30 hover:shadow-primary/5 relative h-full overflow-hidden backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                    <div className="from-primary/0 via-accent/0 to-secondary/0 absolute inset-0 -z-10 bg-gradient-to-br opacity-0 transition-opacity duration-300 group-hover:opacity-10" />
-
-                    <CardHeader className="pb-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="bg-primary/10 group-hover:bg-primary/20 flex h-12 w-12 items-center justify-center rounded-xl text-2xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
-                          {tool.icon}
+      {/* Results */}
+      <div className="px-6 py-8 md:px-8">
+        {filteredTools.length > 0 ? (
+          searchQuery ? (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {filteredTools.map((tool) => {
+                const ready = isToolCompleted(tool)
+                return (
+                  <Link
+                    key={tool.id}
+                    href={tool.path as Route}
+                    className={cn(
+                      "group border-border bg-card hover:border-foreground/20 flex flex-col justify-between rounded-[12px] border p-5 transition-colors duration-150",
+                      !ready && "opacity-75"
+                    )}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="border-border bg-secondary/70 flex size-8 items-center justify-center rounded-[8px] border">
+                          <ToolIcon
+                            toolId={tool.id}
+                            category={tool.category}
+                            className={
+                              ready
+                                ? "text-foreground size-4"
+                                : "text-subtle-foreground size-4"
+                            }
+                          />
                         </div>
-                        <div className="flex flex-wrap gap-1">
-                          {tool.featured && (
-                            <Badge variant="default" className="gap-1 text-xs">
-                              <Sparkles className="h-3 w-3" />
-                              Featured
-                            </Badge>
+                        <div className="flex items-center gap-2 font-mono text-[11px]">
+                          {!ready && (
+                            <span className="border-border text-subtle-foreground rounded-[5px] border px-1.5 py-0.5">
+                              Planned
+                            </span>
                           )}
-                          {isDevelopment && isToolCompleted(tool) && (
-                            <Badge
-                              variant="default"
-                              className="bg-green-600 text-xs hover:bg-green-700"
-                            >
-                              Done
-                            </Badge>
-                          )}
-                          <Badge variant="secondary" className="text-xs">
+                          <span className="text-subtle-foreground">
                             {tool.category}
-                          </Badge>
+                          </span>
                         </div>
                       </div>
-                      <CardTitle className="group-hover:text-primary mt-3 text-lg font-bold transition-colors">
+
+                      <h3 className="text-foreground mt-4 text-[15px] font-medium">
                         {tool.title}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription className="text-muted-foreground mb-4 text-sm leading-relaxed">
+                      </h3>
+                      <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
                         {tool.description}
-                      </CardDescription>
-                      <div className="text-primary flex items-center gap-2 text-sm font-semibold transition-transform duration-200 group-hover:translate-x-2">
-                        Try Tool
-                        <ArrowRight className="h-4 w-4" />
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
+                      </p>
+                    </div>
+
+                    <div className="text-muted-foreground group-hover:text-foreground mt-5 inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-150">
+                      <span>{ready ? "Open tool" : "View status"}</span>
+                      <ArrowRight className="size-3.5 stroke-[1.5]" />
+                    </div>
+                  </Link>
+                )
+              })}
             </div>
           ) : (
-            availableCategories.map((category: string) => {
-              const categoryTools = toolsByCategory[category]
-              return (
-                <div key={category} className="space-y-6">
-                  <div className="border-border/40 flex items-center justify-between border-b pb-3">
-                    <h3 className="flex items-center gap-3 text-xl font-bold md:text-2xl">
-                      <span className="bg-primary/10 flex h-10 w-10 items-center justify-center rounded-lg text-2xl">
-                        {getCategoryIcon(category)}
+            <div className="space-y-12">
+              {availableCategories.map((category: string) => {
+                const categoryTools = toolsByCategory[category]
+                return (
+                  <section key={category} className="space-y-4">
+                    <div className="border-border flex items-center justify-between border-b pb-3">
+                      <h2 className="text-foreground flex items-center gap-2.5 text-base font-medium">
+                        <CategoryIcon
+                          category={category}
+                          className="text-subtle-foreground size-4"
+                        />
+                        <span>{category}</span>
+                      </h2>
+                      <span className="text-subtle-foreground font-mono text-xs tabular-nums">
+                        {categoryTools.length}
                       </span>
-                      {category}
-                    </h3>
-                    <Badge variant="secondary" className="px-3 py-1">
-                      {categoryTools.length} tools
-                    </Badge>
-                  </div>
+                    </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {categoryTools.map((tool) => (
-                      <Link key={tool.id} href={tool.path as Route}>
-                        <Card className="group border-border/40 bg-card/50 hover:border-primary/30 hover:shadow-primary/5 relative h-full overflow-hidden backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                          <div className="from-primary/0 via-accent/0 to-secondary/0 absolute inset-0 -z-10 bg-gradient-to-br opacity-0 transition-opacity duration-300 group-hover:opacity-10" />
-
-                          <CardHeader className="pb-3">
-                            <div className="flex items-start justify-between gap-2">
-                              <div className="bg-primary/10 group-hover:bg-primary/20 flex h-12 w-12 items-center justify-center rounded-xl text-2xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
-                                {tool.icon}
-                              </div>
-                              <div className="flex flex-wrap gap-1">
-                                {tool.featured && (
-                                  <Badge
-                                    variant="default"
-                                    className="gap-1 text-xs"
-                                  >
-                                    <Sparkles className="h-3 w-3" />
-                                    Featured
-                                  </Badge>
-                                )}
-                                {isDevelopment && isToolCompleted(tool) && (
-                                  <Badge
-                                    variant="default"
-                                    className="bg-green-600 text-xs hover:bg-green-700"
-                                  >
-                                    Done
-                                  </Badge>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                      {categoryTools.map((tool) => {
+                        const ready = isToolCompleted(tool)
+                        return (
+                          <Link
+                            key={tool.id}
+                            href={tool.path as Route}
+                            className={cn(
+                              "group border-border bg-card hover:border-foreground/20 flex flex-col justify-between rounded-[12px] border p-5 transition-colors duration-150",
+                              !ready && "opacity-75"
+                            )}
+                          >
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="border-border bg-secondary/70 flex size-8 items-center justify-center rounded-[8px] border">
+                                  <ToolIcon
+                                    toolId={tool.id}
+                                    category={tool.category}
+                                    className={
+                                      ready
+                                        ? "text-foreground size-4"
+                                        : "text-subtle-foreground size-4"
+                                    }
+                                  />
+                                </div>
+                                {!ready && (
+                                  <span className="border-border text-subtle-foreground rounded-[5px] border px-1.5 py-0.5 font-mono text-[11px]">
+                                    Planned
+                                  </span>
                                 )}
                               </div>
+
+                              <h3 className="text-foreground mt-4 text-[15px] font-medium">
+                                {tool.title}
+                              </h3>
+                              <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+                                {tool.description}
+                              </p>
                             </div>
-                            <CardTitle className="group-hover:text-primary mt-3 text-lg font-bold transition-colors">
-                              {tool.title}
-                            </CardTitle>
-                          </CardHeader>
-                          <CardContent>
-                            <CardDescription className="text-muted-foreground mb-4 text-sm leading-relaxed">
-                              {tool.description}
-                            </CardDescription>
-                            <div className="text-primary flex items-center gap-2 text-sm font-semibold transition-transform duration-200 group-hover:translate-x-2">
-                              Try Tool
-                              <ArrowRight className="h-4 w-4" />
+
+                            <div className="text-muted-foreground group-hover:text-foreground mt-5 inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-150">
+                              <span>{ready ? "Open tool" : "View status"}</span>
+                              <ArrowRight className="size-3.5 stroke-[1.5]" />
                             </div>
-                          </CardContent>
-                        </Card>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )
-            })
-          )}
-        </div>
-      ) : (
-        <Card className="border-border/40 bg-card/50 mx-auto max-w-md backdrop-blur-sm">
-          <CardContent className="space-y-4 py-12 text-center">
-            <div className="text-6xl">🔍</div>
-            <h3 className="text-xl font-bold">No tools found</h3>
-            <p className="text-muted-foreground text-sm">
-              Try adjusting your search terms or category filter
+                          </Link>
+                        )
+                      })}
+                    </div>
+                  </section>
+                )
+              })}
+            </div>
+          )
+        ) : (
+          <div className="border-border bg-card mx-auto max-w-md rounded-[12px] border p-8 text-center">
+            <div className="border-border bg-secondary mx-auto flex size-10 items-center justify-center rounded-[8px] border">
+              <Search className="text-subtle-foreground size-4 stroke-[1.5]" />
+            </div>
+            <h2 className="text-foreground mt-4 text-base font-medium">
+              No matching utilities
+            </h2>
+            <p className="text-muted-foreground mt-1 text-sm">
+              Adjust your search query or switch to All tools
             </p>
             <Button
-              onClick={clearSearch}
               variant="outline"
-              className="hover:bg-primary/10 hover:text-primary hover:border-primary/30 transition-all"
+              size="sm"
+              onClick={clearFilters}
+              className="mt-5"
             >
-              Clear Search
+              Reset filters
             </Button>
-          </CardContent>
-        </Card>
-      )}
+          </div>
+        )}
 
-      <Card className="border-border/40 bg-card/50 backdrop-blur-sm">
-        <CardContent className="space-y-6 py-8 text-center">
+        {/* Quick actions footer bar */}
+        <div className="border-border bg-card mt-12 flex flex-col justify-between gap-4 rounded-[12px] border p-5 sm:flex-row sm:items-center">
           <div>
-            <h3 className="mb-2 text-xl font-bold md:text-2xl">
-              Quick Actions
-            </h3>
-            <p className="text-muted-foreground text-sm">
-              Popular tools for your everyday workflow
+            <h2 className="text-foreground text-sm font-medium">
+              Common starting points
+            </h2>
+            <p className="text-muted-foreground mt-0.5 text-xs">
+              Jump straight to the most frequently opened tools
             </p>
           </div>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-2">
             <Link href="/tools/regex-tester">
-              <Button
-                variant="default"
-                className="gap-2 transition-all hover:scale-105"
-              >
-                <Search className="h-4 w-4" />
-                Test Regex
+              <Button variant="outline" size="sm" className="gap-1.5">
+                <Regex className="size-3.5 stroke-[1.5]" />
+                Regex tester
               </Button>
             </Link>
             <Link href="/tools/json-formatter">
-              <Button
-                variant="outline"
-                className="hover:bg-primary/10 hover:text-primary hover:border-primary/30 gap-2 transition-all hover:scale-105"
-              >
-                <Code className="h-4 w-4" />
-                Format JSON
+              <Button variant="outline" size="sm" className="gap-1.5">
+                <Braces className="size-3.5 stroke-[1.5]" />
+                JSON formatter
               </Button>
             </Link>
             <Link href="/tools/password-generator">
-              <Button
-                variant="outline"
-                className="hover:bg-primary/10 hover:text-primary hover:border-primary/30 gap-2 transition-all hover:scale-105"
-              >
-                <Sparkles className="h-4 w-4" />
-                Generate Password
+              <Button variant="outline" size="sm" className="gap-1.5">
+                <Lock className="size-3.5 stroke-[1.5]" />
+                Password generator
               </Button>
             </Link>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   )
 }

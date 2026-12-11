@@ -307,7 +307,7 @@ export function UUIDGenerator() {
                     setTimeout(() => handleGenerate(), 100)
                   }}
                 >
-                  🆔 {option.label}
+                  {option.label}
                 </Button>
               ))}
             </CardContent>

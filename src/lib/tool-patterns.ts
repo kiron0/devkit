@@ -2,44 +2,44 @@
 
 export const COMMON_FEATURES = {
   REAL_TIME: {
-    icon: "⚡",
-    title: "Real-time",
-    description: "Instant processing and results",
+    icon: "zap",
+    title: "Real-time output",
+    description: "Instant local updates as you edit",
   },
   FILE_SUPPORT: {
-    icon: "📁",
-    title: "File Support",
-    description: "Upload and download files",
+    icon: "folder",
+    title: "File import & export",
+    description: "Load files directly and save results",
   },
   COPY_READY: {
-    icon: "📋",
-    title: "Copy Ready",
-    description: "One-click copy to clipboard",
+    icon: "copy",
+    title: "One-click copy",
+    description: "Copy clean output straight to your clipboard",
   },
   VALIDATION: {
-    icon: "✅",
-    title: "Validation",
-    description: "Real-time input validation",
+    icon: "check",
+    title: "Live validation",
+    description: "Immediate syntax and input checks",
   },
   CUSTOMIZABLE: {
-    icon: "🎨",
-    title: "Customizable",
-    description: "Flexible options and settings",
+    icon: "sliders",
+    title: "Configurable options",
+    description: "Tune formatting and generator settings",
   },
   HISTORY: {
-    icon: "📋",
-    title: "History",
-    description: "Track recent operations",
+    icon: "history",
+    title: "Session history",
+    description: "Review recent runs without leaving the tab",
   },
   EXPORT: {
-    icon: "📤",
-    title: "Export",
-    description: "Download results in various formats",
+    icon: "download",
+    title: "Multiple formats",
+    description: "Download results in standard formats",
   },
   PRIVACY: {
-    icon: "🔒",
-    title: "Privacy Focused",
-    description: "All processing happens locally",
+    icon: "lock",
+    title: "Local execution",
+    description: "All processing happens in your browser",
   },
 }
 

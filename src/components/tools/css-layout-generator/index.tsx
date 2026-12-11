@@ -229,23 +229,23 @@ ${items
     {
       title: "Visual Layout Builder",
       description: "Drag and drop items to create complex layouts with ease.",
-      icon: "🎨",
+      icon: "tool",
     },
     {
       title: "Live Preview",
       description: "See your layout changes in real-time.",
-      icon: "👀",
+      icon: "tool",
     },
     {
       title: "CSS Code Generation",
       description: "Generate clean, responsive CSS code for your layouts.",
-      icon: "📄",
+      icon: "tool",
     },
     {
       title: "Customizable Options",
       description:
         "Adjust grid/flex properties like columns, rows, gaps, and alignment.",
-      icon: "⚙️",
+      icon: "tool",
     },
   ]
 

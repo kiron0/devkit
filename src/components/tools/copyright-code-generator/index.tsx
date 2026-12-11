@@ -633,25 +633,25 @@ func main() {
       title: "Multiple Formats",
       description:
         "Generate copyright notices for HTML, PHP, JavaScript, React, Vue, and 30+ programming languages.",
-      icon: "💻",
+      icon: "tool",
     },
     {
       title: "Dynamic Years",
       description:
         "Auto-updating year placeholders that stay current without manual updates.",
-      icon: "📅",
+      icon: "tool",
     },
     {
       title: "Custom Templates",
       description:
         "Choose from pre-built templates or create your own custom copyright text.",
-      icon: "📝",
+      icon: "tool",
     },
     {
       title: "Legal Protection",
       description:
         "Proper copyright notices help protect your intellectual property rights.",
-      icon: "⚖️",
+      icon: "tool",
     },
   ]
 
