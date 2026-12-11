@@ -8,7 +8,7 @@ import {
   Loader2,
   Trash2,
   Upload,
-} from "lucide-react"
+} from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { toast } from "@/hooks/use-toast"

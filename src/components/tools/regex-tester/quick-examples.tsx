@@ -1,7 +1,7 @@
 "use client"
 
 import type { RegexExample } from "@/types"
-import { Zap } from "lucide-react"
+import { Zap } from "@/components/icons"
 
 import { REGEX_EXAMPLES } from "@/lib/regex-engine"
 import { cn } from "@/lib/utils"

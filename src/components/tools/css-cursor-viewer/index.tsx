@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Copy, Search } from "lucide-react"
+import { Copy, Search } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"

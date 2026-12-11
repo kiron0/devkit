@@ -1,4 +1,4 @@
-import { FileText, ImageIcon, X } from "lucide-react"
+import { FileText, ImageIcon, X } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"

@@ -4,7 +4,7 @@ import * as React from "react"
 import { Route } from "next"
 import { useRouter } from "nextjs-toploader/app"
 import { getPlannedTools, getReadyTools, type Tool } from "@/utils"
-import { ArrowRight, Search } from "lucide-react"
+import { ArrowRight, Search } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import {

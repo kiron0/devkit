@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { colorUtils } from "@/utils"
-import { Palette, RefreshCw } from "lucide-react"
+import { Palette, RefreshCw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Button } from "@/components/ui/button"

@@ -1,7 +1,7 @@
 "use client"
 
 import type { RegexTestResult } from "@/types"
-import { SearchX } from "lucide-react"
+import { SearchX } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { EmptyState, LoadingSpinner } from "@/components/common"

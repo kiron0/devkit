@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Config } from "@/config"
-import { FileText, RotateCcw } from "lucide-react"
+import { FileText, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Button } from "@/components/ui/button"

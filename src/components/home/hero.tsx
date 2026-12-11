@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { getToolStats } from "@/utils"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight } from "@/components/icons"
 
 import { buttonVariants } from "@/components/ui/button"
 import { Kbd, useCommandMenu } from "@/components/common"

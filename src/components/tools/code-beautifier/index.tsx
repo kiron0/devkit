@@ -7,7 +7,7 @@ import {
   html as htmlBeautify,
   js as jsBeautify,
 } from "js-beautify"
-import { Code2, Download, RotateCcw, Upload, Zap } from "lucide-react"
+import { Code2, Download, RotateCcw, Upload, Zap } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { toast } from "@/hooks/use-toast"

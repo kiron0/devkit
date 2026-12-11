@@ -1,7 +1,7 @@
 import { Route } from "next"
 import Link from "next/link"
 import { Config } from "@/config"
-import { ArrowUpRight, Code2, Cpu, ShieldCheck } from "lucide-react"
+import { ArrowUpRight, Code2, Cpu, ShieldCheck } from "@/components/icons"
 
 const PRINCIPLES = [
   {

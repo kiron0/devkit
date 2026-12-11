@@ -7,7 +7,7 @@ import {
   GIT_FLAGS,
   GIT_OPERATIONS,
 } from "@/utils"
-import { Copy, GitBranch } from "lucide-react"
+import { Copy, GitBranch } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"

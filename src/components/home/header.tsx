@@ -4,7 +4,7 @@ import * as React from "react"
 import { Route } from "next"
 import Link from "next/link"
 import { Config } from "@/config"
-import { GitBranch, Menu, Search } from "lucide-react"
+import { GitHub, Menu, Search } from "@/components/icons"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
@@ -95,7 +95,7 @@ export function Header() {
             })}
             aria-label="GitHub"
           >
-            <GitBranch className="size-4 stroke-[1.5]" />
+            <GitHub className="size-4 stroke-[1.5]" />
           </Link>
 
           <Link
@@ -174,7 +174,7 @@ export function Header() {
                       className: "w-full justify-center gap-2",
                     })}
                   >
-                    <GitBranch className="size-4 stroke-[1.5]" />
+                    <GitHub className="size-4 stroke-[1.5]" />
                     GitHub
                   </Link>
                 </div>

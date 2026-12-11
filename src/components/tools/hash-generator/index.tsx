@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react"
 import { Config } from "@/config"
-import { FileText, Lock, RefreshCw, Upload } from "lucide-react"
+import { FileText, Lock, RefreshCw, Upload } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { toast } from "@/hooks/use-toast"

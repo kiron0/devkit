@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Download, FileText, Loader2, RefreshCw, Upload, X } from "lucide-react"
+import { Download, FileText, Loader2, RefreshCw, Upload, X } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"

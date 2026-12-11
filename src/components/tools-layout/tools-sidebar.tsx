@@ -14,11 +14,11 @@ import {
 import {
   ChevronDown,
   ChevronRight,
-  GitBranch,
+  GitHub,
   Home,
   LayoutGrid,
   Search,
-} from "lucide-react"
+} from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { Separator } from "@/components/ui/separator"
@@ -268,7 +268,7 @@ export function ToolsSidebar({
             className="text-subtle-foreground hover:text-sidebar-foreground transition-colors duration-150"
             aria-label="GitHub repository"
           >
-            <GitBranch className="size-4 stroke-[1.5]" />
+            <GitHub className="size-4 stroke-[1.5]" />
           </Link>
         </div>
       </SidebarFooter>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useState } from "react"
-import { Code, RotateCcw, Upload, Zap } from "lucide-react"
+import { Code, RotateCcw, Upload, Zap } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { useToolControls } from "@/hooks/use-tool-controls"

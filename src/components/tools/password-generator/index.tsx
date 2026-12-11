@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
-import { Eye, EyeOff, History, RefreshCw, Shield, Zap } from "lucide-react"
+import { Eye, EyeOff, History, RefreshCw, Shield, Zap } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { toast } from "@/hooks/use-toast"

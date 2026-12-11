@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowLeft, Wrench } from "lucide-react"
+import { ArrowLeft, Wrench } from "@/components/icons"
 
 import { buttonVariants } from "@/components/ui/button"
 

@@ -3,7 +3,7 @@
 import { Route } from "next"
 import Link from "next/link"
 import { Config } from "@/config"
-import { ArrowUp, GitBranch } from "lucide-react"
+import { ArrowUp, GitHub } from "@/components/icons"
 
 import { Logo } from "@/components/common"
 
@@ -88,7 +88,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm transition-colors duration-150"
               >
-                <GitBranch className="size-4 stroke-[1.5]" />
+                <GitHub className="size-4 stroke-[1.5]" />
                 <span>GitHub</span>
               </Link>
             </div>

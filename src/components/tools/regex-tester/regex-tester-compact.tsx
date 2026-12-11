@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ExternalLink, Hash, Mail, Phone, Regex } from "lucide-react"
+import { ExternalLink, Hash, Mail, Phone, Regex } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { useRegex } from "@/hooks/use-regex"

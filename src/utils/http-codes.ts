@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle, Clock, Info, XCircle } from "lucide-react"
+import { AlertTriangle, CheckCircle, Clock, Info, XCircle } from "@/components/icons"
 
 interface HTTPStatus {
   code: number

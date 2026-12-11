@@ -9,7 +9,7 @@ import {
   FileText,
   RotateCcw,
   Upload,
-} from "lucide-react"
+} from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { cn } from "@/lib/utils"

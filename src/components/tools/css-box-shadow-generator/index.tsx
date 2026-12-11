@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Code, Copy, Plus, Trash2 } from "lucide-react"
+import { Code, Copy, Plus, Trash2 } from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"

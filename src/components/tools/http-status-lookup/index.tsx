@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { CATEGORY_COLORS, CATEGORY_ICONS, HTTP_STATUSES } from "@/utils"
-import { Search } from "lucide-react"
+import { Search } from "@/components/icons"
 
 import { Badge } from "@/components/ui/badge"
 import {

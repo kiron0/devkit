@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react"
 import { Config } from "@/config"
-import { FileText, RotateCcw, Upload } from "lucide-react"
+import { FileText, RotateCcw, Upload } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"

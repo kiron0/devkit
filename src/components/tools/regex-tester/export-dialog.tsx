@@ -1,7 +1,7 @@
 "use client"
 
 import type { RegexAnalysis, RegexFlags, RegexTestResult } from "@/types"
-import { Download, ExternalLink, FileText } from "lucide-react"
+import { Download, ExternalLink, FileText } from "@/components/icons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useCallback, useState } from "react"
-import { Download, RefreshCw, Trash2 } from "lucide-react"
+import { Download, RefreshCw, Trash2 } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { cn } from "@/lib/utils"

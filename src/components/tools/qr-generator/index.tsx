@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import ImagePreview from "next/image"
-import { Download, RotateCcw, Upload, X } from "lucide-react"
+import { Download, RotateCcw, Upload, X } from "@/components/icons"
 import QRCodeStyling, {
   CornerDotType,
   CornerSquareType,

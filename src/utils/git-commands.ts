@@ -6,7 +6,7 @@ import {
   GitPullRequest,
   History,
   Settings,
-} from "lucide-react"
+} from "@/components/icons"
 
 export interface CommandBuilder {
   operation: string

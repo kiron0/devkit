@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { format } from "date-fns"
-import { Calendar, CalendarDays, Clock, RefreshCw } from "lucide-react"
+import { Calendar, CalendarDays, Clock, RefreshCw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Badge } from "@/components/ui/badge"

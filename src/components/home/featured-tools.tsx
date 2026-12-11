@@ -1,7 +1,7 @@
 import { Route } from "next"
 import Link from "next/link"
 import { getFeaturedTools, getReadyTools } from "@/utils"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight } from "@/components/icons"
 
 import { ToolIcon } from "@/components/common"
 

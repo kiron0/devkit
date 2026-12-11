@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Route } from "next"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { Kbd } from "@/components/common"

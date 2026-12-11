@@ -8,7 +8,7 @@ import {
   RotateCcw,
   RotateCw,
   Upload,
-} from "lucide-react"
+} from "@/components/icons"
 
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"

@@ -9,7 +9,7 @@ import {
   TOOL_CATEGORIES,
   TOOLS,
 } from "@/utils"
-import { ArrowRight, Braces, Lock, Regex, Search, X } from "lucide-react"
+import { ArrowRight, Braces, Lock, Regex, Search, X } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"

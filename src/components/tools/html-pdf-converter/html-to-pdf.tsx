@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { Config } from "@/config"
 import * as culori from "culori"
 import { jsPDF } from "jspdf"
-import { Download, Loader2, RefreshCw } from "lucide-react"
+import { Download, Loader2, RefreshCw } from "@/components/icons"
 
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { toast } from "@/hooks/use-toast"
