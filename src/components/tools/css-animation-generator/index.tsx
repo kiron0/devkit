@@ -366,7 +366,7 @@ ${keyframesCSS}
     try {
       await navigator.clipboard.writeText(generateCSS())
       toast({
-        title: "CSS copied!",
+        title: "CSS copied",
         description: "Animation CSS has been copied to clipboard",
       })
     } catch (error) {

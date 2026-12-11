@@ -127,7 +127,7 @@ export function PomodoroTimer() {
                 </div>
                 <div
                   data-testid="pomodoro-display"
-                  className="font-mono text-6xl font-bold tracking-tight tabular-nums"
+                  className="font-mono text-6xl font-medium tracking-tight tabular-nums"
                 >
                   {mins}:{secs}
                 </div>

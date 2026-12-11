@@ -328,7 +328,7 @@ module.exports = {
     try {
       await navigator.clipboard.writeText(css)
       toast({
-        title: "CSS copied!",
+        title: "CSS copied",
         description: `${type === "css" ? "CSS" : "Tailwind CSS"} has been copied to clipboard`,
       })
     } catch (error) {

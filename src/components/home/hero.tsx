@@ -15,7 +15,7 @@ export function Hero() {
   const stats = getToolStats()
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-16">
+    <section className="relative flex flex-col justify-between overflow-hidden pt-16 lg:min-h-[100svh]">
       <div
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#141415] opacity-0 dark:opacity-100"
         aria-hidden="true"
@@ -92,11 +92,17 @@ export function Hero() {
               <span className="text-brand font-medium">{stats.readyTools}</span>{" "}
               ready tools
             </span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
             <span>100% client-side</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
             <span>0 ms server latency</span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
             <button
               type="button"
               onClick={() => setCommandOpen(true)}

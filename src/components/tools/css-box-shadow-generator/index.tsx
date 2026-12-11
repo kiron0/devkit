@@ -323,7 +323,7 @@ export function CSSBoxShadowGenerator() {
     try {
       await navigator.clipboard.writeText(generateCSS())
       toast({
-        title: "CSS copied!",
+        title: "CSS copied",
         description: "Box shadow CSS has been copied to clipboard",
       })
     } catch (error) {
@@ -340,7 +340,7 @@ export function CSSBoxShadowGenerator() {
     try {
       await navigator.clipboard.writeText(generateTailwindCSS())
       toast({
-        title: "Tailwind copied!",
+        title: "Tailwind copied",
         description: "Tailwind classes have been copied to clipboard",
       })
     } catch (error) {

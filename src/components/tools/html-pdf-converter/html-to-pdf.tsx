@@ -728,9 +728,9 @@ export function HtmlToPdf() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center justify-between">
+          <CardTitle className="flex flex-wrap items-center justify-between gap-2">
             <span>Preview</span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Badge variant="secondary">
                 {pdfStats.pages} Page
                 {pdfStats.pages !== 1 ? "s" : ""}

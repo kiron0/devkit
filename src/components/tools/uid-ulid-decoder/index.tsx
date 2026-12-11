@@ -107,7 +107,7 @@ export function UidUlidDecoder() {
                   id="uid-input"
                   value={idInput}
                   onChange={(e) => setIdInput(e.target.value)}
-                  placeholder="Paste UUID, ULID, ObjectId, or Snowflake..."
+                  placeholder="Paste a UUID, ULID, ObjectId or Snowflake"
                   className="font-mono text-sm"
                 />
                 <CopyButton text={decoded.canonical} />
@@ -118,14 +118,16 @@ export function UidUlidDecoder() {
               <div className="bg-muted/40 space-y-2 rounded-lg border p-4 text-sm">
                 <div className="flex justify-between gap-4">
                   <span className="text-muted-foreground">Canonical</span>
-                  <span className="font-mono font-medium">
+                  <span className="min-w-0 font-mono font-medium break-all">
                     {decoded.canonical}
                   </span>
                 </div>
                 {decoded.details.map((row) => (
                   <div key={row.label} className="flex justify-between gap-4">
                     <span className="text-muted-foreground">{row.label}</span>
-                    <span className="font-mono">{row.value}</span>
+                    <span className="min-w-0 text-right font-mono break-all">
+                      {row.value}
+                    </span>
                   </div>
                 ))}
               </div>

@@ -320,7 +320,7 @@ export function MetaTagGenerator() {
     try {
       await navigator.clipboard.writeText(generateHTML())
       toast({
-        title: "HTML copied!",
+        title: "HTML copied",
         description: "Complete HTML has been copied to clipboard",
       })
     } catch (error) {
@@ -337,7 +337,7 @@ export function MetaTagGenerator() {
     try {
       await navigator.clipboard.writeText(generateMetaTagsOnly())
       toast({
-        title: "Meta tags copied!",
+        title: "Meta tags copied",
         description: "Meta tags have been copied to clipboard",
       })
     } catch (error) {

@@ -43,7 +43,7 @@ export function RepetitiveWordDetector() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-3">
             <Label htmlFor="rw-window" className="text-sm whitespace-nowrap">
               Echo Window ({windowWords} words)
             </Label>

@@ -254,7 +254,7 @@ export function LogoGenerator() {
                     value={shape}
                     onValueChange={(v) => setShape(v as BadgeShape)}
                   >
-                    <SelectTrigger id="logo-shape">
+                    <SelectTrigger id="logo-shape" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -272,7 +272,7 @@ export function LogoGenerator() {
                     value={motif}
                     onValueChange={(v) => setMotif(v as EmblemMotif)}
                   >
-                    <SelectTrigger id="logo-motif">
+                    <SelectTrigger id="logo-motif" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

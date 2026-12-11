@@ -191,8 +191,8 @@ export function ImageBackgroundRemover() {
         )
 
         toast({
-          title: "Success!",
-          description: `Background removed from ${image.originalFile.name}`,
+          title: "Background removed",
+          description: image.originalFile.name,
         })
       } else if (selectedModel === "modnet") {
         const { segmentImage } = await import("remove-bg-browser")
@@ -226,8 +226,8 @@ export function ImageBackgroundRemover() {
         )
 
         toast({
-          title: "Success!",
-          description: `Background removed from ${image.originalFile.name}`,
+          title: "Background removed",
+          description: image.originalFile.name,
         })
       } else {
         await processImageBasic(image)
@@ -427,7 +427,7 @@ export function ImageBackgroundRemover() {
             >
               <ImageIcon className="text-muted-foreground mx-auto mb-4 h-12 w-12" />
               <p className="mb-2 text-lg font-medium">
-                Upload or drop files here!
+                Upload or drop images here
               </p>
               <p className="text-muted-foreground text-sm">
                 You can also paste images from clipboard (Ctrl+V)
@@ -443,7 +443,7 @@ export function ImageBackgroundRemover() {
             </div>
 
             <div className="flex items-center justify-end">
-              <div className="flex gap-2">
+              <div className="flex flex-wrap justify-end gap-2">
                 <Button
                   onClick={processAllImages}
                   disabled={

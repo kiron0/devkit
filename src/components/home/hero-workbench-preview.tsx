@@ -91,7 +91,7 @@ export function HeroWorkbenchPreview() {
   return (
     <div className="border-border bg-card text-card-foreground animate-unslop-enter rounded-t-[16px] border border-b-0 shadow-[0_-8px_32px_rgba(0,0,0,0.08)] dark:shadow-none">
       <div className="border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <div
             className="hidden items-center gap-1.5 sm:flex"
             aria-hidden="true"
@@ -108,9 +108,9 @@ export function HeroWorkbenchPreview() {
           >
             {(
               [
-                { id: "regex", label: "Regex Tester" },
-                { id: "json", label: "JSON Formatter" },
-                { id: "jwt", label: "JWT Inspector" },
+                { id: "regex", label: "Regex Tester", short: "Regex" },
+                { id: "json", label: "JSON Formatter", short: "JSON" },
+                { id: "jwt", label: "JWT Inspector", short: "JWT" },
               ] as const
             ).map((item) => (
               <button
@@ -120,13 +120,14 @@ export function HeroWorkbenchPreview() {
                 aria-selected={tab === item.id}
                 onClick={() => setTab(item.id)}
                 className={cn(
-                  "h-7 cursor-pointer rounded-[6px] px-2.5 text-xs font-medium transition-colors duration-150",
+                  "h-7 cursor-pointer rounded-[6px] px-2.5 text-xs font-medium whitespace-nowrap transition-colors duration-150",
                   tab === item.id
                     ? "bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                {item.label}
+                <span className="sm:hidden">{item.short}</span>
+                <span className="hidden sm:inline">{item.label}</span>
               </button>
             ))}
           </div>

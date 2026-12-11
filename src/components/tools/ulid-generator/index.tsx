@@ -134,7 +134,7 @@ export function UlidGenerator() {
                 <div className="bg-muted/40 space-y-2 rounded-lg border p-3 text-sm">
                   <div className="flex justify-between gap-4">
                     <span className="text-muted-foreground">Canonical</span>
-                    <span className="font-mono font-medium">
+                    <span className="min-w-0 font-mono font-medium break-all">
                       {decoded.normalized}
                     </span>
                   </div>

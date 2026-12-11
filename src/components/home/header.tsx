@@ -19,7 +19,7 @@ import {
   ChevronRight,
   GitHub,
   Info,
-  MoreHorizontal,
+  Menu,
   Search,
   ShieldCheck,
   Wrench,
@@ -73,31 +73,31 @@ export function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 md:flex">
+          <nav className="hidden items-center gap-6 lg:flex">
             <button
               type="button"
               onClick={() => scrollToSection("why-choose-us")}
-              className="text-muted-foreground hover:text-foreground cursor-pointer text-sm transition-colors duration-150"
+              className="text-muted-foreground hover:text-foreground cursor-pointer text-sm whitespace-nowrap transition-colors duration-150"
             >
               Why DevKit
             </button>
             <button
               type="button"
               onClick={() => scrollToSection("featured-tools")}
-              className="text-muted-foreground hover:text-foreground cursor-pointer text-sm transition-colors duration-150"
+              className="text-muted-foreground hover:text-foreground cursor-pointer text-sm whitespace-nowrap transition-colors duration-150"
             >
               Featured
             </button>
             <Link
               href="/tools"
-              className="text-muted-foreground hover:text-foreground text-sm transition-colors duration-150"
+              className="text-muted-foreground hover:text-foreground text-sm whitespace-nowrap transition-colors duration-150"
             >
               All tools
             </Link>
             <button
               type="button"
               onClick={() => scrollToSection("about")}
-              className="text-muted-foreground hover:text-foreground cursor-pointer text-sm transition-colors duration-150"
+              className="text-muted-foreground hover:text-foreground cursor-pointer text-sm whitespace-nowrap transition-colors duration-150"
             >
               About
             </button>
@@ -145,13 +145,13 @@ export function Header() {
           </Link>
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="md:hidden">
+            <SheetTrigger asChild className="lg:hidden">
               <Button
                 variant="ghost"
                 size="icon"
                 className="text-muted-foreground hover:text-foreground size-8 rounded-lg"
               >
-                <MoreHorizontal className="size-4" />
+                <Menu className="size-4.5" />
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
@@ -170,22 +170,22 @@ export function Header() {
                       setIsOpen(false)
                       setCommandOpen(true)
                     }}
-                    className="border-border bg-card/80 text-muted-foreground hover:bg-accent/60 hover:text-foreground flex h-10 w-full cursor-pointer items-center justify-between rounded-xl border px-3 text-sm transition-colors duration-150"
+                    className="border-border bg-card/80 text-muted-foreground hover:bg-accent/60 hover:text-foreground flex h-10 w-full cursor-pointer items-center justify-between rounded-[10px] border px-3 text-sm transition-colors duration-150"
                   >
                     <span className="flex items-center gap-2.5">
                       <Search className="size-4" />
-                      <span>Search tools...</span>
+                      <span>Search tools</span>
                     </span>
                     <Kbd>⌘K</Kbd>
                   </button>
 
-                  <nav className="border-border/70 bg-card/50 divide-border/60 flex flex-col divide-y overflow-hidden rounded-2xl border">
+                  <nav className="border-border/70 bg-card/50 divide-border/60 flex flex-col divide-y overflow-hidden rounded-[12px] border">
                     <button
                       type="button"
                       onClick={() => scrollToSection("why-choose-us")}
                       className="text-foreground hover:bg-accent/60 flex cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 active:scale-[0.99]"
                     >
-                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[10px]">
+                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[8px]">
                         <ShieldCheck className="size-4" />
                       </span>
                       <span className="flex-1">Why DevKit</span>
@@ -196,7 +196,7 @@ export function Header() {
                       onClick={() => scrollToSection("featured-tools")}
                       className="text-foreground hover:bg-accent/60 flex cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 active:scale-[0.99]"
                     >
-                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[10px]">
+                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[8px]">
                         <Zap className="size-4" />
                       </span>
                       <span className="flex-1">Featured</span>
@@ -207,7 +207,7 @@ export function Header() {
                       onClick={() => setIsOpen(false)}
                       className="text-foreground hover:bg-accent/60 flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium transition-colors duration-150 active:scale-[0.99]"
                     >
-                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[10px]">
+                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[8px]">
                         <Wrench className="size-4" />
                       </span>
                       <span className="flex-1">All tools</span>
@@ -218,7 +218,7 @@ export function Header() {
                       onClick={() => scrollToSection("about")}
                       className="text-foreground hover:bg-accent/60 flex cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 active:scale-[0.99]"
                     >
-                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[10px]">
+                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[8px]">
                         <Info className="size-4" />
                       </span>
                       <span className="flex-1">About</span>
@@ -233,7 +233,7 @@ export function Header() {
                     onClick={() => setIsOpen(false)}
                     className={buttonVariants({
                       variant: "default",
-                      className: "w-full justify-center rounded-xl",
+                      className: "w-full justify-center",
                     })}
                   >
                     Open workbench
@@ -245,7 +245,7 @@ export function Header() {
                     onClick={() => setIsOpen(false)}
                     className={buttonVariants({
                       variant: "outline",
-                      className: "w-full justify-center gap-2 rounded-xl",
+                      className: "w-full justify-center gap-2",
                     })}
                   >
                     <GitHub className="size-4" />

@@ -112,15 +112,16 @@ export function ToolsSidebar({
           </SidebarGroupLabel>
           <SidebarMenu className="gap-0.5">
             <SidebarMenuItem key="home">
-              <Link href="/" onClick={() => handleToolClick(null)}>
-                <SidebarMenuButton
-                  tooltip="Home"
-                  className="text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground h-8 gap-2.5 rounded-[8px] px-2 transition-colors duration-150"
-                >
+              <SidebarMenuButton
+                asChild
+                tooltip="Home"
+                className="text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground h-8 gap-2.5 rounded-[8px] px-2 transition-colors duration-150"
+              >
+                <Link href="/" onClick={() => handleToolClick(null)}>
                   <Home className="text-subtle-foreground size-4 shrink-0 stroke-[1.5]" />
                   <span className="text-sm">Home</span>
-                </SidebarMenuButton>
-              </Link>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem key="tools">
               <SidebarMenuButton
@@ -194,66 +195,72 @@ export function ToolsSidebar({
           </SidebarGroup>
         ))}
 
-        <Separator className="bg-sidebar-border my-4" />
+        {stats.plannedTools > 0 && (
+          <>
+            <Separator className="bg-sidebar-border my-4" />
 
-        <div className="px-1 pb-4">
-          <button
-            type="button"
-            onClick={() => setShowPlanned((prev) => !prev)}
-            className="text-subtle-foreground hover:text-sidebar-foreground flex h-8 w-full items-center justify-between rounded-[8px] px-2 text-xs transition-colors duration-150"
-          >
-            <span className="flex items-center gap-1.5">
-              {showPlanned ? (
-                <ChevronDown className="size-3.5 stroke-[1.5]" />
-              ) : (
-                <ChevronRight className="size-3.5 stroke-[1.5]" />
+            <div className="px-1 pb-4">
+              <button
+                type="button"
+                onClick={() => setShowPlanned((prev) => !prev)}
+                className="text-subtle-foreground hover:text-sidebar-foreground flex h-8 w-full items-center justify-between rounded-[8px] px-2 text-xs transition-colors duration-150"
+              >
+                <span className="flex items-center gap-1.5">
+                  {showPlanned ? (
+                    <ChevronDown className="size-3.5 stroke-[1.5]" />
+                  ) : (
+                    <ChevronRight className="size-3.5 stroke-[1.5]" />
+                  )}
+                  <span>Planned utilities</span>
+                </span>
+                <span className="font-mono text-[11px] tabular-nums">
+                  {stats.plannedTools}
+                </span>
+              </button>
+
+              {showPlanned && (
+                <div className="mt-2 space-y-3">
+                  {Object.entries(plannedByCategory).map(
+                    ([category, tools]) => (
+                      <SidebarGroup key={category} className="p-0">
+                        <SidebarGroupLabel className="text-subtle-foreground flex h-auto items-center justify-between px-2 pb-1 text-[11px] font-normal tracking-normal">
+                          <span>{category}</span>
+                          <span className="font-mono tabular-nums">
+                            {tools.length}
+                          </span>
+                        </SidebarGroupLabel>
+                        <SidebarMenu className="gap-0.5">
+                          {tools.map((tool) => {
+                            const isActive = selectedTool === tool.id
+                            return (
+                              <SidebarMenuItem key={tool.id}>
+                                <SidebarMenuButton
+                                  isActive={isActive}
+                                  onClick={() => handleToolClick(tool.id)}
+                                  tooltip={`${tool.title} (Planned)`}
+                                  className="text-subtle-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-foreground h-8 gap-2.5 rounded-[8px] px-2 transition-colors duration-150"
+                                >
+                                  <ToolIcon
+                                    toolId={tool.id}
+                                    category={tool.category}
+                                    className="text-subtle-foreground"
+                                  />
+                                  <span className="truncate text-sm">
+                                    {tool.title}
+                                  </span>
+                                </SidebarMenuButton>
+                              </SidebarMenuItem>
+                            )
+                          })}
+                        </SidebarMenu>
+                      </SidebarGroup>
+                    )
+                  )}
+                </div>
               )}
-              <span>Planned utilities</span>
-            </span>
-            <span className="font-mono text-[11px] tabular-nums">
-              {stats.plannedTools}
-            </span>
-          </button>
-
-          {showPlanned && (
-            <div className="mt-2 space-y-3">
-              {Object.entries(plannedByCategory).map(([category, tools]) => (
-                <SidebarGroup key={category} className="p-0">
-                  <SidebarGroupLabel className="text-subtle-foreground flex h-auto items-center justify-between px-2 pb-1 text-[11px] font-normal tracking-normal">
-                    <span>{category}</span>
-                    <span className="font-mono tabular-nums">
-                      {tools.length}
-                    </span>
-                  </SidebarGroupLabel>
-                  <SidebarMenu className="gap-0.5">
-                    {tools.map((tool) => {
-                      const isActive = selectedTool === tool.id
-                      return (
-                        <SidebarMenuItem key={tool.id}>
-                          <SidebarMenuButton
-                            isActive={isActive}
-                            onClick={() => handleToolClick(tool.id)}
-                            tooltip={`${tool.title} (Planned)`}
-                            className="text-subtle-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-foreground h-8 gap-2.5 rounded-[8px] px-2 transition-colors duration-150"
-                          >
-                            <ToolIcon
-                              toolId={tool.id}
-                              category={tool.category}
-                              className="text-subtle-foreground"
-                            />
-                            <span className="truncate text-sm">
-                              {tool.title}
-                            </span>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      )
-                    })}
-                  </SidebarMenu>
-                </SidebarGroup>
-              ))}
             </div>
-          )}
-        </div>
+          </>
+        )}
       </SidebarContent>
 
       <SidebarFooter className="border-sidebar-border border-t px-4 py-3">

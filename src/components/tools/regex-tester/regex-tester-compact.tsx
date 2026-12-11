@@ -60,16 +60,17 @@ export function RegexTesterCompact({
             <Regex className="text-subtle-foreground size-4 stroke-[1.5]" />
             <span>Quick regex tester</span>
           </div>
-          <Link href="/tools/regex-tester">
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-1.5 font-mono text-xs"
-            >
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="gap-1.5 font-mono text-xs"
+          >
+            <Link href="/tools/regex-tester">
               Open full tester
               <ExternalLink className="size-3.5 stroke-[1.5]" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6 pt-6">
@@ -78,13 +79,13 @@ export function RegexTesterCompact({
             <PatternInput
               value={pattern}
               onChange={handlePatternChange}
-              placeholder="Enter regex pattern (e.g. \d+)"
+              placeholder="Pattern, e.g. \d+"
               showCopyButton={false}
             />
             <TestStringInput
               value={testString}
               onChange={handleTestStringChange}
-              placeholder="Enter test string"
+              placeholder="Text to test"
               textareaClassName="resize-none min-h-[112px] font-mono text-sm"
               rows={5}
               showCopyButton={false}

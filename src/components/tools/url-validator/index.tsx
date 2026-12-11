@@ -39,6 +39,7 @@ export function UrlValidator() {
               variant="outline"
               size="sm"
               onClick={() => setUrl(preset)}
+              className="h-auto min-h-8 max-w-full text-left break-all whitespace-normal"
             >
               {preset}
             </Button>

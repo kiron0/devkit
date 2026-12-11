@@ -49,7 +49,7 @@ export function CopyButton({
       ) : (
         <Copy className="h-4 w-4" />
       )}
-      {showText && (copied ? "Copied!" : "Copy")}
+      {showText && (copied ? "Copied" : "Copy")}
     </Button>
   )
 }

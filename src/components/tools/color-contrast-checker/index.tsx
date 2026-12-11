@@ -93,7 +93,7 @@ export function ColorContrastChecker() {
                 </span>
                 <span
                   data-testid="wcag-ratio"
-                  className="font-mono text-3xl font-bold"
+                  className="font-mono text-3xl font-medium"
                 >
                   {report.ratioFormatted}
                 </span>
@@ -132,7 +132,7 @@ export function ColorContrastChecker() {
                 style={{ backgroundColor: bgSafe, color: fgSafe }}
                 className="border-border space-y-3 rounded-lg border p-6"
               >
-                <div className="text-xl font-bold">
+                <div className="text-xl font-medium">
                   Large Heading Sample (20px Bold)
                 </div>
                 <p className="text-sm leading-relaxed">

@@ -176,12 +176,12 @@ export function PasswordGenerator() {
       return {
         label: "Strong",
         color: "bg-green-500",
-        description: "Great password!",
+        description: "Hard to guess",
       }
     return {
       label: "Very Strong",
       color: "bg-green-600",
-      description: "Excellent password security!",
+      description: "Very hard to guess",
     }
   }
 
@@ -279,7 +279,7 @@ export function PasswordGenerator() {
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-4 text-sm">
+              <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                 <div>
                   <span className="text-muted-foreground">Length:</span>
                   <span className="ml-2 font-mono">
@@ -290,7 +290,7 @@ export function PasswordGenerator() {
                   <span className="text-muted-foreground">Combinations:</span>
                   <span className="ml-2 font-mono">
                     {estimatedCombinations > 1e12
-                      ? `${(estimatedCombinations / 1e12).toFixed(1)}T`
+                      ? estimatedCombinations.toExponential(1)
                       : estimatedCombinations.toLocaleString()}
                   </span>
                 </div>

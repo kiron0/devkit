@@ -630,7 +630,7 @@ ${result.resourceHttpsCheck.message}
                 <CardContent>
                   <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-sky-600">
+                      <div className="text-foreground text-2xl font-medium tabular-nums">
                         {seoScore.technical}%
                       </div>
                       <div className="text-muted-foreground text-sm">
@@ -639,7 +639,7 @@ ${result.resourceHttpsCheck.message}
                       <Progress value={seoScore.technical} className="mt-2" />
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-green-600">
+                      <div className="text-foreground text-2xl font-medium tabular-nums">
                         {seoScore.content}%
                       </div>
                       <div className="text-muted-foreground text-sm">
@@ -648,7 +648,7 @@ ${result.resourceHttpsCheck.message}
                       <Progress value={seoScore.content} className="mt-2" />
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-purple-600">
+                      <div className="text-foreground text-2xl font-medium tabular-nums">
                         {seoScore.social}%
                       </div>
                       <div className="text-muted-foreground text-sm">
@@ -657,7 +657,7 @@ ${result.resourceHttpsCheck.message}
                       <Progress value={seoScore.social} className="mt-2" />
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-orange-600">
+                      <div className="text-foreground text-2xl font-medium tabular-nums">
                         {seoScore.performance}%
                       </div>
                       <div className="text-muted-foreground text-sm">
@@ -666,7 +666,7 @@ ${result.resourceHttpsCheck.message}
                       <Progress value={seoScore.performance} className="mt-2" />
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-red-600">
+                      <div className="text-foreground text-2xl font-medium tabular-nums">
                         {seoScore.security}%
                       </div>
                       <div className="text-muted-foreground text-sm">
@@ -689,7 +689,7 @@ ${result.resourceHttpsCheck.message}
                   <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                     <div className="rounded-lg bg-sky-50 p-4 text-center dark:bg-sky-950/50">
                       <Clock className="mx-auto mb-2 h-8 w-8 text-sky-600" />
-                      <div className="text-2xl font-bold text-sky-600">
+                      <div className="text-foreground text-2xl font-medium tabular-nums">
                         {result.responseTime}ms
                       </div>
                       <div className="text-muted-foreground text-sm">
@@ -698,7 +698,7 @@ ${result.resourceHttpsCheck.message}
                     </div>
                     <div className="rounded-lg bg-green-50 p-4 text-center dark:bg-green-950/50">
                       <Download className="mx-auto mb-2 h-8 w-8 text-green-600" />
-                      <div className="text-2xl font-bold text-green-600">
+                      <div className="text-foreground text-2xl font-medium tabular-nums">
                         {formatFileSize(result.fileSize)}
                       </div>
                       <div className="text-muted-foreground text-sm">
@@ -707,7 +707,7 @@ ${result.resourceHttpsCheck.message}
                     </div>
                     <div className="rounded-lg bg-purple-50 p-4 text-center dark:bg-purple-950/50">
                       <FileText className="mx-auto mb-2 h-8 w-8 text-purple-600" />
-                      <div className="text-2xl font-bold text-purple-600">
+                      <div className="text-foreground text-2xl font-medium tabular-nums">
                         {result.wordCount.count}
                       </div>
                       <div className="text-muted-foreground text-sm">
@@ -716,7 +716,7 @@ ${result.resourceHttpsCheck.message}
                     </div>
                     <div className="rounded-lg bg-orange-50 p-4 text-center dark:bg-orange-950/50">
                       <Link className="mx-auto mb-2 h-8 w-8 text-orange-600" />
-                      <div className="text-2xl font-bold text-orange-600">
+                      <div className="text-foreground text-2xl font-medium tabular-nums">
                         {result.headingCounts.count}
                       </div>
                       <div className="text-muted-foreground text-sm">

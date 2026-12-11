@@ -527,10 +527,8 @@ export const Mail = createIcon("mail", (s) => (
 
 export const Menu = createIcon("menu", (s) => (
   <>
-    <path d={squircle(3.2, 4.5, 17.6, 15, 4.2)} {...soft} />
-    <path d="M6.5 8.5h11M6.5 12h7.5M10 15.5h7.5" {...s} />
-    <circle cx={16.8} cy={12} r={1.1} {...dot} />
-    <circle cx={7.2} cy={15.5} r={1.1} {...dot} />
+    <path d="M4.5 7.5h15M4.5 12h11.5M4.5 16.5h8" {...s} />
+    <DuoCircle cx={17.5} cy={16.5} r={2} s={s} />
   </>
 ))
 
@@ -590,11 +588,11 @@ export const Moon = createIcon("moon", (s) => (
   </>
 ))
 
-export const MoreHorizontal = createIcon("more-horizontal", () => (
+export const MoreHorizontal = createIcon("more-horizontal", (s) => (
   <>
-    <circle cx={6} cy={12} r={1.6} {...dot} />
-    <circle cx={12} cy={12} r={1.6} {...dot} />
-    <circle cx={18} cy={12} r={1.6} {...dot} />
+    <DuoCircle cx={5.5} cy={12} r={2} s={s} />
+    <DuoCircle cx={12} cy={12} r={2} s={s} />
+    <DuoCircle cx={18.5} cy={12} r={2} s={s} />
   </>
 ))
 

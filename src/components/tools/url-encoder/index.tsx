@@ -373,7 +373,7 @@ export function URLEncoder() {
       <FeatureGrid features={features} />
 
       <div className="mt-12">
-        <h2 className="mb-6 text-xl font-bold">Common Use Cases</h2>
+        <h2 className="mb-6 text-xl font-medium">Common Use Cases</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           <Card>
             <CardHeader>

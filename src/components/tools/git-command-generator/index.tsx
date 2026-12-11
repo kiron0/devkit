@@ -70,7 +70,7 @@ export function GitCommandGenerator() {
     try {
       await navigator.clipboard.writeText(command)
       toast({
-        title: "Command copied!",
+        title: "Command copied",
         description: "Git command has been copied to clipboard",
       })
     } catch (error) {

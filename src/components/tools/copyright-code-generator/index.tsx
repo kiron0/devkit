@@ -571,7 +571,7 @@ func main() {
       const code = generateCodeForLanguage(copyrightData.language)
       await navigator.clipboard.writeText(code)
       toast({
-        title: "Code copied!",
+        title: "Code copied",
         description: "Copyright code has been copied to clipboard",
       })
     } catch (error) {

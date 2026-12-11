@@ -419,7 +419,7 @@ export function ResponsiveTestingTool() {
 
               <div className="bg-muted/50 rounded-lg border p-3">
                 <div className="text-center">
-                  <div className="text-2xl font-bold">
+                  <div className="text-2xl font-medium tabular-nums">
                     {dimensions.width} x {dimensions.height}
                   </div>
                   <div className="text-muted-foreground text-sm">

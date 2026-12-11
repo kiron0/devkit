@@ -395,7 +395,7 @@ Join thousands of developers who trust ${Config.title} for their daily developme
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <div className="text-2xl font-bold">
+                    <div className="text-2xl font-medium tabular-nums">
                       {analysis.characters.toLocaleString()}
                     </div>
                     <div className="text-muted-foreground text-sm">
@@ -403,7 +403,7 @@ Join thousands of developers who trust ${Config.title} for their daily developme
                     </div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold">
+                    <div className="text-2xl font-medium tabular-nums">
                       {analysis.charactersNoSpaces.toLocaleString()}
                     </div>
                     <div className="text-muted-foreground text-sm">
@@ -411,13 +411,13 @@ Join thousands of developers who trust ${Config.title} for their daily developme
                     </div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold">
+                    <div className="text-2xl font-medium tabular-nums">
                       {analysis.words.toLocaleString()}
                     </div>
                     <div className="text-muted-foreground text-sm">Words</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold">
+                    <div className="text-2xl font-medium tabular-nums">
                       {analysis.sentences.toLocaleString()}
                     </div>
                     <div className="text-muted-foreground text-sm">
@@ -425,7 +425,7 @@ Join thousands of developers who trust ${Config.title} for their daily developme
                     </div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold">
+                    <div className="text-2xl font-medium tabular-nums">
                       {analysis.paragraphs.toLocaleString()}
                     </div>
                     <div className="text-muted-foreground text-sm">
@@ -433,7 +433,7 @@ Join thousands of developers who trust ${Config.title} for their daily developme
                     </div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold">
+                    <div className="text-2xl font-medium tabular-nums">
                       {analysis.lines.toLocaleString()}
                     </div>
                     <div className="text-muted-foreground text-sm">Lines</div>

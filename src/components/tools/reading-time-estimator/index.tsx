@@ -120,8 +120,11 @@ export function ReadingTimeEstimator() {
           <CardHeader className="pb-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <CardTitle className="text-lg">Content</CardTitle>
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="outline" className="font-mono text-xs">
+              <div className="flex min-w-0 flex-wrap gap-2">
+                <Badge
+                  variant="outline"
+                  className="font-mono text-xs whitespace-normal"
+                >
                   {stats.words} words • {stats.sentences} sentences •{" "}
                   {stats.syllables} syllables
                 </Badge>

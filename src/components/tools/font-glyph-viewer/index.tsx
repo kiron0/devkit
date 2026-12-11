@@ -51,7 +51,7 @@ export function FontGlyphViewer() {
     >
       <div className="space-y-6">
         <ToolControls>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <Label htmlFor="fgv-block" className="text-sm whitespace-nowrap">
               Unicode Block
             </Label>

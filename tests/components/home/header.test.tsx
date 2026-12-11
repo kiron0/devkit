@@ -1,4 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react"
+
+import { Header } from "@/components/home/header"
 import { Menu, MoreHorizontal } from "@/components/icons"
 
 vi.mock("@/components/common", async () => {
@@ -10,8 +12,6 @@ vi.mock("@/components/common", async () => {
     useCommandMenu: () => ({ open: false, setOpen: vi.fn(), toggle: vi.fn() }),
   }
 })
-
-import { Header } from "@/components/home/header"
 
 describe("Home Header", () => {
   afterEach(() => {
@@ -43,7 +43,11 @@ describe("Home Header", () => {
       fireEvent.scroll(window)
     })
 
-    expect(header).toHaveClass("bg-background/85", "border-border", "backdrop-blur-md")
+    expect(header).toHaveClass(
+      "bg-background/85",
+      "border-border",
+      "backdrop-blur-md"
+    )
     expect(header).not.toHaveClass("bg-transparent")
 
     act(() => {
@@ -58,31 +62,28 @@ describe("Home Header", () => {
     expect(header).toHaveClass("bg-transparent", "border-transparent")
   })
 
-  test("renders three-dot mobile menu trigger like examsync and opens icon-badged mobile drawer", () => {
+  test("renders modern duotone mobile menu trigger and opens icon-badged mobile drawer", () => {
     render(<Header />)
 
     const triggerButton = screen.getByRole("button", { name: "Open menu" })
     const triggerSvg = triggerButton.querySelector("svg")
     expect(triggerSvg).toBeInTheDocument()
-    expect(triggerSvg?.querySelectorAll("circle")).toHaveLength(3)
+    expect(triggerSvg?.querySelectorAll("circle")).toHaveLength(2)
     expect(triggerButton).not.toHaveClass("border")
 
     fireEvent.click(triggerButton)
 
-    expect(screen.getByText("Search tools...")).toBeInTheDocument()
-    expect(screen.getAllByRole("link", { name: /All tools/i }).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getByText("Search tools")).toBeInTheDocument()
+    expect(
+      screen.getAllByRole("link", { name: /All tools/i }).length
+    ).toBeGreaterThanOrEqual(1)
   })
 
-  test("renders duotone primitives on modernized Menu and 3-dot MoreHorizontal", () => {
+  test("renders duotone primitives on modernized Menu and MoreHorizontal icons", () => {
     const menuView = render(<Menu />)
     const moreView = render(<MoreHorizontal />)
 
-    expect(
-      menuView.container.querySelector("path[fill='currentColor']")
-    ).toBeInTheDocument()
-    expect(moreView.container.querySelectorAll("circle")).toHaveLength(3)
-    expect(
-      moreView.container.querySelector("path[fill='currentColor']")
-    ).not.toBeInTheDocument()
+    expect(menuView.container.querySelectorAll("circle")).toHaveLength(2)
+    expect(moreView.container.querySelectorAll("circle")).toHaveLength(6)
   })
 })

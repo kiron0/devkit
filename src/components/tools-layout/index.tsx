@@ -63,14 +63,14 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
 
       <SidebarInset className="bg-background min-h-screen min-w-0">
         <header className="border-border bg-background/90 sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b px-4 backdrop-blur-md">
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <SidebarTrigger className="text-muted-foreground hover:text-foreground -ml-1 size-8" />
             <Separator
               orientation="vertical"
               className="data-[orientation=vertical]:h-4"
             />
-            <Breadcrumb>
-              <BreadcrumbList className="flex items-center gap-1.5 text-sm">
+            <Breadcrumb className="min-w-0">
+              <BreadcrumbList className="flex min-w-0 flex-nowrap items-center gap-1.5 text-sm sm:gap-1.5">
                 <BreadcrumbItem>
                   {currentTool ? (
                     <BreadcrumbLink asChild>
@@ -79,7 +79,9 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
                         className="text-muted-foreground hover:text-foreground flex items-center gap-1.5 transition-colors duration-150"
                       >
                         <LayoutGrid className="size-3.5 stroke-[1.5]" />
-                        <span>Workbench</span>
+                        <span className="sr-only sm:not-sr-only">
+                          Workbench
+                        </span>
                       </Link>
                     </BreadcrumbLink>
                   ) : (
@@ -93,16 +95,16 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
                 {currentTool && (
                   <>
                     <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      <BreadcrumbPage className="text-foreground flex items-center gap-2 font-medium">
+                    <BreadcrumbItem className="min-w-0">
+                      <BreadcrumbPage className="text-foreground flex min-w-0 items-center gap-2 font-medium">
                         <ToolIcon
                           toolId={currentTool.id}
                           category={currentTool.category}
-                          className="text-brand size-4"
+                          className="text-brand size-4 shrink-0"
                         />
                         <span className="truncate">{currentTool.title}</span>
                         {!isToolCompleted(currentTool) && (
-                          <span className="text-subtle-foreground border-border rounded-[5px] border px-1.5 py-0.5 font-mono text-[11px] font-normal">
+                          <span className="text-subtle-foreground border-border shrink-0 rounded-[4px] border px-1.5 py-0.5 font-mono text-[11px] font-normal">
                             Planned
                           </span>
                         )}
@@ -114,7 +116,7 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
             </Breadcrumb>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setCommandOpen(true)}

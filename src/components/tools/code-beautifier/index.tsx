@@ -307,7 +307,7 @@ export function CodeBeautifier() {
       description="Beautify and minify your code"
     >
       <ToolControls>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <Select value={language} onValueChange={handleLanguageChange}>
             <SelectTrigger className="w-32">
               <SelectValue />

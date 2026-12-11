@@ -119,9 +119,17 @@ export function Tools() {
               <span className="text-brand font-medium">{stats.readyTools}</span>{" "}
               ready
             </span>
-            <span aria-hidden="true">·</span>
-            <span>{stats.plannedTools} planned</span>
-            <span aria-hidden="true">·</span>
+            {stats.plannedTools > 0 && (
+              <>
+                <span aria-hidden="true" className="hidden sm:inline">
+                  ·
+                </span>
+                <span>{stats.plannedTools} planned</span>
+              </>
+            )}
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
             <span>{categoriesForStatus.length} categories</span>
           </div>
         </div>
@@ -160,46 +168,52 @@ export function Tools() {
             )}
           </div>
 
-          <div
-            className="bg-secondary/70 border-border inline-flex w-fit items-center gap-0.5 rounded-[8px] border p-0.5"
-            role="tablist"
-            aria-label="Utility status"
-          >
-            {(
-              [
-                { id: "ready", label: "Ready", count: stats.readyTools },
-                { id: "all", label: "All", count: stats.totalTools },
-                { id: "planned", label: "Planned", count: stats.plannedTools },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={statusFilter === tab.id}
-                onClick={() => setStatusFilter(tab.id)}
-                className={cn(
-                  "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 text-xs font-medium transition-colors duration-150",
-                  statusFilter === tab.id
-                    ? "bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <span>{tab.label}</span>
-                <span className="text-subtle-foreground font-mono text-[11px] tabular-nums">
-                  {tab.count}
-                </span>
-              </button>
-            ))}
-          </div>
+          {stats.plannedTools > 0 && (
+            <div
+              className="bg-secondary/70 border-border inline-flex w-fit items-center gap-0.5 rounded-[8px] border p-0.5"
+              role="tablist"
+              aria-label="Utility status"
+            >
+              {(
+                [
+                  { id: "ready", label: "Ready", count: stats.readyTools },
+                  { id: "all", label: "All", count: stats.totalTools },
+                  {
+                    id: "planned",
+                    label: "Planned",
+                    count: stats.plannedTools,
+                  },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={statusFilter === tab.id}
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={cn(
+                    "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 text-xs font-medium transition-colors duration-150",
+                    statusFilter === tab.id
+                      ? "bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <span>{tab.label}</span>
+                  <span className="text-subtle-foreground font-mono text-[11px] tabular-nums">
+                    {tab.count}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="-mx-6 flex [scrollbar-width:none] gap-1.5 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
           <button
             type="button"
             onClick={() => setSelectedCategory(null)}
             className={cn(
-              "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium transition-colors duration-150",
+              "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium whitespace-nowrap transition-colors duration-150",
               activeCategory === null
                 ? "border-foreground/20 bg-secondary text-foreground"
                 : "border-border text-muted-foreground hover:text-foreground bg-transparent"
@@ -216,7 +230,7 @@ export function Tools() {
               type="button"
               onClick={() => setSelectedCategory(category)}
               className={cn(
-                "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium transition-colors duration-150",
+                "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium whitespace-nowrap transition-colors duration-150",
                 activeCategory === category
                   ? "border-foreground/20 bg-secondary text-foreground"
                   : "border-border text-muted-foreground hover:text-foreground bg-transparent"
@@ -264,7 +278,7 @@ export function Tools() {
                     key={tool.id}
                     href={tool.path as Route}
                     className={cn(
-                      "group border-border bg-card hover:border-foreground/20 flex flex-col justify-between rounded-[12px] border p-5 transition-colors duration-150",
+                      "group border-border bg-card hover:border-foreground/20 flex flex-col justify-between rounded-[12px] border p-4 transition-colors duration-150 sm:p-5",
                       !ready && "opacity-75"
                     )}
                   >
@@ -293,7 +307,7 @@ export function Tools() {
                         </div>
                       </div>
 
-                      <h3 className="text-foreground mt-4 text-[15px] font-medium">
+                      <h3 className="text-foreground mt-3 text-[15px] font-medium sm:mt-4">
                         {tool.title}
                       </h3>
                       <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
@@ -301,7 +315,7 @@ export function Tools() {
                       </p>
                     </div>
 
-                    <div className="text-muted-foreground group-hover:text-foreground mt-5 inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-150">
+                    <div className="text-muted-foreground group-hover:text-foreground mt-5 hidden items-center gap-1.5 text-xs font-medium transition-colors duration-150 sm:inline-flex">
                       <span>{ready ? "Open tool" : "View status"}</span>
                       <ArrowRight className="size-3.5 stroke-[1.5]" />
                     </div>
@@ -336,7 +350,7 @@ export function Tools() {
                             key={tool.id}
                             href={tool.path as Route}
                             className={cn(
-                              "group border-border bg-card hover:border-foreground/20 flex flex-col justify-between rounded-[12px] border p-5 transition-colors duration-150",
+                              "group border-border bg-card hover:border-foreground/20 flex flex-col justify-between rounded-[12px] border p-4 transition-colors duration-150 sm:p-5",
                               !ready && "opacity-75"
                             )}
                           >
@@ -360,7 +374,7 @@ export function Tools() {
                                 )}
                               </div>
 
-                              <h3 className="text-foreground mt-4 text-[15px] font-medium">
+                              <h3 className="text-foreground mt-3 text-[15px] font-medium sm:mt-4">
                                 {tool.title}
                               </h3>
                               <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
@@ -368,7 +382,7 @@ export function Tools() {
                               </p>
                             </div>
 
-                            <div className="text-muted-foreground group-hover:text-foreground mt-5 inline-flex items-center gap-1.5 text-xs font-medium transition-colors duration-150">
+                            <div className="text-muted-foreground group-hover:text-foreground mt-5 hidden items-center gap-1.5 text-xs font-medium transition-colors duration-150 sm:inline-flex">
                               <span>{ready ? "Open tool" : "View status"}</span>
                               <ArrowRight className="size-3.5 stroke-[1.5]" />
                             </div>
@@ -413,24 +427,24 @@ export function Tools() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link href="/tools/regex-tester">
-              <Button variant="outline" size="sm" className="gap-1.5">
+            <Button asChild variant="outline" size="sm" className="gap-1.5">
+              <Link href="/tools/regex-tester">
                 <Regex className="size-3.5 stroke-[1.5]" />
                 Regex tester
-              </Button>
-            </Link>
-            <Link href="/tools/json-formatter">
-              <Button variant="outline" size="sm" className="gap-1.5">
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm" className="gap-1.5">
+              <Link href="/tools/json-formatter">
                 <Braces className="size-3.5 stroke-[1.5]" />
                 JSON formatter
-              </Button>
-            </Link>
-            <Link href="/tools/password-generator">
-              <Button variant="outline" size="sm" className="gap-1.5">
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm" className="gap-1.5">
+              <Link href="/tools/password-generator">
                 <Lock className="size-3.5 stroke-[1.5]" />
                 Password generator
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </div>

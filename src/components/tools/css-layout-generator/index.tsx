@@ -190,7 +190,7 @@ ${items
     try {
       await navigator.clipboard.writeText(generateCSS())
       toast({
-        title: "CSS copied!",
+        title: "CSS copied",
         description: "CSS code has been copied to clipboard",
       })
     } catch (error) {

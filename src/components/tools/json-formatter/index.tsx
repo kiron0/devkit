@@ -358,7 +358,7 @@ export function JsonFormatter() {
     try {
       await navigator.clipboard.writeText(outputData)
       toast({
-        title: "Copied!",
+        title: "Copied",
         description: "Formatted data has been copied to clipboard",
       })
     } catch (error) {

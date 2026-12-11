@@ -132,16 +132,16 @@ export function HTTPStatusLookup() {
             filteredStatuses.map((status) => (
               <Card key={status.code}>
                 <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 space-y-2">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                         <Badge
                           variant="secondary"
                           className={`px-3 py-1 text-lg ${CATEGORY_COLORS[status.category]}`}
                         >
                           {status.code}
                         </Badge>
-                        <h3 className="text-xl font-semibold">{status.name}</h3>
+                        <h3 className="text-lg font-medium">{status.name}</h3>
                         <Badge
                           variant="outline"
                           className="flex items-center gap-1"
@@ -233,27 +233,37 @@ export function HTTPStatusLookup() {
           <CardContent>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
               <div className="rounded-lg border p-3 text-center">
-                <div className="text-2xl font-bold text-blue-600">1xx</div>
+                <div className="text-foreground text-2xl font-medium tabular-nums">
+                  1xx
+                </div>
                 <div className="text-muted-foreground text-sm">
                   Informational
                 </div>
               </div>
               <div className="rounded-lg border p-3 text-center">
-                <div className="text-2xl font-bold text-green-600">2xx</div>
+                <div className="text-foreground text-2xl font-medium tabular-nums">
+                  2xx
+                </div>
                 <div className="text-muted-foreground text-sm">Success</div>
               </div>
               <div className="rounded-lg border p-3 text-center">
-                <div className="text-2xl font-bold text-yellow-600">3xx</div>
+                <div className="text-foreground text-2xl font-medium tabular-nums">
+                  3xx
+                </div>
                 <div className="text-muted-foreground text-sm">Redirection</div>
               </div>
               <div className="rounded-lg border p-3 text-center">
-                <div className="text-2xl font-bold text-red-600">4xx</div>
+                <div className="text-foreground text-2xl font-medium tabular-nums">
+                  4xx
+                </div>
                 <div className="text-muted-foreground text-sm">
                   Client Error
                 </div>
               </div>
               <div className="rounded-lg border p-3 text-center">
-                <div className="text-2xl font-bold text-purple-600">5xx</div>
+                <div className="text-foreground text-2xl font-medium tabular-nums">
+                  5xx
+                </div>
                 <div className="text-muted-foreground text-sm">
                   Server Error
                 </div>
