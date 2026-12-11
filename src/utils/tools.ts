@@ -2,6 +2,13 @@ import * as React from "react"
 import { Config } from "@/config"
 
 import { ComingSoon } from "@/components/common/coming-soon"
+import { BasicAuthGenerator } from "@/components/tools/basic-auth-generator"
+import { BcryptGenerator } from "@/components/tools/bcrypt-generator"
+import { Bip39Passphrase } from "@/components/tools/bip39-passphrase"
+import { DataEncryptDecrypt } from "@/components/tools/data-encrypt-decrypt"
+import { HmacGenerator } from "@/components/tools/hmac-generator"
+import { PasswordStrengthChecker } from "@/components/tools/password-strength-checker"
+import { PgpKeyGenerator } from "@/components/tools/pgp-key-generator"
 import { CssFormatter } from "@/components/tools/css-formatter"
 import { CssToScssSassConverter } from "@/components/tools/css-to-scss-sass-converter"
 import { ErbFormatter } from "@/components/tools/erb-formatter"
@@ -1123,72 +1130,72 @@ export const TOOLS: Tool[] = [
     id: "hmac-generator",
     title: "HMAC Generator",
     description: "Generate HMAC with SHA-1, SHA-256, SHA-512",
-    icon: "tool",
+    icon: "hmac-generator",
     category: "Security Tools",
     path: "/tools/hmac-generator",
     featured: false,
-    component: ComingSoon,
+    component: HmacGenerator,
   },
   {
     id: "basic-auth-generator",
     title: "Basic Auth Generator",
     description: "Encode credentials into Base64 Authorization",
-    icon: "tool",
+    icon: "basic-auth-generator",
     category: "Security Tools",
     path: "/tools/basic-auth-generator",
     featured: false,
-    component: ComingSoon,
+    component: BasicAuthGenerator,
   },
   {
     id: "bcrypt-generator",
     title: "Bcrypt Generator",
     description: "Secure bcrypt hashing and verifier",
-    icon: "tool",
+    icon: "bcrypt-generator",
     category: "Security Tools",
     path: "/tools/bcrypt-generator",
     featured: false,
-    component: ComingSoon,
+    component: BcryptGenerator,
   },
   {
     id: "password-strength-checker",
     title: "Password Strength Checker",
     description: "Evaluate password security",
-    icon: "tool",
+    icon: "password-strength-checker",
     category: "Security Tools",
     path: "/tools/password-strength-checker",
     featured: false,
-    component: ComingSoon,
+    component: PasswordStrengthChecker,
   },
   {
     id: "bip39-passphrase",
     title: "BIP39 Passphrase",
     description:
       "Generate or inspect BIP39 passphrases locally with entropy & safety tools",
-    icon: "tool",
+    icon: "bip39-passphrase",
     category: "Security Tools",
     path: "/tools/bip39-passphrase",
     featured: false,
-    component: ComingSoon,
+    component: Bip39Passphrase,
   },
   {
     id: "data-encrypt-decrypt",
     title: "Data Encrypt · Decrypt",
     description: "AES-256 + PBKDF2 + HMAC, in-browser",
-    icon: "tool",
+    icon: "data-encrypt-decrypt",
     category: "Security Tools",
     path: "/tools/data-encrypt-decrypt",
     featured: false,
-    component: ComingSoon,
+    component: DataEncryptDecrypt,
   },
   {
     id: "pgp-key-generator",
     title: "PGP Key Generator",
     description: "Generate RSA/ECC OpenPGP keys in-browser",
-    icon: "tool",
+    icon: "pgp-key-generator",
     category: "Security Tools",
     path: "/tools/pgp-key-generator",
     featured: false,
-    component: ComingSoon,
+    component: PgpKeyGenerator,
   },
 
   // Additional Code Formatters from JSON

@@ -986,6 +986,60 @@ export const ToolHamlHtmlIcon = createIcon("tool-haml-html", (s) => (
   </>
 ))
 
+export const ToolHmacIcon = createIcon("tool-hmac", (s) => (
+  <>
+    <Duo d="M12 3.5 18.5 6.2v5.4c0 4.3-2.7 7.6-6.5 9.1-3.8-1.5-6.5-4.8-6.5-9.1V6.2z" s={s} />
+    <circle cx={10.5} cy={11.5} r={1.8} {...s} />
+    <path d="M12.3 11.5h3.5M14.5 11.5v1.6" {...s} />
+  </>
+))
+
+export const ToolBasicAuthIcon = createIcon("tool-basic-auth", (s) => (
+  <>
+    <Duo d={squircle(3.5, 5.5, 17, 13, 3)} s={s} />
+    <circle cx={8.8} cy={12} r={1.8} {...s} />
+    <path d="M12.5 10.5h4.5M12.5 13.5h3.2" {...s} />
+  </>
+))
+
+export const ToolBcryptIcon = createIcon("tool-bcrypt", (s) => (
+  <>
+    <Duo d={squircle(4.5, 10, 15, 10.5, 3)} s={s} />
+    <path d="M8 10V7.8a4 4 0 0 1 8 0V10" {...s} />
+    <path d="M9.5 14.5h5M12 13v3" {...s} />
+  </>
+))
+
+export const ToolPasswordStrengthIcon = createIcon("tool-password-strength", (s) => (
+  <>
+    <Duo d="M12 3.5 18.5 6.2v5.4c0 4.3-2.7 7.6-6.5 9.1-3.8-1.5-6.5-4.8-6.5-9.1V6.2z" s={s} />
+    <path d="M8.5 14v-2.2M12 14v-4.2M15.5 14v-6" {...s} />
+  </>
+))
+
+export const ToolBip39Icon = createIcon("tool-bip39", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 15, 3)} s={s} />
+    <path d="M7.5 9h3.5M13 9h3.5M7.5 12h4.5M14 12h2.5M7.5 15h3M12.5 15h4" {...s} />
+  </>
+))
+
+export const ToolDataEncryptIcon = createIcon("tool-data-encrypt", (s) => (
+  <>
+    <Duo d={squircle(4.5, 9.5, 15, 11, 3)} s={s} />
+    <path d="M8.2 9.5V7.5a3.8 3.8 0 0 1 7.6 0v2" {...s} />
+    <circle cx={12} cy={14.8} r={1.3} {...dot} />
+  </>
+))
+
+export const ToolPgpKeyIcon = createIcon("tool-pgp-key", (s) => (
+  <>
+    <DuoCircle cx={9} cy={12} r={4.2} s={s} />
+    <circle cx={9} cy={12} r={1.2} {...dot} />
+    <path d="M13.2 12h6.8M17.2 12v2.4M19.5 12v1.6" {...s} />
+  </>
+))
+
 export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "uuid-generator": ToolUuidIcon,
   "regex-tester": ToolRegexIcon,
@@ -1103,6 +1157,13 @@ export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "css-to-scss-sass-converter": ToolCssScssIcon,
   "erb-formatter": ToolErbFormatterIcon,
   "haml-html-converter": ToolHamlHtmlIcon,
+  "hmac-generator": ToolHmacIcon,
+  "basic-auth-generator": ToolBasicAuthIcon,
+  "bcrypt-generator": ToolBcryptIcon,
+  "password-strength-checker": ToolPasswordStrengthIcon,
+  "bip39-passphrase": ToolBip39Icon,
+  "data-encrypt-decrypt": ToolDataEncryptIcon,
+  "pgp-key-generator": ToolPgpKeyIcon,
 }
 
 export const CATEGORY_ICON_MAP: Record<string, DevKitIcon> = {
