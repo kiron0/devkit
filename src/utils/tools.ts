@@ -2,6 +2,22 @@ import * as React from "react"
 import { Config } from "@/config"
 
 import { ComingSoon } from "@/components/common/coming-soon"
+import { AiSentimentAnalyzer } from "@/components/tools/ai-sentiment-analyzer"
+import { AiTextSummarizer } from "@/components/tools/ai-text-summarizer"
+import { ComparePdf } from "@/components/tools/compare-pdf"
+import { DeviceInfo } from "@/components/tools/device-info"
+import { IpInfo } from "@/components/tools/ip-info"
+import { UserAgentParser } from "@/components/tools/user-agent-parser"
+import { FontComparisonTool } from "@/components/tools/font-comparison-tool"
+import { FontConverter } from "@/components/tools/font-converter"
+import { FontFallbackTester } from "@/components/tools/font-fallback-tester"
+import { FontGlyphViewer } from "@/components/tools/font-glyph-viewer"
+import { FontLigatureTester } from "@/components/tools/font-ligature-tester"
+import { FontLineHeightTester } from "@/components/tools/font-line-height-tester"
+import { FontMetadataViewer } from "@/components/tools/font-metadata-viewer"
+import { FontPairPreviewer } from "@/components/tools/font-pair-previewer"
+import { FontPreviewer } from "@/components/tools/font-previewer"
+import { FontSubsetter } from "@/components/tools/font-subsetter"
 import { Base64ImageConverter } from "@/components/tools/base64-image-converter"
 import { Base64ImageOptimizer } from "@/components/tools/base64-image-optimizer"
 import { FaviconGenerator } from "@/components/tools/favicon-generator"
@@ -1487,102 +1503,102 @@ export const TOOLS: Tool[] = [
     id: "font-previewer",
     title: "Font Previewer",
     description: "Test and preview custom fonts live",
-    icon: "tool",
+    icon: "font-previewer",
     category: "Font Tools",
     path: "/tools/font-previewer",
     featured: false,
-    component: ComingSoon,
+    component: FontPreviewer,
   },
   {
     id: "font-ligature-tester",
     title: "Font Ligature Tester",
     description: "Preview ligatures and OpenType features in fonts",
-    icon: "tool",
+    icon: "font-ligature-tester",
     category: "Font Tools",
     path: "/tools/font-ligature-tester",
     featured: false,
-    component: ComingSoon,
+    component: FontLigatureTester,
   },
   {
     id: "font-fallback-tester",
     title: "Font Fallback Tester",
     description: "Preview how fallback fonts render when primary fonts fail",
-    icon: "tool",
+    icon: "font-fallback-tester",
     category: "Font Tools",
     path: "/tools/font-fallback-tester",
     featured: false,
-    component: ComingSoon,
+    component: FontFallbackTester,
   },
   {
     id: "font-line-height-tester",
     title: "Font Line Height Tester",
     description:
       "Visualize and generate line-height styles for better readability",
-    icon: "tool",
+    icon: "font-line-height-tester",
     category: "Font Tools",
     path: "/tools/font-line-height-tester",
     featured: false,
-    component: ComingSoon,
+    component: FontLineHeightTester,
   },
   {
     id: "font-metadata-viewer",
     title: "Font Metadata Viewer",
     description: "Inspect font name, glyphs, features, and coverage",
-    icon: "tool",
+    icon: "font-metadata-viewer",
     category: "Font Tools",
     path: "/tools/font-metadata-viewer",
     featured: false,
-    component: ComingSoon,
+    component: FontMetadataViewer,
   },
   {
     id: "font-glyph-viewer",
     title: "Font Glyph Viewer",
     description: "Explore full character map of any font",
-    icon: "tool",
+    icon: "font-glyph-viewer",
     category: "Font Tools",
     path: "/tools/font-glyph-viewer",
     featured: false,
-    component: ComingSoon,
+    component: FontGlyphViewer,
   },
   {
     id: "font-comparison-tool",
     title: "Font Comparison Tool",
     description: "Compare multiple fonts side-by-side",
-    icon: "tool",
+    icon: "font-comparison-tool",
     category: "Font Tools",
     path: "/tools/font-comparison-tool",
     featured: false,
-    component: ComingSoon,
+    component: FontComparisonTool,
   },
   {
     id: "font-subsetter",
     title: "Font Subsetter",
     description: "Remove unused glyphs from fonts",
-    icon: "tool",
+    icon: "font-subsetter",
     category: "Font Tools",
     path: "/tools/font-subsetter",
     featured: false,
-    component: ComingSoon,
+    component: FontSubsetter,
   },
   {
     id: "font-converter",
     title: "Font Converter",
     description: "Convert TTF, OTF, and WOFF font formats",
-    icon: "tool",
+    icon: "font-converter",
     category: "Font Tools",
     path: "/tools/font-converter",
     featured: false,
-    component: ComingSoon,
+    component: FontConverter,
   },
   {
     id: "font-pair-previewer",
     title: "Font Pair Previewer",
     description: "Preview Google Font pairs for headings and body text",
-    icon: "tool",
+    icon: "font-pair-previewer",
     category: "Font Tools",
     path: "/tools/font-pair-previewer",
     featured: false,
-    component: ComingSoon,
+    component: FontPairPreviewer,
   },
 
   // Video Tools from JSON
@@ -1766,31 +1782,31 @@ export const TOOLS: Tool[] = [
     id: "device-info",
     title: "Device Info",
     description: "Browser/OS/hardware snapshot & tests",
-    icon: "tool",
+    icon: "device-info",
     category: "Debug Tools",
     path: "/tools/device-info",
     featured: false,
-    component: ComingSoon,
+    component: DeviceInfo,
   },
   {
     id: "ip-info",
     title: "IP Info",
     description: "Device & network snapshot + public IP",
-    icon: "tool",
+    icon: "ip-info",
     category: "Debug Tools",
     path: "/tools/ip-info",
     featured: false,
-    component: ComingSoon,
+    component: IpInfo,
   },
   {
     id: "user-agent-parser",
     title: "User-Agent Parser",
     description: "Parse UA strings & Client Hints",
-    icon: "tool",
+    icon: "user-agent-parser",
     category: "Debug Tools",
     path: "/tools/user-agent-parser",
     featured: false,
-    component: ComingSoon,
+    component: UserAgentParser,
   },
 
   // PDF Tools from JSON
@@ -1798,11 +1814,11 @@ export const TOOLS: Tool[] = [
     id: "compare-pdf",
     title: "Compare PDF",
     description: "Visual & text diff for PDFs",
-    icon: "tool",
+    icon: "compare-pdf",
     category: "PDF Tools",
     path: "/tools/compare-pdf",
     featured: false,
-    component: ComingSoon,
+    component: ComparePdf,
   },
   {
     id: "html-pdf-converter",
@@ -1863,21 +1879,21 @@ export const TOOLS: Tool[] = [
     id: "ai-sentiment-analyzer",
     title: "AI Sentiment Analyzer",
     description: "Analyze text sentiment instantly, directly in your browser",
-    icon: "tool",
+    icon: "ai-sentiment-analyzer",
     category: "AI Client-side Tools",
     path: "/tools/ai-sentiment-analyzer",
     featured: false,
-    component: ComingSoon,
+    component: AiSentimentAnalyzer,
   },
   {
     id: "ai-text-summarizer",
     title: "AI Text Summarizer",
     description: "Summarize long text into clear, concise output",
-    icon: "tool",
+    icon: "ai-text-summarizer",
     category: "AI Client-side Tools",
     path: "/tools/ai-text-summarizer",
     featured: false,
-    component: ComingSoon,
+    component: AiTextSummarizer,
   },
 
   // Math Tools from JSON
