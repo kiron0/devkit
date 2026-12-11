@@ -38,6 +38,14 @@ export function Tools() {
     return TOOL_CATEGORIES.filter((cat) => present.has(cat))
   }, [statusScopedTools])
 
+  const categoryCounts = React.useMemo(() => {
+    const counts: Record<string, number> = {}
+    for (const tool of statusScopedTools) {
+      counts[tool.category] = (counts[tool.category] ?? 0) + 1
+    }
+    return counts
+  }, [statusScopedTools])
+
   const activeCategory =
     selectedCategory &&
     categoriesForStatus.includes(
@@ -194,13 +202,16 @@ export function Tools() {
             type="button"
             onClick={() => setSelectedCategory(null)}
             className={cn(
-              "h-8 cursor-pointer rounded-[8px] border px-3 text-xs font-medium transition-colors duration-150",
-              selectedCategory === null
+              "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium transition-colors duration-150",
+              activeCategory === null
                 ? "border-foreground/20 bg-secondary text-foreground"
                 : "border-border text-muted-foreground hover:text-foreground bg-transparent"
             )}
           >
-            All categories
+            <span>All categories</span>
+            <span className="text-subtle-foreground font-mono text-[11px] tabular-nums">
+              {statusScopedTools.length}
+            </span>
           </button>
           {categoriesForStatus.map((category) => (
             <button
@@ -209,7 +220,7 @@ export function Tools() {
               onClick={() => setSelectedCategory(category)}
               className={cn(
                 "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium transition-colors duration-150",
-                selectedCategory === category
+                activeCategory === category
                   ? "border-foreground/20 bg-secondary text-foreground"
                   : "border-border text-muted-foreground hover:text-foreground bg-transparent"
               )}
@@ -219,6 +230,9 @@ export function Tools() {
                 className="text-subtle-foreground size-3.5"
               />
               <span>{category}</span>
+              <span className="text-subtle-foreground font-mono text-[11px] tabular-nums">
+                {categoryCounts[category] ?? 0}
+              </span>
             </button>
           ))}
         </div>
