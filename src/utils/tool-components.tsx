@@ -83,7 +83,7 @@ const TOOL_LOADERS: Record<
   "ulid-generator": () => import("@/components/tools/ulid-generator").then((m) => ({ default: m.UlidGenerator })),
   "faker-data-generator": () => import("@/components/tools/faker-data-generator").then((m) => ({ default: m.FakerDataGenerator })),
   "keyboard-info-viewer": () => import("@/components/tools/keyboard-info-viewer").then((m) => ({ default: m.KeyboardInfoViewer })),
-  "sem-ver-calculator": () => import("@/components/tools/semver-calculator").then((m) => ({ default: m.SemverCalculator })),
+  "semver-calculator": () => import("@/components/tools/semver-calculator").then((m) => ({ default: m.SemverCalculator })),
   "url-parser": () => import("@/components/tools/url-parser").then((m) => ({ default: m.UrlParser })),
   "html-previewer": () => import("@/components/tools/html-previewer").then((m) => ({ default: m.HtmlPreviewer })),
   "data-url-generator": () => import("@/components/tools/data-url-generator").then((m) => ({ default: m.DataUrlGenerator })),

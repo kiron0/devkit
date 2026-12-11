@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useState } from "react"
 import { Eye, EyeOff, History, RefreshCw, Shield, Zap } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
@@ -30,48 +30,69 @@ interface GeneratedPassword {
   strength: number
 }
 
+const DEFAULT_PASSWORD_OPTIONS: PasswordOptions = {
+  length: 16,
+  includeUppercase: true,
+  includeLowercase: true,
+  includeNumbers: true,
+  includeSymbols: true,
+  excludeSimilar: false,
+  excludeAmbiguous: false,
+}
+
+function buildCharacterSet(opts: PasswordOptions): string {
+  let chars = ""
+
+  if (opts.includeUppercase) {
+    chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  }
+  if (opts.includeLowercase) {
+    chars += "abcdefghijklmnopqrstuvwxyz"
+  }
+  if (opts.includeNumbers) {
+    chars += "0123456789"
+  }
+  if (opts.includeSymbols) {
+    chars += "!@#$%^&*()_+-=[]{}|;:,.<>?"
+  }
+
+  if (opts.excludeSimilar) {
+    chars = chars.replace(/[il1Lo0O]/g, "")
+  }
+
+  if (opts.excludeAmbiguous) {
+    chars = chars.replace(/[{}[\]()\/\\'"~,;.<>]/g, "")
+  }
+
+  return chars
+}
+
+function createRandomPassword(opts: PasswordOptions): string {
+  const chars = buildCharacterSet(opts)
+  if (!chars) return ""
+  let result = ""
+  const array = new Uint32Array(opts.length)
+  crypto.getRandomValues(array)
+  for (let i = 0; i < opts.length; i++) {
+    result += chars.charAt(array[i] % chars.length)
+  }
+  return result
+}
+
 export function PasswordGenerator() {
-  const [password, setPassword] = useState("")
+  const [password, setPassword] = useState(() =>
+    createRandomPassword(DEFAULT_PASSWORD_OPTIONS)
+  )
   const [showPassword, setShowPassword] = useState(true)
   const [history, setHistory] = useState<GeneratedPassword[]>([])
-  const [options, setOptions] = useState<PasswordOptions>({
-    length: 16,
-    includeUppercase: true,
-    includeLowercase: true,
-    includeNumbers: true,
-    includeSymbols: true,
-    excludeSimilar: false,
-    excludeAmbiguous: false,
-  })
+  const [options, setOptions] = useState<PasswordOptions>(
+    DEFAULT_PASSWORD_OPTIONS
+  )
 
-  const getCharacterSets = useCallback((opts: PasswordOptions = options) => {
-    let chars = ""
-
-    if (opts.includeUppercase) {
-      chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    }
-    if (opts.includeLowercase) {
-      chars += "abcdefghijklmnopqrstuvwxyz"
-    }
-    if (opts.includeNumbers) {
-      chars += "0123456789"
-    }
-    if (opts.includeSymbols) {
-      chars += "!@#$%^&*()_+-=[]{}|;:,.<>?"
-    }
-
-    // Remove similar characters if option is enabled
-    if (opts.excludeSimilar) {
-      chars = chars.replace(/[il1Lo0O]/g, "")
-    }
-
-    // Remove ambiguous characters if option is enabled
-    if (opts.excludeAmbiguous) {
-      chars = chars.replace(/[{}[\]()\/\\'"~,;.<>]/g, "")
-    }
-
-    return chars
-  }, [options])
+  const getCharacterSets = useCallback(
+    (opts: PasswordOptions = options) => buildCharacterSet(opts),
+    [options]
+  )
 
   const calculateStrength = useCallback((pwd: string) => {
     let score = 0
@@ -169,14 +190,7 @@ export function PasswordGenerator() {
     })
   }
 
-  // Generate initial password after mount to avoid SSR hydration mismatch
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      generatePassword()
-    }, 0)
-    return () => clearTimeout(timer)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []) // Only run once on mount
+  // Initial password is generated lazily in useState above
 
   const strengthInfo = password
     ? getStrengthInfo(calculateStrength(password))
@@ -217,6 +231,7 @@ export function PasswordGenerator() {
                 <Input
                   value={password}
                   readOnly
+                  suppressHydrationWarning
                   type={showPassword ? "text" : "password"}
                   className="h-12 pr-20 font-mono text-lg"
                 />
