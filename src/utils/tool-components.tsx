@@ -761,6 +761,66 @@ const TOOL_LOADERS: Record<
     import("@/components/tools/game-of-life").then((m) => ({
       default: m.GameOfLife,
     })),
+  "readability-score": () =>
+    import("@/components/tools/readability-score").then((m) => ({
+      default: m.ReadabilityScore,
+    })),
+  "keyword-density": () =>
+    import("@/components/tools/keyword-density").then((m) => ({
+      default: m.KeywordDensity,
+    })),
+  "headline-analyzer": () =>
+    import("@/components/tools/headline-analyzer").then((m) => ({
+      default: m.HeadlineAnalyzer,
+    })),
+  "passive-voice-detector": () =>
+    import("@/components/tools/passive-voice-detector").then((m) => ({
+      default: m.PassiveVoiceDetector,
+    })),
+  "plain-language-checker": () =>
+    import("@/components/tools/plain-language-checker").then((m) => ({
+      default: m.PlainLanguageChecker,
+    })),
+  "repetitive-word-detector": () =>
+    import("@/components/tools/repetitive-word-detector").then((m) => ({
+      default: m.RepetitiveWordDetector,
+    })),
+  "sentence-variety-analyzer": () =>
+    import("@/components/tools/sentence-variety-analyzer").then((m) => ({
+      default: m.SentenceVarietyAnalyzer,
+    })),
+  "typo-grammar-checker": () =>
+    import("@/components/tools/typo-grammar-checker").then((m) => ({
+      default: m.TypoGrammarChecker,
+    })),
+  "text-accessibility-checker": () =>
+    import("@/components/tools/text-accessibility-checker").then((m) => ({
+      default: m.TextAccessibilityChecker,
+    })),
+  "text-stylometry-analyzer": () =>
+    import("@/components/tools/text-stylometry-analyzer").then((m) => ({
+      default: m.TextStylometryAnalyzer,
+    })),
+  "image-color-palette": () =>
+    import("@/components/tools/image-color-palette").then((m) => ({
+      default: m.ImageColorPalette,
+    })),
+  "image-inspector": () =>
+    import("@/components/tools/image-inspector").then((m) => ({
+      default: m.ImageInspector,
+    })),
+  "image-sharpness-noise-analyzer": () =>
+    import("@/components/tools/image-sharpness-noise-analyzer").then((m) => ({
+      default: m.ImageSharpnessNoiseAnalyzer,
+    })),
+  "image-redactor": () =>
+    import("@/components/tools/image-redactor").then((m) => ({
+      default: m.ImageRedactor,
+    })),
+  "pdf-inspector": () =>
+    import("@/components/tools/pdf-inspector").then((m) => ({
+      default: m.PdfInspector,
+    })),
 }
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = Object.fromEntries(

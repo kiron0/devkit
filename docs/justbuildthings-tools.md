@@ -1,6 +1,29 @@
 # Easy-to-Build Client-Side Tools from justbuildthings.com
 
-Catalog of standalone, non-AI-API utilities discovered on [justbuildthings.com](https://justbuildthings.com/) (`sitemap.xml` + category pages), cross-checked against DevKit's existing 167 tools.
+Catalog of tools discovered across all **1,303 URLs** in [justbuildthings.com/sitemap.xml](https://justbuildthings.com/sitemap.xml), cross-checked against DevKit's existing tools and filtered for high-priority, deterministic **100% client-side** utilities (excluding browser games, music tools, low-priority quizzes/novelty tools, and cloud LLM/diffusion/multimodal AI wrappers).
+
+---
+
+## Breakdown of All 1,303 URLs on justbuildthings.com
+
+| Category / Bucket | Sitemap URLs | Buildability & Action |
+| --- | ---: | --- |
+| Cloud LLM character chatbots (`/ai-chat/*`) | 266 | Requires cloud LLM API |
+| Blog posts, FAQs, AI News & `/tag/*` pages | 186 | Content/navigation pages, not tools |
+| Cloud diffusion presets (`/ai-image-generator/*`) | 148 | Requires cloud image-gen models |
+| AI video generation & analysis (`/ai-video-*`) | 119 | Requires cloud multimodal video AI |
+| Cloud LLM copywriting templates (`/ai-writer/*`) | 95 | Requires generative LLM API |
+| AI image analysis (`/ai-image-analysis/*`) | 127 | Mostly cloud vision AI; **4 deterministic Canvas/binary tools extracted (Batch 5)** |
+| AI audio & music analyzers (`/ai-audio-analysis/*`) | 84 | Cloud audio AI / excluded music tools |
+| Music generators & trainers (excl. built tuner/metronome) | 72 | Excluded per music filter |
+| Standalone non-game/non-music top-level tools | 48 | **25 already in DevKit + 20 in Batches 1–3** (`speech-to-text` Chromium/Safari only) |
+| Personality & self-assessment quizzes (`/online-tests/*`) | 45 | Excluded (low priority) |
+| Text analysis & NLP tools (`/ai-text-analysis/*`) | 43 | **3 already in DevKit + 10 deterministic NLP/SEO/proofreading tools (Batch 4)** |
+| Non-tool hubs, marketing & legal | 29 | Navigation/legal pages |
+| PDF analysis tools (`/ai-pdf-analysis/*`) | 29 | Mostly cloud LLM prompts; **1 deterministic PDF/entity inspector (Batch 5)** |
+| Browser mini-games (`/2048`, `/tetris`, `/minesweeper`, etc.) | 9 | Excluded per games filter |
+| Top-level cloud LLM apps (`vibe-coder`, flashcard/quiz gen) | 3 | Requires cloud LLM API |
+| **Total** | **1,303** | **35 new client-side tools total (20 done + 15 in Batches 4–5)** |
 
 ---
 
@@ -33,12 +56,13 @@ Catalog of standalone, non-AI-API utilities discovered on [justbuildthings.com](
 | `/url-encoder-decoder` | `url-encoder`, `url-parser` |
 | `/uuid-generator` | `uuid-generator` |
 | `/word-count-tool` | `word-character-counter` |
+| `/ai-text-analysis/reading-time` | `reading-time-estimator` |
+| `/ai-text-analysis/sentiment-analysis` | `ai-sentiment-analyzer` |
+| `/ai-text-analysis/text-summarizer` | `ai-text-summarizer` |
 
 ---
 
-## Easy Client-Side Tools to Implement (Implementation Queue)
-
-All tools below run **100% client-side** with zero backend dependencies using existing browser APIs (Canvas, SVG, Web Audio, Web Speech, Web Crypto) and already-installed packages (`pdfjs-dist`, `jspdf`).
+## Implemented High-Priority Client-Side Tools (Batches 1–3)
 
 ### Batch 1 — Image & Design Tools
 - [x] `image-resizer` — **Image Resizer** (`/image-resizer`, Image Tools): Resize images by exact px or percentage with aspect-ratio lock, social/device presets, and PNG/JPEG/WebP download.
@@ -55,7 +79,7 @@ All tools below run **100% client-side** with zero backend dependencies using ex
 - [x] `savings-goal-calculator` — **Savings Goal Calculator** (`/savings-goal-calculator`, Math Tools): Calculate required monthly savings or time-to-target with interest breakdown.
 - [x] `tip-bill-splitter` — **Tip & Bill Splitter** (`/tip-calculator` + `/bill-splitter`, Math Tools): Tip presets, tax calculation, per-person split, and rounding options.
 
-### Batch 3 — Productivity, Audio, Randomizers & Interactive Math
+### Batch 3 — Productivity, Randomizers & Math
 - [x] `countdown-timer` — **Countdown Timer & Stopwatch** (`/countdown-timer`, Productivity Tools): Preset/custom countdown timer with Web Audio chime plus lap-tracking stopwatch.
 - [x] `invoice-generator` — **Invoice Generator** (`/invoice-generator`, Productivity Tools): Line-item invoice builder with tax/discount math, multi-currency formatting, live preview, and PDF export via `jspdf`.
 - [x] `text-to-speech` — **Text to Speech** (`/text-to-speech`, Productivity Tools): Browser `speechSynthesis` reader with voice selection, rate, pitch, and volume controls.
@@ -68,9 +92,23 @@ All tools below run **100% client-side** with zero backend dependencies using ex
 
 ---
 
-## Remaining Reference Tools (Lower Priority / Games & Music Theory)
+## Wave 2 Queue — Deterministic NLP, SEO, Image & PDF Analyzers (Batches 4–5)
 
-For future expansion if desired:
-- **Browser Mini-Games**: `2048`, `brick-breaker`, `minesweeper`, `pong`, `rock-paper-scissors`, `snake-game`, `tetris`, `tic-tac-toe`, `magic-8-ball`
-- **Music Theory Trainers & Radio**: `chord-progression-generator`, `drum-machine`, `interval-trainer`, `midi-generator`, `music-scale-practice-tool`, `perfect-pitch-trainer`, `radio`
-- **Voice Dictation**: `speech-to-text` (browser `SpeechRecognition` API, Chromium/Safari dependent)
+### Batch 4 — Text, Readability, SEO & Proofreading Analyzers (10 tools)
+- [x] `readability-score` — **Readability & Complexity Analyzer** (`/ai-text-analysis/readability-score`, `/text-complexity`, `/esl-complexity`, Text Tools): Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog, SMOG, Coleman-Liau, ARI, CEFR band, Type-Token Ratio, and difficult-sentence highlights.
+- [x] `keyword-density` — **Keyword Density & N-Gram Analyzer** (`/ai-text-analysis/keyword-density`, SEO Tools): 1-gram, 2-gram, and 3-gram frequency & TF% tables with stopword filtering, target keyword check, and CSV/JSON export.
+- [x] `headline-analyzer` — **Headline & SERP Title Analyzer** (`/ai-text-analysis/headline-analyzer`, SEO Tools): Word count, Google 600px SERP truncation preview, power/emotional/urgency/number/question signals, and readability score.
+- [x] `passive-voice-detector` — **Passive Voice Detector** (`/ai-text-analysis/passive-voice-detector`, Text Tools): Auxiliary + irregular/regular past participle matcher with highlighted sentences, passive ratio %, and active rewrite guidance.
+- [x] `plain-language-checker` — **Plain Language & Buzzword Checker** (`/ai-text-analysis/plain-language`, `/buzzword-detector`, `/redundancy-detector`, `/filler-word-detector`, `/weak-word-replacer`, Text Tools): Detects jargon/buzzwords, pleonasms, filler hedges, and nominalizations with one-click plain-English swaps.
+- [x] `repetitive-word-detector` — **Repetitive Word & Echo Detector** (`/ai-text-analysis/repetitive-word-detector`, Text Tools): Flags immediate doubles, proximity word echoes within a configurable word window, and consecutive sentence-opener repeats.
+- [x] `sentence-variety-analyzer` — **Sentence Variety & Flow Analyzer** (`/ai-text-analysis/sentence-variety-analyzer`, `/transition-flow-analyzer`, Text Tools): Sentence length rhythm SVG bar chart, std-dev cadence metrics, opener diversity, and discourse transition coverage.
+- [x] `typo-grammar-checker` — **Typo & Consistency Proofreader** (`/ai-text-analysis/typo-grammar-checker`, `/grammar-style-checker`, Text Tools): Detects doubled words, common misspellings, `a`/`an` mismatches, mixed US/UK spellings, spacing/bracket issues, and offers one-click fixes.
+- [x] `text-accessibility-checker` — **Text Accessibility Checker** (`/ai-text-analysis/accessibility-checker`, Text Tools): Audits WCAG AAA reading level target, ALL-CAPS blocks, ambiguous link phrases, unexpanded acronyms, screen-reader emoji runs, and inclusive language hints.
+- [x] `text-stylometry-analyzer` — **Tone & Stylometry Analyzer** (`/ai-text-analysis/ai-human-detector`, `/tone-detector`, AI Client-side Tools): Transparent statistical stylometry metrics (burstiness, Type-Token Ratio, hapax legomena %, formality/assertiveness/hedging tone axes, cliché density).
+
+### Batch 5 — Deterministic Image & PDF Diagnostics (5 tools)
+- [x] `image-color-palette` — **Image Color Palette Extractor** (`/ai-image-analysis/color-palette`, `/color-harmony`, Image Tools): Canvas pixel quantization extracting dominant swatches with pixel %, HEX/RGB/HSL, WCAG contrast matrix, and CSS/JSON export.
+- [x] `image-inspector` — **Image Metadata & EXIF Inspector** (`/ai-image-analysis/technical-details`, `/resolution-analysis`, Image Tools): Parses JPEG APP1 EXIF/TIFF IFD tags & PNG chunks (`IHDR`, `pHYs`, `tEXt`, `iCCP`), dimensions, alpha flag, RGB luminance histogram SVG, and DPI print sizes.
+- [x] `image-sharpness-noise-analyzer` — **Image Blur & Exposure Analyzer** (`/ai-image-analysis/blur-detection`, `/noise-analysis`, Image Tools): Discrete Laplacian sharpness score, residual noise estimate, shadow/highlight clipping telemetry, and edge-intensity heatmap Canvas.
+- [x] `image-redactor` — **Image Redactor & EXIF Stripper** (`/ai-image-analysis/image-anonymization`, Image Tools): Draw blur, pixelate, or blackout redaction regions onto screenshots/photos and export clean metadata-free PNG/JPEG/WebP.
+- [x] `pdf-inspector` — **PDF Document & Metadata Inspector** (`/ai-pdf-analysis/document-analyzer`, `/key-terminology-extractor`, `/invoice-data-extractor`, PDF Tools): Extracts PDF metadata, per-page text, emails, URLs, dates, currency amounts, and top TF-IDF terms locally via `pdfjs-dist`.

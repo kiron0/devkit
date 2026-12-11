@@ -1829,6 +1829,21 @@ export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "guitar-tuner": ToolMorseIcon,
   "fourier-transform-visualizer": ToolLineHeightIcon,
   "game-of-life": ToolGridWidthIcon,
+  "readability-score": ToolReadingTimeIcon,
+  "keyword-density": ToolSeoCheckerIcon,
+  "headline-analyzer": ToolSeoCheckerIcon,
+  "passive-voice-detector": ToolParaCounterIcon,
+  "plain-language-checker": ToolWhitespaceIcon,
+  "repetitive-word-detector": ToolLineSortIcon,
+  "sentence-variety-analyzer": ToolParaCounterIcon,
+  "typo-grammar-checker": ToolTextCaseIcon,
+  "text-accessibility-checker": ToolAltTextIcon,
+  "text-stylometry-analyzer": ToolAiSentimentIcon,
+  "image-color-palette": ToolColorPaletteIcon,
+  "image-inspector": ToolImageExtractorIcon,
+  "image-sharpness-noise-analyzer": ToolImageCompressorIcon,
+  "image-redactor": ToolImageExtractorIcon,
+  "pdf-inspector": ToolComparePdfIcon,
 }
 
 export const CATEGORY_ICON_MAP: Record<string, DevKitIcon> = {
