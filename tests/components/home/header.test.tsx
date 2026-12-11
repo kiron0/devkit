@@ -1,4 +1,5 @@
-import { act, fireEvent, render } from "@testing-library/react"
+import { act, fireEvent, render, screen } from "@testing-library/react"
+import { Menu, MoreHorizontal } from "@/components/icons"
 
 vi.mock("@/components/common", async () => {
   const actual = await vi.importActual<typeof import("@/components/common")>(
@@ -55,5 +56,31 @@ describe("Home Header", () => {
     })
 
     expect(header).toHaveClass("bg-transparent", "border-transparent")
+  })
+
+  test("renders modern duotone mobile menu trigger and opens icon-badged mobile drawer", () => {
+    render(<Header />)
+
+    const triggerButton = screen.getByRole("button", { name: "Open menu" })
+    const triggerSvg = triggerButton.querySelector("svg")
+    expect(triggerSvg).toBeInTheDocument()
+    expect(triggerSvg?.querySelectorAll("path[fill='currentColor']")).toHaveLength(1)
+
+    fireEvent.click(triggerButton)
+
+    expect(screen.getByText("Search tools...")).toBeInTheDocument()
+    expect(screen.getAllByRole("link", { name: /All tools/i }).length).toBeGreaterThanOrEqual(1)
+  })
+
+  test("renders duotone primitives on modernized Menu and MoreHorizontal icons", () => {
+    const menuView = render(<Menu />)
+    const moreView = render(<MoreHorizontal />)
+
+    expect(
+      menuView.container.querySelector("path[fill='currentColor']")
+    ).toBeInTheDocument()
+    expect(
+      moreView.container.querySelector("path[fill='currentColor']")
+    ).toBeInTheDocument()
   })
 })

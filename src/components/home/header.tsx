@@ -15,7 +15,16 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { Kbd, Logo, ThemeSwitcher, useCommandMenu } from "@/components/common"
-import { GitHub, Menu, Search } from "@/components/icons"
+import {
+  ChevronRight,
+  GitHub,
+  Info,
+  Menu,
+  Search,
+  ShieldCheck,
+  Wrench,
+  Zap,
+} from "@/components/icons"
 
 function subscribeScroll(callback: () => void) {
   window.addEventListener("scroll", callback, { passive: true })
@@ -137,47 +146,86 @@ export function Header() {
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon" className="size-8">
-                <Menu className="size-4 stroke-[1.5]" />
+              <Button
+                variant="outline"
+                size="icon"
+                className="border-border/80 bg-card/75 text-foreground hover:bg-accent size-8 rounded-[10px] backdrop-blur-xs"
+              >
+                <Menu className="size-4" />
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-72 p-0">
+            <SheetContent side="right" className="w-80 gap-0 p-0 sm:max-w-xs">
               <SheetHeader className="border-border border-b px-5 py-4 text-left">
                 <SheetTitle className="flex items-center gap-2.5 text-base font-medium">
                   <Logo className="size-5" />
                   <span>{Config.title}</span>
                 </SheetTitle>
               </SheetHeader>
-              <nav className="flex flex-col gap-1 p-4">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("why-choose-us")}
-                  className="text-muted-foreground hover:bg-accent hover:text-foreground flex h-9 items-center rounded-[8px] px-3 text-left text-sm transition-colors duration-150"
-                >
-                  Why DevKit
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("featured-tools")}
-                  className="text-muted-foreground hover:bg-accent hover:text-foreground flex h-9 items-center rounded-[8px] px-3 text-left text-sm transition-colors duration-150"
-                >
-                  Featured
-                </button>
-                <Link
-                  href="/tools"
-                  onClick={() => setIsOpen(false)}
-                  className="text-muted-foreground hover:bg-accent hover:text-foreground flex h-9 items-center rounded-[8px] px-3 text-sm transition-colors duration-150"
-                >
-                  All tools
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("about")}
-                  className="text-muted-foreground hover:bg-accent hover:text-foreground flex h-9 items-center rounded-[8px] px-3 text-left text-sm transition-colors duration-150"
-                >
-                  About
-                </button>
+              <div className="flex flex-1 flex-col justify-between p-4">
+                <div className="space-y-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false)
+                      setCommandOpen(true)
+                    }}
+                    className="border-border bg-card/80 text-muted-foreground hover:bg-accent/60 hover:text-foreground flex h-10 w-full cursor-pointer items-center justify-between rounded-xl border px-3 text-sm transition-colors duration-150"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Search className="size-4" />
+                      <span>Search tools...</span>
+                    </span>
+                    <Kbd>⌘K</Kbd>
+                  </button>
+
+                  <nav className="border-border/70 bg-card/50 divide-border/60 flex flex-col divide-y overflow-hidden rounded-2xl border">
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("why-choose-us")}
+                      className="text-foreground hover:bg-accent/60 flex cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 active:scale-[0.99]"
+                    >
+                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[10px]">
+                        <ShieldCheck className="size-4" />
+                      </span>
+                      <span className="flex-1">Why DevKit</span>
+                      <ChevronRight className="text-muted-foreground/70 size-4 shrink-0" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("featured-tools")}
+                      className="text-foreground hover:bg-accent/60 flex cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 active:scale-[0.99]"
+                    >
+                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[10px]">
+                        <Zap className="size-4" />
+                      </span>
+                      <span className="flex-1">Featured</span>
+                      <ChevronRight className="text-muted-foreground/70 size-4 shrink-0" />
+                    </button>
+                    <Link
+                      href="/tools"
+                      onClick={() => setIsOpen(false)}
+                      className="text-foreground hover:bg-accent/60 flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium transition-colors duration-150 active:scale-[0.99]"
+                    >
+                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[10px]">
+                        <Wrench className="size-4" />
+                      </span>
+                      <span className="flex-1">All tools</span>
+                      <ChevronRight className="text-muted-foreground/70 size-4 shrink-0" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection("about")}
+                      className="text-foreground hover:bg-accent/60 flex cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 active:scale-[0.99]"
+                    >
+                      <span className="bg-muted text-foreground grid size-8 shrink-0 place-items-center rounded-[10px]">
+                        <Info className="size-4" />
+                      </span>
+                      <span className="flex-1">About</span>
+                      <ChevronRight className="text-muted-foreground/70 size-4 shrink-0" />
+                    </button>
+                  </nav>
+                </div>
 
                 <div className="border-border mt-4 flex flex-col gap-2 border-t pt-4">
                   <Link
@@ -185,7 +233,7 @@ export function Header() {
                     onClick={() => setIsOpen(false)}
                     className={buttonVariants({
                       variant: "default",
-                      className: "w-full justify-center",
+                      className: "w-full justify-center rounded-xl",
                     })}
                   >
                     Open workbench
@@ -197,14 +245,14 @@ export function Header() {
                     onClick={() => setIsOpen(false)}
                     className={buttonVariants({
                       variant: "outline",
-                      className: "w-full justify-center gap-2",
+                      className: "w-full justify-center gap-2 rounded-xl",
                     })}
                   >
-                    <GitHub className="size-4 stroke-[1.5]" />
+                    <GitHub className="size-4" />
                     GitHub
                   </Link>
                 </div>
-              </nav>
+              </div>
             </SheetContent>
           </Sheet>
         </div>

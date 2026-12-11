@@ -326,6 +326,7 @@ export const ToolBase64Icon = createIcon("tool-base64", (s) => (
 
 export const ToolUrlEncoderIcon = createIcon("tool-url-encoder", (s) => (
   <>
+    <path d={squircle(4.2, 4.2, 15.6, 15.6, 4.5)} {...soft} />
     <path
       d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.4-2.4a4.5 4.5 0 0 0-6.4-6.4L11 6.1"
       {...s}
@@ -393,6 +394,7 @@ export const CatValidatorIcon = createIcon("cat-validator", (s) => (
 ))
 export const CatConverterIcon = createIcon("cat-converter", (s) => (
   <>
+    <path d={squircle(4, 4.8, 16, 14.4, 4)} {...soft} />
     <path d="M4.5 8.5h15M15.5 5l4 3.5-4 3.5" {...s} />
     <path d="M19.5 15.5h-15M8.5 12l-4 3.5 4 3.5" {...s} />
   </>

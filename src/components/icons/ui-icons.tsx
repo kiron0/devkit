@@ -88,6 +88,7 @@ export const ArrowLeft = createIcon("arrow-left", (s) => (
 
 export const ArrowLeftRight = createIcon("arrow-left-right", (s) => (
   <>
+    <path d={squircle(4, 4.8, 16, 14.4, 4)} {...soft} />
     <path d="M4.5 8.5h15M15.5 5l4 3.5-4 3.5" {...s} />
     <path d="M19.5 15.5h-15M8.5 12l-4 3.5 4 3.5" {...s} />
   </>
@@ -411,7 +412,10 @@ export const Grid3X3 = createIcon("grid-3x3", (s) => (
 ))
 
 export const Hash = createIcon("hash", (s) => (
-  <path d="M9.6 4 7.6 20M16.4 4l-2 16M4.6 8.8h15M4 15.2h15" {...s} />
+  <>
+    <path d={squircle(3.8, 3.8, 16.4, 16.4, 4)} {...soft} />
+    <path d="M9.6 4.5 7.6 19.5M16.4 4.5l-2 15M4.8 9h14.6M4.2 15h14.6" {...s} />
+  </>
 ))
 
 export const History = createIcon("history", (s) => (
@@ -486,6 +490,7 @@ export const LayoutGrid = createIcon("layout-grid", (s) => (
 
 export const Link = createIcon("link", (s) => (
   <>
+    <path d={squircle(4.2, 4.2, 15.6, 15.6, 4.5)} {...soft} />
     <path
       d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.4-2.4a4.5 4.5 0 0 0-6.4-6.4L11 6.1"
       {...s}
@@ -521,7 +526,12 @@ export const Mail = createIcon("mail", (s) => (
 ))
 
 export const Menu = createIcon("menu", (s) => (
-  <path d="M4.5 7h15M4.5 12h15M4.5 17h15" {...s} />
+  <>
+    <path d={squircle(3.2, 4.5, 17.6, 15, 4.2)} {...soft} />
+    <path d="M6.5 8.5h11M6.5 12h7.5M10 15.5h7.5" {...s} />
+    <circle cx={16.8} cy={12} r={1.1} {...dot} />
+    <circle cx={7.2} cy={15.5} r={1.1} {...dot} />
+  </>
 ))
 
 export const MessageSquare = createIcon("message-square", (s) => (
@@ -580,11 +590,12 @@ export const Moon = createIcon("moon", (s) => (
   </>
 ))
 
-export const MoreHorizontal = createIcon("more-horizontal", () => (
+export const MoreHorizontal = createIcon("more-horizontal", (s) => (
   <>
-    <circle cx={6} cy={12} r={1.6} {...dot} />
-    <circle cx={12} cy={12} r={1.6} {...dot} />
-    <circle cx={18} cy={12} r={1.6} {...dot} />
+    <Duo d={squircle(2.8, 7.5, 18.4, 9, 4.5)} s={s} />
+    <circle cx={7.5} cy={12} r={1.2} {...dot} />
+    <circle cx={12} cy={12} r={1.2} {...dot} />
+    <circle cx={16.5} cy={12} r={1.2} {...dot} />
   </>
 ))
 
@@ -596,10 +607,13 @@ export const MousePointerClick = createIcon("mouse-pointer-click", (s) => (
 ))
 
 export const Move = createIcon("move", (s) => (
-  <path
-    d="M12 3.5v17M3.5 12h17M9.5 6 12 3.5 14.5 6M9.5 18 12 20.5 14.5 18M6 9.5 3.5 12 6 14.5M18 9.5 20.5 12 18 14.5"
-    {...s}
-  />
+  <>
+    <circle cx={12} cy={12} r={4.5} {...soft} />
+    <path
+      d="M12 3.5v17M3.5 12h17M9.5 6 12 3.5 14.5 6M9.5 18 12 20.5 14.5 18M6 9.5 3.5 12 6 14.5M18 9.5 20.5 12 18 14.5"
+      {...s}
+    />
+  </>
 ))
 
 export const Palette = createIcon("palette", (s) => (
@@ -669,6 +683,7 @@ export const Radio = createIcon("radio", (s) => (
 
 export const RefreshCw = createIcon("refresh-cw", (s) => (
   <>
+    <circle cx={12} cy={12} r={7.8} {...soft} />
     <path
       d="M19.6 10.6a7.8 7.8 0 0 0-13.8-3.2M4.4 13.4a7.8 7.8 0 0 0 13.8 3.2"
       {...s}
@@ -845,6 +860,7 @@ export const Trash2 = createIcon("trash", (s) => (
 
 export const TrendingUp = createIcon("trending-up", (s) => (
   <>
+    <path d="m3.5 16.5 5.5-5.5 3.8 3.8 7.7-7.8V19H3.5z" {...soft} />
     <path d="m3.5 16.5 5.5-5.5 3.8 3.8 7.7-7.8M15 7h5.5v5.5" {...s} />
   </>
 ))
