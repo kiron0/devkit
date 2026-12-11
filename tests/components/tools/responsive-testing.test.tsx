@@ -14,11 +14,9 @@ describe("ResponsiveTestingTool", () => {
     expect(iframe.src).toBe("https://devkit.example.com/")
     expect(screen.getByText("https://devkit.example.com")).toBeInTheDocument()
 
-    // Toggle orientation
     fireEvent.click(screen.getByRole("button", { name: /Portrait|Landscape/i }))
     expect(screen.getAllByText(/Portrait|Landscape/i).length).toBeGreaterThan(0)
 
-    // Select Custom device preset
     fireEvent.click(screen.getByRole("combobox"))
     fireEvent.click(screen.getByRole("option", { name: /Custom Dimensions/i }))
 
@@ -27,7 +25,6 @@ describe("ResponsiveTestingTool", () => {
     fireEvent.change(widthInput, { target: { value: "640" } })
     fireEvent.change(heightInput, { target: { value: "900" } })
 
-    // Orientation was toggled to Landscape, so width & height swap in getCurrentDimensions()
     expect(screen.getByText("900 x 640")).toBeInTheDocument()
   })
 })

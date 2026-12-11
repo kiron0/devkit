@@ -12,9 +12,6 @@ function escapeHtml(str: string): string {
     .replace(/'/g, "&#39;")
 }
 
-/**
- * Advanced regex testing hook with performance monitoring
- */
 export function useRegex(debounceDelay = 300) {
   const [pattern, setPattern] = useState("")
   const [testString, setTestString] = useState("")
@@ -41,7 +38,6 @@ export function useRegex(debounceDelay = 300) {
 
   const [isProcessing, setIsProcessing] = useState(false)
 
-  // Use refs to store current values for stable access in immediateTest
   const patternRef = useRef(pattern)
   const testStringRef = useRef(testString)
   const flagsRef = useRef(flags)
@@ -52,7 +48,6 @@ export function useRegex(debounceDelay = 300) {
     flagsRef.current = flags
   }, [pattern, testString, flags])
 
-  // Helper function to create flag string from flags object
   const createFlagString = useCallback((flagsObject: RegexFlags) => {
     return Object.entries(flagsObject)
       .filter(([, value]) => value)
@@ -77,7 +72,6 @@ export function useRegex(debounceDelay = 300) {
       .join("")
   }, [])
 
-  // Core regex testing function
   const testRegex = useCallback(
     (regexPattern: string, text: string, flagStr: string): RegexTestResult => {
       const startTime = performance.now()
@@ -124,7 +118,6 @@ export function useRegex(debounceDelay = 300) {
           }
         }
 
-        // Build HTML-escaped highlighted output in a single forward pass
         let highlightedText = ""
         let cursor = 0
         for (const m of matches) {
@@ -172,7 +165,6 @@ export function useRegex(debounceDelay = 300) {
     []
   )
 
-  // Debounced test function
   const [debouncedTest] = useDebounce(
     useCallback(() => {
       setIsProcessing(true)

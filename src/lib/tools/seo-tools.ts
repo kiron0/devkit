@@ -158,7 +158,6 @@ export function auditLinksInput(input: string): {
 } {
   const candidates: Array<{ url: string; extraWarning?: string }> = []
 
-  // Extract <a href="...">
   const anchorRe = /<a\b([^>]*)>/gi
   let am: RegExpExecArray | null
   while ((am = anchorRe.exec(input)) !== null) {
@@ -178,7 +177,6 @@ export function auditLinksInput(input: string): {
     }
   }
 
-  // Also support plain line-separated URLs or markdown [text](url)
   if (candidates.length === 0) {
     const mdRe = /\[[^\]]+\]\(([^)]+)\)/g
     let mm: RegExpExecArray | null

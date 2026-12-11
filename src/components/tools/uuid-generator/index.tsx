@@ -44,7 +44,6 @@ export function UUIDGenerator() {
   }, [])
 
   const generateUUIDv1 = useCallback((): string => {
-    // Timestamp-based UUID v1 with CSPRNG clock sequence & node bytes
     const timestamp = Date.now()
     const timestampHex = timestamp.toString(16).padStart(12, "0")
     const rand = new Uint8Array(9)
@@ -106,7 +105,7 @@ export function UUIDGenerator() {
         timestamp: Date.now(),
       }
 
-      setHistory((prev) => [newEntry, ...prev.slice(0, 49)]) // Keep last 50
+      setHistory((prev) => [newEntry, ...prev.slice(0, 49)])
 
       toast({
         title: "UUID Generated",
@@ -169,14 +168,13 @@ export function UUIDGenerator() {
     }
   }
 
-  // Generate initial UUID after mount to avoid SSR hydration mismatch
   React.useEffect(() => {
     const timer = setTimeout(() => {
       handleGenerate()
     }, 0)
     return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []) // Only run once on mount
+  }, [])
 
   const uuidInfo = currentUUID ? getUUIDInfo(currentUUID) : null
 
@@ -225,7 +223,6 @@ export function UUIDGenerator() {
                 </div>
               </div>
 
-              {/* UUID Info */}
               {uuidInfo && (
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
@@ -245,7 +242,6 @@ export function UUIDGenerator() {
                 </div>
               )}
 
-              {/* Version Selector */}
               <div className="space-y-3">
                 <h3 className="font-medium">UUID Version</h3>
                 <div className="grid grid-cols-2 gap-2">
@@ -269,7 +265,6 @@ export function UUIDGenerator() {
             </CardContent>
           </Card>
 
-          {/* Bulk Generation */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Bulk Generation</CardTitle>
@@ -307,9 +302,7 @@ export function UUIDGenerator() {
           </Card>
         </div>
 
-        {/* Sidebar */}
         <div className="space-y-6">
-          {/* Quick Actions */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Quick Actions</CardTitle>
@@ -331,7 +324,6 @@ export function UUIDGenerator() {
             </CardContent>
           </Card>
 
-          {/* UUID History */}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -376,7 +368,6 @@ export function UUIDGenerator() {
             </CardContent>
           </Card>
 
-          {/* UUID Info */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">About UUIDs</CardTitle>

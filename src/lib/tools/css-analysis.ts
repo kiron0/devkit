@@ -23,7 +23,6 @@ export function analyzeZIndexInput(input: string): ZIndexAnalysis {
   const layers: ZIndexLayer[] = []
   const cleaned = input.replace(/\/\*[\s\S]*?\*\//g, "")
 
-  // 1. Parse CSS blocks selector { ... }
   const blockRegex = /([^{}]+)\{([^{}]*)\}/g
   let match: RegExpExecArray | null
   let idx = 0
@@ -62,11 +61,9 @@ export function analyzeZIndexInput(input: string): ZIndexAnalysis {
     }
   }
 
-  // 2. Also detect Tailwind utility classes if no CSS blocks or alongside HTML/JSX
   const twRegex = /(?<![\w-])(-?z-(?:\d+|\[(-?\d+)\]))(?![\w-])/g
   let twMatch: RegExpExecArray | null
   while ((twMatch = twRegex.exec(input)) !== null) {
-    // Avoid matching inside CSS property values like z-index
     const token = twMatch[1]
     const rawNum = twMatch[2] ?? token.replace(/^-?z-/, "")
     const zVal = token.startsWith("-z-")
@@ -222,7 +219,6 @@ export function validateCss(css: string): CssValidationResult {
     return { valid: true, errors, warnings, ruleCount: 0, declarationCount: 0 }
   }
 
-  // Structural brace/quote/comment balance check
   let braceDepth = 0
   let parenDepth = 0
   let inString: "'" | '"' | null = null
@@ -319,7 +315,6 @@ export function validateCss(css: string): CssValidationResult {
     })
   }
 
-  // Declaration analysis inside rule blocks (mask strings & comments while keeping line count)
   const stripped = css
     .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
     .replace(
@@ -350,7 +345,6 @@ export function validateCss(css: string): CssValidationResult {
       return
     }
 
-    // Check missing semicolons across newline-separated declarations
     const rawLines = body.split("\n")
     const seenProps = new Set<string>()
     rawLines.forEach((rawLine, offset) => {
@@ -365,7 +359,6 @@ export function validateCss(css: string): CssValidationResult {
         })
         return
       }
-      // Check if next non-empty line also has a declaration while current lacks ';'
       const hasNextDecl = rawLines
         .slice(offset + 1)
         .some((nl) => nl.trim().length > 0 && nl.trim().includes(":"))
@@ -441,7 +434,6 @@ export function validateCss(css: string): CssValidationResult {
     analyzeBlock(selector, body, blockStartLine)
   }
 
-  // Also check a trailing unclosed block so missing-brace snippets still validate declarations
   const remainder = stripped.slice(lastMatchedEnd)
   const openIdx = remainder.indexOf("{")
   if (openIdx !== -1) {
@@ -470,7 +462,6 @@ export function formatLess(
   if (!trimmed) return ""
 
   if (options.minify) {
-    // Preserve /* */ comments? Standard minify strips comments and extra whitespace
     return trimmed
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/(^|[^:])\/\/.*$/gm, "$1")
@@ -487,7 +478,6 @@ export function formatLess(
           typeof options.indentSize === "number" ? options.indentSize : 2
         )
 
-  // Tokenize cleanly preserving strings, /* */ comments, and // line comments
   const tokens: Array<{
     type: "comment" | "linecomment" | "text" | "brace"
     value: string
@@ -587,7 +577,7 @@ export function formatLess(
       const selector = tok.value.replace(/\s+/g, " ")
       lines.push(`${indent}${selector} {`)
       depth++
-      t++ // consume '{'
+      t++
     } else if (tok.type === "brace" && tok.value === "{") {
       lines.push(`${indent}{`)
       depth++

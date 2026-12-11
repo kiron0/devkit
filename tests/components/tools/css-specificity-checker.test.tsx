@@ -12,7 +12,6 @@ describe("CssSpecificityChecker", () => {
     )
     expect(screen.getByTestId("spec-row-0")).toHaveTextContent("(1, 3, 2)")
 
-    // :where(#nav) adds 0 to specificity, leaving only .btn.primary -> (0, 2, 0)
     expect(calculateCssSpecificity(":where(#nav) .btn.primary").tuple).toBe(
       "(0, 2, 0)"
     )

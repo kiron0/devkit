@@ -36,7 +36,6 @@ function validateCsv(csv: string): string | null {
   if (lines.length === 0) return "CSV has no data"
   const headers = lines[0].split(",").map((h) => h.trim())
   if (headers.length === 0) return "CSV header is missing"
-  // check row column counts
   for (let i = 1; i < lines.length; i++) {
     const cols = lines[i].split(",")
     if (cols.length !== headers.length) {

@@ -6,7 +6,6 @@ describe("ZIndexConflictChecker", () => {
   test("detects duplicate z-index collisions, extreme values, and Tailwind utilities", () => {
     render(<ZIndexConflictChecker />)
 
-    // Default sample has duplicate z-index 50 and extreme 9999
     expect(screen.getByText(/2 rules share z-index 50/i)).toBeInTheDocument()
     expect(screen.getByText(/High magic z-index \(9999\)/i)).toBeInTheDocument()
 

@@ -1,18 +1,37 @@
 import path from "node:path"
 import { defineConfig } from "vitest/config"
 
+const alias = {
+  "@": path.resolve(import.meta.dirname, "src"),
+}
+
 export default defineConfig({
   resolve: {
-    alias: {
-      "@": path.resolve(import.meta.dirname, "src"),
-    },
+    alias,
   },
   test: {
-    environment: "jsdom",
     pool: "vmThreads",
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
-    include: ["**/*.test.ts", "**/*.test.tsx"],
     testTimeout: 15000,
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "jsdom",
+          environment: "jsdom",
+          include: ["**/*.test.ts", "**/*.test.tsx"],
+          exclude: ["node_modules/**", "tests/app/api/**"],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "node",
+          environment: "node",
+          include: ["tests/app/api/**/*.test.ts"],
+        },
+      },
+    ],
   },
 })

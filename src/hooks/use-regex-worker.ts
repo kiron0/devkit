@@ -10,9 +10,6 @@ interface RegexWorkerResult {
   isValid: boolean
 }
 
-/**
- * Hook for using Web Workers for intensive regex operations
- */
 export function useRegexWorker() {
   const workerRef = useRef<Worker | null>(null)
   const requestIdRef = useRef(0)
@@ -20,11 +17,9 @@ export function useRegexWorker() {
     Map<string, (result: RegexWorkerResult | null, error?: string) => void>
   >(new Map())
 
-  // Initialize worker
   useEffect(() => {
     if (typeof window !== "undefined" && window.Worker) {
       try {
-        // Create worker from blob to avoid external file loading issues
         const workerBlob = new Blob(
           [
             `
@@ -130,7 +125,6 @@ export function useRegexWorker() {
     ): Promise<RegexWorkerResult | null> => {
       return new Promise((resolve, reject) => {
         if (!workerRef.current) {
-          // Fallback to main thread if worker not available
           try {
             const startTime = performance.now()
             const regex = new RegExp(pattern, flags)

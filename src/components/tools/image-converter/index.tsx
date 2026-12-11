@@ -129,7 +129,6 @@ export function ImageConverter() {
       }
 
       img.onload = () => {
-        // Apply rotation
         const rotatedWidth = rotation % 180 === 0 ? img.width : img.height
         const rotatedHeight = rotation % 180 === 0 ? img.height : img.width
 
@@ -152,7 +151,6 @@ export function ImageConverter() {
         ctx.drawImage(img, -img.width / 2, -img.height / 2)
         ctx.restore()
 
-        // Convert to target format
         const mimeType = targetFormat
         const qualityValue = quality[0] / 100
 
@@ -263,7 +261,6 @@ export function ImageConverter() {
     >
       <div className="space-y-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {/* Input Section */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -344,7 +341,6 @@ export function ImageConverter() {
             </CardContent>
           </Card>
 
-          {/* Settings Section */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -421,7 +417,6 @@ export function ImageConverter() {
           </Card>
         </div>
 
-        {/* Output Section */}
         {convertedImage && (
           <Card>
             <CardHeader>

@@ -7,7 +7,6 @@ export interface DevicePreset {
 }
 
 export const devicePresets: DevicePreset[] = [
-  // Mobile Devices
   {
     name: "iPhone SE",
     width: 375,
@@ -93,7 +92,6 @@ export const devicePresets: DevicePreset[] = [
     icon: "mobile",
   },
 
-  // Tablets
   {
     name: "iPad Mini",
     width: 768,
@@ -144,7 +142,6 @@ export const devicePresets: DevicePreset[] = [
     icon: "tablet",
   },
 
-  // Desktop
   {
     name: "Small Desktop",
     width: 1024,

@@ -41,10 +41,8 @@ export function PdfToHtml() {
     setIsExtracting(true)
 
     try {
-      // Dynamic import of pdfjs-dist (client-side only)
       const pdfjsLib = await import("pdfjs-dist")
 
-      // Configure PDF.js worker
       pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`
 
       const arrayBuffer = await file.arrayBuffer()
@@ -58,13 +56,11 @@ export function PdfToHtml() {
         height: number
       }> = []
 
-      // Extract text from each page
       for (let pageNum = 1; pageNum <= numPages; pageNum++) {
         const page = await pdf.getPage(pageNum)
         const textContent = await page.getTextContent()
         const viewport = page.getViewport({ scale: 1.0 })
 
-        // Combine text items
         const pageText = textContent.items
           .map((item) => {
             if (typeof item === "object" && item !== null && "str" in item) {
@@ -82,7 +78,6 @@ export function PdfToHtml() {
         })
       }
 
-      // Generate HTML with extracted content
       let htmlContent = ""
 
       pageTexts.forEach(({ pageNum, text, width, height }) => {

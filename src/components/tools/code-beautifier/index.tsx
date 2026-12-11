@@ -168,7 +168,6 @@ export function CodeBeautifier() {
               processed = code
           }
         } else {
-          // Minify
           switch (lang) {
             case "javascript":
               processed = minifyJavaScript(code)
@@ -184,7 +183,6 @@ export function CodeBeautifier() {
           }
         }
 
-        // Ensure we have output
         if (!processed || processed.trim() === "") {
           throw new Error(`No output generated for ${lang} ${actionType}`)
         }
@@ -394,7 +392,6 @@ export function CodeBeautifier() {
         />
       )}
 
-      {/* Status Badge */}
       {isValid !== null && (
         <div className="mb-4 flex items-center gap-2">
           <ValidationBadge
@@ -409,7 +406,6 @@ export function CodeBeautifier() {
         </div>
       )}
 
-      {/* Error Display */}
       {error && (
         <Card className="mb-6 border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-950/50">
           <CardHeader className="pb-3">
@@ -425,9 +421,7 @@ export function CodeBeautifier() {
         </Card>
       )}
 
-      {/* Main Content */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Input */}
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
@@ -445,7 +439,6 @@ export function CodeBeautifier() {
           </CardContent>
         </Card>
 
-        {/* Output */}
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">

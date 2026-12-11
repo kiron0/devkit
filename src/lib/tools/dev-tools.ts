@@ -1,12 +1,8 @@
-// Pure domain logic for Wave 10 Developer Tools
-
-// ─── 1. ULID Generator & Decoder ────────────────────────────────────────────
-
 const CROCKFORD_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 
 export interface UlidMonotonicState {
   lastTime: number
-  lastRandom: number[] // 16 5-bit base32 digits (80 bits)
+  lastRandom: number[]
 }
 
 function randomBase32Digits(count: number): number[] {
@@ -32,7 +28,6 @@ export function generateUlid(
 ): string {
   let digits: number[]
   if (monotonicState && timestampMs <= monotonicState.lastTime) {
-    // Increment least-significant 5-bit digit with carry to keep strict monotonicity
     digits = monotonicState.lastRandom.slice()
     for (let i = digits.length - 1; i >= 0; i--) {
       if (digits[i] < 31) {
@@ -90,7 +85,6 @@ export function decodeUlid(ulid: string): {
     }
   }
 
-  // Largest valid ULID timestamp fits in 48 bits -> max first char is '7'
   if (CROCKFORD_ALPHABET.indexOf(cleaned[0]) > 7) {
     return {
       valid: false,
@@ -112,8 +106,6 @@ export function decodeUlid(ulid: string): {
     randomPart: cleaned.slice(10),
   }
 }
-
-// ─── 2. Query String <-> JSON Converter ────────────────────────────────────
 
 function coerceValue(raw: string): unknown {
   if (raw === "true") return true
@@ -223,8 +215,6 @@ export function jsonToQueryString(
     queryString: opts.prefixQuestion ? (qs ? `?${qs}` : "") : qs,
   }
 }
-
-// ─── 3. Faker / Dummy Data Generator ────────────────────────────────────────
 
 export type FakerFieldType =
   | "uuid"
@@ -444,8 +434,6 @@ export function generateFakeDataset(
     .join("\n")
 }
 
-// ─── 4. Chmod Calculator ────────────────────────────────────────────────────
-
 export interface ChmodState {
   setuid: boolean
   setgid: boolean
@@ -553,8 +541,6 @@ export function parseChmodSymbolic(input: string): ChmodState | null {
     others: rx(clean.slice(6, 9)),
   }
 }
-
-// ─── 5. Code Line Counter ───────────────────────────────────────────────────
 
 export type CodeLanguageMode = "javascript" | "python" | "html" | "css" | "sql"
 
@@ -665,8 +651,6 @@ export function countCodeLines(
   }
 }
 
-// ─── 6. Slug Generator ──────────────────────────────────────────────────────
-
 const STOP_WORDS = new Set([
   "a",
   "an",
@@ -726,8 +710,6 @@ export function generateSlug(
     .filter(Boolean)
     .join("\n")
 }
-
-// ─── 7. SVG to React Component ──────────────────────────────────────────────
 
 const SVG_ATTR_MAP: Record<string, string> = {
   class: "className",
@@ -801,7 +783,6 @@ export function convertSvgToReactComponent(
     jsx = jsx.replace(re, `$1${reactAttr}=`)
   }
 
-  // Convert remaining hyphenated SVG attributes like aria-hidden? Keep aria-*/data-* as-is!
   jsx = jsx.replace(/(\s)([a-z]+-[a-z-]+)=/g, (full, ws, attr: string) => {
     if (attr.startsWith("aria-") || attr.startsWith("data-")) return full
     return `${ws}${cssPropToCamel(attr)}=`
@@ -814,7 +795,6 @@ export function convertSvgToReactComponent(
     )
   }
 
-  // Spread props onto <svg ...>
   jsx = jsx.replace(/<svg([^>]*)>/i, "<svg$1 {...props}>")
 
   const rawName = (opts.componentName || "CustomIcon").replace(
@@ -856,13 +836,11 @@ export function convertSvgToReactComponent(
   }
 }
 
-// ─── 8. CSS Specificity Checker ─────────────────────────────────────────────
-
 export interface SpecificityScore {
   selector: string
   ids: number
-  classes: number // classes, attributes, pseudo-classes
-  elements: number // types, pseudo-elements
+  classes: number
+  elements: number
   tuple: string
   weight: number
   hasImportant: boolean
@@ -875,10 +853,8 @@ function computeSpecificityCounts(sel: string): [number, number, number] {
   let s = sel.trim()
   if (!s) return [0, 0, 0]
 
-  // Strip strings in attribute selectors first so dots/# inside values don't count
   s = s.replace(/"[^"]*"|'[^']*'/g, '""')
 
-  // Handle functional pseudo-classes whose specificity depends on inner argument list
   s = s.replace(/:where\(([^()]*)\)/gi, () => " ")
   s = s.replace(/:(?:is|not|has)\(([^()]*)\)/gi, (_, inner: string) => {
     const candidates = inner.split(",")
@@ -899,40 +875,33 @@ function computeSpecificityCounts(sel: string): [number, number, number] {
     return " "
   })
 
-  // Attribute selectors [...] -> (0, 1, 0)
   s = s.replace(/\[[^\]]*\]/g, () => {
     b++
     return " "
   })
 
-  // Pseudo-elements (::before, etc.) -> (0, 0, 1)
   s = s.replace(/::[a-zA-Z-]+(?:\([^)]*\))?/g, () => {
     c++
     return " "
   })
 
-  // ID selectors #foo -> (1, 0, 0)
   s = s.replace(/#[a-zA-Z_-][\w-]*/g, () => {
     a++
     return " "
   })
 
-  // Class selectors .foo -> (0, 1, 0)
   s = s.replace(/\.[a-zA-Z_-][\w-]*/g, () => {
     b++
     return " "
   })
 
-  // Remaining pseudo-classes :hover, :nth-child(...) -> (0, 1, 0)
   s = s.replace(/:[a-zA-Z-]+(?:\([^)]*\))?/g, () => {
     b++
     return " "
   })
 
-  // Universal selector * and combinators carry 0 specificity
   s = s.replace(/[*>+~]/g, " ")
 
-  // Remaining type selectors (div, h1, svg, etc.) -> (0, 0, 1)
   const types = s.trim().match(/\b[a-zA-Z][\w-]*/g)
   if (types) {
     c += types.length

@@ -385,7 +385,6 @@ ${keyframesCSS}
 
   const resetAnimation = () => {
     setIsPlaying(false)
-    // Force re-render to reset animation
     setTimeout(() => setIsPlaying(true), 10)
   }
 
@@ -430,7 +429,6 @@ ${keyframesCSS}
 
           <TabsContent value="builder" className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {/* Animation Settings */}
               <Card>
                 <CardHeader>
                   <CardTitle>Animation Settings</CardTitle>
@@ -567,7 +565,6 @@ ${keyframesCSS}
                 </CardContent>
               </Card>
 
-              {/* Keyframes Editor */}
               <Card>
                 <CardHeader>
                   <div className="flex items-center justify-between">
@@ -695,7 +692,6 @@ ${keyframesCSS}
               </Card>
             </div>
 
-            {/* Generated CSS */}
             <Card>
               <CardHeader>
                 <CardTitle>Generated CSS</CardTitle>

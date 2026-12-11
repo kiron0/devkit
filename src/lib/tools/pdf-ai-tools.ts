@@ -1,14 +1,9 @@
-// Pure domain logic for Compare PDF, AI Sentiment Analyzer, and AI Text Summarizer
-
 const decoder = new TextDecoder("latin1")
-
-// ─── 1. Compare PDF & Document Diff ─────────────────────────────────────────
 
 export function extractRawPdfText(bytes: Uint8Array): string {
   const raw = decoder.decode(bytes)
   const chunks: string[] = []
 
-  // Extract string literals from standard PDF text operators: (text) Tj or [(a) -10 (b)] TJ
   const tjBlocks = raw.match(/BT[\s\S]*?ET/g) ?? [raw]
   for (const block of tjBlocks) {
     const literalRe =
@@ -140,10 +135,7 @@ export function diffDocumentLines(
   return { rows, added, removed, unchanged, similarityPercent }
 }
 
-// ─── 2. AI Client-Side Sentiment Analyzer ───────────────────────────────────
-
 const LEXICON: Record<string, number> = {
-  // Strong positive
   amazing: 3.0,
   awesome: 3.0,
   brilliant: 3.0,
@@ -159,7 +151,6 @@ const LEXICON: Record<string, number> = {
   delight: 2.5,
   delighted: 2.6,
   ecstatic: 3.0,
-  // Moderate positive
   great: 2.2,
   good: 1.8,
   happy: 2.0,
@@ -186,7 +177,6 @@ const LEXICON: Record<string, number> = {
   nice: 1.5,
   thanks: 1.5,
   thank: 1.5,
-  // Moderate negative
   slow: -1.6,
   confusing: -1.8,
   broken: -2.4,
@@ -212,7 +202,6 @@ const LEXICON: Record<string, number> = {
   ugly: -1.8,
   miss: -1.0,
   lacking: -1.5,
-  // Strong negative
   terrible: -3.0,
   horrible: -3.0,
   awful: -3.0,
@@ -267,8 +256,8 @@ const INTENSIFIERS: Record<string, number> = {
 
 export interface SentimentAnalysisResult {
   label: "Positive" | "Neutral" | "Negative"
-  score: number // -1 to +1
-  confidence: number // 0 to 100
+  score: number
+  confidence: number
   positiveHits: string[]
   negativeHits: string[]
   sentences: Array<{
@@ -299,7 +288,6 @@ function scoreSentence(sentence: string): {
     if (base === undefined) continue
 
     let weight = base
-    // Check 1-2 word lookback for negation and intensifiers
     const prev1 = tokens[i - 1]
     const prev2 = tokens[i - 2]
     if (prev1 && INTENSIFIERS[prev1]) weight *= INTENSIFIERS[prev1]
@@ -311,7 +299,6 @@ function scoreSentence(sentence: string): {
       weight = -weight * 0.85
     }
 
-    // Contrast clause weighting after "but" / "however"
     const hasContrastBefore = tokens
       .slice(Math.max(0, i - 6), i)
       .some((t) => t === "but" || t === "however" || t === "though")
@@ -383,8 +370,6 @@ export function analyzeSentiment(text: string): SentimentAnalysisResult {
     sentences,
   }
 }
-
-// ─── 3. AI Client-Side Text Summarizer (TF-IDF Extractive) ──────────────────
 
 const SUMMARY_STOPWORDS = new Set([
   "a",
@@ -499,7 +484,6 @@ export function summarizeText(
         ? words.reduce((acc, w) => acc + (normalizedFreq.get(w) ?? 0), 0) /
           Math.sqrt(words.length)
         : 0
-    // Lead bias for topic sentence
     const positionBonus =
       idx === 0 ? 0.35 : idx === allSentences.length - 1 ? 0.1 : 0
     return {
@@ -510,7 +494,6 @@ export function summarizeText(
     }
   })
 
-  // Select top sentences preserving original document order
   const top = [...scored]
     .sort((a, b) => b.score - a.score)
     .slice(0, targetCount)

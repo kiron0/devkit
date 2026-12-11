@@ -10,12 +10,10 @@ describe("AsciiArtTextGenerator", () => {
     expect(output.textContent).toContain("█")
     expect(output.textContent?.split("\n").length).toBe(5)
 
-    // Switch to Banner (#) font
     fireEvent.click(screen.getByRole("combobox"))
     fireEvent.click(screen.getByRole("option", { name: "Banner (#)" }))
     expect(screen.getByTestId("ascii-art-output").textContent).toContain("#")
 
-    // Switch to Mini font (3 rows)
     fireEvent.click(screen.getByRole("combobox"))
     fireEvent.click(screen.getByRole("option", { name: "Mini" }))
     expect(

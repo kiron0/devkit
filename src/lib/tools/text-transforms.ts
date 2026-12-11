@@ -109,7 +109,6 @@ export function cleanWhitespace(
   return lines.join(lineBreak)
 }
 
-// Pure-TS LZW over UTF-8 bytes encoded as Base64 for reliable browser & jsdom round-trips
 export function compressTextLzwBase64(input: string): string {
   if (!input) return ""
   const bytes = new TextEncoder().encode(input)
@@ -139,7 +138,6 @@ export function compressTextLzwBase64(input: string): string {
     codes.push(dict.get(current)!)
   }
 
-  // Pack codes into uint16 big-endian bytes with 4-byte magic prefix "LZW1"
   const out = new Uint8Array(4 + codes.length * 2)
   out[0] = 76
   out[1] = 90

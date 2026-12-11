@@ -1,15 +1,6 @@
 import { lookup } from "node:dns/promises"
 import { isIP } from "node:net"
 
-/**
- * SSRF protection helpers for server-side fetches of user-supplied URLs.
- *
- * - Only http/https on default/common web ports
- * - No embedded credentials
- * - Hostname must not be a local/internal name
- * - Every resolved IP address must be publicly routable
- */
-
 export class UnsafeUrlError extends Error {
   constructor(message: string) {
     super(message)
@@ -47,21 +38,21 @@ function ipv4ToInt(ip: string): number {
 }
 
 const PRIVATE_V4_CIDRS: Array<[string, number]> = [
-  ["0.0.0.0", 8], // "this" network
-  ["10.0.0.0", 8], // private
-  ["100.64.0.0", 10], // carrier-grade NAT
-  ["127.0.0.0", 8], // loopback
-  ["169.254.0.0", 16], // link-local / cloud metadata
-  ["172.16.0.0", 12], // private
-  ["192.0.0.0", 24], // IETF protocol assignments
-  ["192.0.2.0", 24], // TEST-NET-1
-  ["192.88.99.0", 24], // 6to4 relay anycast
-  ["192.168.0.0", 16], // private
-  ["198.18.0.0", 15], // benchmarking
-  ["198.51.100.0", 24], // TEST-NET-2
-  ["203.0.113.0", 24], // TEST-NET-3
-  ["224.0.0.0", 4], // multicast
-  ["240.0.0.0", 4], // reserved + broadcast
+  ["0.0.0.0", 8],
+  ["10.0.0.0", 8],
+  ["100.64.0.0", 10],
+  ["127.0.0.0", 8],
+  ["169.254.0.0", 16],
+  ["172.16.0.0", 12],
+  ["192.0.0.0", 24],
+  ["192.0.2.0", 24],
+  ["192.88.99.0", 24],
+  ["192.168.0.0", 16],
+  ["198.18.0.0", 15],
+  ["198.51.100.0", 24],
+  ["203.0.113.0", 24],
+  ["224.0.0.0", 4],
+  ["240.0.0.0", 4],
 ]
 
 const PRIVATE_V4_RANGES = PRIVATE_V4_CIDRS.map(([base, bits]) => {
@@ -76,13 +67,11 @@ function isPrivateIPv4(ip: string): boolean {
   )
 }
 
-/** Expand an IPv6 address into 8 numeric hextets. Returns null if invalid. */
 function expandIPv6(input: string): number[] | null {
   let ip = input.toLowerCase()
   const zoneIndex = ip.indexOf("%")
   if (zoneIndex !== -1) ip = ip.slice(0, zoneIndex)
 
-  // Handle embedded IPv4 suffix (e.g. ::ffff:127.0.0.1)
   const lastColon = ip.lastIndexOf(":")
   const tail = ip.slice(lastColon + 1)
   if (tail.includes(".")) {
@@ -110,35 +99,31 @@ function expandIPv6(input: string): number[] | null {
 
 function isPrivateIPv6(ip: string): boolean {
   const h = expandIPv6(ip)
-  if (!h) return true // unparsable => treat as unsafe
+  if (!h) return true
 
   const allZeroPrefix = (n: number) => h.slice(0, n).every((x) => x === 0)
 
-  // :: (unspecified) and ::1 (loopback)
   if (allZeroPrefix(7) && (h[7] === 0 || h[7] === 1)) return true
 
   const embeddedV4 = (hi: number, lo: number) =>
     `${hi >> 8}.${hi & 0xff}.${lo >> 8}.${lo & 0xff}`
 
-  // IPv4-mapped ::ffff:a.b.c.d and IPv4-compatible ::a.b.c.d
   if (allZeroPrefix(5) && (h[5] === 0xffff || h[5] === 0)) {
     return isPrivateIPv4(embeddedV4(h[6], h[7]))
   }
-  // NAT64 64:ff9b::/96
   if (h[0] === 0x64 && h[1] === 0xff9b && h.slice(2, 6).every((x) => x === 0)) {
     return isPrivateIPv4(embeddedV4(h[6], h[7]))
   }
-  // 6to4 2002::/16 embeds an IPv4 address in hextets 1-2
   if (h[0] === 0x2002) {
     return isPrivateIPv4(embeddedV4(h[1], h[2]))
   }
 
-  if ((h[0] & 0xfe00) === 0xfc00) return true // fc00::/7 unique local
-  if ((h[0] & 0xffc0) === 0xfe80) return true // fe80::/10 link-local
-  if ((h[0] & 0xffc0) === 0xfec0) return true // fec0::/10 site-local (deprecated)
-  if ((h[0] & 0xff00) === 0xff00) return true // ff00::/8 multicast
-  if (h[0] === 0x2001 && h[1] === 0x0db8) return true // documentation
-  if (h[0] === 0x0100 && h.slice(1, 4).every((x) => x === 0)) return true // discard-only
+  if ((h[0] & 0xfe00) === 0xfc00) return true
+  if ((h[0] & 0xffc0) === 0xfe80) return true
+  if ((h[0] & 0xffc0) === 0xfec0) return true
+  if ((h[0] & 0xff00) === 0xff00) return true
+  if (h[0] === 0x2001 && h[1] === 0x0db8) return true
+  if (h[0] === 0x0100 && h.slice(1, 4).every((x) => x === 0)) return true
 
   return false
 }
@@ -150,10 +135,6 @@ export function isPublicIp(ip: string): boolean {
   return false
 }
 
-/**
- * Parse and validate a user-supplied URL, resolving its hostname and
- * ensuring every resolved address is public. Throws UnsafeUrlError.
- */
 export async function assertPublicHttpUrl(raw: string): Promise<URL> {
   if (raw.length > MAX_URL_LENGTH) {
     throw new UnsafeUrlError("URL is too long")
@@ -178,7 +159,6 @@ export async function assertPublicHttpUrl(raw: string): Promise<URL> {
     throw new UnsafeUrlError("Only standard web ports are allowed")
   }
 
-  // Strip IPv6 brackets and a trailing root dot.
   const hostname = url.hostname
     .replace(/^\[|\]$/g, "")
     .replace(/\.$/, "")
@@ -201,7 +181,6 @@ export async function assertPublicHttpUrl(raw: string): Promise<URL> {
     return url
   }
 
-  // Single-label hostnames (e.g. "intranet") are never public websites.
   if (!hostname.includes(".")) {
     throw new UnsafeUrlError("This host is not allowed")
   }

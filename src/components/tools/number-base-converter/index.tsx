@@ -36,7 +36,6 @@ export function NumberBaseConverter() {
   const parsed = useMemo(() => {
     if (!input.trim()) return null
     try {
-      // Support base prefixes if base = 10 and input contains 0x/0o/0b
       let detectedBase = base
       const trimmed = input.trim()
       if (base === 10) {

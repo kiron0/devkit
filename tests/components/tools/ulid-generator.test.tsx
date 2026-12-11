@@ -15,7 +15,6 @@ describe("UlidGenerator", () => {
       expect(lines[i]).toHaveLength(26)
     }
 
-    // Known ULID timestamp 1465824320894 => 01AN4Z07BY, 1469918176385 => 01ARYZ6S41
     const known = decodeUlid("01AN4Z07BY79KA1307SR9X4MV3")
     expect(known.valid).toBe(true)
     expect(known.timestampMs).toBe(1465824320894)

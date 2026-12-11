@@ -18,7 +18,6 @@ describe("CodeBeautifier", () => {
     expect(codeText).toContain("function add(a, b)")
     expect(codeText).toContain("return a + b;")
 
-    // Switch action Select from Beautify to Minify
     const comboboxes = screen.getAllByRole("combobox")
     fireEvent.click(comboboxes[1])
     fireEvent.click(screen.getByRole("option", { name: "Minify" }))

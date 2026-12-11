@@ -160,10 +160,8 @@ export function ImageBackgroundRemover() {
 
     try {
       if (selectedModel === "removebg") {
-        // Use remove-bg-browser for AI-powered background removal
         const { segmentImage } = await import("remove-bg-browser")
 
-        // Show model loading status
         if (!modelLoaded) {
           setModelLoading(true)
           toast({
@@ -173,10 +171,8 @@ export function ImageBackgroundRemover() {
           })
         }
 
-        // Process the image - segmentImage returns a base64 data URL
         const processedUrl = await segmentImage(image.originalFile)
 
-        // Mark model as loaded
         if (!modelLoaded) {
           setModelLoaded(true)
           setModelLoading(false)
@@ -199,10 +195,8 @@ export function ImageBackgroundRemover() {
           description: `Background removed from ${image.originalFile.name}`,
         })
       } else if (selectedModel === "modnet") {
-        // Use remove-bg-browser for MODNet-style processing
         const { segmentImage } = await import("remove-bg-browser")
 
-        // Show model loading status
         if (!modelLoaded) {
           setModelLoading(true)
           toast({
@@ -212,10 +206,8 @@ export function ImageBackgroundRemover() {
           })
         }
 
-        // Process the image - segmentImage returns a base64 data URL
         const processedUrl = await segmentImage(image.originalFile)
 
-        // Mark model as loaded
         if (!modelLoaded) {
           setModelLoaded(true)
           setModelLoading(false)
@@ -238,14 +230,12 @@ export function ImageBackgroundRemover() {
           description: `Background removed from ${image.originalFile.name}`,
         })
       } else {
-        // Fallback basic method
         await processImageBasic(image)
       }
     } catch (error) {
       console.error("AI processing error:", error)
       setModelLoading(false)
 
-      // Try fallback method
       try {
         await processImageBasic(image)
         toast({
@@ -294,7 +284,6 @@ export function ImageBackgroundRemover() {
         const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height)
         const data = imageData.data
 
-        // Simple background removal: detect and remove white/bright backgrounds
         for (let i = 0; i < data.length; i += 4) {
           const r = data[i]
           const g = data[i + 1]
@@ -304,7 +293,6 @@ export function ImageBackgroundRemover() {
           const colorVariation =
             Math.abs(r - g) + Math.abs(g - b) + Math.abs(r - b)
 
-          // Remove bright, low-variation pixels (likely background)
           if (brightness > 240 && colorVariation < 30) {
             data[i + 3] = 0
           }
@@ -373,7 +361,6 @@ export function ImageBackgroundRemover() {
     setImages([])
   }
 
-  // Add paste event listener
   useEffect(() => {
     const handlePasteEvent = (e: ClipboardEvent) => handlePaste(e)
     window.addEventListener("paste", handlePasteEvent)

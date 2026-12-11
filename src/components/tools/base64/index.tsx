@@ -127,7 +127,7 @@ export function Base64Tool() {
       reader.onload = (e) => {
         const result = e.target?.result
         if (typeof result !== "string") return
-        const base64 = result.split(",")[1] ?? "" // Remove data URL prefix
+        const base64 = result.split(",")[1] ?? ""
         setBase64Input(base64)
         setTextInput(`[File: ${file.name}]`)
         setMode("decode")
@@ -254,14 +254,12 @@ export function Base64Tool() {
         )}
       </ToolControls>
 
-      {/* Mode Badge */}
       <div className="mb-4">
         <Badge variant={mode === "encode" ? "default" : "secondary"}>
           {mode === "encode" ? "Encoding mode" : "Decoding mode"}
         </Badge>
       </div>
 
-      {/* File Info */}
       {fileInfo && (
         <FileInfoCard
           fileInfo={fileInfo}
@@ -270,9 +268,7 @@ export function Base64Tool() {
         />
       )}
 
-      {/* Main Content */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Text Input */}
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
@@ -302,7 +298,6 @@ export function Base64Tool() {
           </CardContent>
         </Card>
 
-        {/* Base64 Output */}
         <Card>
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">

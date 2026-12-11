@@ -128,14 +128,13 @@ export function QRGenerator() {
   const [useGradientBackground, setUseGradientBackground] = useState(false)
   const [useGradientCornerDots, setUseGradientCornerDots] = useState(false)
   const [roundLogo, setRoundLogo] = useState(false)
-  const [logoRadiusPercent, setLogoRadiusPercent] = useState(30) // 0-50%
+  const [logoRadiusPercent, setLogoRadiusPercent] = useState(30)
 
   const qrCodeRef = useRef<QRCodeStyling | null>(null)
   const hasCroppedImageRef = useRef(false)
   const qrRef = useRef<HTMLDivElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  // Render cropped logo with optional rounded-rectangle mask
   const renderCroppedLogo = useCallback(
     async (
       source: string,
@@ -297,7 +296,6 @@ export function QRGenerator() {
     }
   }
 
-  // Regenerate masked logo when rounding toggles or radius changes after crop
   useEffect(() => {
     let cancelled = false
     const update = async () => {
@@ -314,7 +312,6 @@ export function QRGenerator() {
           setOptions((prev) => ({ ...prev, image: url }))
         }
       } catch {
-        // ignore
       }
     }
     update()
@@ -333,7 +330,6 @@ export function QRGenerator() {
     hasCroppedImageRef.current = false
     setLogoSrc("")
     setCroppedImage("")
-    // Update state so future renders know logo is removed
     setOptions((prev) => ({
       ...prev,
       image: "",
@@ -341,12 +337,10 @@ export function QRGenerator() {
         ? { ...prev.imageOptions, hideBackgroundDots: false }
         : undefined,
     }))
-    // Proactively clear image on the underlying instance to avoid stale logo
     if (qrCodeRef.current) {
       try {
         qrCodeRef.current.update({ image: "" } as unknown as QROptions)
       } catch {
-        // ignore
       }
     }
   }

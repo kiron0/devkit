@@ -188,7 +188,6 @@ export function encodeHtmlEntities(
         if (cp > 0x7e) return `&#x${cp.toString(16).toUpperCase()};`
         return ch
       }
-      // named
       if (NAMED_ENCODE_MAP[ch]) return NAMED_ENCODE_MAP[ch]
       if (cp > 0x7e) return `&#${cp};`
       return ch

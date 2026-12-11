@@ -13,14 +13,12 @@ describe("EscapeUnescape", () => {
       "Converted output will appear here..."
     ) as HTMLTextAreaElement
 
-    // Default JSON escape
     fireEvent.change(input, { target: { value: 'hello "world"\nline2' } })
     expect(output.value).toBe('hello \\"world\\"\\nline2')
 
     fireEvent.click(screen.getByRole("button", { name: /Swap/i }))
     expect(output.value).toBe('hello "world"\nline2')
 
-    // Switch back to Escape + RegExp context
     const escapeTab = screen.getByRole("tab", { name: /^Escape$/i })
     fireEvent.mouseDown(escapeTab)
     fireEvent.click(escapeTab)

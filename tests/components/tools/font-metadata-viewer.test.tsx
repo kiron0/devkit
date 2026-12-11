@@ -8,8 +8,8 @@ describe("FontMetadataViewer", () => {
 
     expect(screen.getByText("DevKit Sans")).toBeInTheDocument()
     expect(screen.getByText("DevKitSans-Regular")).toBeInTheDocument()
-    expect(screen.getByText("1000")).toBeInTheDocument() // unitsPerEm
-    expect(screen.getByText("248")).toBeInTheDocument() // numGlyphs
+    expect(screen.getByText("1000")).toBeInTheDocument()
+    expect(screen.getByText("248")).toBeInTheDocument()
     expect(screen.getByText("SFNT Tables (3)")).toBeInTheDocument()
   })
 })

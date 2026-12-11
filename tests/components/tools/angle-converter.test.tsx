@@ -11,11 +11,11 @@ describe("AngleConverter", () => {
 
     fireEvent.change(fromInput, { target: { value: "90" } })
     expect(Number(toOutput.value)).toBeCloseTo(Math.PI / 2, 5)
-    expect(screen.getByText("1.000000")).toBeInTheDocument() // sin(90°)
-    expect(screen.getByText("Undefined")).toBeInTheDocument() // tan(90°)
+    expect(screen.getByText("1.000000")).toBeInTheDocument()
+    expect(screen.getByText("Undefined")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "180°" }))
     expect(Number(toOutput.value)).toBeCloseTo(Math.PI, 5)
-    expect(screen.getByText("-1.000000")).toBeInTheDocument() // cos(180°)
+    expect(screen.getByText("-1.000000")).toBeInTheDocument()
   })
 })

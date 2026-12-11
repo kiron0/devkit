@@ -1,7 +1,3 @@
-/**
- * Regex testing types and interfaces
- */
-
 export interface RegexFlags {
   global: boolean
   ignoreCase: boolean

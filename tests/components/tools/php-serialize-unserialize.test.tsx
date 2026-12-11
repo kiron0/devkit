@@ -16,7 +16,6 @@ describe("PhpSerializeUnserialize", () => {
     expect(decoded.active).toBe(true)
 
     fireEvent.click(screen.getByRole("button", { name: /Swap/i }))
-    // 'kiron 🚀' has 6 ASCII + 4 UTF-8 bytes for 🚀 = 10 bytes
     expect(output.value).toContain('s:10:"kiron 🚀";')
 
     const complex = { nested: [1, 2.5, null, false], ok: true }

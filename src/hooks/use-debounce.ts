@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useRef } from "react"
 
-/**
- * Enhanced debounce hook with immediate execution option
- */
 export function useDebounce<T extends (...args: unknown[]) => unknown>(
   callback: T,
   delay: number,
@@ -12,12 +9,10 @@ export function useDebounce<T extends (...args: unknown[]) => unknown>(
   const callbackRef = useRef(callback)
   const immediateRef = useRef(immediate)
 
-  // Update callback ref when callback changes
   useEffect(() => {
     callbackRef.current = callback
   }, [callback])
 
-  // Update immediate ref when immediate changes
   useEffect(() => {
     immediateRef.current = immediate
   }, [immediate])
@@ -49,7 +44,6 @@ export function useDebounce<T extends (...args: unknown[]) => unknown>(
     }
   }, [])
 
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (timeoutRef.current) {

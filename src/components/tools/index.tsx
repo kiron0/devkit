@@ -103,7 +103,6 @@ export function Tools() {
 
   return (
     <div className="mx-auto w-full max-w-[1440px]">
-      {/* Page header */}
       <div className="border-border border-b px-6 py-6 md:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -128,7 +127,6 @@ export function Tools() {
         </div>
       </div>
 
-      {/* Filter & search controls */}
       <div className="space-y-4 px-6 pt-6 md:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 sm:max-w-md">
@@ -196,7 +194,6 @@ export function Tools() {
           </div>
         </div>
 
-        {/* Category filter bar */}
         <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
@@ -256,7 +253,6 @@ export function Tools() {
         )}
       </div>
 
-      {/* Results */}
       <div className="px-6 py-8 md:px-8">
         {filteredTools.length > 0 ? (
           searchQuery ? (
@@ -407,7 +403,6 @@ export function Tools() {
           </div>
         )}
 
-        {/* Quick actions footer bar */}
         <div className="border-border bg-card mt-12 flex flex-col justify-between gap-4 rounded-[12px] border p-5 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-foreground text-sm font-medium">

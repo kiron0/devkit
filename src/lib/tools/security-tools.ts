@@ -1,5 +1,3 @@
-// Security & Cryptography domain utilities using standard Web Crypto (no external deps)
-
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 
@@ -31,8 +29,6 @@ function toBase64Url(b64: string): string {
   return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")
 }
 
-// ─── 1. HMAC Generator ──────────────────────────────────────────────────────
-
 export type HmacAlgorithm = "SHA-1" | "SHA-256" | "SHA-384" | "SHA-512"
 
 export interface HmacDigest {
@@ -49,8 +45,6 @@ export async function computeHmac(
   algorithm: HmacAlgorithm = "SHA-256"
 ): Promise<HmacDigest> {
   const keyData = encoder.encode(secret)
-  // Web Crypto rejects empty HMAC keys in some engines; pad single 0 byte? No — standard Web Crypto requires length >= 1 only if empty?
-  // Wait: Node/WebCrypto importKey allows non-empty or empty? WebCrypto rejects 0-length HMAC key in Chromium; handle empty gracefully.
   if (keyData.length === 0) {
     throw new Error("Secret key cannot be empty for HMAC calculation")
   }
@@ -101,8 +95,6 @@ export function compareHmacSignatures(
     return diff === 0
   })
 }
-
-// ─── 2. HTTP Basic Auth Generator ───────────────────────────────────────────
 
 export interface BasicAuthEncoded {
   token: string
@@ -181,13 +173,11 @@ export function decodeBasicAuth(rawInput: string): {
   }
 }
 
-// ─── 3. Password Strength Checker ──────────────────────────────────────────
-
 export interface PasswordAnalysis {
   length: number
   poolSize: number
   entropyBits: number
-  score: number // 0 - 100
+  score: number
   label: "Very Weak" | "Weak" | "Fair" | "Strong" | "Very Strong"
   criteria: {
     hasLower: boolean
@@ -336,7 +326,6 @@ export function analyzePasswordStrength(password: string): PasswordAnalysis {
     suggestions.push("Strong mix of length and character sets.")
   }
 
-  // Expected crack attempts is half of keyspace (2^(entropy - 1))
   const guesses = Math.pow(2, Math.max(0, effectiveEntropy - 1))
 
   return {
@@ -398,7 +387,6 @@ export function generateStrongPassword(
   globalThis.crypto.getRandomValues(rand)
 
   const chars: string[] = []
-  // Guarantee at least one from each enabled pool
   for (let i = 0; i < Math.min(length, pools.length); i++) {
     chars.push(pools[i][rand[i] % pools[i].length])
   }
@@ -406,7 +394,6 @@ export function generateStrongPassword(
     chars.push(all[rand[i] % all.length])
   }
 
-  // Fisher-Yates shuffle using fresh random values
   const shuffleRand = new Uint32Array(chars.length)
   globalThis.crypto.getRandomValues(shuffleRand)
   for (let i = chars.length - 1; i > 0; i--) {
@@ -418,9 +405,6 @@ export function generateStrongPassword(
   return chars.join("")
 }
 
-// ─── 4. BIP39 Passphrase & Seed Derivation ──────────────────────────────────
-
-// Curated authentic BIP39 English words (256 entries covering diverse indices)
 export const BIP39_SAMPLE_WORDS = [
   "abandon",
   "ability",
@@ -741,8 +725,6 @@ export async function deriveBip39Seed(
   }
 }
 
-// ─── 5. Data Encrypt / Decrypt (AES-GCM & AES-CBC + HMAC-SHA256) ──────────
-
 export type CipherMode = "AES-GCM" | "AES-CBC-HMAC"
 
 interface EncryptedEnvelope {
@@ -813,7 +795,6 @@ export async function encryptData(
     return `DK1.${bytesToBase64(encoder.encode(JSON.stringify(envelope)))}`
   }
 
-  // AES-256-CBC + HMAC-SHA256 (512 derived bits -> 256 enc key + 256 mac key)
   const iv = new Uint8Array(16)
   globalThis.crypto.getRandomValues(iv)
   const rawBits = new Uint8Array(
@@ -998,8 +979,6 @@ export async function decryptData(
   }
 }
 
-// ─── 6. PGP-Armored Key Pair Generator (Web Crypto ECDSA / RSA) ─────────────
-
 export type PgpAlgorithm = "ECDSA-P256" | "ECDSA-P384" | "RSA-2048" | "RSA-4096"
 
 export interface GeneratedKeyPair {
@@ -1020,7 +999,6 @@ function wrapLines(text: string, width = 64): string {
   return out.join("\n")
 }
 
-// RFC 4880 Section 6.1 CRC-24 checksum
 function crc24(bytes: Uint8Array): string {
   let crc = 0xb704ce
   for (let i = 0; i < bytes.length; i++) {

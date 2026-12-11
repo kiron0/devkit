@@ -1,5 +1,3 @@
-// Pure domain logic for Wave 12 Image Tools (100% browser + Node/jsdom safe)
-
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 
@@ -47,8 +45,6 @@ function escapeXml(value: string): string {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;")
 }
-
-// ─── 1. SVG Optimizer ───────────────────────────────────────────────────────
 
 export interface SvgOptimizeOptions {
   precision?: number
@@ -104,13 +100,11 @@ export function optimizeSvg(
     })
   }
 
-  // Round overly long floating point numbers inside paths and coordinates
   out = out.replace(/-?\d+\.\d{3,}/g, (numStr) => {
     const rounded = Number(numStr).toFixed(precision)
     return rounded.replace(/\.?0+$/, "") || "0"
   })
 
-  // Remove empty attributes or redundant group wrappers with no attributes
   out = out.replace(/<g>\s*([\s\S]*?)\s*<\/g>/g, "$1")
 
   if (opts.collapseWhitespace !== false) {
@@ -131,8 +125,6 @@ export function optimizeSvg(
 
   return { output: out, originalBytes, optimizedBytes, savedPercent }
 }
-
-// ─── 2. SVG Extractor ───────────────────────────────────────────────────────
 
 export interface ExtractedSvgItem {
   index: number
@@ -176,8 +168,6 @@ export function extractSvgsFromSource(
   }
   return items
 }
-
-// ─── 3. Text to SVG Converter ───────────────────────────────────────────────
 
 export interface TextToSvgOptions {
   text: string
@@ -243,8 +233,6 @@ export function generateTextSvg(opts: TextToSvgOptions): {
   return { svg, width, height }
 }
 
-// ─── 4. Image Extractor ─────────────────────────────────────────────────────
-
 export interface ExtractedImageItem {
   url: string
   resolvedUrl: string
@@ -297,7 +285,6 @@ export function extractImagesFromSource(
     })
   }
 
-  // <img ... src="..." alt="...">
   const imgTagRe = /<img\b[^>]*?>/gi
   let m: RegExpExecArray | null
   while ((m = imgTagRe.exec(source)) !== null) {
@@ -313,7 +300,6 @@ export function extractImagesFromSource(
     }
   }
 
-  // Markdown images ![alt](url)
   const mdRe = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/g
   while ((m = mdRe.exec(source)) !== null) {
     pushUrl(
@@ -323,7 +309,6 @@ export function extractImagesFromSource(
     )
   }
 
-  // CSS url(...)
   const cssRe = /url\(\s*(['"]?)([^)'"]+)\1\s*\)/gi
   while ((m = cssRe.exec(source)) !== null) {
     pushUrl(m[2], m[2].startsWith("data:") ? "data-uri" : "css-url")
@@ -331,8 +316,6 @@ export function extractImagesFromSource(
 
   return results
 }
-
-// ─── 5. Base64 Image Converter & Detector ───────────────────────────────────
 
 export function detectImageMimeFromBase64(input: string): {
   mime: string
@@ -504,8 +487,6 @@ export function optimizeBase64SvgDataUrl(input: string): {
   }
 }
 
-// ─── 6. Scaled Dimensions & Raster Helpers ──────────────────────────────────
-
 export function computeScaledDimensions(
   width: number,
   height: number,
@@ -541,7 +522,6 @@ export async function reencodeImageDataUrl(
     opts.format === "image/png" &&
     sourceDataUrl.startsWith("data:image/svg+xml")
   ) {
-    // Allow fallback in headless jsdom
   }
 
   return new Promise((resolve, reject) => {
@@ -580,8 +560,6 @@ export async function reencodeImageDataUrl(
   })
 }
 
-// ─── 7. Favicon & Icon Pack Builders (SVG + Binary ICO + Binary ICNS) ───────
-
 export interface MonogramIconOptions {
   text: string
   bgStart: string
@@ -612,7 +590,6 @@ export function buildMonogramSvg(opts: MonogramIconOptions): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${defs}<rect width="${size}" height="${size}" rx="${rx}" fill="${fillRef}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="${escapeXml(opts.fg)}" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="${fontSize}">${label}</text></svg>`
 }
 
-// Windows ICO container with embedded PNG frames (spec: ICONDIR 6B + 16B entries)
 export function buildIcoBinary(
   frames: Array<{ width: number; height: number; pngBytes: Uint8Array }>
 ): Uint8Array {
@@ -626,8 +603,8 @@ export function buildIcoBinary(
   const buf = new Uint8Array(totalBytes)
   const view = new DataView(buf.buffer)
 
-  view.setUint16(0, 0, true) // Reserved = 0
-  view.setUint16(2, 1, true) // Type = 1 (ICO)
+  view.setUint16(0, 0, true)
+  view.setUint16(2, 1, true)
   view.setUint16(4, frames.length, true)
 
   let offset = headerSize + frames.length * dirEntrySize
@@ -635,10 +612,10 @@ export function buildIcoBinary(
     const entryOffset = headerSize + idx * dirEntrySize
     buf[entryOffset] = frame.width >= 256 ? 0 : frame.width
     buf[entryOffset + 1] = frame.height >= 256 ? 0 : frame.height
-    buf[entryOffset + 2] = 0 // Color palette count
-    buf[entryOffset + 3] = 0 // Reserved
-    view.setUint16(entryOffset + 4, 1, true) // Color planes
-    view.setUint16(entryOffset + 6, 32, true) // Bits per pixel
+    buf[entryOffset + 2] = 0
+    buf[entryOffset + 3] = 0
+    view.setUint16(entryOffset + 4, 1, true)
+    view.setUint16(entryOffset + 6, 32, true)
     view.setUint32(entryOffset + 8, frame.pngBytes.length, true)
     view.setUint32(entryOffset + 12, offset, true)
     buf.set(frame.pngBytes, offset)
@@ -648,7 +625,6 @@ export function buildIcoBinary(
   return buf
 }
 
-// Apple ICNS binary container ("icns" header + big-endian chunk blocks)
 export function buildIcnsBinary(
   entries: Array<{ osType: string; pngBytes: Uint8Array }>
 ): Uint8Array {
@@ -657,7 +633,6 @@ export function buildIcnsBinary(
   const buf = new Uint8Array(totalSize)
   const view = new DataView(buf.buffer)
 
-  // Magic "icns"
   buf[0] = 0x69
   buf[1] = 0x63
   buf[2] = 0x6e

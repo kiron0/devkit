@@ -5,7 +5,7 @@ import { assertPublicHttpUrl, UnsafeUrlError } from "@/lib/server/ssrf-guard"
 
 const FETCH_TIMEOUT_MS = 15_000
 const MAX_REDIRECTS = 5
-const MAX_HTML_BYTES = 2 * 1024 * 1024 // 2 MB
+const MAX_HTML_BYTES = 2 * 1024 * 1024
 
 const SENSITIVE_RESPONSE_HEADERS = new Set([
   "set-cookie",
@@ -410,7 +410,6 @@ export async function POST(request: NextRequest) {
 
     const responseTime = Date.now() - startTime
 
-    // Parse HTML in JSDOM and always close window to release memory
     let dom: JSDOM
     try {
       dom = new JSDOM(html)
@@ -424,7 +423,6 @@ export async function POST(request: NextRequest) {
     try {
       const document = dom.window.document
 
-      // Check doctype
       const doctype = document.doctype
       const doctypeValid = Boolean(
         doctype && doctype.name.toLowerCase() === "html"
@@ -433,7 +431,6 @@ export async function POST(request: NextRequest) {
         ? "HTML5 Doctype present - Excellent for SEO"
         : "Missing or invalid doctype - Search engines may have difficulty parsing the page"
 
-      // Check charset
       const charsetMeta = document.querySelector("meta[charset]")
       const charsetValid = charsetMeta !== null
       const charsetText = charsetMeta?.getAttribute("charset") || "not found"
@@ -441,7 +438,6 @@ export async function POST(request: NextRequest) {
         ? `${charsetText.toUpperCase()} charset declared - Proper encoding ensures correct text rendering`
         : "Missing charset declaration - May cause text encoding issues"
 
-      // Check HTML lang attribute
       const htmlLang = document.documentElement.getAttribute("lang")
       const htmlLangValid = htmlLang !== null && htmlLang.trim() !== ""
       const htmlLangText = htmlLang || "not found"
@@ -449,7 +445,6 @@ export async function POST(request: NextRequest) {
         ? `HTML lang attribute set to "${htmlLang}" - Helps search engines understand language`
         : "Missing HTML lang attribute - Important for international SEO and accessibility"
 
-      // Check title
       const title = document.querySelector("title")
       const titleText = title?.textContent?.trim() || ""
       const titleValid = titleText.length > 0
@@ -460,7 +455,6 @@ export async function POST(request: NextRequest) {
           : `Title tag found (${titleLength} chars) - Consider shortening to 50-60 characters`
         : "Missing title tag or empty title - Critical for SEO and click-through rates"
 
-      // Check description
       const descriptionMeta = document.querySelector('meta[name="description"]')
       const descriptionText =
         descriptionMeta?.getAttribute("content")?.trim() || ""
@@ -475,14 +469,12 @@ export async function POST(request: NextRequest) {
             ? "Missing description meta tag - Important for search result snippets"
             : `Description too long (${descriptionLength} chars). Recommended: 120-160 characters for optimal display.`
 
-      // Check robots tag
       const robotsMeta = document.querySelector('meta[name="robots"]')
-      const robotsValid = true // Default behavior is index,follow
+      const robotsValid = true
       const robotsMessage = robotsMeta
         ? `Robots meta tag found: "${robotsMeta.getAttribute("content")}" - Explicit crawling instructions set`
         : "No robots meta tag found (defaults to index,follow) - Consider adding for better control"
 
-      // Check viewport tag
       const viewportMeta = document.querySelector('meta[name="viewport"]')
       const viewportValid = viewportMeta !== null
       const viewportText = viewportMeta?.getAttribute("content") || ""
@@ -490,7 +482,6 @@ export async function POST(request: NextRequest) {
         ? `Responsive viewport meta tag found: "${viewportText}" - Essential for mobile SEO`
         : "Missing viewport meta tag - Critical for mobile responsiveness and SEO"
 
-      // Check Open Graph tags
       const ogTags = document.querySelectorAll('meta[property^="og:"]')
       const ogTagsArray = Array.from(ogTags)
       const ogCount = ogTagsArray.length
@@ -515,7 +506,6 @@ export async function POST(request: NextRequest) {
         )
         .join("\n")
 
-      // Check Twitter Card tags
       const twitterTags = document.querySelectorAll('meta[name^="twitter:"]')
       const twitterTagsArray = Array.from(twitterTags)
       const twitterCount = twitterTagsArray.length
@@ -540,7 +530,6 @@ export async function POST(request: NextRequest) {
         )
         .join("\n")
 
-      // Check other meta tags
       const otherMetaTags = document.querySelectorAll(
         'meta:not([name="description"]):not([name="robots"]):not([name="viewport"]):not([property^="og:"]):not([name^="twitter:"])'
       )
@@ -557,7 +546,6 @@ export async function POST(request: NextRequest) {
       })
       const metaTagsMessage = `Found ${metaTagsCount} additional meta tags`
 
-      // Check headings
       const h1Tags = document.querySelectorAll("h1")
       const h1Count = h1Tags.length
       const h1Valid = h1Count === 1
@@ -608,7 +596,6 @@ export async function POST(request: NextRequest) {
         .map((tag) => tag.outerHTML)
         .join("\n")
 
-      // Check word count
       const bodyText = document.body?.textContent || ""
       const words = bodyText
         .trim()
@@ -623,7 +610,6 @@ export async function POST(request: NextRequest) {
             ? `Content has ${wordCount} words - Good length, consider adding more content`
             : `Content has ${wordCount} words - Too short for SEO, aim for 300+ words`
 
-      // Check paragraph count
       const paragraphs = document.querySelectorAll("p")
       const paragraphCount = paragraphs.length
       const paragraphValid = paragraphCount > 0
@@ -632,7 +618,6 @@ export async function POST(request: NextRequest) {
           ? `Page has ${paragraphCount} paragraphs - Good content structure`
           : "No paragraphs found - Consider adding paragraph content for better readability and SEO"
 
-      // Check image alt tags
       const imagesAlt = document.querySelectorAll("img")
       const imagesWithAlt = Array.from(imagesAlt).filter((img) =>
         img.hasAttribute("alt")
@@ -646,7 +631,6 @@ export async function POST(request: NextRequest) {
             ? `All ${imagesAlt.length} images have alt text - Excellent for accessibility and SEO`
             : `${imagesWithAlt.length}/${imagesAlt.length} images have alt text - Missing alt text can hurt SEO and accessibility`
 
-      // Check links
       let finalHostname = ""
       try {
         finalHostname = new URL(finalUrl).hostname.toLowerCase()
@@ -679,7 +663,6 @@ export async function POST(request: NextRequest) {
             }
           }
         } catch {
-          // Ignore malformed href values
         }
       }
 
@@ -689,14 +672,12 @@ export async function POST(request: NextRequest) {
           ? `Found ${links.length} links (${internalCount} internal, ${externalCount} external) - Good for site navigation and SEO`
           : "No links found - Consider adding internal links for better site structure and SEO"
 
-      // Check canonical link
       const canonicalLink = document.querySelector('link[rel="canonical"]')
       const canonicalValid = canonicalLink !== null
       const canonicalMessage = canonicalValid
         ? `Canonical link found: "${canonicalLink.getAttribute("href")}" - Prevents duplicate content issues`
         : "Missing canonical link - Important for preventing duplicate content and SEO conflicts"
 
-      // Check favicon
       const faviconLink = document.querySelector(
         'link[rel="icon"], link[rel="shortcut icon"]'
       )
@@ -705,7 +686,6 @@ export async function POST(request: NextRequest) {
         ? "Favicon link found"
         : "No favicon link found"
 
-      // Check Apple Touch Icon
       const appleTouchIcon = document.querySelector(
         'link[rel="apple-touch-icon"]'
       )
@@ -714,7 +694,6 @@ export async function POST(request: NextRequest) {
         ? "Apple Touch Icon found"
         : "No Apple Touch Icon found"
 
-      // Check frames
       const frames = document.querySelectorAll("frame, frameset, iframe")
       const framesCount = frames.length
       const framesValid = framesCount === 0
@@ -723,7 +702,6 @@ export async function POST(request: NextRequest) {
           ? "No frames or framesets found"
           : `${framesCount} frames found`
 
-      // Check hreflang
       const hreflangLinks = document.querySelectorAll(
         'link[rel="alternate"][hreflang]'
       )
@@ -733,7 +711,6 @@ export async function POST(request: NextRequest) {
           ? `${hreflangLinks.length} hreflang links found`
           : "No hreflang links found"
 
-      // Check rel next/prev
       const relNextPrev = document.querySelectorAll(
         'link[rel="next"], link[rel="prev"]'
       )
@@ -743,7 +720,6 @@ export async function POST(request: NextRequest) {
           ? `${relNextPrev.length} rel next/prev links found`
           : "No rel=next/prev links found"
 
-      // Check structured data
       const structuredData = document.querySelectorAll(
         'script[type="application/ld+json"]'
       )
@@ -752,13 +728,11 @@ export async function POST(request: NextRequest) {
         ? `${structuredData.length} structured data blocks found - Excellent for rich snippets and SEO`
         : "No structured data (JSON-LD) found - Consider adding structured data for better search result appearance"
 
-      // Check HTTPS
       const httpsValid = finalUrl.startsWith("https://")
       const httpsMessage = httpsValid
         ? "HTTPS is enabled - Essential for security and SEO ranking"
         : "HTTPS is not enabled - Critical for security and can negatively impact SEO rankings"
 
-      // Check mixed content
       const mixedContent: string[] = []
       const imagesMixed = document.querySelectorAll('img[src^="http://"]')
       const scripts = document.querySelectorAll('script[src^="http://"]')
@@ -780,7 +754,6 @@ export async function POST(request: NextRequest) {
           ? "No mixed content detected - All resources use HTTPS, excellent for security"
           : `${mixedContent.length} mixed content items found - Security risk and can trigger browser warnings`
 
-      // Check response headers (strip sensitive headers)
       const headerMap: Record<string, string> = {}
       response.headers.forEach((value, key) => {
         const lowerKey = key.toLowerCase()
@@ -806,19 +779,16 @@ export async function POST(request: NextRequest) {
           ? `Missing ${missingHeaders.length} recommended security headers: ${missingHeaders.join(", ")}. These help with security and can improve SEO rankings.`
           : "All recommended security headers found - Excellent for security and SEO"
 
-      // WWW redirect check
       const wwwValid = true
       const wwwMessage =
         "WWW redirect check requires implementation of navigation check"
 
-      // Check for schema.org markup
       const schemaMarkup = document.querySelectorAll('[itemtype*="schema.org"]')
       const schemaValid = schemaMarkup.length > 0
       const schemaMessage = schemaValid
         ? `${schemaMarkup.length} schema.org markup elements found - Great for structured data`
         : "No schema.org markup found - Consider adding for better search understanding"
 
-      // Check for breadcrumb navigation
       const breadcrumbs = document.querySelectorAll(
         '[class*="breadcrumb"], nav[aria-label*="breadcrumb"]'
       )
@@ -827,14 +797,12 @@ export async function POST(request: NextRequest) {
         ? "Breadcrumb navigation found - Excellent for user experience and SEO"
         : "No breadcrumb navigation found - Consider adding for better site structure"
 
-      // Check for sitemap reference
       const sitemapLink = document.querySelector('link[rel="sitemap"]')
       const sitemapValid = sitemapLink !== null
       const sitemapMessage = sitemapValid
         ? "Sitemap link found in robots.txt or HTML - Good for search engine discovery"
         : "No sitemap link found - Consider adding for better search engine crawling"
 
-      // Check for RSS feeds
       const rssFeeds = document.querySelectorAll(
         'link[type="application/rss+xml"], link[type="application/atom+xml"]'
       )

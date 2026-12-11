@@ -48,7 +48,6 @@ interface FormattingOptions {
   compact: boolean
 }
 
-// Define types for XML attributes and elements
 interface XMLAttributes {
   [key: string]: string | null
 }
@@ -58,7 +57,6 @@ interface XMLNode {
   [key: string]: unknown
 }
 
-// Flexible type for parsed data that can handle the various data structures
 type FlexibleData =
   Record<string, unknown> | unknown[] | string | number | boolean | null
 
@@ -86,13 +84,11 @@ export function JsonFormatter() {
     try {
       const parsed = JSON.parse(data)
 
-      // Check for common issues
       if (typeof parsed === "object" && parsed !== null) {
         if (Object.keys(parsed).length === 0) {
           warnings.push("Empty object detected")
         }
 
-        // Check for potential circular references
         const seen = new WeakSet()
         const checkCircular = (obj: unknown, path: string[] = []): boolean => {
           if (obj && typeof obj === "object") {
@@ -138,12 +134,10 @@ export function JsonFormatter() {
     const errors: string[] = []
     const warnings: string[] = []
 
-    // Basic XML validation
     if (!data.includes("<") || !data.includes(">")) {
       errors.push("Invalid XML: Missing XML tags")
     }
 
-    // Check for unclosed tags
     const openTags = data.match(/<[^/][^>]*>/g) || []
     const closeTags = data.match(/<\/[^>]*>/g) || []
 
@@ -151,7 +145,6 @@ export function JsonFormatter() {
       warnings.push("Mismatched tags detected")
     }
 
-    // Check for proper XML declaration
     if (!data.trim().startsWith("<?xml") && !data.trim().startsWith("<")) {
       warnings.push("Missing XML declaration")
     }
@@ -160,7 +153,6 @@ export function JsonFormatter() {
   }
 
   const parseXML = (xmlString: string): FlexibleData => {
-    // Simple XML to JSON parser (for basic cases)
     const parser = new DOMParser()
     const xmlDoc = parser.parseFromString(xmlString, "text/xml")
 
@@ -175,7 +167,6 @@ export function JsonFormatter() {
     let obj: XMLNode | string = {}
 
     if (xml.nodeType === 1) {
-      // element node
       if (xml.attributes.length > 0) {
         obj["@attributes"] = {}
         for (let j = 0; j < xml.attributes.length; j++) {
@@ -189,7 +180,6 @@ export function JsonFormatter() {
         }
       }
     } else if (xml.nodeType === 3) {
-      // text node
       obj = xml.nodeValue?.trim() || ""
     }
 
@@ -199,13 +189,11 @@ export function JsonFormatter() {
         const nodeName = item.nodeName
 
         if (item.nodeType === 3) {
-          // text node
           const text = item.nodeValue?.trim()
           if (text) {
             obj = text
           }
         } else if (item.nodeType === 1) {
-          // element node
           if (
             typeof obj === "object" &&
             obj !== null &&
@@ -252,7 +240,6 @@ export function JsonFormatter() {
     data: FlexibleData,
     options: FormattingOptions
   ): string => {
-    // Convert JSON back to XML (simplified)
     return jsonToXml(data, options.indentSize, options.compact)
   }
 
@@ -440,7 +427,6 @@ export function JsonFormatter() {
         let parsedData: FlexibleData | undefined
         let validation: ValidationResult
 
-        // Parse input based on format
         if (inputFormat === "json") {
           try {
             parsedData = JSON.parse(inputData)
@@ -478,7 +464,6 @@ export function JsonFormatter() {
         setValidationResult(validation)
 
         if (validation.isValid && parsedData !== undefined) {
-          // Format output based on target format
           if (outputFormat === "json") {
             const formatted = formatJSON(parsedData, formattingOptions)
             setOutputData(formatted)
@@ -553,7 +538,6 @@ export function JsonFormatter() {
 
           <TabsContent value="formatter" className="space-y-6">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {/* Input Section */}
               <Card className="relative">
                 <div className="absolute top-6 right-6">
                   <input
@@ -624,7 +608,6 @@ export function JsonFormatter() {
                 </CardContent>
               </Card>
 
-              {/* Output Section */}
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -679,7 +662,6 @@ export function JsonFormatter() {
               </Card>
             </div>
 
-            {/* Formatting Options */}
             <Card>
               <CardHeader>
                 <CardTitle>Formatting Options</CardTitle>

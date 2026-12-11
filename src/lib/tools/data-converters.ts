@@ -3,10 +3,6 @@ import {
   decompressTextLzwBase64,
 } from "@/lib/tools/text-transforms"
 
-// ──────────────────────────────────────────────────────────────────────────────
-// YAML <-> JSON (indentation-based pure TypeScript parser/serializer)
-// ──────────────────────────────────────────────────────────────────────────────
-
 function parseYamlScalar(raw: string): unknown {
   const s = raw.trim()
   if (s === "" || s === "null" || s === "~") return null
@@ -103,7 +99,6 @@ export function parseYaml(yaml: string): unknown {
             arr.push(null)
           }
         } else if (afterDash.includes(": ") || afterDash.endsWith(":")) {
-          // Inline object starting after `- key: val`
           const obj: Record<string, unknown> = {}
           const colon = afterDash.indexOf(":")
           const k = afterDash
@@ -234,10 +229,6 @@ export function serializeYaml(value: unknown, indent = 0): string {
     .join("\n")
 }
 
-// ──────────────────────────────────────────────────────────────────────────────
-// Markdown <-> HTML <-> Plain Text
-// ──────────────────────────────────────────────────────────────────────────────
-
 function escapeHtmlBasic(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 }
@@ -367,10 +358,6 @@ export function convertHtmlToMarkdown(html: string): string {
   return convertHtmlToPlainText(out)
 }
 
-// ──────────────────────────────────────────────────────────────────────────────
-// Binary / Decimal / Octal / Hex
-// ──────────────────────────────────────────────────────────────────────────────
-
 export function convertBinaryDecimal(
   input: string,
   from: "binary" | "decimal"
@@ -459,10 +446,6 @@ export function convertBinaryDecimal(
   }
 }
 
-// ──────────────────────────────────────────────────────────────────────────────
-// Hex <-> ASCII / UTF-8
-// ──────────────────────────────────────────────────────────────────────────────
-
 export type HexDelimiter = " " | "" | ":" | "0x"
 
 export function textToHexFormatted(
@@ -492,10 +475,6 @@ export function hexToTextSafe(hex: string): string {
   }
   return new TextDecoder("utf-8", { fatal: false }).decode(bytes)
 }
-
-// ──────────────────────────────────────────────────────────────────────────────
-// PHP Array <-> JSON
-// ──────────────────────────────────────────────────────────────────────────────
 
 export function jsonValueToPhp(value: unknown, indent = 0): string {
   const pad = "    ".repeat(indent)
@@ -532,7 +511,6 @@ export function parsePhpArrayToJson(phpCode: string): unknown {
     .trim()
   if (src.startsWith("return ")) src = src.slice(7).trim()
 
-  // Tokenizer for PHP array literals ([], array(), 'str', "str", =>, null, true, false, numbers)
   let i = 0
   const skipWs = () => {
     while (i < src.length) {
@@ -549,7 +527,7 @@ export function parsePhpArrayToJson(phpCode: string): unknown {
   }
 
   function parseString(quote: "'" | '"'): string {
-    i++ // skip opening quote
+    i++
     let out = ""
     while (i < src.length) {
       const ch = src[i]
@@ -648,10 +626,6 @@ export function parsePhpArrayToJson(phpCode: string): unknown {
   return parseValue()
 }
 
-// ──────────────────────────────────────────────────────────────────────────────
-// GZip / Deflate Client Compressor
-// ──────────────────────────────────────────────────────────────────────────────
-
 function uint8ToBase64(bytes: Uint8Array): string {
   let bin = ""
   for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i])
@@ -710,7 +684,6 @@ export async function gzipCompressString(input: string): Promise<{
       )
       return { base64: uint8ToBase64(compressed), method: "gzip" }
     } catch {
-      // Fallback when stream transform fails in constrained environments
     }
   }
 

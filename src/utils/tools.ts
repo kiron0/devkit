@@ -41,7 +41,6 @@ export const TOOL_CATEGORIES = [
 export type ToolCategory = (typeof TOOL_CATEGORIES)[number]
 
 export const TOOLS: Tool[] = [
-  // Developer Tools
   {
     id: "uuid-generator",
     title: "UUID Generator",
@@ -154,7 +153,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Text Tools
   {
     id: "lorem-generator",
     title: "Lorem Ipsum Generator",
@@ -193,7 +191,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Color Tools
   {
     id: "color-converter",
     title: "Color Converter",
@@ -205,7 +202,6 @@ export const TOOLS: Tool[] = [
     featured: true,
   },
 
-  // Image Tools
   {
     id: "image-converter",
     title: "Image Format Converter",
@@ -217,7 +213,6 @@ export const TOOLS: Tool[] = [
     featured: true,
   },
 
-  // Security Tools
   {
     id: "password-generator",
     title: "Random Password Generator",
@@ -228,7 +223,6 @@ export const TOOLS: Tool[] = [
     featured: true,
   },
 
-  // Code Formatters
   {
     id: "json-formatter",
     title: "JSON Formatter",
@@ -257,7 +251,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // CSS Tools
   {
     id: "css-layout-generator",
     title: "CSS Layout Generator",
@@ -286,7 +279,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Data Converters
   {
     id: "timestamp-converter",
     title: "Unix Timestamp Converter",
@@ -316,7 +308,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // String Encoders
   {
     id: "base64",
     title: "Base64 Encoder/Decoder",
@@ -336,7 +327,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Design Tools
   {
     id: "css-triangle-generator",
     title: "CSS Triangle Generator",
@@ -437,7 +427,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Additional Developer Tools from JSON
   {
     id: "ulid-generator",
     title: "ULID Generator",
@@ -628,7 +617,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Additional Text Tools from JSON
   {
     id: "ascii-art-text-generator",
     title: "ASCII Art Text Generator",
@@ -720,7 +708,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Additional Color Tools from JSON
   {
     id: "color-picker-palette-generator",
     title: "Color Picker & Palette Generator",
@@ -803,7 +790,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Additional Image Tools from JSON
   {
     id: "image-compressor",
     title: "Image Compressor",
@@ -905,7 +891,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Additional Security Tools from JSON
   {
     id: "hmac-generator",
     title: "HMAC Generator",
@@ -971,7 +956,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Additional Code Formatters from JSON
   {
     id: "html-formatter",
     title: "HTML Formatter",
@@ -1063,7 +1047,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Input Validators from JSON
   {
     id: "html-validator",
     title: "HTML Validator",
@@ -1173,7 +1156,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // File Tools from JSON
   {
     id: "gzip-converter",
     title: "GZip Converter",
@@ -1202,7 +1184,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Font Tools from JSON
   {
     id: "font-previewer",
     title: "Font Previewer",
@@ -1295,7 +1276,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Video Tools from JSON
   {
     id: "screen-recorder",
     title: "Screen Recorder",
@@ -1369,7 +1349,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Code Optimizers from JSON
   {
     id: "minify-css",
     title: "Minify CSS",
@@ -1407,7 +1386,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Data Viewers from JSON
   {
     id: "json-to-table-viewer",
     title: "JSON to Table Viewer",
@@ -1454,7 +1432,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Debug Tools from JSON
   {
     id: "device-info",
     title: "Device Info",
@@ -1483,7 +1460,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // PDF Tools from JSON
   {
     id: "compare-pdf",
     title: "Compare PDF",
@@ -1503,7 +1479,6 @@ export const TOOLS: Tool[] = [
     featured: true,
   },
 
-  // Productivity Tools from JSON
   {
     id: "pomodoro-timer",
     title: "Pomodoro Timer",
@@ -1541,7 +1516,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // AI Client-side Tools from JSON
   {
     id: "ai-sentiment-analyzer",
     title: "AI Sentiment Analyzer",
@@ -1561,7 +1535,6 @@ export const TOOLS: Tool[] = [
     featured: false,
   },
 
-  // Math Tools from JSON
   {
     id: "unit-converter",
     title: "Unit Converter",

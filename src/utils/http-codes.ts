@@ -22,7 +22,6 @@ interface HTTPStatus {
 }
 
 export const HTTP_STATUSES: HTTPStatus[] = [
-  // 1xx Informational
   {
     code: 100,
     name: "Continue",
@@ -58,7 +57,6 @@ export const HTTP_STATUSES: HTTPStatus[] = [
     rfc: "RFC 7231",
   },
 
-  // 2xx Success
   {
     code: 200,
     name: "OK",
@@ -104,7 +102,6 @@ export const HTTP_STATUSES: HTTPStatus[] = [
     rfc: "RFC 7231",
   },
 
-  // 3xx Redirection
   {
     code: 301,
     name: "Moved Permanently",
@@ -152,7 +149,6 @@ export const HTTP_STATUSES: HTTPStatus[] = [
     rfc: "RFC 7232",
   },
 
-  // 4xx Client Errors
   {
     code: 400,
     name: "Bad Request",
@@ -271,7 +267,6 @@ export const HTTP_STATUSES: HTTPStatus[] = [
     rfc: "RFC 6585",
   },
 
-  // 5xx Server Errors
   {
     code: 500,
     name: "Internal Server Error",

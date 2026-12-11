@@ -17,7 +17,6 @@ describe("ColorBlindnessSimulator", () => {
     expect(screen.getByText("Tritanopia (No Blue Cones)")).toBeInTheDocument()
 
     const achroma = screen.getByTestId("cvd-achromatopsia").textContent ?? ""
-    // Grayscale achromatopsia always has equal R==G==B hex pairs
     expect(achroma).toMatch(/^#([0-9a-f]{2})\1\1$/)
   })
 })

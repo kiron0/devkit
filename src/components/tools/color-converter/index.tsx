@@ -20,8 +20,6 @@ interface Color {
   oklch: { l: number; c: number; h: number }
 }
 
-// Optimized color conversion utilities
-
 export function ColorConverter() {
   const [color, setColor] = useState<Color>({
     hex: "#3b82f6",
@@ -34,7 +32,6 @@ export function ColorConverter() {
   const [palette, setPalette] = useState<string[]>([])
   const [autoGenerate, setAutoGenerate] = useState(true)
 
-  // Memoized color update functions for better performance
   const updateColorFromHex = useCallback((hex: string) => {
     const rgb = colorUtils.hexToRgb(hex)
     if (rgb) {
@@ -72,7 +69,6 @@ export function ColorConverter() {
     []
   )
 
-  // Enhanced palette generation with OKLCH-based harmonies
   const computeHarmonyPalette = useCallback(
     (oklch: { l: number; c: number; h: number }): string[] => {
       const baseHue = oklch.h
@@ -80,12 +76,10 @@ export function ColorConverter() {
       const baseChroma = oklch.c
       const colors = []
 
-      // Complementary
       const compHue = (baseHue + 180) % 360
       const compRgb = colorUtils.oklchToRgb(baseLightness, baseChroma, compHue)
       colors.push(colorUtils.rgbToHex(compRgb.r, compRgb.g, compRgb.b))
 
-      // Triadic
       const triadic1Rgb = colorUtils.oklchToRgb(
         baseLightness,
         baseChroma,
@@ -103,7 +97,6 @@ export function ColorConverter() {
         colorUtils.rgbToHex(triadic2Rgb.r, triadic2Rgb.g, triadic2Rgb.b)
       )
 
-      // Analogous
       const analogous1Rgb = colorUtils.oklchToRgb(
         baseLightness,
         baseChroma,
@@ -121,7 +114,6 @@ export function ColorConverter() {
         colorUtils.rgbToHex(analogous2Rgb.r, analogous2Rgb.g, analogous2Rgb.b)
       )
 
-      // Monochromatic variations with OKLCH
       const lighterRgb = colorUtils.oklchToRgb(
         Math.min(baseLightness + 0.1, 1),
         baseChroma,
@@ -135,7 +127,6 @@ export function ColorConverter() {
       )
       colors.push(colorUtils.rgbToHex(darkerRgb.r, darkerRgb.g, darkerRgb.b))
 
-      // Split-complementary
       const split1Rgb = colorUtils.oklchToRgb(
         baseLightness,
         baseChroma,
@@ -165,7 +156,6 @@ export function ColorConverter() {
 
   const displayPalette = autoGenerate ? autoPalette : palette
 
-  // Optimized random color generation
   const randomColor = useCallback(() => {
     const randomHex =
       "#" +
@@ -175,7 +165,6 @@ export function ColorConverter() {
     updateColorFromHex(randomHex)
   }, [updateColorFromHex])
 
-  // Memoized preset colors for better performance
   const presetColors = useMemo(
     () => [
       "#FF6B6B",
@@ -247,9 +236,7 @@ export function ColorConverter() {
           </Card>
         </div>
 
-        {/* Color Values */}
         <div className="space-y-6 lg:col-span-2">
-          {/* HEX */}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -267,7 +254,6 @@ export function ColorConverter() {
             </CardContent>
           </Card>
 
-          {/* RGB */}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -331,7 +317,6 @@ export function ColorConverter() {
             </CardContent>
           </Card>
 
-          {/* HSL */}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -399,7 +384,6 @@ export function ColorConverter() {
             </CardContent>
           </Card>
 
-          {/* OKLCH */}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -472,7 +456,6 @@ export function ColorConverter() {
         </div>
       </div>
 
-      {/* Controls */}
       <Card className="mt-6">
         <CardHeader className="pb-3">
           <CardTitle className="text-lg">Controls</CardTitle>
@@ -497,7 +480,6 @@ export function ColorConverter() {
         </CardContent>
       </Card>
 
-      {/* Preset Colors */}
       <Card className="mt-6">
         <CardHeader className="pb-3">
           <CardTitle className="text-lg">Preset Colors</CardTitle>
@@ -517,7 +499,6 @@ export function ColorConverter() {
         </CardContent>
       </Card>
 
-      {/* Generated Palette */}
       <Card className="mt-6">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">

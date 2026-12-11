@@ -262,7 +262,6 @@ export function MetaTagGenerator() {
       if (tag.name === "title") {
         html += `  <title>${tag.content}</title>\n`
       } else if (tag.name === "charset") {
-        // Already handled above
       } else {
         html += `  <meta name="${tag.name}" content="${tag.content}">\n`
       }
@@ -420,7 +419,6 @@ export function MetaTagGenerator() {
 
           <TabsContent value="basic" className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {/* Basic SEO Fields */}
               <Card>
                 <CardHeader>
                   <CardTitle>Basic SEO Meta Tags</CardTitle>
@@ -492,7 +490,6 @@ export function MetaTagGenerator() {
                 </CardContent>
               </Card>
 
-              {/* Technical Settings */}
               <Card>
                 <CardHeader>
                   <CardTitle>Technical Settings</CardTitle>
@@ -589,7 +586,6 @@ export function MetaTagGenerator() {
 
           <TabsContent value="opengraph" className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {/* Open Graph Fields */}
               <Card>
                 <CardHeader>
                   <CardTitle>Open Graph Meta Tags</CardTitle>
@@ -693,7 +689,6 @@ export function MetaTagGenerator() {
                 </CardContent>
               </Card>
 
-              {/* Open Graph Preview */}
               <Card>
                 <CardHeader>
                   <CardTitle>Open Graph Preview</CardTitle>
@@ -734,7 +729,6 @@ export function MetaTagGenerator() {
 
           <TabsContent value="twitter" className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {/* Twitter Card Fields */}
               <Card>
                 <CardHeader>
                   <CardTitle>Twitter Card Meta Tags</CardTitle>
@@ -830,7 +824,6 @@ export function MetaTagGenerator() {
                 </CardContent>
               </Card>
 
-              {/* Twitter Preview */}
               <Card>
                 <CardHeader>
                   <CardTitle>Twitter Card Preview</CardTitle>
@@ -872,7 +865,6 @@ export function MetaTagGenerator() {
 
           <TabsContent value="preview" className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {/* Generated Code */}
               <Card>
                 <CardHeader>
                   <CardTitle>Generated Code</CardTitle>
@@ -919,7 +911,6 @@ export function MetaTagGenerator() {
                 </CardContent>
               </Card>
 
-              {/* Mobile Preview */}
               <Card>
                 <CardHeader>
                   <CardTitle>Mobile Preview</CardTitle>

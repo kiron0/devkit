@@ -48,7 +48,6 @@ export function ResponsiveTestingTool() {
     }
   }, [])
 
-  // Check if device is mobile
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768)
@@ -97,7 +96,6 @@ export function ResponsiveTestingTool() {
 
     setIsLoading(true)
 
-    // Trigger iframe reload
     const iframe = document.getElementById(
       "preview-iframe"
     ) as HTMLIFrameElement
@@ -127,13 +125,11 @@ export function ResponsiveTestingTool() {
       return
     }
 
-    // Ensure URL has protocol
     let fullUrl = url.trim()
     if (!fullUrl.startsWith("http://") && !fullUrl.startsWith("https://")) {
       fullUrl = "https://" + fullUrl
     }
 
-    // Validate URL format & protocol
     try {
       const parsed = new URL(fullUrl)
       if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
@@ -327,14 +323,12 @@ export function ResponsiveTestingTool() {
           </CardContent>
         </Card>
 
-        {/* Device Selection and Dimensions */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <Card className="lg:col-span-1">
             <CardHeader>
               <CardTitle>Device & Dimensions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {/* Device Selector */}
               <div className="space-y-2">
                 <Label>Device Preset</Label>
                 <Select
@@ -347,7 +341,6 @@ export function ResponsiveTestingTool() {
                   <SelectContent>
                     <SelectItem value="custom">Custom Dimensions</SelectItem>
 
-                    {/* Mobile Devices */}
                     <div className="text-muted-foreground px-2 py-1 text-xs font-medium">
                       Mobile devices
                     </div>
@@ -359,7 +352,6 @@ export function ResponsiveTestingTool() {
                         </SelectItem>
                       ))}
 
-                    {/* Tablets */}
                     <div className="text-muted-foreground px-2 py-1 text-xs font-medium">
                       Tablets
                     </div>
@@ -371,7 +363,6 @@ export function ResponsiveTestingTool() {
                         </SelectItem>
                       ))}
 
-                    {/* Desktop */}
                     <div className="text-muted-foreground px-2 py-1 text-xs font-medium">
                       Desktop
                     </div>
@@ -386,7 +377,6 @@ export function ResponsiveTestingTool() {
                 </Select>
               </div>
 
-              {/* Custom Dimensions */}
               {isCustom && (
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-2">
@@ -414,7 +404,6 @@ export function ResponsiveTestingTool() {
                 </div>
               )}
 
-              {/* Orientation Toggle */}
               <div className="flex items-center justify-between">
                 <Label>Orientation</Label>
                 <Button
@@ -428,7 +417,6 @@ export function ResponsiveTestingTool() {
                 </Button>
               </div>
 
-              {/* Current Dimensions Display */}
               <div className="bg-muted/50 rounded-lg border p-3">
                 <div className="text-center">
                   <div className="text-2xl font-bold">
@@ -440,7 +428,6 @@ export function ResponsiveTestingTool() {
                 </div>
               </div>
 
-              {/* Device Info */}
               <div className="space-y-2">
                 {stats.map((stat, index) => (
                   <div key={index} className="flex justify-between">
@@ -454,7 +441,6 @@ export function ResponsiveTestingTool() {
             </CardContent>
           </Card>
 
-          {/* Preview Area */}
           <Card className="lg:col-span-2">
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
@@ -527,7 +513,6 @@ export function ResponsiveTestingTool() {
         </div>
       </div>
 
-      {/* Stats and Features */}
       <FeatureGrid features={features} />
     </ToolLayout>
   )

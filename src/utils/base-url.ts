@@ -35,7 +35,6 @@ export async function getBaseURL(): Promise<string> {
       return `${proto === "http" ? "http" : "https"}://${host}`
     }
   } catch {
-    // Outside request context (e.g., static prerender)
   }
 
   return "http://localhost:3000"

@@ -5,14 +5,10 @@ import type {
   RegexPerformanceMetrics,
 } from "@/types"
 
-/**
- * Advanced regex explanation patterns with enhanced metadata
- */
 export const REGEX_EXPLANATIONS: Record<
   string,
   { explanation: string; type: RegexExplanation["type"] }
 > = {
-  // Basic patterns
   ".": {
     explanation: "matches any single character except newline",
     type: "metacharacter",
@@ -42,7 +38,6 @@ export const REGEX_EXPLANATIONS: Record<
   "\\t": { explanation: "matches tab character", type: "metacharacter" },
   "\\r": { explanation: "matches carriage return", type: "metacharacter" },
 
-  // Quantifiers
   "*": {
     explanation: "matches 0 or more of the preceding element (greedy)",
     type: "quantifier",
@@ -68,13 +63,11 @@ export const REGEX_EXPLANATIONS: Record<
     type: "quantifier",
   },
 
-  // Anchors
   "^": { explanation: "matches the start of string/line", type: "anchor" },
   $: { explanation: "matches the end of string/line", type: "anchor" },
   "\\b": { explanation: "matches word boundary", type: "anchor" },
   "\\B": { explanation: "matches non-word boundary", type: "anchor" },
 
-  // Character classes
   "[": {
     explanation: "starts character class - matches any character inside",
     type: "class",
@@ -85,7 +78,6 @@ export const REGEX_EXPLANATIONS: Record<
     type: "class",
   },
 
-  // Groups
   "(": { explanation: "starts capturing group", type: "group" },
   ")": { explanation: "ends capturing group", type: "group" },
   "(?:": { explanation: "starts non-capturing group", type: "group" },
@@ -94,13 +86,11 @@ export const REGEX_EXPLANATIONS: Record<
   "(?<=": { explanation: "positive lookbehind assertion", type: "assertion" },
   "(?<!": { explanation: "negative lookbehind assertion", type: "assertion" },
 
-  // Alternation
   "|": {
     explanation: "alternation - matches either left or right side",
     type: "metacharacter",
   },
 
-  // Escaping
   "\\\\": { explanation: "matches literal backslash", type: "literal" },
   "\\.": { explanation: "matches literal dot", type: "literal" },
   "\\*": { explanation: "matches literal asterisk", type: "literal" },
@@ -123,9 +113,6 @@ export const REGEX_EXPLANATIONS: Record<
   "\\|": { explanation: "matches literal pipe", type: "literal" },
 }
 
-/**
- * Predefined regex examples with enhanced metadata
- */
 export const REGEX_EXAMPLES: RegexExample[] = [
   {
     name: "Email Address",
@@ -209,9 +196,6 @@ export const REGEX_EXAMPLES: RegexExample[] = [
   },
 ]
 
-/**
- * Enhanced regex tokenizer with position tracking
- */
 export function tokenizeRegex(
   pattern: string
 ): Array<{ token: string; position: [number, number] }> {
@@ -223,12 +207,10 @@ export function tokenizeRegex(
     let token = ""
     const char = pattern[i]
 
-    // Handle escaped characters
     if (char === "\\" && i + 1 < pattern.length) {
       token = char + pattern[i + 1]
       i += 2
     }
-    // Handle quantifiers with braces
     else if (char === "{") {
       let j = i
       while (j < pattern.length && pattern[j] !== "}") j++
@@ -240,14 +222,13 @@ export function tokenizeRegex(
         i++
       }
     }
-    // Handle character classes
     else if (char === "[") {
       let j = i + 1
       if (j < pattern.length && pattern[j] === "^") {
         j++
       }
       while (j < pattern.length && pattern[j] !== "]") {
-        if (pattern[j] === "\\") j++ // Skip escaped characters
+        if (pattern[j] === "\\") j++
         j++
       }
       if (j < pattern.length) {
@@ -258,7 +239,6 @@ export function tokenizeRegex(
         i++
       }
     }
-    // Handle groups and assertions
     else if (char === "(" && i + 1 < pattern.length) {
       if (pattern[i + 1] === "?") {
         if (i + 2 < pattern.length) {
@@ -293,7 +273,6 @@ export function tokenizeRegex(
         i++
       }
     }
-    // Handle non-greedy quantifiers
     else if (
       (char === "*" || char === "+" || char === "?") &&
       i + 1 < pattern.length &&
@@ -302,7 +281,6 @@ export function tokenizeRegex(
       token = char + "?"
       i += 2
     }
-    // Single character tokens
     else {
       token = char
       i++
@@ -319,9 +297,6 @@ export function tokenizeRegex(
   return tokens
 }
 
-/**
- * Generate comprehensive regex explanation
- */
 export function explainRegex(pattern: string): RegexExplanation[] {
   if (!pattern.trim()) return []
 
@@ -343,18 +318,13 @@ export function explainRegex(pattern: string): RegexExplanation[] {
   return explanations
 }
 
-/**
- * Get explanation for a specific token
- */
 function getTokenExplanation(
   token: string
 ): { explanation: string; type: RegexExplanation["type"] } | null {
-  // Check for exact matches first
   if (REGEX_EXPLANATIONS[token]) {
     return REGEX_EXPLANATIONS[token]
   }
 
-  // Check for quantifiers with specific numbers
   const quantifierMatch = token.match(/^{(\d+)(,(\d+)?)?}$/)
   if (quantifierMatch) {
     const min = quantifierMatch[1]
@@ -377,7 +347,6 @@ function getTokenExplanation(
     }
   }
 
-  // Check for character classes
   if (token.startsWith("[") && token.endsWith("]")) {
     const content = token.slice(1, -1)
     if (content.startsWith("^")) {
@@ -393,7 +362,6 @@ function getTokenExplanation(
     }
   }
 
-  // Check for literal characters
   if (token.length === 1 && !/[.*+?^${}()|[\]\\]/.test(token)) {
     return {
       explanation: `matches literal character '${token}'`,
@@ -404,44 +372,34 @@ function getTokenExplanation(
   return null
 }
 
-/**
- * Analyze regex performance and complexity
- */
 export function analyzeRegexPerformance(
   pattern: string
 ): RegexPerformanceMetrics {
   const startTime = performance.now()
 
   try {
-    // Compile regex to measure compilation time
     new RegExp(pattern)
     const compilationTime = performance.now() - startTime
 
-    // Calculate complexity score based on various factors
     let complexityScore = 0
 
-    // Base complexity
     complexityScore += pattern.length * 0.1
 
-    // Quantifiers increase complexity
     const quantifiers = pattern.match(/[*+?{]/g)
     if (quantifiers) complexityScore += quantifiers.length * 2
 
-    // Lookarounds are expensive
     const lookarounds = pattern.match(/\(\?\<?[=!]/g)
     if (lookarounds) complexityScore += lookarounds.length * 5
 
-    // Character classes
     const charClasses = pattern.match(/\[[^\]]*\]/g)
     if (charClasses) complexityScore += charClasses.length * 1.5
 
-    // Backtracking potential
     const backtrackingPatterns = pattern.match(/\*.*\*|\+.*\+/g)
     if (backtrackingPatterns) complexityScore += backtrackingPatterns.length * 3
 
     return {
       compilationTime,
-      executionTime: 0, // Will be updated during actual execution
+      executionTime: 0,
       complexityScore: Math.round(complexityScore * 10) / 10,
     }
   } catch {
@@ -453,9 +411,6 @@ export function analyzeRegexPerformance(
   }
 }
 
-/**
- * Generate warnings and suggestions for regex patterns
- */
 export function analyzeRegexIssues(pattern: string): {
   warnings: string[]
   suggestions: string[]
@@ -463,7 +418,6 @@ export function analyzeRegexIssues(pattern: string): {
   const warnings: string[] = []
   const suggestions: string[] = []
 
-  // Check for catastrophic backtracking patterns
   if (/\*.*\*|\+.*\+/.test(pattern)) {
     warnings.push("Potential catastrophic backtracking detected")
     suggestions.push(
@@ -471,7 +425,6 @@ export function analyzeRegexIssues(pattern: string): {
     )
   }
 
-  // Check for unescaped special characters
   const unescapedSpecial = pattern.match(/(?<!\\)[.+*?^${}()|[\]]/g)
   if (
     (unescapedSpecial &&
@@ -484,7 +437,6 @@ export function analyzeRegexIssues(pattern: string): {
     )
   }
 
-  // Check for inefficient character classes
   if (pattern.includes("[0-9]")) {
     suggestions.push("Use \\d instead of [0-9] for better performance")
   }
@@ -492,7 +444,6 @@ export function analyzeRegexIssues(pattern: string): {
     suggestions.push("Use \\w instead of [a-zA-Z0-9_] for better readability")
   }
 
-  // Check for unnecessary capturing groups
   const capturingGroups = (pattern.match(/\(/g) || []).length
   const nonCapturingGroups = (pattern.match(/\(\?:/g) || []).length
   if (capturingGroups > nonCapturingGroups && capturingGroups > 2) {
@@ -501,7 +452,6 @@ export function analyzeRegexIssues(pattern: string): {
     )
   }
 
-  // Check for overly broad patterns
   if (pattern.includes(".*") || pattern.includes(".+")) {
     warnings.push("Very broad pattern detected - may match more than intended")
     suggestions.push("Consider making your pattern more specific")
@@ -510,9 +460,6 @@ export function analyzeRegexIssues(pattern: string): {
   return { warnings, suggestions }
 }
 
-/**
- * Complete regex analysis
- */
 export function analyzeRegex(pattern: string): RegexAnalysis {
   const explanation = explainRegex(pattern)
   const performance = analyzeRegexPerformance(pattern)

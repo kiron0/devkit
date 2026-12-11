@@ -162,7 +162,6 @@ export function GitCommandGenerator() {
 
           <TabsContent value="builder" className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {/* Command Builder */}
               <Card>
                 <CardHeader>
                   <CardTitle>Build Your Command</CardTitle>
@@ -268,7 +267,6 @@ export function GitCommandGenerator() {
                 </CardContent>
               </Card>
 
-              {/* Generated Command */}
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">

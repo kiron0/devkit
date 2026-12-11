@@ -70,7 +70,6 @@ describe("HtmlPdfConverter", () => {
     const pdfFile = new File(["%PDF-1.4"], "report.pdf", {
       type: "application/pdf",
     })
-    // Polyfill arrayBuffer in jsdom if needed
     Object.defineProperty(pdfFile, "arrayBuffer", {
       value: async () => new Uint8Array([1, 2, 3]).buffer,
     })

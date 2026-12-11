@@ -52,7 +52,6 @@ export function TimestampConverter() {
       const diffYears = Math.floor(diffDays / 365)
 
       if (diffMs < 0) {
-        // Future date
         const absDiffSeconds = Math.abs(diffSeconds)
         const absDiffMinutes = Math.abs(diffMinutes)
         const absDiffHours = Math.abs(diffHours)
@@ -91,7 +90,7 @@ export function TimestampConverter() {
           case "unix":
             const unixSeconds = parseInt(input)
             if (isNaN(unixSeconds)) return null
-            return unixSeconds * 1000 // Convert to milliseconds
+            return unixSeconds * 1000
 
           case "milliseconds":
             const ms = parseInt(input)
@@ -169,7 +168,7 @@ export function TimestampConverter() {
 
   const handleSampleData = () => {
     const samples = {
-      unix: "1704067200", // 2024-01-01 00:00:00 UTC
+      unix: "1704067200",
       milliseconds: "1704067200000",
       iso: "2024-01-01T00:00:00.000Z",
       date: new Date("2024-01-01T00:00:00.000Z"),
@@ -203,7 +202,6 @@ export function TimestampConverter() {
     },
   ]
 
-  // Update current time every second
   useEffect(() => {
     const initial = setTimeout(() => {
       setCurrentTime(formatTimestamp(Date.now()))
@@ -310,15 +308,12 @@ export function TimestampConverter() {
       </Card>
 
       <div className="flex flex-col gap-6">
-        {/* Converter */}
         <div className="space-y-6">
-          {/* Input */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Convert Timestamp</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {/* Input Type Selector */}
               <div className="flex flex-wrap gap-2">
                 <Button
                   variant={inputType === "unix" ? "default" : "outline"}
@@ -354,7 +349,6 @@ export function TimestampConverter() {
                 </Button>
               </div>
 
-              {/* Input Field or Date Picker */}
               {inputType === "date" ? (
                 <div className="space-y-2">
                   <Popover
@@ -407,7 +401,6 @@ export function TimestampConverter() {
                     className="font-mono"
                   />
 
-                  {/* Validation Badge */}
                   {isValid !== null && (
                     <div className="flex items-center gap-2">
                       <Badge
@@ -423,7 +416,6 @@ export function TimestampConverter() {
             </CardContent>
           </Card>
 
-          {/* Results */}
           {convertedTime && (
             <Card>
               <CardHeader className="pb-3">
@@ -501,9 +493,7 @@ export function TimestampConverter() {
           )}
         </div>
 
-        {/* Sidebar */}
         <div className="space-y-6">
-          {/* Preset Timestamps */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-lg">
@@ -532,7 +522,6 @@ export function TimestampConverter() {
             </CardContent>
           </Card>
 
-          {/* Format Reference */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Format Reference</CardTitle>
@@ -569,7 +558,6 @@ export function TimestampConverter() {
             </CardContent>
           </Card>
 
-          {/* Time Zones */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Time Zone Info</CardTitle>

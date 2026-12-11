@@ -1,5 +1,4 @@
 export const colorUtils = {
-  // Enhanced hex validation and conversion
   hexToRgb(hex: string): { r: number; g: number; b: number } | null {
     const cleanHex = hex.replace("#", "").toLowerCase()
     if (!/^[0-9a-f]{6}$/.test(cleanHex)) return null
@@ -21,7 +20,6 @@ export const colorUtils = {
     )
   },
 
-  // Optimized RGB to HSL conversion
   rgbToHsl(
     r: number,
     g: number,
@@ -62,7 +60,6 @@ export const colorUtils = {
     }
   },
 
-  // Optimized HSL to RGB conversion
   hslToRgb(
     h: number,
     s: number,
@@ -96,7 +93,6 @@ export const colorUtils = {
     }
   },
 
-  // Optimized RGB to HSV conversion
   rgbToHsv(
     r: number,
     g: number,
@@ -136,13 +132,11 @@ export const colorUtils = {
     }
   },
 
-  // RGB to OKLCH conversion (simplified approximation)
   rgbToOklch(
     r: number,
     g: number,
     b: number
   ): { l: number; c: number; h: number } {
-    // Convert to linear RGB
     const toLinear = (c: number) => {
       c = c / 255
       return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
@@ -152,17 +146,14 @@ export const colorUtils = {
     const gLinear = toLinear(g)
     const bLinear = toLinear(b)
 
-    // Convert to XYZ (simplified D65 white point)
     const x = rLinear * 0.4124 + gLinear * 0.3576 + bLinear * 0.1805
     const y = rLinear * 0.2126 + gLinear * 0.7152 + bLinear * 0.0722
     const z = rLinear * 0.0193 + gLinear * 0.1192 + bLinear * 0.9505
 
-    // Convert to OKLab (simplified)
     const l = Math.pow(y, 1 / 3)
     const a = Math.pow(x, 1 / 3) - Math.pow(y, 1 / 3)
     const bLab = Math.pow(y, 1 / 3) - Math.pow(z, 1 / 3)
 
-    // Convert to OKLCH
     const c = Math.sqrt(a * a + bLab * bLab)
     const h = Math.atan2(bLab, a) * (180 / Math.PI)
 
@@ -173,28 +164,23 @@ export const colorUtils = {
     }
   },
 
-  // OKLCH to RGB conversion (simplified approximation)
   oklchToRgb(
     l: number,
     c: number,
     h: number
   ): { r: number; g: number; b: number } {
-    // Convert to OKLab
     const hRad = h * (Math.PI / 180)
     const a = Math.cos(hRad) * c
     const bLab = Math.sin(hRad) * c
 
-    // Convert to XYZ (simplified)
     const x = Math.pow(l + a * 0.3963377774 + bLab * 0.2158037573, 3)
     const y = Math.pow(l + a * -0.1055613458 + bLab * -0.0638541728, 3)
     const z = Math.pow(l + a * -0.0894841775 + bLab * -1.291485548, 3)
 
-    // Convert to linear RGB
     const rLinear = x * 3.2406 + y * -1.5372 + z * -0.4986
     const gLinear = x * -0.9689 + y * 1.8758 + z * 0.0415
     const bLinear = x * 0.0557 + y * -0.204 + z * 1.057
 
-    // Convert to sRGB
     const toSRGB = (c: number) => {
       c = Math.max(0, Math.min(1, c))
       return c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055

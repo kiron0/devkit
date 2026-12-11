@@ -97,7 +97,7 @@ Matcher matcher = regex.matcher(testString);`
 
   const generateShareableURL = () => {
     if (typeof window === "undefined") {
-      return "/tools/regex-tester" // Fallback for SSR
+      return "/tools/regex-tester"
     }
 
     const params = new URLSearchParams({
@@ -123,7 +123,6 @@ Matcher matcher = regex.matcher(testString);`
         </DialogHeader>
 
         <div className="flex-1 space-y-6 overflow-y-auto pr-2">
-          {/* Pattern Summary */}
           <div className="bg-muted/30 rounded-lg border p-4">
             <div className="space-y-2">
               <div>
@@ -141,11 +140,9 @@ Matcher matcher = regex.matcher(testString);`
             </div>
           </div>
 
-          {/* Export Options */}
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Export Options</h3>
 
-            {/* JSON Export */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div>
@@ -183,12 +180,10 @@ Matcher matcher = regex.matcher(testString);`
               </div>
             </div>
 
-            {/* Code Snippets */}
             <div className="space-y-3">
               <h4 className="font-medium">Code Snippets</h4>
 
               <div className="space-y-4 pr-2">
-                {/* JavaScript */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium">JavaScript</span>
@@ -204,7 +199,6 @@ Matcher matcher = regex.matcher(testString);`
                   </div>
                 </div>
 
-                {/* Python */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium">Python</span>
@@ -220,7 +214,6 @@ Matcher matcher = regex.matcher(testString);`
                   </div>
                 </div>
 
-                {/* Java */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium">Java</span>
@@ -235,7 +228,6 @@ Matcher matcher = regex.matcher(testString);`
               </div>
             </div>
 
-            {/* Shareable URL */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div>
@@ -275,7 +267,6 @@ Matcher matcher = regex.matcher(testString);`
           </div>
         </div>
 
-        {/* Fixed Footer */}
         <div className="mt-6 border-t pt-4">
           <div className="flex justify-end">
             <Button onClick={onClose}>Done</Button>

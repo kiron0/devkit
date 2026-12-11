@@ -9,14 +9,14 @@ describe("TimeConverter", () => {
     const fromInput = screen.getByLabelText("From") as HTMLInputElement
     const toOutput = screen.getByLabelText("To") as HTMLInputElement
 
-    expect(toOutput.value).toBe("60") // 1 h = 60 min
+    expect(toOutput.value).toBe("60")
 
     fireEvent.click(screen.getByRole("button", { name: "24 h" }))
-    expect(toOutput.value).toBe("1440") // 24 h = 1440 min
-    expect(screen.getByText("86400")).toBeInTheDocument() // seconds card
+    expect(toOutput.value).toBe("1440")
+    expect(screen.getByText("86400")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: /Swap units/i }))
     fireEvent.change(fromInput, { target: { value: "120" } })
-    expect(toOutput.value).toBe("2") // 120 min = 2 h
+    expect(toOutput.value).toBe("2")
   })
 })

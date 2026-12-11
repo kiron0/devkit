@@ -8,10 +8,6 @@ import {
   type DevKitIcon,
 } from "./primitives"
 
-// ──────────────────────────────────────────────────────────────────────────────
-// Bespoke per-tool duotone SVG icons (38 implemented utilities)
-// ──────────────────────────────────────────────────────────────────────────────
-
 export const ToolUuidIcon = createIcon("tool-uuid", (s) => (
   <>
     <Duo d={squircle(3, 5, 18, 14, 3.5)} s={s} />
@@ -378,10 +374,6 @@ export const ToolScreenRecorderIcon = createIcon(
     </>
   )
 )
-
-// ──────────────────────────────────────────────────────────────────────────────
-// Bespoke category icons (23 categories)
-// ──────────────────────────────────────────────────────────────────────────────
 
 export const CatDeveloperIcon = ToolPlaygroundIcon
 export const CatTextIcon = ToolLoremIcon

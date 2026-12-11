@@ -2,7 +2,6 @@ export interface UnitDef {
   id: string
   label: string
   symbol: string
-  /** Factor to convert 1 unit -> base SI unit */
   factor: number
 }
 

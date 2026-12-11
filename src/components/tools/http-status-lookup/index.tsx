@@ -121,7 +121,6 @@ export function HTTPStatusLookup() {
           </CardContent>
         </Card>
 
-        {/* Results */}
         <div className="space-y-4">
           {filteredStatuses.length === 0 ? (
             <Card>
@@ -226,7 +225,6 @@ export function HTTPStatusLookup() {
           )}
         </div>
 
-        {/* Quick Reference */}
         <Card>
           <CardHeader>
             <CardTitle>Quick Reference</CardTitle>

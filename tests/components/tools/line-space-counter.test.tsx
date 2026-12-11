@@ -13,9 +13,9 @@ describe("LineSpaceCounter", () => {
       target: { value: "  line one\n\n\tline two" },
     })
 
-    expect(screen.getAllByText("3").length).toBeGreaterThan(0) // total lines & spaces
-    expect(screen.getAllByText("2").length).toBeGreaterThanOrEqual(2) // non-empty lines & newlines
-    expect(screen.getAllByText("1").length).toBeGreaterThanOrEqual(2) // blank lines & tabs
+    expect(screen.getAllByText("3").length).toBeGreaterThan(0)
+    expect(screen.getAllByText("2").length).toBeGreaterThanOrEqual(2)
+    expect(screen.getAllByText("1").length).toBeGreaterThanOrEqual(2)
     expect(screen.getByText(/Indent:\s*Mixed/i)).toBeInTheDocument()
 
     fireEvent.change(input, { target: { value: "  a\n  b" } })

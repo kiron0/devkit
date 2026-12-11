@@ -15,14 +15,12 @@ describe("UUIDGenerator", () => {
     )
     expect(screen.getByText("v4")).toBeInTheDocument()
 
-    // Switch to Nil UUID
     fireEvent.click(screen.getAllByRole("button", { name: /Nil UUID/i })[0])
     fireEvent.click(screen.getByRole("button", { name: /^Generate$/i }))
     expect(
       screen.getByDisplayValue("00000000-0000-0000-0000-000000000000")
     ).toBeInTheDocument()
 
-    // Switch to Max UUID
     fireEvent.click(screen.getAllByRole("button", { name: /Max UUID/i })[0])
     fireEvent.click(screen.getByRole("button", { name: /^Generate$/i }))
     expect(

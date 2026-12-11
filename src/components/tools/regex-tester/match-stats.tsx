@@ -32,7 +32,6 @@ export function MatchStats({
     },
   ]
 
-  // Add groups count if any matches have groups
   const groupsCount = result.matches.reduce(
     (count, match) => count + (match.groups ? match.groups.length : 0),
     0

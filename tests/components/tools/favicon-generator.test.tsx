@@ -19,7 +19,6 @@ describe("FaviconGenerator", () => {
     expect(codeBlocks).toContain("Rutsync")
     expect(codeBlocks).toContain('rel="apple-touch-icon"')
 
-    // Binary ICO header check: 00 00 01 00 + count 01 00
     const ico = buildIcoBinary([
       { width: 32, height: 32, pngBytes: new Uint8Array([1, 2, 3]) },
     ])

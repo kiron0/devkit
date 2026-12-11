@@ -14,7 +14,6 @@ describe("ParagraphSentenceCounter", () => {
       },
     })
 
-    // 2 paragraphs, 3 sentences, 12 words -> avg 4 words/sent, 1.5 sent/para
     expect(screen.getByText("1.5")).toBeInTheDocument()
     expect(screen.getByText("Longest Sentence (8 words)")).toBeInTheDocument()
     expect(screen.getAllByText(/Shortest Sentence \(2 words\)/).length).toBe(1)

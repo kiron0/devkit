@@ -19,7 +19,6 @@ describe("GridColumnWidthCalculator", () => {
       target: { value: "20" },
     })
 
-    // Usable: 1000 - 40 = 960; total gutter = 3*20 = 60; 1 col = (960-60)/4 = 225px
     expect(screen.getAllByText("960px").length).toBeGreaterThanOrEqual(2)
     expect(screen.getByText("60px")).toBeInTheDocument()
     expect(screen.getAllByText("225px").length).toBeGreaterThanOrEqual(2)

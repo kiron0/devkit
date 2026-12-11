@@ -125,7 +125,6 @@ export function PromptFiller() {
     setPromptTemplate(template)
     const extractedVars = extractVariables(template)
 
-    // Update variables array
     const newVariables: PromptVariable[] = extractedVars.map((varName) => {
       const existing = variables.find((v) => v.name === varName)
       return (
@@ -312,7 +311,6 @@ Generated on: ${new Date().toLocaleString()}`
                   </div>
                 </div>
 
-                {/* Real-time Preview */}
                 <div className="space-y-2">
                   <Label> Preview</Label>
                   <div className="bg-muted/30 max-h-[300px] min-h-[300px] overflow-y-auto rounded-md border p-4 text-base md:text-sm">
@@ -393,7 +391,6 @@ Generated on: ${new Date().toLocaleString()}`
             </CardContent>
           </Card>
 
-          {/* Variables Section */}
           {variables.length > 0 && (
             <Card>
               <CardHeader>
@@ -485,7 +482,6 @@ Generated on: ${new Date().toLocaleString()}`
             </Card>
           )}
 
-          {/* Template Library */}
           {templates.length > 0 && (
             <Card>
               <CardHeader>

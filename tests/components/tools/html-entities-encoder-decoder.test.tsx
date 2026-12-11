@@ -20,7 +20,6 @@ describe("HtmlEntitiesEncoderDecoder", () => {
       "&lt;a href=&quot;x&quot;&gt;5 &amp; 3 &copy;&lt;/a&gt;"
     )
 
-    // Switch to Decode
     const decodeTab = screen.getByRole("tab", { name: /^Decode$/i })
     fireEvent.mouseDown(decodeTab)
     fireEvent.click(decodeTab)

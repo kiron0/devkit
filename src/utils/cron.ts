@@ -5,7 +5,6 @@ export function describeCron(
   mon: string,
   dow: string
 ) {
-  // Helper to humanize a single field
   function fieldDesc(
     field: string,
     name: string,
@@ -37,7 +36,6 @@ export function describeCron(
     return `${name} ${field}`
   }
 
-  // Special cases for common patterns
   if (min === "*" && hour === "*" && dom === "*" && mon === "*" && dow === "*")
     return "Every minute"
   if (
@@ -95,7 +93,6 @@ export function describeCron(
   )
     return "Every 15 minutes"
 
-  // Build up a human description for more complex cases
   const parts = [
     fieldDesc(min, "minute", "*", "minute", [0, 59]),
     fieldDesc(hour, "hour", "*", "hour", [0, 23]),
@@ -130,7 +127,6 @@ export function describeCron(
 }
 
 export function isValidField(v: string) {
-  // Accept *, number, range, list, step, range/step, list/step
   return /^((\*|\d+)(\/\d+)?|\d+-\d+(\/\d+)?|\d+(,\d+)*|\d+-\d+|\d+(,\d+)*(\/\d+)?|\*\/\d+)$/.test(
     v.trim()
   )

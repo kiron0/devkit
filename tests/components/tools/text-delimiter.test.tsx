@@ -10,11 +10,9 @@ describe("TextDelimiter", () => {
       "Joined output will appear here..."
     ) as HTMLTextAreaElement
 
-    // Default: newline -> comma+space with single quotes
     expect(output.value).toBe("'alice', 'bob', 'charlie', 'dana'")
     expect(screen.getByText("Items: 4")).toBeInTheDocument()
 
-    // Switch input delimiter to comma & load CSV sample containing quoted comma
     fireEvent.click(screen.getAllByRole("combobox")[0])
     fireEvent.click(screen.getByRole("option", { name: "Comma (,)" }))
     fireEvent.click(screen.getByRole("button", { name: /Sample CSV/i }))

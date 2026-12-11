@@ -11,9 +11,9 @@ describe("TextUtilities", () => {
     )
     fireEvent.change(input, { target: { value: "hello world test" } })
 
-    expect(screen.getByText("16")).toBeInTheDocument() // characters
-    expect(screen.getByText("14")).toBeInTheDocument() // chars no spaces
-    expect(screen.getAllByText("3").length).toBeGreaterThan(0) // words
+    expect(screen.getByText("16")).toBeInTheDocument()
+    expect(screen.getByText("14")).toBeInTheDocument()
+    expect(screen.getAllByText("3").length).toBeGreaterThan(0)
 
     fireEvent.click(screen.getByRole("button", { name: /UPPERCASE/i }))
     expect(screen.getByDisplayValue("HELLO WORLD TEST")).toBeInTheDocument()

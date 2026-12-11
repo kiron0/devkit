@@ -1,7 +1,3 @@
-// Pure domain logic for Debug Tools: Device Info, IP Info / CIDR, and User-Agent Parser
-
-// ─── 1. Device Info Snapshot ────────────────────────────────────────────────
-
 export interface DeviceSnapshot {
   viewportWidth: number
   viewportHeight: number
@@ -88,8 +84,6 @@ export function collectDeviceSnapshot(): DeviceSnapshot {
     userAgent: navigator.userAgent || "",
   }
 }
-
-// ─── 2. IP Info & CIDR Calculator ───────────────────────────────────────────
 
 export interface IpAnalysisResult {
   valid: boolean
@@ -312,8 +306,6 @@ export function analyzeIpAddress(raw: string): IpAnalysisResult {
     error: "Invalid IPv4 or IPv6 address",
   }
 }
-
-// ─── 3. User-Agent Parser ───────────────────────────────────────────────────
 
 export interface ParsedUserAgent {
   raw: string

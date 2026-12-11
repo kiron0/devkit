@@ -13,7 +13,6 @@ export const ASCII_FONTS: AsciiFontMeta[] = [
   { id: "mini", label: "Mini", height: 3 },
 ]
 
-// 5-row canonical 5-bit bitmap rows (encoded as "01010" strings -> mapped to font glyphs)
 const FONT_5X5_PATTERNS: Record<string, string[]> = {
   A: ["01110", "10001", "11111", "10001", "10001"],
   B: ["11110", "10001", "11110", "10001", "11110"],

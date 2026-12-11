@@ -29,10 +29,8 @@ import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { Download, Loader2, RefreshCw } from "@/components/icons"
 
-// Convert CSS Color 4 function strings to rgb() where possible
 function normalizeCssColors(input: string): string {
   if (!input) return input
-  // Match color(...) or lab()/lch()/oklab()/oklch() occurrences
   const patterns = [
     /lab\(([^)]+)\)/g,
     /lch\(([^)]+)\)/g,
@@ -56,7 +54,6 @@ function normalizeCssColors(input: string): string {
   return output
 }
 
-// Strip active content (scripts, iframes, inline event handlers, javascript: URLs) before DOM insertion
 function sanitizeHtmlFragment(html: string): string {
   if (!html || typeof DOMParser === "undefined") return html
   const doc = new DOMParser().parseFromString(html, "text/html")
@@ -171,7 +168,6 @@ async function captureElementCanvas(
               }
             })
           } catch {
-            // Ignore errors from getComputedStyle
           }
         })
       },
@@ -343,19 +339,17 @@ export function HtmlToPdf() {
           ? PAPER_SIZES[paperSize].height
           : PAPER_SIZES[paperSize].width
 
-      // Create hidden container for rendering
       tempContainer = document.createElement("div")
       tempContainer.style.position = "absolute"
       tempContainer.style.left = "-9999px"
       tempContainer.style.top = "0"
-      tempContainer.style.width = `${(pageWidth - margins.left - margins.right) * 3.78}px` // mm to px
+      tempContainer.style.width = `${(pageWidth - margins.left - margins.right) * 3.78}px`
       tempContainer.style.padding = `${margins.top * 3.78}px ${margins.right * 3.78}px ${margins.bottom * 3.78}px ${margins.left * 3.78}px`
       tempContainer.style.backgroundColor = printBackgrounds
         ? "white"
         : "transparent"
       tempContainer.style.fontFamily = "Arial, sans-serif"
 
-      // Add styles (with unsupported color function replacement)
       const sanitizedCss = normalizeCssColors(extraCss || "").replace(
         /color\([^)]+\)/g,
         (m) => {
@@ -372,7 +366,6 @@ export function HtmlToPdf() {
       styleEl.textContent = `${sanitizedCss}\n* { box-sizing: border-box; }`
       tempContainer.appendChild(styleEl)
 
-      // Add content (sanitize active HTML and unsupported colors)
       const sanitizedHtml = sanitizeHtmlFragment(
         normalizeCssColors(htmlInput).replace(/color\([^)]+\)/g, (m) => {
           try {
@@ -395,7 +388,6 @@ export function HtmlToPdf() {
         captureElementCanvas(tempContainer, normalizeCssColors),
       ])
 
-      // Create PDF
       const pdf = new jsPDF({
         orientation,
         unit: "mm",
@@ -409,7 +401,6 @@ export function HtmlToPdf() {
       let heightLeft = imgHeight
       let position = margins.top
 
-      // Add first page
       pdf.addImage(
         imgData,
         "JPEG",
@@ -422,7 +413,6 @@ export function HtmlToPdf() {
       )
       heightLeft -= pageHeight - margins.top - margins.bottom
 
-      // Add additional pages if content overflows
       while (heightLeft > 0) {
         position = heightLeft - imgHeight + margins.top
         pdf.addPage()
@@ -439,7 +429,6 @@ export function HtmlToPdf() {
         heightLeft -= pageHeight - margins.top - margins.bottom
       }
 
-      // Add headers and footers
       const pageCount = pdf.getNumberOfPages()
       for (let i = 1; i <= pageCount; i++) {
         pdf.setPage(i)
@@ -463,7 +452,6 @@ export function HtmlToPdf() {
         }
       }
 
-      // Save PDF
       const safeName =
         outputFilename.trim().replace(/[^a-z0-9._-]+/gi, "-") || "document"
       pdf.save(`${safeName}.pdf`)

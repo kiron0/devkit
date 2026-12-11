@@ -201,7 +201,6 @@ export function calculateOptimalLineHeight(
   const size = Math.max(8, Math.min(144, fontSizePx || 16))
   const cpl = Math.max(20, Math.min(140, measureChars || 65))
 
-  // Larger headings tighten slightly; longer line measures open leading slightly
   const base = size >= 32 ? 1.18 : size >= 24 ? 1.28 : size >= 18 ? 1.42 : 1.52
   const measureAdjustment = ((cpl - 60) / 40) * 0.08
   const rawRatio = Math.max(1.1, Math.min(2.0, base + measureAdjustment))

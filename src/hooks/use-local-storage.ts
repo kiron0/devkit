@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useState } from "react"
 
-/**
- * Enhanced localStorage hook with error handling and type safety
- */
 export function useLocalStorage<T>(
   key: string,
   initialValue: T,
@@ -13,7 +10,6 @@ export function useLocalStorage<T>(
 ): [T, (value: T | ((prev: T) => T)) => void, () => void] {
   const { serialize = JSON.stringify, deserialize = JSON.parse } = options
 
-  // Get value from localStorage
   const [storedValue, setStoredValue] = useState<T>(() => {
     if (typeof window === "undefined") {
       return initialValue
@@ -29,7 +25,6 @@ export function useLocalStorage<T>(
     }
   })
 
-  // Set value in localStorage
   const setValue = useCallback(
     (value: T | ((prev: T) => T)) => {
       try {
@@ -47,7 +42,6 @@ export function useLocalStorage<T>(
     [key, serialize]
   )
 
-  // Remove value from localStorage
   const removeValue = useCallback(() => {
     try {
       setStoredValue(initialValue)
@@ -59,7 +53,6 @@ export function useLocalStorage<T>(
     }
   }, [key, initialValue])
 
-  // Listen for localStorage changes
   useEffect(() => {
     if (typeof window === "undefined") {
       return

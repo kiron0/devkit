@@ -38,13 +38,11 @@ export function RegexTesterAdvanced() {
   const [showExportDialog, setShowExportDialog] = useState(false)
   const [isInitialLoad, setIsInitialLoad] = useState(true)
 
-  // Generate analysis
   const analysis = useMemo(() => {
     if (!pattern.trim()) return null
     return analyzeRegex(pattern)
   }, [pattern])
 
-  // Load example
   const handleLoadExample = useCallback(
     (example: RegexExample) => {
       setFlags({
@@ -106,7 +104,6 @@ export function RegexTesterAdvanced() {
     }
   }
 
-  // Load from URL parameters on mount
   useEffect(() => {
     if (typeof window === "undefined") return
 
@@ -195,9 +192,7 @@ export function RegexTesterAdvanced() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Configuration */}
         <div className="space-y-6 lg:col-span-2">
-          {/* Pattern Input */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Regex Pattern</CardTitle>
@@ -211,7 +206,6 @@ export function RegexTesterAdvanced() {
             </CardContent>
           </Card>
 
-          {/* Flags */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Flags</CardTitle>
@@ -221,7 +215,6 @@ export function RegexTesterAdvanced() {
             </CardContent>
           </Card>
 
-          {/* Test String */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Test String</CardTitle>
@@ -237,7 +230,6 @@ export function RegexTesterAdvanced() {
             </CardContent>
           </Card>
 
-          {/* Quick Examples */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Quick Examples</CardTitle>
@@ -248,9 +240,7 @@ export function RegexTesterAdvanced() {
           </Card>
         </div>
 
-        {/* Results & Analysis */}
         <div className="space-y-6">
-          {/* Results */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Results</CardTitle>
@@ -270,7 +260,6 @@ export function RegexTesterAdvanced() {
             </CardContent>
           </Card>
 
-          {/* Analysis */}
           {analysis && (
             <Card>
               <CardHeader className="pb-3">
@@ -315,7 +304,6 @@ export function RegexTesterAdvanced() {
             </Card>
           )}
 
-          {/* Info Card */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">About Regex</CardTitle>
@@ -344,7 +332,6 @@ export function RegexTesterAdvanced() {
         </div>
       </div>
 
-      {/* Export Dialog */}
       <ExportDialog
         isOpen={showExportDialog}
         onClose={() => setShowExportDialog(false)}

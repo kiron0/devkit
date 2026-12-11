@@ -1,11 +1,7 @@
-// Pure domain logic for Wave 11 Developer Tools Part 2
-
 import { decodeUlid } from "@/lib/tools/dev-tools"
 
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
-
-// ─── 1. Responsive Font Checker ─────────────────────────────────────────────
 
 export const FONT_BREAKPOINTS = [
   320, 375, 640, 768, 1024, 1280, 1440, 1920,
@@ -20,7 +16,6 @@ function evalLengthToken(
   const clean = token.trim()
   if (!clean) return null
 
-  // Handle simple linear sum inside calc() or bare expressions: a + b - c
   const splitParts = clean
     .replace(/\s*([+-])\s*/g, " $1")
     .trim()
@@ -174,8 +169,6 @@ export function buildResponsiveFontTable(
   return { rows, isFluid: Math.abs(maxPx - minPx) > 0.1 }
 }
 
-// ─── 2. Data URL Generator ──────────────────────────────────────────────────
-
 function bytesToBase64(bytes: Uint8Array): string {
   let bin = ""
   const chunk = 0x8000
@@ -274,8 +267,6 @@ export function parseDataUrl(uri: string): {
     }
   }
 }
-
-// ─── 3. HTML <-> JSX Converter ──────────────────────────────────────────────
 
 const HTML_TO_JSX_ATTRS: Record<string, string> = {
   class: "className",
@@ -389,8 +380,6 @@ export function jsxToHtml(jsx: string): string {
   return out
 }
 
-// ─── 4. HTML Previewer ──────────────────────────────────────────────────────
-
 export function buildSandboxedHtmlDoc(html: string, css = "", js = ""): string {
   const safeJs = js.trim() ? `<script>\n${js}\n<\/script>` : ""
   return `<!doctype html>
@@ -408,8 +397,6 @@ ${safeJs}
 </body>
 </html>`
 }
-
-// ─── 5. PHP Serialize / Unserialize ─────────────────────────────────────────
 
 export function phpSerialize(value: unknown): string {
   if (value === null || value === undefined) return "N;"
@@ -462,7 +449,7 @@ export function phpUnserialize(input: string): unknown {
       )
     }
     const slice = decoder.decode(utf8.subarray(start, state.pos))
-    state.pos++ // skip delimiter
+    state.pos++
     return slice
   }
 
@@ -575,8 +562,6 @@ export function phpUnserialize(input: string): unknown {
   return parseValue()
 }
 
-// ─── 6. SCSS Formatter ──────────────────────────────────────────────────────
-
 export function formatScssSource(
   scss: string,
   opts: { indentSize?: 2 | 4 | "tab"; minify?: boolean } = {}
@@ -585,7 +570,6 @@ export function formatScssSource(
   if (!trimmed) return ""
 
   if (opts.minify) {
-    // Preserve strings & URLs while stripping // and /* */ comments outside quotes
     let out = ""
     let inStr: string | null = null
     for (let i = 0; i < trimmed.length; i++) {
@@ -706,8 +690,6 @@ export function formatScssSource(
   flush()
   return lines.join("\n")
 }
-
-// ─── 7. Semver Calculator ───────────────────────────────────────────────────
 
 export interface ParsedSemver {
   major: number
@@ -865,7 +847,6 @@ function matchSingleComparator(ver: ParsedSemver, comp: string): boolean {
     }
   }
 
-  // Partial or wildcard match like 1.x or 1.2
   const wild = c.match(
     /^[vV]?(0|[1-9]\d*)(?:\.(0|[1-9]\d*|[xX*]))?(?:\.(0|[1-9]\d*|[xX*]))?$/
   )
@@ -915,8 +896,6 @@ export function satisfiesSemverRange(version: string, range: string): boolean {
   })
 }
 
-// ─── 8. UID / ULID Decoder ──────────────────────────────────────────────────
-
 export interface DecodedUniversalId {
   kind: "UUID" | "ULID" | "MongoDB ObjectId" | "Snowflake ID" | "Unknown"
   valid: boolean
@@ -936,7 +915,7 @@ const SNOWFLAKE_RE = /^\d{15,20}$/
 
 export function decodeUniversalId(
   raw: string,
-  snowflakeEpochMs = 1420070400000 // Discord default; Twitter is 1288834974657
+  snowflakeEpochMs = 1420070400000
 ): DecodedUniversalId {
   const trimmed = raw.trim()
   if (!trimmed) {
@@ -972,13 +951,11 @@ export function decodeUniversalId(
     let isoDate: string | undefined
 
     if (versionNibble === "7") {
-      // First 48 bits (12 hex chars) are Unix epoch milliseconds
       const msHex = clean.replace(/-/g, "").slice(0, 12)
       timestampMs = parseInt(msHex, 16)
       isoDate = new Date(timestampMs).toISOString()
       details.push({ label: "Embedded Timestamp", value: isoDate })
     } else if (versionNibble === "1") {
-      // RFC 4122 v1 time: time_low (0..8) + time_mid (9..13) + time_hi (15..18)
       const parts = clean.split("-")
       const ticks = BigInt(`0x${parts[2].slice(1)}${parts[1]}${parts[0]}`)
       const gregOffset = BigInt("122192928000000000")
@@ -1078,8 +1055,6 @@ export function decodeUniversalId(
       "Unrecognized ID format — expected UUID, 26-char ULID, 24-hex ObjectId, or 64-bit Snowflake",
   }
 }
-
-// ─── 9. URL Parser ──────────────────────────────────────────────────────────
 
 const TRACKING_PARAMS = new Set([
   "utm_source",

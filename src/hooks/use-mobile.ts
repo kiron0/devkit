@@ -1,6 +1,5 @@
 import * as React from "react"
 
-// Treat tablet widths as mobile so the Sheet/drawer is used on tablets
 const MOBILE_BREAKPOINT = 768
 const MEDIA_QUERY = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`
 

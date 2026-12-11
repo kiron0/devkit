@@ -39,12 +39,10 @@ export function HashGenerator() {
     size: number
   } | null>(null)
 
-  // Simple hash implementations (for demo purposes)
   const generateMD5 = useCallback(async (text: string): Promise<string> => {
     const encoder = new TextEncoder()
     const data = encoder.encode(text)
 
-    // Simple MD5-like hash (not cryptographically secure, for demo only)
     let hash = 0
     for (let i = 0; i < data.length; i++) {
       hash = ((hash << 5) - hash + data[i]) & 0xffffffff
@@ -122,7 +120,6 @@ export function HashGenerator() {
         await Promise.all(promises)
         setHashes(results)
 
-        // Add to history
         const newEntries: HashResult[] = Object.entries(results).map(
           ([algorithm, hash]) => ({
             algorithm: algorithm.toUpperCase(),
@@ -131,7 +128,7 @@ export function HashGenerator() {
           })
         )
 
-        setHistory((prev) => [...newEntries, ...prev.slice(0, 47)]) // Keep last 50
+        setHistory((prev) => [...newEntries, ...prev.slice(0, 47)])
       } catch {
         toast({
           title: "Hash Generation Error",
@@ -313,7 +310,6 @@ export function HashGenerator() {
             </CardContent>
           </Card>
 
-          {/* Algorithm Selection */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Hash Algorithms</CardTitle>
@@ -356,7 +352,6 @@ export function HashGenerator() {
             </CardContent>
           </Card>
 
-          {/* Hash Results */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Generated Hashes</CardTitle>
@@ -400,9 +395,7 @@ export function HashGenerator() {
           </Card>
         </div>
 
-        {/* Sidebar */}
         <div className="space-y-6">
-          {/* Quick Actions */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Quick Actions</CardTitle>
@@ -444,7 +437,6 @@ export function HashGenerator() {
             </CardContent>
           </Card>
 
-          {/* Hash History */}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -499,7 +491,6 @@ export function HashGenerator() {
             </CardContent>
           </Card>
 
-          {/* Security Notes */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Security Notes</CardTitle>

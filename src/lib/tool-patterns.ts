@@ -1,5 +1,3 @@
-// Common patterns for tools to reduce duplication
-
 export const COMMON_FEATURES = {
   REAL_TIME: {
     icon: "zap",

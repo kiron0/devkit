@@ -6,7 +6,6 @@ describe("SideBySideDiffViewer", () => {
   test("computes added/removed line counts and respects Ignore Case toggle", () => {
     render(<SideBySideDiffViewer />)
 
-    // Default sample has port: 3000 -> port: 8080 (+logging: verbose) => +2 added, -1 removed
     expect(screen.getByText("+2 added")).toBeInTheDocument()
     expect(screen.getByText("-1 removed")).toBeInTheDocument()
 

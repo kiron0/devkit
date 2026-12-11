@@ -13,10 +13,10 @@ describe("WeightConverter", () => {
     expect(Number(toOutput.value)).toBeCloseTo(22.046226, 4)
 
     fireEvent.click(screen.getByRole("button", { name: "1 t" }))
-    expect(screen.getByText("1000000")).toBeInTheDocument() // 1 t in grams card
+    expect(screen.getByText("1000000")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "1 kg" }))
     fireEvent.click(screen.getByRole("button", { name: /Swap units/i }))
-    expect(Number(toOutput.value)).toBeCloseTo(0.453592, 4) // 1 lb in kg
+    expect(Number(toOutput.value)).toBeCloseTo(0.453592, 4)
   })
 })

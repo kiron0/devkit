@@ -39,12 +39,10 @@ const KEYWORDS = [
 
 function simpleFormat(sql: string) {
   let s = sql.trim().replace(/\s+/g, " ")
-  // uppercase keywords
   for (const kw of KEYWORDS.sort((a, b) => b.length - a.length)) {
     const re = new RegExp(`\\b${kw.replace(/ /g, "\\s+")}\\b`, "gi")
     s = s.replace(re, kw.toUpperCase())
   }
-  // line breaks for main clauses
   s = s
     .replace(
       /\b(FROM|WHERE|GROUP BY|ORDER BY|VALUES|SET|LIMIT|OFFSET)\b/g,

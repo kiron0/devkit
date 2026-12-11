@@ -12,7 +12,6 @@ describe("FontSubsetter", () => {
     const rangeInput = screen.getByLabelText(
       "Collapsed CSS unicode-range"
     ) as HTMLInputElement
-    // 0123 -> U+0030-0033, ABCD -> U+0041-0044, abcd -> U+0061-0064
     expect(rangeInput.value).toBe("U+0030-0033, U+0041-0044, U+0061-0064")
 
     fireEvent.change(screen.getByLabelText("Characters to Retain"), {

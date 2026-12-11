@@ -53,7 +53,7 @@ export function TextUtilities() {
     const lines = text.split(/\n/).length
     const averageWordsPerSentence =
       sentences > 0 ? Math.round((words / sentences) * 10) / 10 : 0
-    const readingTime = Math.ceil(words / 200) // Assuming 200 words per minute
+    const readingTime = Math.ceil(words / 200)
 
     return {
       characters,
@@ -335,7 +335,6 @@ Join thousands of developers who trust ${Config.title} for their daily developme
         </Button>
       </ToolControls>
 
-      {/* File Info */}
       {fileInfo && (
         <FileInfoCard
           fileInfo={fileInfo}
@@ -344,7 +343,6 @@ Join thousands of developers who trust ${Config.title} for their daily developme
         />
       )}
 
-      {/* Operation Selector */}
       <Card className="mb-6">
         <CardHeader className="pb-3">
           <CardTitle className="text-lg">Text Operations</CardTitle>

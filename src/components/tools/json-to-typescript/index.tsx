@@ -255,7 +255,6 @@ export function JsonToTypescript() {
         </Label>
       </ToolControls>
 
-      {/* File Info */}
       {fileInfo && (
         <FileInfoCard
           fileInfo={fileInfo}

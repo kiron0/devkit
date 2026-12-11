@@ -9,8 +9,8 @@ describe("TemperatureConverter", () => {
     const fromInput = screen.getByLabelText("From") as HTMLInputElement
     const toOutput = screen.getByLabelText("To") as HTMLInputElement
 
-    expect(toOutput.value).toBe("212") // 100 C -> 212 F
-    expect(screen.getByText("373.15")).toBeInTheDocument() // Kelvin card
+    expect(toOutput.value).toBe("212")
+    expect(screen.getByText("373.15")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "Water Freezing" }))
     expect(fromInput.value).toBe("0")

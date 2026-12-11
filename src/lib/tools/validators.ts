@@ -100,7 +100,6 @@ export function validateHtmlDocument(html: string): {
       continue
     }
 
-    // Check duplicate IDs
     const idMatch = attrs.match(/\bid\s*=\s*["']([^"']+)["']/i)
     if (idMatch) {
       const idVal = idMatch[1]
@@ -115,7 +114,6 @@ export function validateHtmlDocument(html: string): {
       }
     }
 
-    // Accessibility warnings
     if (tag === "img" && !/\balt\s*=/i.test(attrs)) {
       warnings.push({
         line,
@@ -244,7 +242,6 @@ export function validateXmlDocument(xml: string): {
     })
   }
 
-  // Flag unescaped '&' outside valid XML entities
   const textWithoutTags = masked.replace(/<[^>]+>/g, (m) =>
     m.replace(/[^\n]/g, " ")
   )
@@ -272,7 +269,6 @@ export function validateXmlDocument(xml: string): {
     const line = masked.slice(0, m.index).split("\n").length
     const isSelfClosing = attrs.trimEnd().endsWith("/")
 
-    // Ignore processing instructions
     if (masked[m.index + 1] === "?" || masked[m.index + 1] === "!") continue
 
     if (isClosing) {
@@ -317,7 +313,6 @@ export function validateXmlDocument(xml: string): {
       }
     }
 
-    // Check unquoted attributes
     const attrClean = attrs.replace(/\/\s*$/, "").trim()
     if (attrClean && /\b[a-zA-Z_:]+\s*=\s*[^"'\s]/.test(attrClean)) {
       errors.push({

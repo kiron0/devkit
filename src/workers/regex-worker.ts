@@ -1,8 +1,3 @@
-/**
- * Web Worker for intensive regex operations
- * Prevents blocking the main thread during complex pattern matching
- */
-
 interface RegexWorkerMessage {
   id: string
   type: "test" | "analyze"
@@ -26,7 +21,6 @@ interface RegexWorkerResponse {
   error?: string
 }
 
-// Handle messages from main thread
 self.onmessage = function (e: MessageEvent<RegexWorkerMessage>) {
   const { id, type, pattern, text, flags } = e.data
 
@@ -39,7 +33,6 @@ self.onmessage = function (e: MessageEvent<RegexWorkerMessage>) {
         []
 
       if (flags.includes("g")) {
-        // Global matching
         const globalMatches = [...text.matchAll(regex)]
         globalMatches.forEach((match) => {
           if (match.index !== undefined) {
@@ -51,7 +44,6 @@ self.onmessage = function (e: MessageEvent<RegexWorkerMessage>) {
           }
         })
       } else {
-        // Single match
         const match = text.match(regex)
         if (match && match.index !== undefined) {
           matches.push({

@@ -30,7 +30,6 @@ export function minifyCssCode(
 ): MinifyResult {
   if (!css.trim()) return makeResult(css, "")
 
-  // Preserve quoted strings while stripping comments & collapsing whitespace
   const strings: string[] = []
   let masked = css
     .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -73,14 +72,12 @@ export function minifyJsCode(js: string): MinifyResult {
     const ch = js[i]
     const next = js[i + 1]
 
-    // Line comment
     if (ch === "/" && next === "/") {
       i += 2
       while (i < js.length && js[i] !== "\n") i++
       continue
     }
 
-    // Block comment
     if (ch === "/" && next === "*") {
       i += 2
       while (i < js.length && !(js[i] === "*" && js[i + 1] === "/")) i++
@@ -88,7 +85,6 @@ export function minifyJsCode(js: string): MinifyResult {
       continue
     }
 
-    // Strings & template literals
     if (ch === "'" || ch === '"' || ch === "`") {
       const quote = ch
       out += ch
@@ -109,7 +105,6 @@ export function minifyJsCode(js: string): MinifyResult {
       continue
     }
 
-    // Regex literal
     if (ch === "/" && canStartRegex(prevNonWs)) {
       out += ch
       i++
@@ -140,7 +135,6 @@ export function minifyJsCode(js: string): MinifyResult {
       continue
     }
 
-    // Whitespace collapsing
     if (/\s/.test(ch)) {
       let sawNewline = false
       while (i < js.length && /\s/.test(js[i])) {
@@ -156,7 +150,6 @@ export function minifyJsCode(js: string): MinifyResult {
         (isIdentChar(prevNonWs) || ")]}'\"".includes(prevNonWs)) &&
         (isIdentChar(nextCh) || "([{'\"`!".includes(nextCh))
       ) {
-        // Keep a single newline between statements without explicit semicolons
         out += ";"
         prevNonWs = ";"
       }
@@ -205,7 +198,6 @@ export function minifyHtmlCode(
 ): MinifyResult {
   if (!html.trim()) return makeResult(html, "")
 
-  // Protect raw-text tags so formatting inside pre/code/script/style stays intact
   const preserved: string[] = []
   let work = html.replace(
     /<(pre|code|textarea|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,

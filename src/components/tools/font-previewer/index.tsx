@@ -56,7 +56,6 @@ export function FontPreviewer() {
         await face.load()
         document.fonts.add(face)
       } catch {
-        // Fallback silently if browser refuses invalid test font bytes
       }
     }
     setCustomFontName(family)

@@ -17,7 +17,6 @@ import {
 } from "@/components/common"
 import { Download, RotateCcw, Upload } from "@/components/icons"
 
-// 1x1 transparent PNG
 const SAMPLE_PNG_B64 =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
 

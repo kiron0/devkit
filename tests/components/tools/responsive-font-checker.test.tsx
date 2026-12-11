@@ -6,7 +6,6 @@ describe("ResponsiveFontChecker", () => {
   test("evaluates CSS clamp() across breakpoints and flags small readability sizes", () => {
     render(<ResponsiveFontChecker />)
 
-    // clamp(1rem, 2.5vw + 0.5rem, 2.25rem) at 320px = 16px, at 1440px = 36px
     expect(screen.getByTestId("bp-320")).toHaveTextContent("16px · 1rem")
     expect(screen.getByTestId("bp-1440")).toHaveTextContent("36px · 2.25rem")
     expect(screen.getByText("Fluid Scaling")).toBeInTheDocument()

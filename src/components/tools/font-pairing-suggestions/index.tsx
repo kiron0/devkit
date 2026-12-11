@@ -397,7 +397,6 @@ module.exports = {
           </ScrollArea>
 
           <TabsContent value="suggestions" className="space-y-6">
-            {/* Filters */}
             <Card>
               <CardContent className="pt-6">
                 <div className="flex flex-col gap-4 md:flex-row md:items-center">
@@ -446,7 +445,6 @@ module.exports = {
               </CardContent>
             </Card>
 
-            {/* Font Pairings Grid */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredPairings.map((pairing) => (
                 <Card
@@ -513,7 +511,6 @@ module.exports = {
 
           <TabsContent value="custom" className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {/* Custom Pairing Builder */}
               <Card>
                 <CardHeader>
                   <CardTitle>Create Custom Pairing</CardTitle>
@@ -597,7 +594,6 @@ module.exports = {
                 </CardContent>
               </Card>
 
-              {/* Custom Pairing Preview */}
               <Card>
                 <CardHeader>
                   <CardTitle>Preview</CardTitle>
@@ -657,7 +653,7 @@ module.exports = {
                                 headingFont: customPairing.headingFont,
                                 bodyFont: customPairing.bodyFont,
                                 accentFont: customPairing.accentFont,
-                                category: "minimal", // Use a valid category
+                                category: "minimal",
                                 tags: ["custom"],
                                 preview: "Custom font pairing",
                               } as FontPairing,
@@ -720,7 +716,6 @@ module.exports = {
           </TabsContent>
         </Tabs>
 
-        {/* Font Pairing Detail Modal */}
         {selectedPairing && (
           <Card className="mt-6">
             <CardHeader>
@@ -743,7 +738,6 @@ module.exports = {
               </div>
             </CardHeader>
             <CardContent className="space-y-6">
-              {/* Preview */}
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold">Preview</h3>
                 <div className="space-y-4 rounded-lg border p-6">
@@ -764,7 +758,6 @@ module.exports = {
                 </div>
               </div>
 
-              {/* Font Details */}
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="space-y-2">
                   <h4 className="font-semibold">Heading Font</h4>
@@ -790,7 +783,6 @@ module.exports = {
                 </div>
               </div>
 
-              {/* Implementation */}
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold">Implementation</h3>
                 <div className="space-y-2">

@@ -19,14 +19,12 @@ describe("Base58EncoderDecoder", () => {
     fireEvent.click(screen.getByRole("button", { name: /Swap/i }))
     expect(outputArea.value).toBe("Hello World!")
 
-    // Check invalid character validation in decode mode ('0', 'O', 'I', 'l' are excluded from Base58)
     const decodeInput = screen.getByPlaceholderText(
       /Enter Base58 string to decode/i
     )
     fireEvent.change(decodeInput, { target: { value: "0OIl" } })
     expect(screen.getByText(/Invalid Base58 character/i)).toBeInTheDocument()
 
-    // Switch back to encode + hex bytes with leading zero bytes
     const encodeTab = screen.getByRole("tab", { name: /^Encode$/i })
     fireEvent.mouseDown(encodeTab)
     fireEvent.click(encodeTab)

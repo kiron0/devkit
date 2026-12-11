@@ -16,7 +16,6 @@ describe("Css3dTextGenerator", () => {
     expect(screen.getByTestId("text-3d-preview")).toHaveTextContent("STACKED")
     const cssText = container.querySelector("pre")?.textContent ?? ""
     expect(cssText).toContain("text-shadow:")
-    // 4 extrusion layers + 1 ambient shadow = 5 shadow entries separated by commas
     const shadowLine =
       cssText.split("\n").find((l) => l.includes("text-shadow:")) ?? ""
     expect(shadowLine.match(/#1e3a8a/g)?.length).toBe(4)

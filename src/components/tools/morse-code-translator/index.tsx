@@ -16,9 +16,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolLayout } from "@/components/common"
 import { Copy, RotateCcw } from "@/components/icons"
 
-// Morse code mapping
 const MORSE_CODE_MAP: { [key: string]: string } = {
-  // Letters
   A: ".-",
   B: "-...",
   C: "-.-.",
@@ -45,7 +43,6 @@ const MORSE_CODE_MAP: { [key: string]: string } = {
   X: "-..-",
   Y: "-.--",
   Z: "--..",
-  // Numbers
   "0": "-----",
   "1": ".----",
   "2": "..---",
@@ -56,7 +53,6 @@ const MORSE_CODE_MAP: { [key: string]: string } = {
   "7": "--...",
   "8": "---..",
   "9": "----.",
-  // Punctuation
   ".": ".-.-.-",
   ",": "--..--",
   "?": "..--..",

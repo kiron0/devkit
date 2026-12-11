@@ -10,13 +10,13 @@ describe("UnitConverter", () => {
     const toOutput = screen.getByLabelText("To") as HTMLInputElement
 
     fireEvent.change(fromInput, { target: { value: "2500" } })
-    expect(toOutput.value).toBe("2.5") // 2500 m -> 2.5 km
+    expect(toOutput.value).toBe("2.5")
 
     fireEvent.click(screen.getByRole("button", { name: /Swap units/i }))
-    expect(toOutput.value).toBe("2500000") // 2500 km -> 2500000 m
+    expect(toOutput.value).toBe("2500000")
 
     fireEvent.click(screen.getByRole("button", { name: /Digital Storage/i }))
     fireEvent.change(fromInput, { target: { value: "8" } })
-    expect(toOutput.value).toBe("1") // 8 bit -> 1 Byte
+    expect(toOutput.value).toBe("1")
   })
 })

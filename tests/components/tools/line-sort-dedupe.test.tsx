@@ -10,11 +10,9 @@ describe("LineSortDedupe", () => {
       "Sorted lines will appear here..."
     ) as HTMLTextAreaElement
 
-    // Default sample with natural numeric sort + case-insensitive dedupe + drop blank
     expect(output.value).toBe("Apple\nitem-1\nitem-2\nitem-10")
     expect(screen.getByText("Duplicates Removed: 2")).toBeInTheDocument()
 
-    // Case-sensitive toggle retains both Apple & apple
     fireEvent.click(screen.getByLabelText("Case Sensitive"))
     expect(screen.getByText("Duplicates Removed: 1")).toBeInTheDocument()
 

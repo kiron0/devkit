@@ -12,11 +12,9 @@ describe("ReadingTimeEstimator", () => {
     const words200 = Array.from({ length: 200 }, () => "word").join(" ")
     fireEvent.change(textarea, { target: { value: words200 } })
 
-    // At 200 WPM, 200 words takes 1 min
     expect(screen.getByText("1 min")).toBeInTheDocument()
     expect(screen.getByText(/200 words/i)).toBeInTheDocument()
 
-    // Double reading speed to 400 WPM => 30 sec
     fireEvent.change(screen.getByLabelText("Reading WPM"), {
       target: { value: "400" },
     })

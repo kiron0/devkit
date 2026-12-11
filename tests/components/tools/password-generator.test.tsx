@@ -13,7 +13,6 @@ describe("PasswordGenerator", () => {
     expect(pwInput.type).toBe("text")
     expect(pwInput.value.length).toBeGreaterThanOrEqual(8)
 
-    // Toggle visibility button (starts with EyeOff icon because showPassword defaults to true)
     const buttons = Array.from(container.querySelectorAll("button"))
     const toggleBtn = buttons.find((b) =>
       b.querySelector('[data-icon="eye-off"]')

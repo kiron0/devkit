@@ -10,11 +10,9 @@ describe("LoremGenerator", () => {
     expect(output.value.startsWith("Lorem ipsum dolor sit amet,")).toBe(true)
     expect(output.value.split("\n\n").length).toBe(3)
 
-    // Toggle "Start with Lorem ipsum" off
     fireEvent.click(screen.getByRole("switch"))
     expect(output.value.startsWith("Lorem ipsum dolor sit amet,")).toBe(false)
 
-    // Switch format to HTML
     fireEvent.click(screen.getByRole("combobox"))
     fireEvent.click(screen.getByRole("option", { name: "HTML" }))
     expect(output.value).toContain("<p>")

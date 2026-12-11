@@ -16,7 +16,6 @@ export function Hero() {
 
   return (
     <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-16">
-      {/* Dark bench scene blended seamlessly into background */}
       <div
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#141415] opacity-0 dark:opacity-100"
         aria-hidden="true"
@@ -33,7 +32,6 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#141415] via-[#141415]/30 to-transparent" />
       </div>
 
-      {/* Subtle top-right bench preview on light mode without sacrificing text contrast */}
       <div
         className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 overflow-hidden lg:block dark:hidden"
         aria-hidden="true"

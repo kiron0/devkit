@@ -1,5 +1,3 @@
-// Pure domain logic & SFNT/WOFF binary helpers for Wave 13 Font Tools
-
 const decoder = new TextDecoder()
 
 export interface FontPreset {
@@ -137,8 +135,6 @@ export function buildFontPairCss(
   return `:root {\n  --font-heading: ${headingFamily};\n  --font-body: ${bodyFamily};\n}\n\nh1, h2, h3 {\n  font-family: var(--font-heading);\n  font-weight: ${headingWeight};\n}\n\nbody, p {\n  font-family: var(--font-body);\n  font-weight: ${bodyWeight};\n}`
 }
 
-// ─── 1. OpenType Ligatures & Feature Tags ───────────────────────────────────
-
 export interface OpenTypeFeatureInfo {
   tag: string
   name: string
@@ -196,8 +192,6 @@ export function buildFontFeatureSettings(enabledTags: string[]): string {
   return enabledTags.map((t) => `"${t}" 1`).join(", ")
 }
 
-// ─── 2. Fallback Font Metrics & @font-face Overrides ────────────────────────
-
 export function buildFallbackCss(opts: {
   primaryFamily: string
   fallbackFamily: string
@@ -210,8 +204,6 @@ export function buildFallbackCss(opts: {
   const localSrc = opts.fallbackFamily.trim() || "Arial"
   return `@font-face {\n  font-family: "${safeName} Fallback";\n  src: local("${localSrc}");\n  size-adjust: ${opts.sizeAdjust}%;\n  ascent-override: ${opts.ascentOverride}%;\n  descent-override: ${opts.descentOverride}%;\n  line-gap-override: ${opts.lineGapOverride}%;\n}\n\n.prose {\n  font-family: "${safeName}", "${safeName} Fallback", sans-serif;\n}`
 }
-
-// ─── 3. Line Height Typography Evaluator ────────────────────────────────────
 
 export function evaluateTypographyLineHeight(
   fontSizePx: number,
@@ -238,8 +230,6 @@ export function evaluateTypographyLineHeight(
     cssSnippet: `.reading-prose {\n  font-size: ${size}px;\n  line-height: ${ratio};\n  max-width: ${measureCh}ch;\n}`,
   }
 }
-
-// ─── 4. SFNT / OpenType / WOFF Binary Parser & Converter ────────────────────
 
 export interface ParsedFontMetadata {
   valid: boolean
@@ -517,15 +507,14 @@ function buildSfntContainer(
   return out
 }
 
-// Generate a spec-valid minimal TrueType SFNT binary with head, maxp, and name tables
 export function buildMinimalSampleTtf(familyName = "DevKit Sans"): Uint8Array {
   const head = new Uint8Array(54)
   writeU32(head, 0, 0x00010000)
-  writeU16(head, 18, 1000) // unitsPerEm
+  writeU16(head, 18, 1000)
 
   const maxp = new Uint8Array(32)
   writeU32(maxp, 0, 0x00010000)
-  writeU16(maxp, 4, 248) // numGlyphs
+  writeU16(maxp, 4, 248)
 
   const entries = [
     { nameId: 1, value: familyName },
@@ -548,8 +537,8 @@ export function buildMinimalSampleTtf(familyName = "DevKit Sans"): Uint8Array {
   let strCursor = 0
   encodedStrings.forEach((e, i) => {
     const rec = 6 + i * 12
-    writeU16(nameTable, rec, 3) // platformID Windows
-    writeU16(nameTable, rec + 2, 1) // Unicode BMP
+    writeU16(nameTable, rec, 3)
+    writeU16(nameTable, rec + 2, 1)
     writeU16(nameTable, rec + 4, 0x0409)
     writeU16(nameTable, rec + 6, e.nameId)
     writeU16(nameTable, rec + 8, e.bytes.length)
@@ -587,7 +576,6 @@ export function convertSfntToWoff(sfntBytes: Uint8Array): Uint8Array {
   })
 
   const out = new Uint8Array(offset)
-  // "wOFF"
   out[0] = 0x77
   out[1] = 0x4f
   out[2] = 0x46
@@ -636,8 +624,6 @@ export function convertWoffToSfnt(woffBytes: Uint8Array): Uint8Array {
   }
   return buildSfntContainer(tables, flavor || 0x00010000)
 }
-
-// ─── 5. Unicode Glyph Viewer ────────────────────────────────────────────────
 
 export interface UnicodeBlockInfo {
   id: string
@@ -709,8 +695,6 @@ export function getGlyphsInBlock(
   return list
 }
 
-// ─── 6. Font Subsetter ──────────────────────────────────────────────────────
-
 export function analyzeFontSubset(text: string): {
   uniqueCount: number
   codePoints: number[]
@@ -754,7 +738,6 @@ export function analyzeFontSubset(text: string): {
   }
   ranges.push(formatRange(start, prev))
 
-  // Typical Latin + symbol webfont contains ~650 glyphs
   const estimatedSavingsPercent = Math.max(
     5,
     Math.min(98, Math.round((1 - codePoints.length / 650) * 100))

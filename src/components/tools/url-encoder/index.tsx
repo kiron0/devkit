@@ -91,7 +91,6 @@ export function URLEncoder() {
       setEncodedUrl("")
     }
 
-    // Parse query parameters if it looks like a URL
     const params = parseQueryParams(value)
     setQueryParams(params)
   }
@@ -230,7 +229,6 @@ export function URLEncoder() {
         </Button>
       </ToolControls>
 
-      {/* Mode Badge */}
       <div className="mb-4">
         <Badge variant={mode === "encode" ? "default" : "secondary"}>
           {mode === "encode" ? "Encoding mode" : "Decoding mode"}
@@ -238,9 +236,7 @@ export function URLEncoder() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Input Section */}
         <div className="space-y-6">
-          {/* URL Input */}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -264,7 +260,6 @@ export function URLEncoder() {
             </CardContent>
           </Card>
 
-          {/* Query Builder */}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -313,9 +308,7 @@ export function URLEncoder() {
           </Card>
         </div>
 
-        {/* Output Section */}
         <div className="space-y-6">
-          {/* URL Output */}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -333,7 +326,6 @@ export function URLEncoder() {
             </CardContent>
           </Card>
 
-          {/* Parsed Query Parameters */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">
@@ -380,7 +372,6 @@ export function URLEncoder() {
 
       <FeatureGrid features={features} />
 
-      {/* Use Cases */}
       <div className="mt-12">
         <h2 className="mb-6 text-xl font-bold">Common Use Cases</h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

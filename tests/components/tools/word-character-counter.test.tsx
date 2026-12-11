@@ -15,11 +15,11 @@ describe("WordCharacterCounter", () => {
       },
     })
 
-    expect(screen.getByText("5")).toBeInTheDocument() // words
-    expect(screen.getByText("31")).toBeInTheDocument() // chars with spaces
-    expect(screen.getByText("26")).toBeInTheDocument() // chars without spaces
-    expect(screen.getAllByText("2").length).toBeGreaterThanOrEqual(2) // 2 sentences & 2 paragraphs
-    expect(screen.getByText("4")).toBeInTheDocument() // 4 unique words
+    expect(screen.getByText("5")).toBeInTheDocument()
+    expect(screen.getByText("31")).toBeInTheDocument()
+    expect(screen.getByText("26")).toBeInTheDocument()
+    expect(screen.getAllByText("2").length).toBeGreaterThanOrEqual(2)
+    expect(screen.getByText("4")).toBeInTheDocument()
     expect(screen.getByText("alpha")).toBeInTheDocument()
     expect(screen.getByText(/2x/)).toBeInTheDocument()
 

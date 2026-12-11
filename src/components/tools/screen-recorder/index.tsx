@@ -353,7 +353,6 @@ export function ScreenRecorder() {
         try {
           mediaRecorderRef.current.stop()
         } catch {
-          // Ignore stop errors during unmount
         }
       }
       stopMediaResources()

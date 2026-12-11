@@ -1,5 +1,3 @@
-// Pure TypeScript OpenBSD Eksblowfish bcrypt ($2a$ / $2b$) implementation
-
 const BCRYPT_ALPHABET =
   "./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
 
@@ -40,7 +38,6 @@ function acotScaled(x: bigint, scale: bigint): bigint {
 function getBlowfishInit(): { P: Uint32Array; S: Uint32Array[] } {
   if (cachedInit) return cachedInit
 
-  // 18 P-entries + 4 * 256 S-entries = 1042 32-bit words from fractional pi
   const wordsCount = 1042
   const guardWords = 4
   const scale = ONE << BigInt((wordsCount + guardWords) * 32)
@@ -277,7 +274,6 @@ export function hashBcrypt(
   const saltBytes = decodeBcryptBase64(saltEncoded, 16)
 
   const utf8 = new TextEncoder().encode(password)
-  // $2b$ / $2a$ cap key buffer at 72 bytes including NUL terminator
   const truncated = utf8.slice(0, 71)
   const keyBytes = new Uint8Array(truncated.length + 1)
   keyBytes.set(truncated, 0)

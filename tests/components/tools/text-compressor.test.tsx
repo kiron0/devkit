@@ -20,11 +20,9 @@ describe("TextCompressor", () => {
     expect(compressed.length).toBeGreaterThan(0)
     expect(compressed.length).toBeLessThan(sample.length)
 
-    // Swap into Decompress mode and verify lossless Unicode round-trip
     fireEvent.click(screen.getByRole("button", { name: /Swap/i }))
     expect(output.value).toBe(sample)
 
-    // Corrupted payload shows error
     const decompInput = screen.getByPlaceholderText(
       /Paste compressed Base64 payload/i
     )

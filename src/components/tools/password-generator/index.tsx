@@ -104,18 +104,15 @@ export function PasswordGenerator() {
   const calculateStrength = useCallback((pwd: string) => {
     let score = 0
 
-    // Length score
     if (pwd.length >= 8) score += 1
     if (pwd.length >= 12) score += 1
     if (pwd.length >= 16) score += 1
 
-    // Character variety score
     if (/[a-z]/.test(pwd)) score += 1
     if (/[A-Z]/.test(pwd)) score += 1
     if (/[0-9]/.test(pwd)) score += 1
     if (/[^A-Za-z0-9]/.test(pwd)) score += 1
 
-    // Bonus for longer passwords
     if (pwd.length >= 20) score += 1
 
     return Math.min(score, 8)
@@ -146,14 +143,13 @@ export function PasswordGenerator() {
       const strength = calculateStrength(result)
       setPassword(result)
 
-      // Add to history
       const newEntry: GeneratedPassword = {
         password: result,
         timestamp: Date.now(),
         strength,
       }
 
-      setHistory((prev) => [newEntry, ...prev.slice(0, 9)]) // Keep last 10
+      setHistory((prev) => [newEntry, ...prev.slice(0, 9)])
 
       toast({
         title: "Password Generated",
@@ -196,8 +192,6 @@ export function PasswordGenerator() {
       description: "Password history has been cleared",
     })
   }
-
-  // Initial password is generated lazily in useState above
 
   const strengthInfo = password
     ? getStrengthInfo(calculateStrength(password))
@@ -258,7 +252,6 @@ export function PasswordGenerator() {
                 </div>
               </div>
 
-              {/* Strength Indicator */}
               {strengthInfo && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -286,7 +279,6 @@ export function PasswordGenerator() {
                 </div>
               )}
 
-              {/* Security Info */}
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <span className="text-muted-foreground">Length:</span>
@@ -306,13 +298,11 @@ export function PasswordGenerator() {
             </CardContent>
           </Card>
 
-          {/* Options */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Password Options</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              {/* Length */}
               <div className="space-y-2">
                 <Label className="text-sm font-medium">
                   Password Length: {options.length}
@@ -336,7 +326,6 @@ export function PasswordGenerator() {
                 </div>
               </div>
 
-              {/* Character Sets */}
               <div className="space-y-3">
                 <h3 className="font-medium">Include Character Types</h3>
                 <div className="grid grid-cols-2 gap-3">
@@ -397,7 +386,6 @@ export function PasswordGenerator() {
                 </div>
               </div>
 
-              {/* Exclusion Options */}
               <div className="space-y-3">
                 <h3 className="font-medium">Exclusion Options</h3>
                 <div className="space-y-2">
@@ -440,9 +428,7 @@ export function PasswordGenerator() {
           </Card>
         </div>
 
-        {/* Sidebar */}
         <div className="space-y-6">
-          {/* Quick Actions */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Quick Actions</CardTitle>
@@ -487,7 +473,6 @@ export function PasswordGenerator() {
             </CardContent>
           </Card>
 
-          {/* Password History */}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -551,7 +536,6 @@ export function PasswordGenerator() {
             </CardContent>
           </Card>
 
-          {/* Security Tips */}
           <Card>
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Security Tips</CardTitle>

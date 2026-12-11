@@ -264,7 +264,6 @@ export function SEOChecker() {
     let performanceScore = 0
     let securityScore = 0
 
-    // Technical SEO (30 points)
     if (result.doctype.valid) technicalScore += 5
     if (result.charset.valid) technicalScore += 5
     if (result.htmlLang.valid) technicalScore += 5
@@ -272,27 +271,23 @@ export function SEOChecker() {
     if (result.robotsTag.valid) technicalScore += 5
     if (result.schemaMarkup.valid) technicalScore += 5
 
-    // Content SEO (35 points)
     if (result.title.valid) contentScore += 10
     if (result.description.valid) contentScore += 10
     if (result.h1Count.valid) contentScore += 5
     if (result.headingCounts.valid) contentScore += 5
     if (result.breadcrumbNavigation.valid) contentScore += 5
 
-    // Social Media (20 points)
     if (result.ogTags.valid) socialScore += 10
     if (result.twitterCardTags.valid) socialScore += 10
 
-    // Performance (15 points)
     if (result.responseTime < 1000) performanceScore += 15
     else if (result.responseTime < 2000) performanceScore += 10
     else if (result.responseTime < 3000) performanceScore += 5
 
-    // Security (10 points)
     if (result.httpsCheck.valid) securityScore += 5
     if (result.resourceHttpsCheck.valid) securityScore += 5
 
-    const maxScore = 30 + 35 + 20 + 15 + 10 // 110
+    const maxScore = 30 + 35 + 20 + 15 + 10
     const totalScore =
       technicalScore +
       contentScore +
@@ -559,7 +554,6 @@ ${result.resourceHttpsCheck.message}
                 </Button>
               </form>
 
-              {/* Loading Progress */}
               {isLoading && (
                 <div className="mt-4 space-y-2">
                   <div className="flex items-center justify-between text-sm">
@@ -576,7 +570,6 @@ ${result.resourceHttpsCheck.message}
             </CardContent>
           </Card>
 
-          {/* Error Display */}
           {error && (
             <Card className="border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-950/50">
               <CardContent className="pt-6">
@@ -605,10 +598,8 @@ ${result.resourceHttpsCheck.message}
             </Card>
           )}
 
-          {/* Results */}
           {result && seoScore && (
             <div className="space-y-6">
-              {/* Overall Score Card */}
               <Card className="border-border bg-card">
                 <CardHeader className="text-center">
                   <CardTitle className="text-xl font-medium">
@@ -687,7 +678,6 @@ ${result.resourceHttpsCheck.message}
                 </CardContent>
               </Card>
 
-              {/* Quick Stats */}
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -743,7 +733,6 @@ ${result.resourceHttpsCheck.message}
                 </CardContent>
               </Card>
 
-              {/* Detailed Analysis Tabs */}
               <Tabs
                 value={activeTab}
                 onValueChange={setActiveTab}
@@ -797,7 +786,6 @@ ${result.resourceHttpsCheck.message}
                   <ScrollBar orientation="horizontal" />
                 </ScrollArea>
 
-                {/* Overview Tab */}
                 <TabsContent value="overview" className="space-y-4">
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <Card>
@@ -879,7 +867,6 @@ ${result.resourceHttpsCheck.message}
                     </Card>
                   </div>
 
-                  {/* SEO Tips */}
                   <Card className="border-sky-200 bg-sky-50 dark:border-sky-800 dark:bg-sky-950/50">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2 text-sky-800 dark:text-sky-200">
@@ -916,7 +903,6 @@ ${result.resourceHttpsCheck.message}
                   </Card>
                 </TabsContent>
 
-                {/* Technical Tab */}
                 <TabsContent value="technical" className="space-y-4">
                   <Card>
                     <CardHeader>
@@ -987,7 +973,6 @@ ${result.resourceHttpsCheck.message}
                   </Card>
                 </TabsContent>
 
-                {/* Content Tab */}
                 <TabsContent value="content" className="space-y-4">
                   <Card>
                     <CardHeader>
@@ -1067,7 +1052,6 @@ ${result.resourceHttpsCheck.message}
                   </Card>
                 </TabsContent>
 
-                {/* Social Tab */}
                 <TabsContent value="social" className="space-y-4">
                   <Card>
                     <CardHeader>
@@ -1119,7 +1103,6 @@ ${result.resourceHttpsCheck.message}
                   </Card>
                 </TabsContent>
 
-                {/* Performance Tab */}
                 <TabsContent value="performance" className="space-y-4">
                   <Card>
                     <CardHeader>
@@ -1205,7 +1188,6 @@ ${result.resourceHttpsCheck.message}
                   </Card>
                 </TabsContent>
 
-                {/* Advanced Tab */}
                 <TabsContent value="advanced" className="space-y-4">
                   <Card>
                     <CardHeader>
@@ -1290,7 +1272,6 @@ ${result.resourceHttpsCheck.message}
                 </TabsContent>
               </Tabs>
 
-              {/* Detailed Results Section */}
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -1303,7 +1284,6 @@ ${result.resourceHttpsCheck.message}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {/* Meta Tags Details */}
                   <div className="rounded-lg border">
                     <button
                       onClick={() => toggleSection("meta")}
@@ -1354,7 +1334,6 @@ ${result.resourceHttpsCheck.message}
                     )}
                   </div>
 
-                  {/* Heading Structure */}
                   <div className="rounded-lg border">
                     <button
                       onClick={() => toggleSection("headings")}
@@ -1418,7 +1397,6 @@ ${result.resourceHttpsCheck.message}
                     )}
                   </div>
 
-                  {/* Response Headers */}
                   <div className="rounded-lg border">
                     <button
                       onClick={() => toggleSection("headers")}

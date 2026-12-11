@@ -12,7 +12,6 @@ describe("HashGenerator", () => {
     fireEvent.change(input, { target: { value: "hello" } })
 
     await waitFor(() => {
-      // SHA-256("hello")
       expect(
         screen.getAllByText(
           "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
@@ -20,7 +19,6 @@ describe("HashGenerator", () => {
       ).toBeGreaterThan(0)
     })
 
-    // SHA-1("hello")
     expect(
       screen.getAllByText("aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d").length
     ).toBeGreaterThan(0)

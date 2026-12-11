@@ -278,13 +278,11 @@ export function CSSBoxShadowGenerator() {
   const generateTailwindCSS = () => {
     if (shadows.length === 0) return ""
 
-    // Generate Tailwind-like classes
     const shadowClasses = shadows.map((shadow) => {
       if (shadow.inset) {
         return "shadow-inner"
       }
 
-      // Simple mapping for common shadows
       if (
         shadow.offsetX === 0 &&
         shadow.offsetY === 2 &&
@@ -314,7 +312,7 @@ export function CSSBoxShadowGenerator() {
         return "shadow-xl"
       }
 
-      return "shadow-lg" // fallback
+      return "shadow-lg"
     })
 
     return shadowClasses.join(" ")
@@ -411,7 +409,6 @@ export function CSSBoxShadowGenerator() {
 
           <TabsContent value="builder" className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {/* Shadow Controls */}
               <Card>
                 <CardHeader>
                   <div className="flex items-center justify-between">
@@ -573,7 +570,6 @@ export function CSSBoxShadowGenerator() {
                 </CardContent>
               </Card>
 
-              {/* Generated CSS */}
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
@@ -676,7 +672,6 @@ export function CSSBoxShadowGenerator() {
                 <CardDescription>See your shadow in action</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                {/* Preview Element Selection */}
                 <div className="space-y-2">
                   <Label>Preview Element</Label>
                   <div className="flex gap-2">
@@ -695,7 +690,6 @@ export function CSSBoxShadowGenerator() {
                   </div>
                 </div>
 
-                {/* Preview Display */}
                 <div className="flex justify-center">
                   <div
                     className={` ${previewElement === "box" ? "h-32 w-32 border bg-white" : ""} ${previewElement === "card" ? "h-40 w-64 rounded-lg border bg-white" : ""} ${previewElement === "button" ? "rounded-lg bg-blue-500 px-6 py-3 text-white" : ""} ${previewElement === "circle" ? "h-24 w-24 rounded-full border bg-white" : ""} `}
@@ -705,7 +699,6 @@ export function CSSBoxShadowGenerator() {
                   </div>
                 </div>
 
-                {/* Shadow Information */}
                 <div className="space-y-2">
                   <Label>Current Shadow</Label>
                   <div className="bg-muted rounded-lg p-3">

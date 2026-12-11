@@ -275,7 +275,6 @@ ${items
 
           <TabsContent value="grid" className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {/* Grid Controls */}
               <Card>
                 <CardHeader>
                   <CardTitle>Grid Configuration</CardTitle>
@@ -370,7 +369,6 @@ ${items
                 </CardContent>
               </Card>
 
-              {/* Flexbox Controls */}
               <Card>
                 <CardHeader>
                   <CardTitle>Flexbox Configuration</CardTitle>
@@ -463,7 +461,6 @@ ${items
           </TabsContent>
         </Tabs>
 
-        {/* Layout Items Management */}
         <Card>
           <CardHeader>
             <CardTitle>Layout Items</CardTitle>
@@ -507,7 +504,6 @@ ${items
           </CardContent>
         </Card>
 
-        {/* Live Preview */}
         <Card>
           <CardHeader>
             <CardTitle>Live Preview</CardTitle>
@@ -527,7 +523,6 @@ ${items
           </CardContent>
         </Card>
 
-        {/* Generated CSS */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">

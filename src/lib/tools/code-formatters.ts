@@ -114,7 +114,6 @@ export function formatXmlSource(
       const tagName = tagMatch?.[1] ?? ""
       const isSelfClosing = tok.endsWith("/>")
 
-      // Keep simple <tag>inline text</tag> on one line
       if (
         !isSelfClosing &&
         next &&
@@ -153,7 +152,6 @@ export function formatGraphqlSource(
 
   const unit =
     opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
-  // Tokenize preserving strings, comments, parens, and punctuation
   const normalized = trimmed
     .replace(/,\s*/g, " ")
     .replace(/\s+/g, " ")
@@ -208,7 +206,6 @@ export function formatGraphqlSource(
     }
     if (ch === " " && parenDepth === 0 && depth > 0) {
       const current = buf.trim()
-      // Keep aliases (`alias: field`) and inline fragments (`... on Type`) on the same line
       if (
         current &&
         !current.endsWith(":") &&
@@ -275,7 +272,6 @@ export function convertCssToScssOrSass(
       })
       .filter((x): x is [string, string] => x !== null)
 
-    // Split comma-separated selector parts separately or walk single descendant chain
     const chain = rawSelector
       .replace(/(:+[\w-]+(?:\([^)]*\))?)/g, " &$1")
       .split(/\s+/)
@@ -395,7 +391,6 @@ export function hamlToHtml(haml: string): string {
   if (rawLines.length === 0) return ""
 
   const parseLine = (trimmed: string) => {
-    // e.g. %section#hero.card.dark(data-id="1") Hello world
     const m = trimmed.match(
       /^(%[a-zA-Z0-9]+)?((?:[#.][a-zA-Z0-9_-]+)*)(?:\(([^)]*)\))?(?:\s+(.*))?$/
     )

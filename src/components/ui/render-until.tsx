@@ -5,9 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 type RenderUntilProps = {
   loading?: boolean
   children: React.ReactNode
-  /** optional custom fallback */
   fallback?: React.ReactNode
-  /** optional skeleton className when using default fallback */
   skeletonClassName?: string
 }
 

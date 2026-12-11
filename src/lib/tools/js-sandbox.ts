@@ -35,10 +35,6 @@ self.onmessage = function (e) {
 };
 `
 
-/**
- * Run JavaScript in a sandboxed Web Worker (no DOM, storage, or cookie access)
- * with a hard execution timeout to guard against infinite loops.
- */
 export function runSandboxedJsAsync(code: string): Promise<SandboxResult> {
   return new Promise((resolve) => {
     const blob = new Blob([WORKER_SOURCE], { type: "application/javascript" })
@@ -84,9 +80,6 @@ export function runSandboxedJsAsync(code: string): Promise<SandboxResult> {
   })
 }
 
-/**
- * Synchronous fallback used only in non-Worker environments (e.g., jsdom tests).
- */
 export function runSandboxedJsSync(code: string): SandboxResult {
   const logs: string[] = []
   const origLog = console.log

@@ -29,7 +29,6 @@ describe("ImageConverter", () => {
       }
     )
 
-    // Trigger Image onload automatically in jsdom
     const OriginalImage = globalThis.Image
     class MockImage {
       width = 200
