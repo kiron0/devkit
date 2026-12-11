@@ -3,6 +3,15 @@ import type { RegexFlags, RegexMatch, RegexTestResult } from "@/types"
 
 import { useDebounce } from "./use-debounce"
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
 /**
  * Advanced regex testing hook with performance monitoring
  */
@@ -32,15 +41,16 @@ export function useRegex(debounceDelay = 300) {
 
   const [isProcessing, setIsProcessing] = useState(false)
 
-  // Use refs to store current values for stable access
+  // Use refs to store current values for stable access in immediateTest
   const patternRef = useRef(pattern)
   const testStringRef = useRef(testString)
   const flagsRef = useRef(flags)
 
-  // Update refs when state changes
-  patternRef.current = pattern
-  testStringRef.current = testString
-  flagsRef.current = flags
+  useEffect(() => {
+    patternRef.current = pattern
+    testStringRef.current = testString
+    flagsRef.current = flags
+  }, [pattern, testString, flags])
 
   // Helper function to create flag string from flags object
   const createFlagString = useCallback((flagsObject: RegexFlags) => {
@@ -76,7 +86,7 @@ export function useRegex(debounceDelay = 300) {
         return {
           isValid: false,
           matches: [],
-          highlightedText: text,
+          highlightedText: escapeHtml(text),
           stats: {
             matchCount: 0,
             uniqueMatches: 0,
@@ -89,11 +99,8 @@ export function useRegex(debounceDelay = 300) {
       try {
         const regex = new RegExp(regexPattern, flagStr)
         const matches: RegexMatch[] = []
-        let highlightedText = text
-        let matchArray: RegExpMatchArray | null
 
         if (flagStr.includes("g")) {
-          // Global matching
           const globalMatches = [...text.matchAll(regex)]
           globalMatches.forEach((match) => {
             if (match.index !== undefined) {
@@ -105,21 +112,8 @@ export function useRegex(debounceDelay = 300) {
               })
             }
           })
-
-          // Highlight matches
-          globalMatches.reverse().forEach((match) => {
-            if (match.index !== undefined) {
-              const start = match.index
-              const end = start + match[0].length
-              highlightedText =
-                highlightedText.slice(0, start) +
-                `<mark class="bg-primary/20 text-primary font-semibold rounded px-1">${match[0]}</mark>` +
-                highlightedText.slice(end)
-            }
-          })
         } else {
-          // Single match
-          matchArray = text.match(regex)
+          const matchArray = text.match(regex)
           if (matchArray && matchArray.index !== undefined) {
             matches.push({
               match: matchArray[0],
@@ -127,15 +121,19 @@ export function useRegex(debounceDelay = 300) {
               groups: matchArray.slice(1),
               namedGroups: matchArray.groups || {},
             })
-
-            const start = matchArray.index
-            const end = start + matchArray[0].length
-            highlightedText =
-              text.slice(0, start) +
-              `<mark class="bg-primary/20 text-primary font-semibold rounded px-1">${matchArray[0]}</mark>` +
-              text.slice(end)
           }
         }
+
+        // Build HTML-escaped highlighted output in a single forward pass
+        let highlightedText = ""
+        let cursor = 0
+        for (const m of matches) {
+          if (m.index < cursor) continue
+          highlightedText += escapeHtml(text.slice(cursor, m.index))
+          highlightedText += `<mark class="bg-primary/20 text-primary font-semibold rounded px-1">${escapeHtml(m.match)}</mark>`
+          cursor = m.index + m.match.length
+        }
+        highlightedText += escapeHtml(text.slice(cursor))
 
         const executionTime = performance.now() - startTime
         const uniqueMatches = new Set(matches.map((m) => m.match)).size
@@ -160,7 +158,7 @@ export function useRegex(debounceDelay = 300) {
         return {
           isValid: false,
           matches: [],
-          highlightedText: text,
+          highlightedText: escapeHtml(text),
           error: error instanceof Error ? error.message : "Unknown error",
           stats: {
             matchCount: 0,
@@ -174,13 +172,12 @@ export function useRegex(debounceDelay = 300) {
     []
   )
 
-  // Debounced test function - using refs for stability
+  // Debounced test function
   const [debouncedTest] = useDebounce(
     useCallback(() => {
       setIsProcessing(true)
 
       try {
-        // Use current state values instead of refs to ensure we have the latest data
         const currentFlagString = createFlagString(flags)
         const newResult = testRegex(pattern, testString, currentFlagString)
         setResult(newResult)
@@ -189,34 +186,28 @@ export function useRegex(debounceDelay = 300) {
       } finally {
         setIsProcessing(false)
       }
-    }, [testRegex, createFlagString, pattern, testString, flags]), // Include state dependencies
+    }, [testRegex, createFlagString, pattern, testString, flags]),
     debounceDelay
   )
 
-  // Update flag
   const updateFlag = useCallback((flag: keyof RegexFlags, value: boolean) => {
     setFlags((prev) => ({ ...prev, [flag]: value }))
   }, [])
 
-  // Update pattern
   const updatePattern = useCallback((newPattern: string) => {
     setPattern(newPattern)
   }, [])
 
-  // Update test string
   const updateTestString = useCallback((newTestString: string) => {
     setTestString(newTestString)
   }, [])
 
-  // Trigger test when pattern, testString, or flags change
   useEffect(() => {
-    // Only run if we have meaningful data (not just empty strings)
     if (pattern.trim() && testString.trim()) {
       debouncedTest()
     }
   }, [pattern, testString, flags, debouncedTest])
 
-  // Immediate test (for flag changes) - using refs for stable access
   const immediateTest = useCallback(() => {
     setIsProcessing(true)
 
@@ -233,7 +224,7 @@ export function useRegex(debounceDelay = 300) {
     } finally {
       setIsProcessing(false)
     }
-  }, [testRegex, createFlagString]) // Depend on stable functions
+  }, [testRegex, createFlagString])
 
   const onClear = useCallback(() => {
     setPattern("")

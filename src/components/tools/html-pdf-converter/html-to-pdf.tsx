@@ -1,9 +1,8 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useMemo, useRef, useState } from "react"
 import { Config } from "@/config"
 import * as culori from "culori"
-import { jsPDF } from "jspdf"
 import { Download, Loader2, RefreshCw } from "@/components/icons"
 
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
@@ -55,6 +54,132 @@ function normalizeCssColors(input: string): string {
     })
   }
   return output
+}
+
+// Strip active content (scripts, iframes, inline event handlers, javascript: URLs) before DOM insertion
+function sanitizeHtmlFragment(html: string): string {
+  if (!html || typeof DOMParser === "undefined") return html
+  const doc = new DOMParser().parseFromString(html, "text/html")
+  doc
+    .querySelectorAll("script, iframe, object, embed, base, meta[http-equiv]")
+    .forEach((el) => el.remove())
+  doc.querySelectorAll("*").forEach((el) => {
+    for (const attr of Array.from(el.attributes)) {
+      const name = attr.name.toLowerCase()
+      const value = attr.value.trim().toLowerCase()
+      if (name.startsWith("on")) {
+        el.removeAttribute(attr.name)
+      } else if (
+        (name === "href" || name === "src" || name === "xlink:href") &&
+        (value.startsWith("javascript:") ||
+          value.startsWith("vbscript:") ||
+          value.startsWith("data:text/html"))
+      ) {
+        el.removeAttribute(attr.name)
+      }
+    }
+  })
+  return doc.body.innerHTML
+}
+
+async function captureElementCanvas(
+  element: HTMLElement,
+  normalizeColors: (css: string) => string
+) {
+  const html2canvas = (await import("html2canvas")).default
+  const gConsole = globalThis.console
+  const originalWarn = gConsole.warn
+  const originalError = gConsole.error
+  const shouldSuppress = (args: unknown[]) => {
+    const message = args[0]?.toString() || ""
+    return (
+      message.includes("unsupported color") ||
+      message.includes("lab") ||
+      message.includes("lch") ||
+      message.includes("oklab") ||
+      message.includes("oklch")
+    )
+  }
+
+  gConsole.warn = (...args: unknown[]) => {
+    if (!shouldSuppress(args)) originalWarn(...args)
+  }
+  gConsole.error = (...args: unknown[]) => {
+    if (!shouldSuppress(args)) originalError(...args)
+  }
+
+  try {
+    return await html2canvas(element, {
+      scale: 1,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: "#ffffff",
+      logging: false,
+      windowWidth: element.scrollWidth,
+      windowHeight: element.scrollHeight,
+      onclone: (clonedDoc) => {
+        const styleTags = clonedDoc.querySelectorAll("style")
+        styleTags.forEach((tag) => {
+          if (tag.textContent) {
+            let txt = normalizeColors(tag.textContent)
+            txt = txt.replace(/color\([^)]+\)/g, (m) => {
+              try {
+                const p = culori.parse(m)
+                return culori.formatRgb(p) || m
+              } catch {
+                return m
+              }
+            })
+            tag.textContent = txt
+          }
+        })
+        const styles = clonedDoc.querySelectorAll("*")
+        styles.forEach((el) => {
+          const htmlElement = el as HTMLElement
+          const styleAttr = htmlElement.getAttribute("style")
+          if (styleAttr) {
+            let sanitizedStyle = normalizeColors(styleAttr)
+            sanitizedStyle = sanitizedStyle.replace(/color\([^)]+\)/g, (m) => {
+              try {
+                const p = culori.parse(m)
+                return culori.formatRgb(p) || m
+              } catch {
+                return m
+              }
+            })
+            htmlElement.setAttribute("style", sanitizedStyle)
+          }
+
+          try {
+            const computedStyle = window.getComputedStyle(el)
+            const colorProperties = [
+              "color",
+              "backgroundColor",
+              "borderColor",
+              "borderTopColor",
+              "borderRightColor",
+              "borderBottomColor",
+              "borderLeftColor",
+              "outlineColor",
+            ] as const
+
+            colorProperties.forEach((prop) => {
+              const value = computedStyle.getPropertyValue(prop)
+              const normalized = normalizeColors(value)
+              if (normalized !== value) {
+                htmlElement.style.setProperty(prop, normalized, "important")
+              }
+            })
+          } catch {
+            // Ignore errors from getComputedStyle
+          }
+        })
+      },
+    })
+  } finally {
+    gConsole.warn = originalWarn
+    gConsole.error = originalError
+  }
 }
 
 interface PaperSize {
@@ -120,15 +245,8 @@ export function HtmlToPdf() {
   const [printBackgrounds, setPrintBackgrounds] = useState(true)
   const [outputFilename, setOutputFilename] = useState("document")
   const [isGenerating, setIsGenerating] = useState(false)
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
-  const [pdfStats, setPdfStats] = useState({
-    pages: 0,
-    renderTime: 0,
-    estimatedSize: 0,
-  })
 
   const previewRef = useRef<HTMLIFrameElement>(null)
-  const lastPreviewUrlRef = useRef<string | null>(null)
 
   const debouncedHtml = useDebouncedValue(htmlInput, 500)
   const debouncedCss = useDebouncedValue(extraCss, 500)
@@ -145,74 +263,55 @@ export function HtmlToPdf() {
     [orientation, paperSize]
   )
 
-  useEffect(() => {
-    const hasContent =
-      (debouncedHtml && debouncedHtml.trim().length > 0) ||
-      (debouncedCss && debouncedCss.trim().length > 0)
+  const hasDebouncedContent =
+    Boolean(debouncedHtml && debouncedHtml.trim().length > 0) ||
+    Boolean(debouncedCss && debouncedCss.trim().length > 0)
 
-    if (!hasContent) {
-      if (lastPreviewUrlRef.current) {
-        URL.revokeObjectURL(lastPreviewUrlRef.current)
-        lastPreviewUrlRef.current = null
+  const { previewDoc, pdfStats } = useMemo(() => {
+    if (!hasDebouncedContent) {
+      return {
+        previewDoc: null as string | null,
+        pdfStats: { pages: 0, renderTime: 0, estimatedSize: 0 },
       }
-      setPreviewUrl(null)
-      setPdfStats({ pages: 0, renderTime: 0, estimatedSize: 0 })
-      return
     }
 
-    const startTime = performance.now()
-    try {
-      const fullHtml = `
-        <!DOCTYPE html>
-        <html>
-          <head>
-            <meta charset="UTF-8">
-            <style>
-              body {
+    const fullHtml = `
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="UTF-8">
+          <style>
+            body {
+              margin: 0;
+              padding: ${margins.top}mm ${margins.right}mm ${margins.bottom}mm ${margins.left}mm;
+              font-family: Arial, sans-serif;
+              ${printBackgrounds ? "" : "print-color-adjust: exact; -webkit-print-color-adjust: exact;"}
+            }
+            @media print {
+              @page {
+                size: ${PAPER_SIZES[paperSize].width}mm ${PAPER_SIZES[paperSize].height}mm;
                 margin: 0;
-                padding: ${margins.top}mm ${margins.right}mm ${margins.bottom}mm ${margins.left}mm;
-                font-family: Arial, sans-serif;
-                ${printBackgrounds ? "" : "print-color-adjust: exact; -webkit-print-color-adjust: exact;"}
               }
-              @media print {
-                @page {
-                  size: ${PAPER_SIZES[paperSize].width}mm ${PAPER_SIZES[paperSize].height}mm;
-                  margin: 0;
-                }
-              }
-              ${debouncedCss || ""}
-            </style>
-          </head>
-          <body>
-            ${debouncedHtml || "<p>Type or paste HTML to preview.</p>"}
-          </body>
-        </html>
-      `
+            }
+            ${(debouncedCss || "").replace(/</g, "\\3C ")}
+          </style>
+        </head>
+        <body>
+          ${sanitizeHtmlFragment(debouncedHtml || "<p>Type or paste HTML to preview.</p>")}
+        </body>
+      </html>
+    `
 
-      const blob = new Blob([fullHtml], { type: "text/html" })
-      const url = URL.createObjectURL(blob)
-
-      if (lastPreviewUrlRef.current) {
-        URL.revokeObjectURL(lastPreviewUrlRef.current)
-      }
-      lastPreviewUrlRef.current = url
-      setPreviewUrl(url)
-
-      const endTime = performance.now()
-      const renderTime = Math.round(endTime - startTime)
-      const estimatedSize = Math.round(fullHtml.length * 0.8)
-
-      setPdfStats({
+    return {
+      previewDoc: fullHtml,
+      pdfStats: {
         pages: estimatePages(debouncedHtml || ""),
-        renderTime,
-        estimatedSize,
-      })
-    } catch (error) {
-      console.error("Preview generation error:", error)
+        renderTime: 1,
+        estimatedSize: Math.round(fullHtml.length * 0.8),
+      },
     }
-
-    return () => {}
   }, [
+    hasDebouncedContent,
     debouncedHtml,
     debouncedCss,
     margins,
@@ -232,6 +331,7 @@ export function HtmlToPdf() {
     }
 
     setIsGenerating(true)
+    let tempContainer: HTMLDivElement | null = null
 
     try {
       const pageWidth =
@@ -244,7 +344,7 @@ export function HtmlToPdf() {
           : PAPER_SIZES[paperSize].width
 
       // Create hidden container for rendering
-      const tempContainer = document.createElement("div")
+      tempContainer = document.createElement("div")
       tempContainer.style.position = "absolute"
       tempContainer.style.left = "-9999px"
       tempContainer.style.top = "0"
@@ -272,17 +372,16 @@ export function HtmlToPdf() {
       styleEl.textContent = `${sanitizedCss}\n* { box-sizing: border-box; }`
       tempContainer.appendChild(styleEl)
 
-      // Add content (sanitize inline styles with unsupported colors)
-      const sanitizedHtml = normalizeCssColors(htmlInput).replace(
-        /color\([^)]+\)/g,
-        (m) => {
+      // Add content (sanitize active HTML and unsupported colors)
+      const sanitizedHtml = sanitizeHtmlFragment(
+        normalizeCssColors(htmlInput).replace(/color\([^)]+\)/g, (m) => {
           try {
             const p = culori.parse(m)
             return culori.formatRgb(p) || m
           } catch {
             return m
           }
-        }
+        })
       )
 
       const contentDiv = document.createElement("div")
@@ -291,114 +390,10 @@ export function HtmlToPdf() {
 
       document.body.appendChild(tempContainer)
 
-      // Dynamic import of html2canvas (client-side only)
-      const html2canvas = (await import("html2canvas")).default
-
-      // Suppress console warnings about unsupported color functions
-      const originalWarn = console.warn
-      const originalError = console.error
-      console.warn = (...args: unknown[]) => {
-        const message = args[0]?.toString() || ""
-        if (
-          !message.includes("unsupported color") &&
-          !message.includes("lab") &&
-          !message.includes("lch") &&
-          !message.includes("oklab") &&
-          !message.includes("oklch")
-        ) {
-          originalWarn(...args)
-        }
-      }
-      console.error = (...args: unknown[]) => {
-        const message = args[0]?.toString() || ""
-        if (
-          !message.includes("unsupported color") &&
-          !message.includes("lab") &&
-          !message.includes("lch") &&
-          !message.includes("oklab") &&
-          !message.includes("oklch")
-        ) {
-          originalError(...args)
-        }
-      }
-
-      // Capture as canvas
-      const canvas = await html2canvas(tempContainer, {
-        scale: 1,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: "#ffffff",
-        logging: false,
-        windowWidth: tempContainer.scrollWidth,
-        windowHeight: tempContainer.scrollHeight,
-        onclone: (clonedDoc) => {
-          // Process cloned document to handle unsupported CSS features
-          // Sanitize <style> tags content
-          const styleTags = clonedDoc.querySelectorAll("style")
-          styleTags.forEach((tag) => {
-            if (tag.textContent) {
-              let txt = tag.textContent
-              txt = normalizeCssColors(txt)
-              txt = txt.replace(/color\([^)]+\)/g, (m) => {
-                try {
-                  const p = culori.parse(m)
-                  return culori.formatRgb(p) || m
-                } catch {
-                  return m
-                }
-              })
-              tag.textContent = txt
-            }
-          })
-          const styles = clonedDoc.querySelectorAll("*")
-          styles.forEach((element) => {
-            const htmlElement = element as HTMLElement
-
-            // Remove all style attributes that might contain unsupported colors
-            const styleAttr = htmlElement.getAttribute("style")
-            if (styleAttr) {
-              let sanitizedStyle = normalizeCssColors(styleAttr)
-              sanitizedStyle = sanitizedStyle.replace(
-                /color\([^)]+\)/g,
-                (m) => {
-                  try {
-                    const p = culori.parse(m)
-                    return culori.formatRgb(p) || m
-                  } catch {
-                    return m
-                  }
-                }
-              )
-              htmlElement.setAttribute("style", sanitizedStyle)
-            }
-
-            // Also check and sanitize computed styles
-            try {
-              const computedStyle = window.getComputedStyle(element)
-              const colorProperties = [
-                "color",
-                "backgroundColor",
-                "borderColor",
-                "borderTopColor",
-                "borderRightColor",
-                "borderBottomColor",
-                "borderLeftColor",
-                "outlineColor",
-              ] as const
-
-              colorProperties.forEach((prop) => {
-                const value = computedStyle.getPropertyValue(prop)
-                const normalized = normalizeCssColors(value)
-                if (normalized !== value) {
-                  htmlElement.style.setProperty(prop, normalized, "important")
-                }
-              })
-            } catch {
-              // Ignore errors from getComputedStyle
-            }
-          })
-        },
-      })
+      const [{ jsPDF }, canvas] = await Promise.all([
+        import("jspdf"),
+        captureElementCanvas(tempContainer, normalizeCssColors),
+      ])
 
       // Create PDF
       const pdf = new jsPDF({
@@ -469,19 +464,14 @@ export function HtmlToPdf() {
       }
 
       // Save PDF
-      pdf.save(`${outputFilename || "document"}.pdf`)
-
-      // Cleanup container after generation
-      if (tempContainer.parentNode) {
-        tempContainer.parentNode.removeChild(tempContainer)
-      }
+      const safeName =
+        outputFilename.trim().replace(/[^a-z0-9._-]+/gi, "-") || "document"
+      pdf.save(`${safeName}.pdf`)
 
       toast({
         title: "PDF Generated",
         description: `Successfully created ${pageCount} page${pageCount > 1 ? "s" : ""}`,
       })
-
-      setIsGenerating(false)
     } catch (error) {
       console.error("PDF generation error:", error)
       toast({
@@ -492,6 +482,10 @@ export function HtmlToPdf() {
             : "Failed to generate PDF. Please check your HTML.",
         variant: "destructive",
       })
+    } finally {
+      if (tempContainer?.parentNode) {
+        tempContainer.parentNode.removeChild(tempContainer)
+      }
       setIsGenerating(false)
     }
   }
@@ -518,8 +512,6 @@ export function HtmlToPdf() {
     setFooterText("")
     setPrintBackgrounds(true)
     setOutputFilename("document")
-    setPreviewUrl(null)
-    setPdfStats({ pages: 0, renderTime: 0, estimatedSize: 0 })
   }
 
   const formatBytes = (bytes: number): string => {
@@ -753,9 +745,12 @@ export function HtmlToPdf() {
             <span>Preview</span>
             <div className="flex items-center gap-2">
               <Badge variant="secondary">
-                {pdfStats.pages} Page{pdfStats.pages !== 1 ? "s" : ""}
+                {pdfStats.pages} Page
+                {pdfStats.pages !== 1 ? "s" : ""}
               </Badge>
-              <Badge variant="secondary">{pdfStats.renderTime} ms Render</Badge>
+              <Badge variant="secondary">
+                {pdfStats.renderTime} ms Render
+              </Badge>
               <Badge variant="secondary">
                 {formatBytes(pdfStats.estimatedSize)} Est. Size
               </Badge>
@@ -764,10 +759,11 @@ export function HtmlToPdf() {
           <CardDescription>Live preview of your HTML content</CardDescription>
         </CardHeader>
         <CardContent>
-          {previewUrl ? (
+          {previewDoc ? (
             <iframe
               ref={previewRef}
-              src={previewUrl}
+              srcDoc={previewDoc}
+              sandbox=""
               className="h-[500px] w-full rounded-lg border"
               title="Preview"
             />

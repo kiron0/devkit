@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Download, RotateCcw, Upload } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
@@ -28,6 +28,14 @@ export function Base64ImageConverter() {
   const [rawBase64, setRawBase64] = useState(SAMPLE_PNG_B64)
   const [fileDataUrl, setFileDataUrl] = useState(SAMPLE_PNG_B64)
 
+  const readerRef = useRef<FileReader | null>(null)
+
+  useEffect(() => {
+    return () => {
+      readerRef.current?.abort()
+    }
+  }, [])
+
   const decoded = useMemo(
     () => detectImageMimeFromBase64(rawBase64),
     [rawBase64]
@@ -35,7 +43,9 @@ export function Base64ImageConverter() {
 
   const handleFile = (file?: File) => {
     if (!file) return
+    readerRef.current?.abort()
     const reader = new FileReader()
+    readerRef.current = reader
     reader.onload = () => {
       const res = typeof reader.result === "string" ? reader.result : ""
       if (res) {

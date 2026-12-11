@@ -65,7 +65,9 @@ export function CodeLineCounter() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="javascript">JS / TS / C-style</SelectItem>
-                <SelectItem value="python">Python (# & """)</SelectItem>
+                <SelectItem value="python">
+                  Python (# &amp; &quot;&quot;&quot;)
+                </SelectItem>
                 <SelectItem value="html">HTML / XML</SelectItem>
                 <SelectItem value="css">CSS / SCSS</SelectItem>
                 <SelectItem value="sql">SQL (-- & /* */)</SelectItem>

@@ -108,36 +108,34 @@ export function RegexTesterAdvanced() {
 
   // Load from URL parameters on mount
   useEffect(() => {
-    if (typeof window === "undefined") {
-      setIsInitialLoad(false)
-      return
-    }
+    if (typeof window === "undefined") return
 
     const urlParams = new URLSearchParams(window.location.search)
     const urlPattern = urlParams.get("pattern")
     const urlTest = urlParams.get("test")
     const urlFlags = urlParams.get("flags")
 
-    if (!urlPattern && !urlTest && !urlFlags) {
+    if (!urlPattern && !urlTest && !urlFlags) return
+
+    const timer = setTimeout(() => {
+      if (urlPattern) updatePattern(urlPattern)
+      if (urlTest) updateTestString(urlTest)
+
+      if (urlFlags) {
+        setFlags({
+          global: urlFlags.includes("g"),
+          ignoreCase: urlFlags.includes("i"),
+          multiline: urlFlags.includes("m"),
+          dotAll: urlFlags.includes("s"),
+          unicode: urlFlags.includes("u"),
+          sticky: urlFlags.includes("y"),
+        })
+      }
+
       setIsInitialLoad(false)
-      return
-    }
+    }, 0)
 
-    if (urlPattern) updatePattern(urlPattern)
-    if (urlTest) updateTestString(urlTest)
-
-    if (urlFlags) {
-      setFlags({
-        global: urlFlags.includes("g"),
-        ignoreCase: urlFlags.includes("i"),
-        multiline: urlFlags.includes("m"),
-        dotAll: urlFlags.includes("s"),
-        unicode: urlFlags.includes("u"),
-        sticky: urlFlags.includes("y"),
-      })
-    }
-
-    setIsInitialLoad(false)
+    return () => clearTimeout(timer)
   }, [setFlags, updatePattern, updateTestString])
 
   useEffect(() => {

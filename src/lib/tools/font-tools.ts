@@ -1,6 +1,5 @@
 // Pure domain logic & SFNT/WOFF binary helpers for Wave 13 Font Tools
 
-const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 
 export interface FontPreset {

@@ -15,13 +15,14 @@ export function AngleConverter() {
 
   const numeric = Number(amount)
   const valid = amount.trim() !== "" && Number.isFinite(numeric)
-  const degrees = valid ? convertByUnits(numeric, fromUnit, "deg", ANGLE_UNITS) : 0
+  const rawDegrees = valid
+    ? convertByUnits(numeric, fromUnit, "deg", ANGLE_UNITS)
+    : 0
+  const degrees = Number.isFinite(rawDegrees) ? rawDegrees : 0
   const radians = (degrees * Math.PI) / 180
   const normalizedDeg = ((degrees % 360) + 360) % 360
-  const radOnCircle = ((-normalizedDeg + 90) * Math.PI) / 180
   const dialX = 60 + 42 * Math.sin((normalizedDeg * Math.PI) / 180)
   const dialY = 60 - 42 * Math.cos((normalizedDeg * Math.PI) / 180)
-  void radOnCircle
 
   const tanVal =
     Math.abs(Math.cos(radians)) < 1e-10

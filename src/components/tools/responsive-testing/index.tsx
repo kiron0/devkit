@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { DevicePreset, devicePresets } from "@/utils"
 import {
@@ -38,6 +38,15 @@ export function ResponsiveTestingTool() {
   const [currentUrl, setCurrentUrl] = useState("")
   const [isCustom, setIsCustom] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  const reloadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (reloadTimerRef.current) {
+        clearTimeout(reloadTimerRef.current)
+      }
+    }
+  }, [])
 
   // Check if device is mobile
   useEffect(() => {
@@ -101,7 +110,10 @@ export function ResponsiveTestingTool() {
       description: "Reloading website preview",
     })
 
-    setTimeout(() => setIsLoading(false), 1000)
+    if (reloadTimerRef.current) {
+      clearTimeout(reloadTimerRef.current)
+    }
+    reloadTimerRef.current = setTimeout(() => setIsLoading(false), 1000)
   }
 
   const handleLoadUrl = () => {
@@ -121,9 +133,12 @@ export function ResponsiveTestingTool() {
       fullUrl = "https://" + fullUrl
     }
 
-    // Validate URL format
+    // Validate URL format & protocol
     try {
-      new URL(fullUrl)
+      const parsed = new URL(fullUrl)
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        throw new Error("Unsupported protocol")
+      }
     } catch {
       const errorMessage = "Please enter a valid URL format"
       toast({
@@ -161,7 +176,7 @@ export function ResponsiveTestingTool() {
       return
     }
 
-    window.open(currentUrl, "_blank")
+    window.open(currentUrl, "_blank", "noopener,noreferrer")
     toast({
       title: "Opened in New Tab",
       description: "Website opened in a new browser tab",
@@ -463,6 +478,7 @@ export function ResponsiveTestingTool() {
                   <iframe
                     id="preview-iframe"
                     src={currentUrl}
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                     width="100%"
                     height="100%"
                     className="border-0"

@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
+import React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { getToolById, isToolCompleted } from "@/utils"
@@ -34,27 +34,14 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter()
   const pathname = usePathname()
   const { setOpen: setCommandOpen } = useCommandMenu()
-  const [selectedTool, setSelectedTool] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (pathname) {
-      const pathSegments = pathname.split("/")
-      const toolFromPath = pathSegments[pathSegments.length - 1]
-
-      if (
-        toolFromPath &&
-        toolFromPath !== "tools" &&
-        getToolById(toolFromPath)
-      ) {
-        setSelectedTool(toolFromPath)
-      } else if (toolFromPath === "tools") {
-        setSelectedTool(null)
-      }
-    }
-  }, [pathname])
+  const pathSegments = pathname ? pathname.split("/") : []
+  const toolFromPath = pathSegments[pathSegments.length - 1]
+  const selectedTool =
+    toolFromPath && toolFromPath !== "tools" && getToolById(toolFromPath)
+      ? toolFromPath
+      : null
 
   const handleToolSelect = (toolId: string | null) => {
-    setSelectedTool(toolId)
     if (toolId === null) {
       return
     }

@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { Config } from "@/config"
 import {
   ArrowDown,
@@ -37,9 +37,22 @@ export function Base64Tool() {
     type: string
   } | null>(null)
 
+  const readerRef = useRef<FileReader | null>(null)
+
+  useEffect(() => {
+    return () => {
+      readerRef.current?.abort()
+    }
+  }, [])
+
   const encodeToBase64 = useCallback((text: string) => {
     try {
-      return btoa(unescape(encodeURIComponent(text)))
+      const bytes = new TextEncoder().encode(text)
+      let binary = ""
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+      }
+      return btoa(binary)
     } catch {
       toast({
         title: "Encoding Error",
@@ -52,7 +65,12 @@ export function Base64Tool() {
 
   const decodeFromBase64 = useCallback((base64: string) => {
     try {
-      return decodeURIComponent(escape(atob(base64.replace(/\s/g, ""))))
+      const binary = atob(base64.replace(/\s/g, ""))
+      const bytes = new Uint8Array(binary.length)
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i)
+      }
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes)
     } catch {
       toast({
         title: "Decoding Error",
@@ -103,13 +121,23 @@ export function Base64Tool() {
         type: file.type,
       })
 
+      readerRef.current?.abort()
       const reader = new FileReader()
+      readerRef.current = reader
       reader.onload = (e) => {
-        const result = e.target?.result as string
-        const base64 = result.split(",")[1] // Remove data URL prefix
+        const result = e.target?.result
+        if (typeof result !== "string") return
+        const base64 = result.split(",")[1] ?? "" // Remove data URL prefix
         setBase64Input(base64)
         setTextInput(`[File: ${file.name}]`)
         setMode("decode")
+      }
+      reader.onerror = () => {
+        toast({
+          title: "File Read Error",
+          description: "Failed to read the selected file",
+          variant: "destructive",
+        })
       }
       reader.readAsDataURL(file)
     }

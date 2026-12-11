@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 import "@/styles/globals.css"
 
-import { getBaseURL } from "@/utils"
+import { getBaseURL } from "@/utils/base-url"
 
 const fontSans = Onest({
   weight: ["400", "500", "600"],

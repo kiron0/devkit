@@ -360,10 +360,6 @@ export function CSSBoxShadowGenerator() {
     }
   }
 
-  const getCategoryIcon = (_category: string) => {
-    return null
-  }
-
   const features = [
     {
       title: "Visual Shadow Builder",

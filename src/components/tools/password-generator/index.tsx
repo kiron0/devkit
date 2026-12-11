@@ -44,29 +44,29 @@ export function PasswordGenerator() {
     excludeAmbiguous: false,
   })
 
-  const getCharacterSets = useCallback(() => {
+  const getCharacterSets = useCallback((opts: PasswordOptions = options) => {
     let chars = ""
 
-    if (options.includeUppercase) {
+    if (opts.includeUppercase) {
       chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     }
-    if (options.includeLowercase) {
+    if (opts.includeLowercase) {
       chars += "abcdefghijklmnopqrstuvwxyz"
     }
-    if (options.includeNumbers) {
+    if (opts.includeNumbers) {
       chars += "0123456789"
     }
-    if (options.includeSymbols) {
+    if (opts.includeSymbols) {
       chars += "!@#$%^&*()_+-=[]{}|;:,.<>?"
     }
 
     // Remove similar characters if option is enabled
-    if (options.excludeSimilar) {
+    if (opts.excludeSimilar) {
       chars = chars.replace(/[il1Lo0O]/g, "")
     }
 
     // Remove ambiguous characters if option is enabled
-    if (options.excludeAmbiguous) {
+    if (opts.excludeAmbiguous) {
       chars = chars.replace(/[{}[\]()\/\\'"~,;.<>]/g, "")
     }
 
@@ -93,43 +93,47 @@ export function PasswordGenerator() {
     return Math.min(score, 8)
   }, [])
 
-  const generatePassword = useCallback(() => {
-    const chars = getCharacterSets()
+  const generatePassword = useCallback(
+    (overrideOptions?: PasswordOptions) => {
+      const activeOpts = overrideOptions ?? options
+      const chars = getCharacterSets(activeOpts)
 
-    if (!chars) {
+      if (!chars) {
+        toast({
+          title: "No Character Sets",
+          description: "Please select at least one character set",
+          variant: "destructive",
+        })
+        return
+      }
+
+      let result = ""
+      const array = new Uint32Array(activeOpts.length)
+      crypto.getRandomValues(array)
+
+      for (let i = 0; i < activeOpts.length; i++) {
+        result += chars.charAt(array[i] % chars.length)
+      }
+
+      const strength = calculateStrength(result)
+      setPassword(result)
+
+      // Add to history
+      const newEntry: GeneratedPassword = {
+        password: result,
+        timestamp: Date.now(),
+        strength,
+      }
+
+      setHistory((prev) => [newEntry, ...prev.slice(0, 9)]) // Keep last 10
+
       toast({
-        title: "No Character Sets",
-        description: "Please select at least one character set",
-        variant: "destructive",
+        title: "Password Generated",
+        description: `${activeOpts.length} character password created`,
       })
-      return
-    }
-
-    let result = ""
-    const array = new Uint32Array(options.length)
-    crypto.getRandomValues(array)
-
-    for (let i = 0; i < options.length; i++) {
-      result += chars.charAt(array[i] % chars.length)
-    }
-
-    const strength = calculateStrength(result)
-    setPassword(result)
-
-    // Add to history
-    const newEntry: GeneratedPassword = {
-      password: result,
-      timestamp: Date.now(),
-      strength,
-    }
-
-    setHistory((prev) => [newEntry, ...prev.slice(0, 9)]) // Keep last 10
-
-    toast({
-      title: "Password Generated",
-      description: `${options.length} character password created`,
-    })
-  }, [options, getCharacterSets, calculateStrength])
+    },
+    [options, getCharacterSets, calculateStrength]
+  )
 
   const getStrengthInfo = (strength: number) => {
     if (strength <= 3)
@@ -165,9 +169,12 @@ export function PasswordGenerator() {
     })
   }
 
-  // Generate initial password
+  // Generate initial password after mount to avoid SSR hydration mismatch
   useEffect(() => {
-    generatePassword()
+    const timer = setTimeout(() => {
+      generatePassword()
+    }, 0)
+    return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []) // Only run once on mount
 
@@ -198,7 +205,7 @@ export function PasswordGenerator() {
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">Generated Password</CardTitle>
                 <div className="flex gap-2">
-                  <Button onClick={generatePassword}>
+                  <Button onClick={() => generatePassword()}>
                     <RefreshCw className="h-4 w-4" />
                     Generate
                   </Button>
@@ -403,7 +410,7 @@ export function PasswordGenerator() {
                 </div>
               </div>
 
-              <Button onClick={generatePassword} className="w-full">
+              <Button onClick={() => generatePassword()} className="w-full">
                 <Zap className="h-4 w-4" />
                 Generate New Password
               </Button>
@@ -423,8 +430,9 @@ export function PasswordGenerator() {
                 variant="outline"
                 className="w-full justify-start"
                 onClick={() => {
-                  setOptions({ ...options, length: 8, includeSymbols: false })
-                  setTimeout(generatePassword, 100)
+                  const next = { ...options, length: 8, includeSymbols: false }
+                  setOptions(next)
+                  generatePassword(next)
                 }}
               >
                 <Shield className="h-4 w-4" />
@@ -434,8 +442,9 @@ export function PasswordGenerator() {
                 variant="outline"
                 className="w-full justify-start"
                 onClick={() => {
-                  setOptions({ ...options, length: 16, includeSymbols: true })
-                  setTimeout(generatePassword, 100)
+                  const next = { ...options, length: 16, includeSymbols: true }
+                  setOptions(next)
+                  generatePassword(next)
                 }}
               >
                 <Shield className="h-4 w-4" />
@@ -445,8 +454,9 @@ export function PasswordGenerator() {
                 variant="outline"
                 className="w-full justify-start"
                 onClick={() => {
-                  setOptions({ ...options, length: 32, includeSymbols: true })
-                  setTimeout(generatePassword, 100)
+                  const next = { ...options, length: 32, includeSymbols: true }
+                  setOptions(next)
+                  generatePassword(next)
                 }}
               >
                 <Shield className="h-4 w-4" />

@@ -15,6 +15,7 @@ interface RegexWorkerResult {
  */
 export function useRegexWorker() {
   const workerRef = useRef<Worker | null>(null)
+  const requestIdRef = useRef(0)
   const pendingRequests = useRef<
     Map<string, (result: RegexWorkerResult | null, error?: string) => void>
   >(new Map())
@@ -84,7 +85,9 @@ export function useRegexWorker() {
           { type: "application/javascript" }
         )
 
-        workerRef.current = new Worker(URL.createObjectURL(workerBlob))
+        const workerUrl = URL.createObjectURL(workerBlob)
+        workerRef.current = new Worker(workerUrl)
+        URL.revokeObjectURL(workerUrl)
 
         workerRef.current.onmessage = (e) => {
           const { id, success, result, error } = e.data
@@ -108,11 +111,14 @@ export function useRegexWorker() {
       }
     }
 
+    const pending = pendingRequests.current
     return () => {
       if (workerRef.current) {
         workerRef.current.terminate()
         workerRef.current = null
       }
+      pending.forEach((cb) => cb(null, "Worker terminated"))
+      pending.clear()
     }
   }, [])
 
@@ -168,7 +174,7 @@ export function useRegexWorker() {
           return
         }
 
-        const id = Math.random().toString(36).substr(2, 9)
+        const id = `req-${++requestIdRef.current}`
 
         pendingRequests.current.set(id, (result, error) => {
           if (error) {

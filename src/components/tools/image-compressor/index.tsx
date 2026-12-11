@@ -46,11 +46,14 @@ export function ImageCompressor() {
   const [compressedBytes, setCompressedBytes] = useState<number | null>(null)
   const [status, setStatus] = useState("")
 
+  const clampedMaxWidth = Math.min(4096, Math.max(16, maxWidth))
+  const clampedMaxHeight = Math.min(4096, Math.max(16, maxHeight))
+
   const projected = computeScaledDimensions(
     origWidth,
     origHeight,
-    maxWidth,
-    maxHeight
+    clampedMaxWidth,
+    clampedMaxHeight
   )
 
   const handleFileChange = (file?: File) => {
@@ -63,6 +66,10 @@ export function ImageCompressor() {
       setSourceBytes(file.size)
       setCompressedUrl("")
       setCompressedBytes(null)
+      setStatus("")
+    }
+    reader.onerror = () => {
+      setStatus("Failed to read selected file")
     }
     reader.readAsDataURL(file)
   }
@@ -72,14 +79,12 @@ export function ImageCompressor() {
     try {
       const res = await reencodeImageDataUrl(sourceUrl, {
         format,
-        quality: quality / 100,
-        maxWidth,
-        maxHeight,
+        quality: Math.min(100, Math.max(10, quality)) / 100,
+        maxWidth: clampedMaxWidth,
+        maxHeight: clampedMaxHeight,
       })
       setCompressedUrl(res.dataUrl)
       setCompressedBytes(res.bytes)
-      setOrigWidth(res.width)
-      setOrigHeight(res.height)
       setStatus("")
     } catch (err) {
       setStatus(err instanceof Error ? err.message : "Compression failed")
@@ -167,6 +172,8 @@ export function ImageCompressor() {
             onClick={() => {
               setSourceUrl(SAMPLE_SVG_DATA)
               setSourceBytes(214)
+              setOrigWidth(640)
+              setOrigHeight(400)
               setCompressedUrl("")
               setCompressedBytes(null)
               setStatus("")
@@ -207,6 +214,13 @@ export function ImageCompressor() {
                     src={sourceUrl}
                     alt="Source preview"
                     className="max-h-[220px] rounded object-contain"
+                    onLoad={(e) => {
+                      const img = e.currentTarget
+                      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                        setOrigWidth(img.naturalWidth)
+                        setOrigHeight(img.naturalHeight)
+                      }
+                    }}
                   />
                 </div>
               )}

@@ -50,12 +50,26 @@ export function ScreenRecorder() {
   const [isExporting, setIsExporting] = React.useState(false)
 
   const mediaRecorderRef = React.useRef<MediaRecorder | null>(null)
+  const displayStreamRef = React.useRef<MediaStream | null>(null)
+  const micStreamRef = React.useRef<MediaStream | null>(null)
+  const audioContextRef = React.useRef<AudioContext | null>(null)
   const chunksRef = React.useRef<Blob[]>([])
   const timerRef = React.useRef<NodeJS.Timeout | null>(null)
   const startTimeRef = React.useRef<number>(0)
   const pausedTimeRef = React.useRef<number>(0)
   const totalPausedTimeRef = React.useRef<number>(0)
   const videoRef = React.useRef<HTMLVideoElement>(null)
+
+  const stopMediaResources = React.useCallback(() => {
+    displayStreamRef.current?.getTracks().forEach((t) => t.stop())
+    displayStreamRef.current = null
+    micStreamRef.current?.getTracks().forEach((t) => t.stop())
+    micStreamRef.current = null
+    if (audioContextRef.current) {
+      void audioContextRef.current.close().catch(() => {})
+      audioContextRef.current = null
+    }
+  }, [])
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60)
@@ -77,6 +91,7 @@ export function ScreenRecorder() {
         } as MediaTrackConstraints,
       })
 
+      displayStreamRef.current = displayStream
       let micStream: MediaStream | null = null
       if (micEnabled) {
         try {
@@ -84,6 +99,7 @@ export function ScreenRecorder() {
             audio: true,
             video: false,
           })
+          micStreamRef.current = micStream
         } catch {
           toast({
             title: "Microphone access denied",
@@ -109,6 +125,7 @@ export function ScreenRecorder() {
 
       if (tabAudioTracks.length > 0 && micAudioTracks.length > 0) {
         const audioContext = new AudioContext()
+        audioContextRef.current = audioContext
         const destination = audioContext.createMediaStreamDestination()
 
         const tabSource = audioContext.createMediaStreamSource(
@@ -134,9 +151,20 @@ export function ScreenRecorder() {
         combinedStream = displayStream
       }
 
-      const mediaRecorder = new MediaRecorder(combinedStream, {
-        mimeType: "video/webm;codecs=vp9",
-      })
+      const preferredMime = [
+        "video/webm;codecs=vp9",
+        "video/webm;codecs=vp8",
+        "video/webm",
+      ].find(
+        (m) =>
+          typeof MediaRecorder.isTypeSupported === "function" &&
+          MediaRecorder.isTypeSupported(m)
+      )
+
+      const mediaRecorder = new MediaRecorder(
+        combinedStream,
+        preferredMime ? { mimeType: preferredMime } : undefined
+      )
 
       chunksRef.current = []
 
@@ -149,17 +177,26 @@ export function ScreenRecorder() {
       mediaRecorder.onstop = () => {
         const blob = new Blob(chunksRef.current, { type: "video/webm" })
         const url = URL.createObjectURL(blob)
+        const finalDuration = Math.max(
+          0,
+          Math.floor(
+            (Date.now() - startTimeRef.current - totalPausedTimeRef.current) /
+              1000
+          )
+        )
 
         setRecordingData({
           blob,
           url,
-          duration,
+          duration: finalDuration,
         })
 
         combinedStream.getTracks().forEach((track) => track.stop())
+        stopMediaResources()
 
         if (timerRef.current) {
           clearInterval(timerRef.current)
+          timerRef.current = null
         }
       }
 
@@ -171,6 +208,9 @@ export function ScreenRecorder() {
       totalPausedTimeRef.current = 0
       pausedTimeRef.current = 0
 
+      if (timerRef.current) {
+        clearInterval(timerRef.current)
+      }
       timerRef.current = setInterval(() => {
         const elapsed = Math.floor(
           (Date.now() - startTimeRef.current - totalPausedTimeRef.current) /
@@ -306,9 +346,22 @@ export function ScreenRecorder() {
 
   React.useEffect(() => {
     return () => {
+      if (mediaRecorderRef.current?.state && mediaRecorderRef.current.state !== "inactive") {
+        try {
+          mediaRecorderRef.current.stop()
+        } catch {
+          // Ignore stop errors during unmount
+        }
+      }
+      stopMediaResources()
       if (timerRef.current) {
         clearInterval(timerRef.current)
       }
+    }
+  }, [stopMediaResources])
+
+  React.useEffect(() => {
+    return () => {
       if (recordingData?.url) {
         URL.revokeObjectURL(recordingData.url)
       }

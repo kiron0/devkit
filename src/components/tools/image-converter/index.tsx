@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useRef, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import ImagePreview from "next/image"
 import {
   Download,
@@ -55,6 +55,24 @@ export function ImageConverter() {
   const [isConverting, setIsConverting] = useState(false)
   const [convertedImage, setConvertedImage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const imageUrlRef = useRef<string | null>(null)
+  const convertedUrlRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    imageUrlRef.current = image?.url ?? null
+    convertedUrlRef.current = convertedImage
+  }, [image?.url, convertedImage])
+
+  useEffect(() => {
+    return () => {
+      if (imageUrlRef.current?.startsWith("blob:")) {
+        URL.revokeObjectURL(imageUrlRef.current)
+      }
+      if (convertedUrlRef.current?.startsWith("blob:")) {
+        URL.revokeObjectURL(convertedUrlRef.current)
+      }
+    }
+  }, [])
 
   const handleFileDrop = (e: React.DragEvent) => {
     e.preventDefault()
@@ -72,6 +90,13 @@ export function ImageConverter() {
         variant: "destructive",
       })
       return
+    }
+
+    if (imageUrlRef.current?.startsWith("blob:")) {
+      URL.revokeObjectURL(imageUrlRef.current)
+    }
+    if (convertedUrlRef.current?.startsWith("blob:")) {
+      URL.revokeObjectURL(convertedUrlRef.current)
     }
 
     const url = URL.createObjectURL(file)
@@ -94,6 +119,15 @@ export function ImageConverter() {
       const ctx = canvas.getContext("2d")
       const img = new Image()
 
+      img.onerror = () => {
+        toast({
+          title: "Conversion failed",
+          description: "Failed to load the image for conversion",
+          variant: "destructive",
+        })
+        setIsConverting(false)
+      }
+
       img.onload = () => {
         // Apply rotation
         const rotatedWidth = rotation % 180 === 0 ? img.width : img.height
@@ -102,33 +136,50 @@ export function ImageConverter() {
         canvas.width = rotatedWidth
         canvas.height = rotatedHeight
 
-        if (ctx) {
-          ctx.save()
-          ctx.translate(canvas.width / 2, canvas.height / 2)
-          ctx.rotate((rotation * Math.PI) / 180)
-          ctx.drawImage(img, -img.width / 2, -img.height / 2)
-          ctx.restore()
-
-          // Convert to target format
-          const mimeType = targetFormat
-          const qualityValue = quality[0] / 100
-
-          canvas.toBlob(
-            (blob) => {
-              if (blob) {
-                const url = URL.createObjectURL(blob)
-                setConvertedImage(url)
-                toast({
-                  title: "Conversion complete",
-                  description: "Image has been converted successfully",
-                })
-              }
-              setIsConverting(false)
-            },
-            mimeType,
-            qualityValue
-          )
+        if (!ctx) {
+          toast({
+            title: "Conversion failed",
+            description: "Canvas context is unavailable",
+            variant: "destructive",
+          })
+          setIsConverting(false)
+          return
         }
+
+        ctx.save()
+        ctx.translate(canvas.width / 2, canvas.height / 2)
+        ctx.rotate((rotation * Math.PI) / 180)
+        ctx.drawImage(img, -img.width / 2, -img.height / 2)
+        ctx.restore()
+
+        // Convert to target format
+        const mimeType = targetFormat
+        const qualityValue = quality[0] / 100
+
+        canvas.toBlob(
+          (blob) => {
+            if (blob) {
+              if (convertedUrlRef.current?.startsWith("blob:")) {
+                URL.revokeObjectURL(convertedUrlRef.current)
+              }
+              const url = URL.createObjectURL(blob)
+              setConvertedImage(url)
+              toast({
+                title: "Conversion complete",
+                description: "Image has been converted successfully",
+              })
+            } else {
+              toast({
+                title: "Conversion failed",
+                description: "Selected output format is not supported by this browser",
+                variant: "destructive",
+              })
+            }
+            setIsConverting(false)
+          },
+          mimeType,
+          qualityValue
+        )
       }
 
       img.src = image.url
@@ -155,6 +206,12 @@ export function ImageConverter() {
   }
 
   const resetImage = () => {
+    if (imageUrlRef.current?.startsWith("blob:")) {
+      URL.revokeObjectURL(imageUrlRef.current)
+    }
+    if (convertedUrlRef.current?.startsWith("blob:")) {
+      URL.revokeObjectURL(convertedUrlRef.current)
+    }
     setImage(null)
     setConvertedImage(null)
     setRotation(0)
@@ -165,10 +222,13 @@ export function ImageConverter() {
   }
 
   const formatFileSize = (bytes: number) => {
-    if (bytes === 0) return "0 Bytes"
+    if (!Number.isFinite(bytes) || bytes <= 0) return "0 Bytes"
     const k = 1024
-    const sizes = ["Bytes", "KB", "MB", "GB"]
-    const i = Math.floor(Math.log(bytes) / Math.log(k))
+    const sizes = ["Bytes", "KB", "MB", "GB", "TB"]
+    const i = Math.min(
+      Math.floor(Math.log(bytes) / Math.log(k)),
+      sizes.length - 1
+    )
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i]
   }
 

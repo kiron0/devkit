@@ -23,7 +23,7 @@ export function useDebounce<T extends (...args: unknown[]) => unknown>(
   }, [immediate])
 
   const debouncedCallback = useCallback(
-    ((...args: Parameters<T>) => {
+    (...args: Parameters<T>) => {
       const executeCallback = () => callbackRef.current(...args)
 
       if (timeoutRef.current) {
@@ -38,9 +38,9 @@ export function useDebounce<T extends (...args: unknown[]) => unknown>(
       } else {
         timeoutRef.current = setTimeout(executeCallback, delay)
       }
-    }) as T,
+    },
     [delay]
-  )
+  ) as T
 
   const cancel = useCallback(() => {
     if (timeoutRef.current) {

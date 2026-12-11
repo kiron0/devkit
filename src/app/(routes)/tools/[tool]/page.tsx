@@ -1,8 +1,13 @@
 import { notFound } from "next/navigation"
 import { TOOLS } from "@/utils"
+import { renderDynamicTool } from "@/utils/tool-components"
 
 interface ToolPageProps {
   params: Promise<{ tool: string }>
+}
+
+export function generateStaticParams() {
+  return TOOLS.map((tool) => ({ tool: tool.id }))
 }
 
 export const generateMetadata = async ({ params }: ToolPageProps) => {
@@ -20,12 +25,11 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const { tool: toolId } = await params
 
   const tool = TOOLS.find((t) => t.id === toolId)
+  const rendered = tool ? renderDynamicTool(tool.id) : null
 
-  if (!tool) {
+  if (!tool || !rendered) {
     notFound()
   }
 
-  const ToolComponent = tool.component
-
-  return <ToolComponent />
+  return rendered
 }

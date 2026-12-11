@@ -27,29 +27,37 @@ export function UUIDGenerator() {
   const [bulkCount, setBulkCount] = useState(10)
 
   const generateUUIDv4 = useCallback((): string => {
-    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(
-      /[xy]/g,
-      function (c) {
-        const r = (Math.random() * 16) | 0
-        const v = c === "x" ? r : (r & 0x3) | 0x8
-        return v.toString(16)
-      }
+    if (
+      typeof globalThis.crypto !== "undefined" &&
+      typeof globalThis.crypto.randomUUID === "function"
+    ) {
+      return globalThis.crypto.randomUUID()
+    }
+    const bytes = new Uint8Array(16)
+    globalThis.crypto.getRandomValues(bytes)
+    bytes[6] = (bytes[6] & 0x0f) | 0x40
+    bytes[8] = (bytes[8] & 0x3f) | 0x80
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(
+      ""
     )
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
   }, [])
 
   const generateUUIDv1 = useCallback((): string => {
-    // Simplified UUID v1 implementation (timestamp-based)
+    // Timestamp-based UUID v1 with CSPRNG clock sequence & node bytes
     const timestamp = Date.now()
     const timestampHex = timestamp.toString(16).padStart(12, "0")
-    const randomPart = Math.random().toString(16).substring(2, 14)
+    const rand = new Uint8Array(9)
+    globalThis.crypto.getRandomValues(rand)
+    const randHex = Array.from(rand, (b) => b.toString(16).padStart(2, "0"))
+    const variantByte = ((rand[2] & 0x3f) | 0x80).toString(16).padStart(2, "0")
 
     return [
       timestampHex.substring(0, 8),
       timestampHex.substring(8, 12),
-      "1" + randomPart.substring(0, 3),
-      (8 + Math.floor(Math.random() * 4)).toString(16) +
-        randomPart.substring(3, 6),
-      randomPart.substring(6, 12) + Math.random().toString(16).substring(2, 8),
+      "1" + randHex[0] + randHex[1].charAt(0),
+      variantByte + randHex[3],
+      randHex.slice(4, 10).join(""),
     ].join("-")
   }, [])
 
@@ -79,34 +87,38 @@ export function UUIDGenerator() {
     [selectedVersion, generateUUIDv1, generateUUIDv4, generateNil, generateMax]
   )
 
-  const handleGenerate = useCallback(() => {
-    const uuid = generateUUID()
-    setCurrentUUID(uuid)
+  const handleGenerate = useCallback(
+    (overrideVersion?: string) => {
+      const activeVersion = overrideVersion ?? selectedVersion
+      const uuid = generateUUID(activeVersion)
+      setCurrentUUID(uuid)
 
-    const newEntry: GeneratedUUID = {
-      id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-      uuid,
-      version: selectedVersion,
-      timestamp: Date.now(),
-    }
+      const safeId =
+        typeof globalThis.crypto !== "undefined" &&
+        typeof globalThis.crypto.randomUUID === "function"
+          ? globalThis.crypto.randomUUID()
+          : `${Date.now()}-${generateUUIDv4()}`
 
-    setHistory((prev) => {
-      // Ensure no duplicate IDs
-      const existingIds = new Set(prev.map((item) => item.id))
-      if (existingIds.has(newEntry.id)) {
-        newEntry.id = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+      const newEntry: GeneratedUUID = {
+        id: safeId,
+        uuid,
+        version: activeVersion,
+        timestamp: Date.now(),
       }
-      return [newEntry, ...prev.slice(0, 49)] // Keep last 50
-    })
 
-    toast({
-      title: "UUID Generated",
-      description: `${selectedVersion.toUpperCase()} UUID created`,
-    })
-  }, [generateUUID, selectedVersion])
+      setHistory((prev) => [newEntry, ...prev.slice(0, 49)]) // Keep last 50
+
+      toast({
+        title: "UUID Generated",
+        description: `${activeVersion.toUpperCase()} UUID created`,
+      })
+    },
+    [generateUUID, generateUUIDv4, selectedVersion]
+  )
 
   const generateBulkUUIDs = useCallback(() => {
-    const uuids = Array.from({ length: bulkCount }, () => generateUUID())
+    const safeCount = Math.max(1, Math.min(10_000, bulkCount))
+    const uuids = Array.from({ length: safeCount }, () => generateUUID())
     const content = uuids.join("\n")
 
     const blob = new Blob([content], { type: "text/plain" })
@@ -157,11 +169,12 @@ export function UUIDGenerator() {
     }
   }
 
-  // Generate initial UUID
+  // Generate initial UUID after mount to avoid SSR hydration mismatch
   React.useEffect(() => {
-    if (!currentUUID) {
+    const timer = setTimeout(() => {
       handleGenerate()
-    }
+    }, 0)
+    return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []) // Only run once on mount
 
@@ -193,7 +206,7 @@ export function UUIDGenerator() {
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">Generated UUID</CardTitle>
                 <div className="flex gap-2">
-                  <Button onClick={handleGenerate}>
+                  <Button onClick={() => handleGenerate()}>
                     <RefreshCw className="h-4 w-4" />
                     Generate
                   </Button>
@@ -272,9 +285,14 @@ export function UUIDGenerator() {
                     min="1"
                     max="10000"
                     value={bulkCount}
-                    onChange={(e) =>
-                      setBulkCount(parseInt(e.target.value) || 1)
-                    }
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value, 10)
+                      setBulkCount(
+                        Number.isFinite(val)
+                          ? Math.max(1, Math.min(10_000, val))
+                          : 1
+                      )
+                    }}
                   />
                 </div>
                 <Button onClick={generateBulkUUIDs} className="mt-6">
@@ -304,7 +322,7 @@ export function UUIDGenerator() {
                   className="w-full justify-start"
                   onClick={() => {
                     setSelectedVersion(option.value)
-                    setTimeout(() => handleGenerate(), 100)
+                    handleGenerate(option.value)
                   }}
                 >
                   {option.label}

@@ -49,7 +49,14 @@ export function AiTextSummarizer() {
               min={1}
               max={10}
               value={sentenceCount}
-              onChange={(e) => setSentenceCount(Number(e.target.value) || 2)}
+              onChange={(e) => {
+                const parsed = Number(e.target.value)
+                setSentenceCount(
+                  Number.isFinite(parsed) && parsed >= 1
+                    ? Math.min(10, Math.floor(parsed))
+                    : 2
+                )
+              }}
               className="w-[75px]"
             />
           </div>

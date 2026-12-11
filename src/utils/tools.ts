@@ -1,174 +1,4 @@
-import * as React from "react"
-import { Config } from "@/config"
-
-import { ComingSoon } from "@/components/common/coming-soon"
-import { AiSentimentAnalyzer } from "@/components/tools/ai-sentiment-analyzer"
-import { AiTextSummarizer } from "@/components/tools/ai-text-summarizer"
-import { ComparePdf } from "@/components/tools/compare-pdf"
-import { DeviceInfo } from "@/components/tools/device-info"
-import { IpInfo } from "@/components/tools/ip-info"
-import { UserAgentParser } from "@/components/tools/user-agent-parser"
-import { FontComparisonTool } from "@/components/tools/font-comparison-tool"
-import { FontConverter } from "@/components/tools/font-converter"
-import { FontFallbackTester } from "@/components/tools/font-fallback-tester"
-import { FontGlyphViewer } from "@/components/tools/font-glyph-viewer"
-import { FontLigatureTester } from "@/components/tools/font-ligature-tester"
-import { FontLineHeightTester } from "@/components/tools/font-line-height-tester"
-import { FontMetadataViewer } from "@/components/tools/font-metadata-viewer"
-import { FontPairPreviewer } from "@/components/tools/font-pair-previewer"
-import { FontPreviewer } from "@/components/tools/font-previewer"
-import { FontSubsetter } from "@/components/tools/font-subsetter"
-import { Base64ImageConverter } from "@/components/tools/base64-image-converter"
-import { Base64ImageOptimizer } from "@/components/tools/base64-image-optimizer"
-import { FaviconGenerator } from "@/components/tools/favicon-generator"
-import { IconMaker } from "@/components/tools/icon-maker"
-import { ImageBase64Optimizer } from "@/components/tools/image-base64-optimizer"
-import { ImageCompressor } from "@/components/tools/image-compressor"
-import { ImageExtractor } from "@/components/tools/image-extractor"
-import { SvgExtractor } from "@/components/tools/svg-extractor"
-import { SvgOptimizer } from "@/components/tools/svg-optimizer"
-import { TextToSvgConverter } from "@/components/tools/text-to-svg-converter"
-import { DataUrlGenerator } from "@/components/tools/data-url-generator"
-import { HtmlJsxConverter } from "@/components/tools/html-jsx-converter"
-import { HtmlPreviewer } from "@/components/tools/html-previewer"
-import { PhpSerializeUnserialize } from "@/components/tools/php-serialize-unserialize"
-import { ResponsiveFontChecker } from "@/components/tools/responsive-font-checker"
-import { ScssFormatter } from "@/components/tools/scss-formatter"
-import { SemverCalculator } from "@/components/tools/semver-calculator"
-import { UidUlidDecoder } from "@/components/tools/uid-ulid-decoder"
-import { UrlParser } from "@/components/tools/url-parser"
-import { ChmodCalculator } from "@/components/tools/chmod-calculator"
-import { CodeLineCounter } from "@/components/tools/code-line-counter"
-import { CssSpecificityChecker } from "@/components/tools/css-specificity-checker"
-import { FakerDataGenerator } from "@/components/tools/faker-data-generator"
-import { KeyboardInfoViewer } from "@/components/tools/keyboard-info-viewer"
-import { QueryStringJsonConverter } from "@/components/tools/query-string-json-converter"
-import { SlugGenerator } from "@/components/tools/slug-generator"
-import { SvgToReactComponent } from "@/components/tools/svg-to-react-component"
-import { UlidGenerator } from "@/components/tools/ulid-generator"
-import { BasicAuthGenerator } from "@/components/tools/basic-auth-generator"
-import { BcryptGenerator } from "@/components/tools/bcrypt-generator"
-import { Bip39Passphrase } from "@/components/tools/bip39-passphrase"
-import { DataEncryptDecrypt } from "@/components/tools/data-encrypt-decrypt"
-import { HmacGenerator } from "@/components/tools/hmac-generator"
-import { PasswordStrengthChecker } from "@/components/tools/password-strength-checker"
-import { PgpKeyGenerator } from "@/components/tools/pgp-key-generator"
-import { CssFormatter } from "@/components/tools/css-formatter"
-import { CssToScssSassConverter } from "@/components/tools/css-to-scss-sass-converter"
-import { ErbFormatter } from "@/components/tools/erb-formatter"
-import { GraphqlFormatter } from "@/components/tools/graphql-formatter"
-import { HamlHtmlConverter } from "@/components/tools/haml-html-converter"
-import { HtmlFormatter } from "@/components/tools/html-formatter"
-import { JavascriptFormatter } from "@/components/tools/javascript-formatter"
-import { XmlFormatter } from "@/components/tools/xml-formatter"
-import { AltTextChecker } from "@/components/tools/alt-text-checker"
-import { AngleConverter } from "@/components/tools/angle-converter"
-import { BrokenLinkChecker } from "@/components/tools/broken-link-checker"
-import { CreditCardValidator } from "@/components/tools/credit-card-validator"
-import { EmailValidator } from "@/components/tools/email-validator"
-import { FaviconChecker } from "@/components/tools/favicon-checker"
-import { HtmlTagCounter } from "@/components/tools/html-tag-counter"
-import { HtmlValidator } from "@/components/tools/html-validator"
-import { JsonValidator } from "@/components/tools/json-validator"
-import { SocialShareLinkGenerator } from "@/components/tools/social-share-link-generator"
-import { UrlValidator } from "@/components/tools/url-validator"
-import { XmlValidator } from "@/components/tools/xml-validator"
-import { AsciiArtTextGenerator } from "@/components/tools/ascii-art-text-generator"
-import { EscapeUnescape } from "@/components/tools/escape-unescape"
-import { LineSortDedupe } from "@/components/tools/line-sort-dedupe"
-import { ParagraphSentenceCounter } from "@/components/tools/paragraph-sentence-counter"
-import { ReadingTimeEstimator } from "@/components/tools/reading-time-estimator"
-import { Rot13EncoderDecoder } from "@/components/tools/rot13-encoder-decoder"
-import { TextCaseConverter } from "@/components/tools/text-case-converter"
-import { TextCompressor } from "@/components/tools/text-compressor"
-import { TextDelimiter } from "@/components/tools/text-delimiter"
-import { WhitespaceCleaner } from "@/components/tools/whitespace-cleaner"
-import { AspectRatioCalculator } from "@/components/tools/aspect-ratio-calculator"
-import { Base58EncoderDecoder } from "@/components/tools/base58-encoder-decoder"
-import { Base64Tool } from "@/components/tools/base64"
-import { CssClampCalculator } from "@/components/tools/css-clamp-calculator"
-import { CssUnitConverter } from "@/components/tools/css-unit-converter"
-import { CssValidator } from "@/components/tools/css-validator"
-import { GridColumnWidthCalculator } from "@/components/tools/grid-column-width-calculator"
-import { LessFormatter } from "@/components/tools/less-formatter"
-import { LineHeightCalculator } from "@/components/tools/line-height-calculator"
-import { PixelToRemCalculator } from "@/components/tools/pixel-to-rem-calculator"
-import { ZIndexConflictChecker } from "@/components/tools/z-index-conflict-checker"
-import { ByteCounter } from "@/components/tools/byte-counter"
-import { HtmlEntitiesEncoderDecoder } from "@/components/tools/html-entities-encoder-decoder"
-import { LineSpaceCounter } from "@/components/tools/line-space-counter"
-import { PomodoroTimer } from "@/components/tools/pomodoro-timer"
-import { TemperatureConverter } from "@/components/tools/temperature-converter"
-import { TimeConverter } from "@/components/tools/time-converter"
-import { UnitConverter } from "@/components/tools/unit-converter"
-import { WeightConverter } from "@/components/tools/weight-converter"
-import { WordCharacterCounter } from "@/components/tools/word-character-counter"
-import { CodeBeautifier } from "@/components/tools/code-beautifier"
-import { CodePreviewMaker } from "@/components/tools/code-preview-maker"
-import { Css3dTextGenerator } from "@/components/tools/css-3d-text-generator"
-import { CssTriangleGenerator } from "@/components/tools/css-triangle-generator"
-import { GlassmorphismCssGenerator } from "@/components/tools/glassmorphism-css-generator"
-import { BinaryToDecimalConverter } from "@/components/tools/binary-to-decimal-converter"
-import { GzipConverter } from "@/components/tools/gzip-converter"
-import { HexAsciiConverter } from "@/components/tools/hex-ascii-converter"
-import { HtmlMinifier } from "@/components/tools/html-minifier"
-import { JsonKeyCounter } from "@/components/tools/json-key-counter"
-import { JsonSizeExplorer } from "@/components/tools/json-size-explorer"
-import { JsonToTableViewer } from "@/components/tools/json-to-table-viewer"
-import { MarkdownHtmlPlaintextConverter } from "@/components/tools/markdown-html-plaintext-converter"
-import { MarkdownToHtmlPreviewer } from "@/components/tools/markdown-to-html-previewer"
-import { PhpJsonConverter } from "@/components/tools/php-json-converter"
-import { SideBySideDiffViewer } from "@/components/tools/side-by-side-diff-viewer"
-import { YamlJsonConverter } from "@/components/tools/yaml-json-converter"
-import { JsonMinifier } from "@/components/tools/json-minifier"
-import { MinifyCss } from "@/components/tools/minify-css"
-import { MinifyJavascript } from "@/components/tools/minify-javascript"
-import { SvgCssConverter } from "@/components/tools/svg-css-converter"
-import { ColorBlindnessSimulator } from "@/components/tools/color-blindness-simulator"
-import { ColorCodeValidator } from "@/components/tools/color-code-validator"
-import { ColorContrastChecker } from "@/components/tools/color-contrast-checker"
-import { ColorConverter } from "@/components/tools/color-converter"
-import { ColorGradientGenerator } from "@/components/tools/color-gradient-generator"
-import { ColorMeaningTool } from "@/components/tools/color-meaning-tool"
-import { ColorPickerPaletteGenerator } from "@/components/tools/color-picker-palette-generator"
-import { ColorRelationshipGenerator } from "@/components/tools/color-relationship-generator"
-import { HexToRgbConverter } from "@/components/tools/hex-to-rgb-converter"
-import { RgbToHexConverter } from "@/components/tools/rgb-to-hex-converter"
-import { CopyrightGenerator } from "@/components/tools/copyright-code-generator"
-import { CronCalculator } from "@/components/tools/cron-calculator"
-import { CSSAnimationGenerator } from "@/components/tools/css-animation-generator"
-import { CSSBoxShadowGenerator } from "@/components/tools/css-box-shadow-generator"
-import { CSSCursorViewer } from "@/components/tools/css-cursor-viewer"
-import { CSSLayoutGenerator } from "@/components/tools/css-layout-generator"
-import { CsvJsonConverter } from "@/components/tools/csv-json-converter"
-import { FontPairingSuggestions } from "@/components/tools/font-pairing-suggestions"
-import { GitCommandGenerator } from "@/components/tools/git-command-generator"
-import { HashGenerator } from "@/components/tools/hash-generator"
-import { HtmlPdfConverter } from "@/components/tools/html-pdf-converter"
-import { HTTPStatusLookup } from "@/components/tools/http-status-lookup"
-import { ImageBackgroundRemover } from "@/components/tools/image-background-remover"
-import { ImageConverter } from "@/components/tools/image-converter"
-import { JsonFormatter } from "@/components/tools/json-formatter"
-import { JsonToTypescript } from "@/components/tools/json-to-typescript"
-import { JwtDecoder } from "@/components/tools/jwt-decoder"
-import { LoremGenerator } from "@/components/tools/lorem-generator"
-import { MarkdownTool } from "@/components/tools/markdown"
-import { MetaTagGenerator } from "@/components/tools/meta-tag-generator"
-import { MorseCodeTranslator } from "@/components/tools/morse-code-translator"
-import { NumberBaseConverter } from "@/components/tools/number-base-converter"
-import { PasswordGenerator } from "@/components/tools/password-generator"
-import { Playground } from "@/components/tools/playground"
-import { PromptFiller } from "@/components/tools/prompt-filler"
-import { QRGenerator } from "@/components/tools/qr-generator"
-import { RegexTesterAdvanced } from "@/components/tools/regex-tester"
-import { ResponsiveTestingTool } from "@/components/tools/responsive-testing"
-import { ScreenRecorder } from "@/components/tools/screen-recorder"
-import { SEOChecker } from "@/components/tools/seo-checker"
-import { SqlFormatterTool } from "@/components/tools/sql-formatter"
-import { TextUtilities } from "@/components/tools/text-utilities"
-import { TimestampConverter } from "@/components/tools/timestamp-converter"
-import { URLEncoder } from "@/components/tools/url-encoder"
-import { UUIDGenerator } from "@/components/tools/uuid-generator"
+import type * as React from "react"
 
 export interface Tool {
   id: string
@@ -178,7 +8,8 @@ export interface Tool {
   category: string
   path: string
   featured: boolean
-  component: React.ComponentType
+  status?: "ready" | "planned"
+  component?: React.ComponentType
 }
 
 export const TOOL_CATEGORIES = [
@@ -219,7 +50,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/uuid-generator",
     featured: true,
-    component: UUIDGenerator,
   },
   {
     id: "regex-tester",
@@ -229,7 +59,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/regex-tester",
     featured: true,
-    component: RegexTesterAdvanced,
   },
   {
     id: "jwt-decoder",
@@ -239,7 +68,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/jwt-decoder",
     featured: true,
-    component: JwtDecoder,
   },
   {
     id: "hash-generator",
@@ -249,7 +77,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/hash-generator",
     featured: false,
-    component: HashGenerator,
   },
   {
     id: "qr-generator",
@@ -259,7 +86,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/qr-generator",
     featured: true,
-    component: QRGenerator,
   },
   {
     id: "json-to-typescript",
@@ -269,7 +95,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/json-to-typescript",
     featured: false,
-    component: JsonToTypescript,
   },
   {
     id: "cron-calculator",
@@ -279,7 +104,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/cron-calculator",
     featured: false,
-    component: CronCalculator,
   },
   {
     id: "http-status-lookup",
@@ -290,7 +114,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/http-status-lookup",
     featured: false,
-    component: HTTPStatusLookup,
   },
   {
     id: "git-command-generator",
@@ -300,7 +123,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/git-command-generator",
     featured: false,
-    component: GitCommandGenerator,
   },
   {
     id: "responsive-testing",
@@ -311,7 +133,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/responsive-testing",
     featured: true,
-    component: ResponsiveTestingTool,
   },
   {
     id: "playground",
@@ -322,7 +143,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/playground",
     featured: false,
-    component: Playground,
   },
   {
     id: "meta-tag-generator",
@@ -332,7 +152,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/meta-tag-generator",
     featured: false,
-    component: MetaTagGenerator,
   },
 
   // Text Tools
@@ -344,7 +163,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/lorem-generator",
     featured: true,
-    component: LoremGenerator,
   },
   {
     id: "text-utilities",
@@ -354,7 +172,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/text-utilities",
     featured: true,
-    component: TextUtilities,
   },
   {
     id: "prompt-filler",
@@ -365,7 +182,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/prompt-filler",
     featured: true,
-    component: PromptFiller,
   },
   {
     id: "markdown",
@@ -375,7 +191,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/markdown",
     featured: false,
-    component: MarkdownTool,
   },
 
   // Color Tools
@@ -388,7 +203,6 @@ export const TOOLS: Tool[] = [
     category: "Color Tools",
     path: "/tools/color-converter",
     featured: true,
-    component: ColorConverter,
   },
 
   // Image Tools
@@ -401,7 +215,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/image-converter",
     featured: true,
-    component: ImageConverter,
   },
 
   // Security Tools
@@ -413,7 +226,6 @@ export const TOOLS: Tool[] = [
     category: "Security Tools",
     path: "/tools/password-generator",
     featured: true,
-    component: PasswordGenerator,
   },
 
   // Code Formatters
@@ -425,7 +237,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/json-formatter",
     featured: true,
-    component: JsonFormatter,
   },
   {
     id: "code-beautifier",
@@ -435,7 +246,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/code-beautifier",
     featured: true,
-    component: CodeBeautifier,
   },
   {
     id: "sql-formatter",
@@ -445,7 +255,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/sql-formatter",
     featured: false,
-    component: SqlFormatterTool,
   },
 
   // CSS Tools
@@ -457,7 +266,6 @@ export const TOOLS: Tool[] = [
     category: "CSS Tools",
     path: "/tools/css-layout-generator",
     featured: true,
-    component: CSSLayoutGenerator,
   },
   {
     id: "css-animation-generator",
@@ -467,7 +275,6 @@ export const TOOLS: Tool[] = [
     category: "CSS Tools",
     path: "/tools/css-animation-generator",
     featured: false,
-    component: CSSAnimationGenerator,
   },
   {
     id: "css-box-shadow-generator",
@@ -477,7 +284,6 @@ export const TOOLS: Tool[] = [
     category: "CSS Tools",
     path: "/tools/css-box-shadow-generator",
     featured: false,
-    component: CSSBoxShadowGenerator,
   },
 
   // Data Converters
@@ -489,7 +295,6 @@ export const TOOLS: Tool[] = [
     category: "Data Converters",
     path: "/tools/timestamp-converter",
     featured: true,
-    component: TimestampConverter,
   },
   {
     id: "csv-json-converter",
@@ -499,7 +304,6 @@ export const TOOLS: Tool[] = [
     category: "Data Converters",
     path: "/tools/csv-json-converter",
     featured: false,
-    component: CsvJsonConverter,
   },
   {
     id: "number-base-converter",
@@ -510,7 +314,6 @@ export const TOOLS: Tool[] = [
     category: "Data Converters",
     path: "/tools/number-base-converter",
     featured: false,
-    component: NumberBaseConverter,
   },
 
   // String Encoders
@@ -522,7 +325,6 @@ export const TOOLS: Tool[] = [
     category: "String Encoders",
     path: "/tools/base64",
     featured: true,
-    component: Base64Tool,
   },
   {
     id: "url-encoder",
@@ -532,7 +334,6 @@ export const TOOLS: Tool[] = [
     category: "String Encoders",
     path: "/tools/url-encoder",
     featured: false,
-    component: URLEncoder,
   },
 
   // Design Tools
@@ -544,7 +345,6 @@ export const TOOLS: Tool[] = [
     category: "Design Tools",
     path: "/tools/css-triangle-generator",
     featured: false,
-    component: CssTriangleGenerator,
   },
   {
     id: "glassmorphism-css-generator",
@@ -554,7 +354,6 @@ export const TOOLS: Tool[] = [
     category: "Design Tools",
     path: "/tools/glassmorphism-css-generator",
     featured: false,
-    component: GlassmorphismCssGenerator,
   },
   {
     id: "css-3d-text-generator",
@@ -564,7 +363,6 @@ export const TOOLS: Tool[] = [
     category: "Design Tools",
     path: "/tools/css-3d-text-generator",
     featured: false,
-    component: Css3dTextGenerator,
   },
   {
     id: "font-pairing-suggestions",
@@ -574,7 +372,6 @@ export const TOOLS: Tool[] = [
     category: "Design Tools",
     path: "/tools/font-pairing-suggestions",
     featured: false,
-    component: FontPairingSuggestions,
   },
   {
     id: "code-preview-maker",
@@ -584,7 +381,6 @@ export const TOOLS: Tool[] = [
     category: "Design Tools",
     path: "/tools/code-preview-maker",
     featured: false,
-    component: CodePreviewMaker,
   },
   {
     id: "svg-css-converter",
@@ -594,7 +390,6 @@ export const TOOLS: Tool[] = [
     category: "Design Tools",
     path: "/tools/svg-css-converter",
     featured: false,
-    component: SvgCssConverter,
   },
   {
     id: "seo-checker",
@@ -604,7 +399,6 @@ export const TOOLS: Tool[] = [
     category: "SEO Tools",
     path: "/tools/seo-checker",
     featured: false,
-    component: SEOChecker,
   },
   {
     id: "social-share-link-generator",
@@ -614,7 +408,6 @@ export const TOOLS: Tool[] = [
     category: "SEO Tools",
     path: "/tools/social-share-link-generator",
     featured: false,
-    component: SocialShareLinkGenerator,
   },
   {
     id: "alt-text-checker",
@@ -624,7 +417,6 @@ export const TOOLS: Tool[] = [
     category: "SEO Tools",
     path: "/tools/alt-text-checker",
     featured: false,
-    component: AltTextChecker,
   },
   {
     id: "broken-link-checker",
@@ -634,7 +426,6 @@ export const TOOLS: Tool[] = [
     category: "SEO Tools",
     path: "/tools/broken-link-checker",
     featured: false,
-    component: BrokenLinkChecker,
   },
   {
     id: "html-tag-counter",
@@ -644,7 +435,6 @@ export const TOOLS: Tool[] = [
     category: "SEO Tools",
     path: "/tools/html-tag-counter",
     featured: false,
-    component: HtmlTagCounter,
   },
 
   // Additional Developer Tools from JSON
@@ -656,7 +446,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/ulid-generator",
     featured: false,
-    component: UlidGenerator,
   },
   {
     id: "query-string-json-converter",
@@ -666,7 +455,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/query-string-json-converter",
     featured: false,
-    component: QueryStringJsonConverter,
   },
   {
     id: "faker-data-generator",
@@ -676,7 +464,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/faker-data-generator",
     featured: false,
-    component: FakerDataGenerator,
   },
   {
     id: "chmod-calculator",
@@ -686,7 +473,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/chmod-calculator",
     featured: false,
-    component: ChmodCalculator,
   },
   {
     id: "code-line-counter",
@@ -696,7 +482,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/code-line-counter",
     featured: false,
-    component: CodeLineCounter,
   },
   {
     id: "keyboard-info-viewer",
@@ -706,7 +491,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/keyboard-info-viewer",
     featured: false,
-    component: KeyboardInfoViewer,
   },
   {
     id: "slug-generator",
@@ -716,7 +500,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/slug-generator",
     featured: false,
-    component: SlugGenerator,
   },
   {
     id: "svg-to-react-component",
@@ -726,7 +509,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/svg-to-react-component",
     featured: false,
-    component: SvgToReactComponent,
   },
   {
     id: "css-specificity-checker",
@@ -736,7 +518,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/css-specificity-checker",
     featured: false,
-    component: CssSpecificityChecker,
   },
   {
     id: "responsive-font-checker",
@@ -746,7 +527,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/responsive-font-checker",
     featured: false,
-    component: ResponsiveFontChecker,
   },
   {
     id: "copyright-code-generator",
@@ -756,7 +536,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/copyright-code-generator",
     featured: false,
-    component: CopyrightGenerator,
   },
   {
     id: "css-cursor-viewer",
@@ -766,7 +545,6 @@ export const TOOLS: Tool[] = [
     category: "CSS Tools",
     path: "/tools/css-cursor-viewer",
     featured: false,
-    component: CSSCursorViewer,
   },
   {
     id: "morse-code-translator",
@@ -776,7 +554,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/morse-code-translator",
     featured: false,
-    component: MorseCodeTranslator,
   },
   {
     id: "data-url-generator",
@@ -786,7 +563,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/data-url-generator",
     featured: false,
-    component: DataUrlGenerator,
   },
   {
     id: "html-jsx-converter",
@@ -796,7 +572,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/html-jsx-converter",
     featured: false,
-    component: HtmlJsxConverter,
   },
   {
     id: "html-previewer",
@@ -806,7 +581,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/html-previewer",
     featured: false,
-    component: HtmlPreviewer,
   },
   {
     id: "php-serialize-unserialize",
@@ -816,7 +590,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/php-serialize-unserialize",
     featured: false,
-    component: PhpSerializeUnserialize,
   },
   {
     id: "scss-formatter",
@@ -826,7 +599,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/scss-formatter",
     featured: false,
-    component: ScssFormatter,
   },
   {
     id: "semver-calculator",
@@ -836,7 +608,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/semver-calculator",
     featured: false,
-    component: SemverCalculator,
   },
   {
     id: "uid-ulid-decoder",
@@ -846,7 +617,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/uid-ulid-decoder",
     featured: false,
-    component: UidUlidDecoder,
   },
   {
     id: "url-parser",
@@ -856,7 +626,6 @@ export const TOOLS: Tool[] = [
     category: "Developer Tools",
     path: "/tools/url-parser",
     featured: false,
-    component: UrlParser,
   },
 
   // Additional Text Tools from JSON
@@ -868,7 +637,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/ascii-art-text-generator",
     featured: false,
-    component: AsciiArtTextGenerator,
   },
   {
     id: "text-case-converter",
@@ -878,7 +646,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/text-case-converter",
     featured: false,
-    component: TextCaseConverter,
   },
   {
     id: "rot13-encoder-decoder",
@@ -888,7 +655,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/rot13-encoder-decoder",
     featured: false,
-    component: Rot13EncoderDecoder,
   },
   {
     id: "whitespace-cleaner",
@@ -898,7 +664,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/whitespace-cleaner",
     featured: false,
-    component: WhitespaceCleaner,
   },
   {
     id: "text-compressor",
@@ -908,7 +673,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/text-compressor",
     featured: false,
-    component: TextCompressor,
   },
   {
     id: "reading-time-estimator",
@@ -918,7 +682,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/reading-time-estimator",
     featured: false,
-    component: ReadingTimeEstimator,
   },
   {
     id: "paragraph-sentence-counter",
@@ -928,7 +691,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/paragraph-sentence-counter",
     featured: false,
-    component: ParagraphSentenceCounter,
   },
   {
     id: "escape-unescape",
@@ -938,7 +700,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/escape-unescape",
     featured: false,
-    component: EscapeUnescape,
   },
   {
     id: "line-sort-dedupe",
@@ -948,7 +709,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/line-sort-dedupe",
     featured: false,
-    component: LineSortDedupe,
   },
   {
     id: "text-delimiter",
@@ -958,7 +718,6 @@ export const TOOLS: Tool[] = [
     category: "Text Tools",
     path: "/tools/text-delimiter",
     featured: false,
-    component: TextDelimiter,
   },
 
   // Additional Color Tools from JSON
@@ -970,7 +729,6 @@ export const TOOLS: Tool[] = [
     category: "Color Tools",
     path: "/tools/color-picker-palette-generator",
     featured: false,
-    component: ColorPickerPaletteGenerator,
   },
   {
     id: "rgb-to-hex-converter",
@@ -980,7 +738,6 @@ export const TOOLS: Tool[] = [
     category: "Color Tools",
     path: "/tools/rgb-to-hex-converter",
     featured: false,
-    component: RgbToHexConverter,
   },
   {
     id: "hex-to-rgb-converter",
@@ -990,7 +747,6 @@ export const TOOLS: Tool[] = [
     category: "Color Tools",
     path: "/tools/hex-to-rgb-converter",
     featured: false,
-    component: HexToRgbConverter,
   },
   {
     id: "color-gradient-generator",
@@ -1000,7 +756,6 @@ export const TOOLS: Tool[] = [
     category: "Color Tools",
     path: "/tools/color-gradient-generator",
     featured: false,
-    component: ColorGradientGenerator,
   },
   {
     id: "color-contrast-checker",
@@ -1010,7 +765,6 @@ export const TOOLS: Tool[] = [
     category: "Color Tools",
     path: "/tools/color-contrast-checker",
     featured: false,
-    component: ColorContrastChecker,
   },
   {
     id: "color-relationship-generator",
@@ -1020,7 +774,6 @@ export const TOOLS: Tool[] = [
     category: "Color Tools",
     path: "/tools/color-relationship-generator",
     featured: false,
-    component: ColorRelationshipGenerator,
   },
   {
     id: "color-blindness-simulator",
@@ -1030,7 +783,6 @@ export const TOOLS: Tool[] = [
     category: "Color Tools",
     path: "/tools/color-blindness-simulator",
     featured: false,
-    component: ColorBlindnessSimulator,
   },
   {
     id: "color-meaning-tool",
@@ -1040,7 +792,6 @@ export const TOOLS: Tool[] = [
     category: "Color Tools",
     path: "/tools/color-meaning-tool",
     featured: false,
-    component: ColorMeaningTool,
   },
   {
     id: "color-code-validator",
@@ -1050,7 +801,6 @@ export const TOOLS: Tool[] = [
     category: "Color Tools",
     path: "/tools/color-code-validator",
     featured: false,
-    component: ColorCodeValidator,
   },
 
   // Additional Image Tools from JSON
@@ -1062,7 +812,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/image-compressor",
     featured: false,
-    component: ImageCompressor,
   },
   {
     id: "svg-optimizer",
@@ -1072,7 +821,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/svg-optimizer",
     featured: false,
-    component: SvgOptimizer,
   },
   {
     id: "favicon-generator",
@@ -1082,7 +830,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/favicon-generator",
     featured: false,
-    component: FaviconGenerator,
   },
   {
     id: "base64-image-optimizer",
@@ -1092,7 +839,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/base64-image-optimizer",
     featured: false,
-    component: Base64ImageOptimizer,
   },
   {
     id: "image-base64-optimizer",
@@ -1102,7 +848,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/image-base64-optimizer",
     featured: false,
-    component: ImageBase64Optimizer,
   },
   {
     id: "base64-image-converter",
@@ -1113,7 +858,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/base64-image-converter",
     featured: false,
-    component: Base64ImageConverter,
   },
   {
     id: "icon-maker",
@@ -1123,7 +867,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/icon-maker",
     featured: false,
-    component: IconMaker,
   },
   {
     id: "image-background-remover",
@@ -1133,10 +876,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/image-background-remover",
     featured: false,
-    component:
-      Config.env.nodeEnv === "development"
-        ? ImageBackgroundRemover
-        : ComingSoon,
   },
   {
     id: "image-extractor",
@@ -1146,7 +885,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/image-extractor",
     featured: false,
-    component: ImageExtractor,
   },
   {
     id: "svg-extractor",
@@ -1156,7 +894,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/svg-extractor",
     featured: false,
-    component: SvgExtractor,
   },
   {
     id: "text-to-svg-converter",
@@ -1166,7 +903,6 @@ export const TOOLS: Tool[] = [
     category: "Image Tools",
     path: "/tools/text-to-svg-converter",
     featured: false,
-    component: TextToSvgConverter,
   },
 
   // Additional Security Tools from JSON
@@ -1178,7 +914,6 @@ export const TOOLS: Tool[] = [
     category: "Security Tools",
     path: "/tools/hmac-generator",
     featured: false,
-    component: HmacGenerator,
   },
   {
     id: "basic-auth-generator",
@@ -1188,7 +923,6 @@ export const TOOLS: Tool[] = [
     category: "Security Tools",
     path: "/tools/basic-auth-generator",
     featured: false,
-    component: BasicAuthGenerator,
   },
   {
     id: "bcrypt-generator",
@@ -1198,7 +932,6 @@ export const TOOLS: Tool[] = [
     category: "Security Tools",
     path: "/tools/bcrypt-generator",
     featured: false,
-    component: BcryptGenerator,
   },
   {
     id: "password-strength-checker",
@@ -1208,7 +941,6 @@ export const TOOLS: Tool[] = [
     category: "Security Tools",
     path: "/tools/password-strength-checker",
     featured: false,
-    component: PasswordStrengthChecker,
   },
   {
     id: "bip39-passphrase",
@@ -1219,7 +951,6 @@ export const TOOLS: Tool[] = [
     category: "Security Tools",
     path: "/tools/bip39-passphrase",
     featured: false,
-    component: Bip39Passphrase,
   },
   {
     id: "data-encrypt-decrypt",
@@ -1229,7 +960,6 @@ export const TOOLS: Tool[] = [
     category: "Security Tools",
     path: "/tools/data-encrypt-decrypt",
     featured: false,
-    component: DataEncryptDecrypt,
   },
   {
     id: "pgp-key-generator",
@@ -1239,7 +969,6 @@ export const TOOLS: Tool[] = [
     category: "Security Tools",
     path: "/tools/pgp-key-generator",
     featured: false,
-    component: PgpKeyGenerator,
   },
 
   // Additional Code Formatters from JSON
@@ -1251,7 +980,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/html-formatter",
     featured: false,
-    component: HtmlFormatter,
   },
   {
     id: "css-formatter",
@@ -1261,7 +989,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/css-formatter",
     featured: false,
-    component: CssFormatter,
   },
   {
     id: "javascript-formatter",
@@ -1271,7 +998,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/javascript-formatter",
     featured: false,
-    component: JavascriptFormatter,
   },
   {
     id: "xml-formatter",
@@ -1281,7 +1007,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/xml-formatter",
     featured: false,
-    component: XmlFormatter,
   },
   {
     id: "graphql-formatter",
@@ -1291,7 +1016,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/graphql-formatter",
     featured: false,
-    component: GraphqlFormatter,
   },
   {
     id: "css-to-scss-sass-converter",
@@ -1301,7 +1025,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/css-to-scss-sass-converter",
     featured: false,
-    component: CssToScssSassConverter,
   },
   {
     id: "erb-formatter",
@@ -1311,7 +1034,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/erb-formatter",
     featured: false,
-    component: ErbFormatter,
   },
   {
     id: "haml-html-converter",
@@ -1321,7 +1043,6 @@ export const TOOLS: Tool[] = [
     category: "Code Formatters",
     path: "/tools/haml-html-converter",
     featured: false,
-    component: HamlHtmlConverter,
   },
   {
     id: "css-validator",
@@ -1331,7 +1052,6 @@ export const TOOLS: Tool[] = [
     category: "CSS Tools",
     path: "/tools/css-validator",
     featured: false,
-    component: CssValidator,
   },
   {
     id: "less-formatter",
@@ -1341,7 +1061,6 @@ export const TOOLS: Tool[] = [
     category: "CSS Tools",
     path: "/tools/less-formatter",
     featured: false,
-    component: LessFormatter,
   },
 
   // Input Validators from JSON
@@ -1353,7 +1072,6 @@ export const TOOLS: Tool[] = [
     category: "Input Validators",
     path: "/tools/html-validator",
     featured: false,
-    component: HtmlValidator,
   },
   {
     id: "json-validator",
@@ -1363,7 +1081,6 @@ export const TOOLS: Tool[] = [
     category: "Input Validators",
     path: "/tools/json-validator",
     featured: false,
-    component: JsonValidator,
   },
   {
     id: "xml-validator",
@@ -1373,7 +1090,6 @@ export const TOOLS: Tool[] = [
     category: "Input Validators",
     path: "/tools/xml-validator",
     featured: false,
-    component: XmlValidator,
   },
   {
     id: "email-validator",
@@ -1383,7 +1099,6 @@ export const TOOLS: Tool[] = [
     category: "Input Validators",
     path: "/tools/email-validator",
     featured: false,
-    component: EmailValidator,
   },
   {
     id: "url-validator",
@@ -1393,7 +1108,6 @@ export const TOOLS: Tool[] = [
     category: "Input Validators",
     path: "/tools/url-validator",
     featured: false,
-    component: UrlValidator,
   },
   {
     id: "credit-card-validator",
@@ -1403,7 +1117,6 @@ export const TOOLS: Tool[] = [
     category: "Input Validators",
     path: "/tools/credit-card-validator",
     featured: false,
-    component: CreditCardValidator,
   },
   {
     id: "favicon-checker",
@@ -1413,7 +1126,6 @@ export const TOOLS: Tool[] = [
     category: "Input Validators",
     path: "/tools/favicon-checker",
     featured: false,
-    component: FaviconChecker,
   },
   {
     id: "yaml-json-converter",
@@ -1423,7 +1135,6 @@ export const TOOLS: Tool[] = [
     category: "Data Converters",
     path: "/tools/yaml-json-converter",
     featured: false,
-    component: YamlJsonConverter,
   },
   {
     id: "markdown-html-plaintext-converter",
@@ -1433,7 +1144,6 @@ export const TOOLS: Tool[] = [
     category: "Data Converters",
     path: "/tools/markdown-html-plaintext-converter",
     featured: false,
-    component: MarkdownHtmlPlaintextConverter,
   },
   {
     id: "binary-to-decimal-converter",
@@ -1443,7 +1153,6 @@ export const TOOLS: Tool[] = [
     category: "Data Converters",
     path: "/tools/binary-to-decimal-converter",
     featured: false,
-    component: BinaryToDecimalConverter,
   },
   {
     id: "hex-ascii-converter",
@@ -1453,7 +1162,6 @@ export const TOOLS: Tool[] = [
     category: "Data Converters",
     path: "/tools/hex-ascii-converter",
     featured: false,
-    component: HexAsciiConverter,
   },
   {
     id: "php-json-converter",
@@ -1463,7 +1171,6 @@ export const TOOLS: Tool[] = [
     category: "Data Converters",
     path: "/tools/php-json-converter",
     featured: false,
-    component: PhpJsonConverter,
   },
 
   // File Tools from JSON
@@ -1475,7 +1182,6 @@ export const TOOLS: Tool[] = [
     category: "File Tools",
     path: "/tools/gzip-converter",
     featured: false,
-    component: GzipConverter,
   },
   {
     id: "base58-encoder-decoder",
@@ -1485,7 +1191,6 @@ export const TOOLS: Tool[] = [
     category: "String Encoders",
     path: "/tools/base58-encoder-decoder",
     featured: false,
-    component: Base58EncoderDecoder,
   },
   {
     id: "html-entities-encoder-decoder",
@@ -1495,7 +1200,6 @@ export const TOOLS: Tool[] = [
     category: "String Encoders",
     path: "/tools/html-entities-encoder-decoder",
     featured: false,
-    component: HtmlEntitiesEncoderDecoder,
   },
 
   // Font Tools from JSON
@@ -1507,7 +1211,6 @@ export const TOOLS: Tool[] = [
     category: "Font Tools",
     path: "/tools/font-previewer",
     featured: false,
-    component: FontPreviewer,
   },
   {
     id: "font-ligature-tester",
@@ -1517,7 +1220,6 @@ export const TOOLS: Tool[] = [
     category: "Font Tools",
     path: "/tools/font-ligature-tester",
     featured: false,
-    component: FontLigatureTester,
   },
   {
     id: "font-fallback-tester",
@@ -1527,7 +1229,6 @@ export const TOOLS: Tool[] = [
     category: "Font Tools",
     path: "/tools/font-fallback-tester",
     featured: false,
-    component: FontFallbackTester,
   },
   {
     id: "font-line-height-tester",
@@ -1538,7 +1239,6 @@ export const TOOLS: Tool[] = [
     category: "Font Tools",
     path: "/tools/font-line-height-tester",
     featured: false,
-    component: FontLineHeightTester,
   },
   {
     id: "font-metadata-viewer",
@@ -1548,7 +1248,6 @@ export const TOOLS: Tool[] = [
     category: "Font Tools",
     path: "/tools/font-metadata-viewer",
     featured: false,
-    component: FontMetadataViewer,
   },
   {
     id: "font-glyph-viewer",
@@ -1558,7 +1257,6 @@ export const TOOLS: Tool[] = [
     category: "Font Tools",
     path: "/tools/font-glyph-viewer",
     featured: false,
-    component: FontGlyphViewer,
   },
   {
     id: "font-comparison-tool",
@@ -1568,7 +1266,6 @@ export const TOOLS: Tool[] = [
     category: "Font Tools",
     path: "/tools/font-comparison-tool",
     featured: false,
-    component: FontComparisonTool,
   },
   {
     id: "font-subsetter",
@@ -1578,7 +1275,6 @@ export const TOOLS: Tool[] = [
     category: "Font Tools",
     path: "/tools/font-subsetter",
     featured: false,
-    component: FontSubsetter,
   },
   {
     id: "font-converter",
@@ -1588,7 +1284,6 @@ export const TOOLS: Tool[] = [
     category: "Font Tools",
     path: "/tools/font-converter",
     featured: false,
-    component: FontConverter,
   },
   {
     id: "font-pair-previewer",
@@ -1598,7 +1293,6 @@ export const TOOLS: Tool[] = [
     category: "Font Tools",
     path: "/tools/font-pair-previewer",
     featured: false,
-    component: FontPairPreviewer,
   },
 
   // Video Tools from JSON
@@ -1610,7 +1304,6 @@ export const TOOLS: Tool[] = [
     category: "Video Tools",
     path: "/tools/screen-recorder",
     featured: false,
-    component: ScreenRecorder,
   },
   {
     id: "aspect-ratio-calculator",
@@ -1620,7 +1313,6 @@ export const TOOLS: Tool[] = [
     category: "UI Calculators",
     path: "/tools/aspect-ratio-calculator",
     featured: false,
-    component: AspectRatioCalculator,
   },
   {
     id: "pixel-to-rem-calculator",
@@ -1630,7 +1322,6 @@ export const TOOLS: Tool[] = [
     category: "UI Calculators",
     path: "/tools/pixel-to-rem-calculator",
     featured: false,
-    component: PixelToRemCalculator,
   },
   {
     id: "css-clamp-calculator",
@@ -1640,7 +1331,6 @@ export const TOOLS: Tool[] = [
     category: "UI Calculators",
     path: "/tools/css-clamp-calculator",
     featured: false,
-    component: CssClampCalculator,
   },
   {
     id: "line-height-calculator",
@@ -1650,7 +1340,6 @@ export const TOOLS: Tool[] = [
     category: "UI Calculators",
     path: "/tools/line-height-calculator",
     featured: false,
-    component: LineHeightCalculator,
   },
   {
     id: "grid-column-width-calculator",
@@ -1660,7 +1349,6 @@ export const TOOLS: Tool[] = [
     category: "UI Calculators",
     path: "/tools/grid-column-width-calculator",
     featured: false,
-    component: GridColumnWidthCalculator,
   },
   {
     id: "css-unit-converter",
@@ -1670,7 +1358,6 @@ export const TOOLS: Tool[] = [
     category: "UI Calculators",
     path: "/tools/css-unit-converter",
     featured: false,
-    component: CssUnitConverter,
   },
   {
     id: "z-index-conflict-checker",
@@ -1680,7 +1367,6 @@ export const TOOLS: Tool[] = [
     category: "UI Calculators",
     path: "/tools/z-index-conflict-checker",
     featured: false,
-    component: ZIndexConflictChecker,
   },
 
   // Code Optimizers from JSON
@@ -1692,7 +1378,6 @@ export const TOOLS: Tool[] = [
     category: "Code Optimizers",
     path: "/tools/minify-css",
     featured: false,
-    component: MinifyCss,
   },
   {
     id: "minify-javascript",
@@ -1702,7 +1387,6 @@ export const TOOLS: Tool[] = [
     category: "Code Optimizers",
     path: "/tools/minify-javascript",
     featured: false,
-    component: MinifyJavascript,
   },
   {
     id: "json-minifier",
@@ -1712,7 +1396,6 @@ export const TOOLS: Tool[] = [
     category: "Code Optimizers",
     path: "/tools/json-minifier",
     featured: false,
-    component: JsonMinifier,
   },
   {
     id: "html-minifier",
@@ -1722,7 +1405,6 @@ export const TOOLS: Tool[] = [
     category: "Code Optimizers",
     path: "/tools/html-minifier",
     featured: false,
-    component: HtmlMinifier,
   },
 
   // Data Viewers from JSON
@@ -1734,7 +1416,6 @@ export const TOOLS: Tool[] = [
     category: "Data Viewers",
     path: "/tools/json-to-table-viewer",
     featured: false,
-    component: JsonToTableViewer,
   },
   {
     id: "json-size-explorer",
@@ -1744,7 +1425,6 @@ export const TOOLS: Tool[] = [
     category: "Data Viewers",
     path: "/tools/json-size-explorer",
     featured: false,
-    component: JsonSizeExplorer,
   },
   {
     id: "side-by-side-diff-viewer",
@@ -1754,7 +1434,6 @@ export const TOOLS: Tool[] = [
     category: "Data Viewers",
     path: "/tools/side-by-side-diff-viewer",
     featured: false,
-    component: SideBySideDiffViewer,
   },
   {
     id: "json-key-counter",
@@ -1764,7 +1443,6 @@ export const TOOLS: Tool[] = [
     category: "Data Viewers",
     path: "/tools/json-key-counter",
     featured: false,
-    component: JsonKeyCounter,
   },
   {
     id: "markdown-to-html-previewer",
@@ -1774,7 +1452,6 @@ export const TOOLS: Tool[] = [
     category: "Data Viewers",
     path: "/tools/markdown-to-html-previewer",
     featured: false,
-    component: MarkdownToHtmlPreviewer,
   },
 
   // Debug Tools from JSON
@@ -1786,7 +1463,6 @@ export const TOOLS: Tool[] = [
     category: "Debug Tools",
     path: "/tools/device-info",
     featured: false,
-    component: DeviceInfo,
   },
   {
     id: "ip-info",
@@ -1796,7 +1472,6 @@ export const TOOLS: Tool[] = [
     category: "Debug Tools",
     path: "/tools/ip-info",
     featured: false,
-    component: IpInfo,
   },
   {
     id: "user-agent-parser",
@@ -1806,7 +1481,6 @@ export const TOOLS: Tool[] = [
     category: "Debug Tools",
     path: "/tools/user-agent-parser",
     featured: false,
-    component: UserAgentParser,
   },
 
   // PDF Tools from JSON
@@ -1818,7 +1492,6 @@ export const TOOLS: Tool[] = [
     category: "PDF Tools",
     path: "/tools/compare-pdf",
     featured: false,
-    component: ComparePdf,
   },
   {
     id: "html-pdf-converter",
@@ -1828,8 +1501,6 @@ export const TOOLS: Tool[] = [
     category: "PDF Tools",
     path: "/tools/html-pdf-converter",
     featured: true,
-    component:
-      Config.env.nodeEnv === "development" ? HtmlPdfConverter : ComingSoon,
   },
 
   // Productivity Tools from JSON
@@ -1841,7 +1512,6 @@ export const TOOLS: Tool[] = [
     category: "Productivity Tools",
     path: "/tools/pomodoro-timer",
     featured: false,
-    component: PomodoroTimer,
   },
   {
     id: "word-character-counter",
@@ -1851,7 +1521,6 @@ export const TOOLS: Tool[] = [
     category: "Productivity Tools",
     path: "/tools/word-character-counter",
     featured: false,
-    component: WordCharacterCounter,
   },
   {
     id: "line-space-counter",
@@ -1861,7 +1530,6 @@ export const TOOLS: Tool[] = [
     category: "Productivity Tools",
     path: "/tools/line-space-counter",
     featured: false,
-    component: LineSpaceCounter,
   },
   {
     id: "byte-counter",
@@ -1871,7 +1539,6 @@ export const TOOLS: Tool[] = [
     category: "Productivity Tools",
     path: "/tools/byte-counter",
     featured: false,
-    component: ByteCounter,
   },
 
   // AI Client-side Tools from JSON
@@ -1883,7 +1550,6 @@ export const TOOLS: Tool[] = [
     category: "AI Client-side Tools",
     path: "/tools/ai-sentiment-analyzer",
     featured: false,
-    component: AiSentimentAnalyzer,
   },
   {
     id: "ai-text-summarizer",
@@ -1893,7 +1559,6 @@ export const TOOLS: Tool[] = [
     category: "AI Client-side Tools",
     path: "/tools/ai-text-summarizer",
     featured: false,
-    component: AiTextSummarizer,
   },
 
   // Math Tools from JSON
@@ -1905,7 +1570,6 @@ export const TOOLS: Tool[] = [
     category: "Math Tools",
     path: "/tools/unit-converter",
     featured: false,
-    component: UnitConverter,
   },
   {
     id: "angle-converter",
@@ -1915,7 +1579,6 @@ export const TOOLS: Tool[] = [
     category: "Math Tools",
     path: "/tools/angle-converter",
     featured: false,
-    component: AngleConverter,
   },
   {
     id: "temperature-converter",
@@ -1925,7 +1588,6 @@ export const TOOLS: Tool[] = [
     category: "Math Tools",
     path: "/tools/temperature-converter",
     featured: false,
-    component: TemperatureConverter,
   },
   {
     id: "weight-converter",
@@ -1935,7 +1597,6 @@ export const TOOLS: Tool[] = [
     category: "Math Tools",
     path: "/tools/weight-converter",
     featured: false,
-    component: WeightConverter,
   },
   {
     id: "time-converter",
@@ -1945,7 +1606,6 @@ export const TOOLS: Tool[] = [
     category: "Math Tools",
     path: "/tools/time-converter",
     featured: false,
-    component: TimeConverter,
   },
 ]
 
@@ -2031,10 +1691,10 @@ export const getToolStats = () => {
   }
 }
 
-export function getCategoryIcon(_category: string): string {
+export function getCategoryIcon(): string {
   return ""
 }
 
 export function isToolCompleted(tool: Tool): boolean {
-  return tool.component !== ComingSoon
+  return tool.status !== "planned"
 }

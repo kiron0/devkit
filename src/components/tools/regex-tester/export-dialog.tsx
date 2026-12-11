@@ -256,7 +256,7 @@ Matcher matcher = regex.matcher(testString);`
                     onClick={() => {
                       const url = generateShareableURL()
                       if (typeof window !== "undefined") {
-                        window.open(url, "_blank")
+                        window.open(url, "_blank", "noopener,noreferrer")
                       }
                     }}
                   >

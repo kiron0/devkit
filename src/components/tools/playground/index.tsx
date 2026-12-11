@@ -1,9 +1,13 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Code, Play, RotateCcw } from "@/components/icons"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
+import {
+  runSandboxedJsAsync,
+  runSandboxedJsSync,
+} from "@/lib/tools/js-sandbox"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
@@ -18,24 +22,25 @@ import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 export function Playground() {
   const [code, setCode] = useState<string>("console.log('Hello');\n1 + 2")
   const [output, setOutput] = useState<string>("")
-  const logRef = useRef<string[]>([])
+  const mountedRef = useRef(true)
 
-  const run = () => {
-    logRef.current = []
-    const originalLog = console.log
-    console.log = (...args: unknown[]) => {
-      logRef.current.push(args.map((a) => String(a)).join(" "))
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
     }
-    try {
-      const result = eval(code)
-      if (result !== undefined) logRef.current.push(String(result))
-      setOutput(logRef.current.join("\n"))
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (e: any) {
-      setOutput(String(e?.message || e))
-    } finally {
-      console.log = originalLog
+  }, [])
+
+  const run = async () => {
+    if (typeof window !== "undefined" && typeof window.Worker !== "undefined") {
+      const res = await runSandboxedJsAsync(code)
+      if (!mountedRef.current) return
+      setOutput(res.error ?? res.output)
+      return
     }
+
+    const res = runSandboxedJsSync(code)
+    setOutput(res.error ?? res.output)
   }
 
   const clear = () => {

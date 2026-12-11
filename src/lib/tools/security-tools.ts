@@ -138,7 +138,7 @@ export function decodeBasicAuth(rawInput: string): {
     return { valid: false, username: "", password: "", rawToken: "", error: "Input is empty" }
   }
 
-  let token = trimmed
+  const token = trimmed
     .replace(/^authorization:\s*/i, "")
     .replace(/^basic\s+/i, "")
     .trim()
@@ -614,7 +614,15 @@ export async function decryptData(
     throw new Error("Corrupted ciphertext envelope")
   }
 
-  if (envelope.v !== 1 || !envelope.salt || !envelope.iv || !envelope.ct) {
+  if (
+    envelope.v !== 1 ||
+    !envelope.salt ||
+    !envelope.iv ||
+    !envelope.ct ||
+    !Number.isInteger(envelope.iter) ||
+    envelope.iter < 10_000 ||
+    envelope.iter > 600_000
+  ) {
     throw new Error("Unsupported or incomplete ciphertext envelope")
   }
 

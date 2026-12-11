@@ -50,13 +50,11 @@ export function HmacGenerator() {
   const [digest, setDigest] = useState<HmacDigest | null>(null)
   const [error, setError] = useState("")
 
+  const hasSecret = secret.length > 0
+
   useEffect(() => {
     let cancelled = false
-    if (!secret) {
-      setDigest(null)
-      setError("Enter a non-empty secret key to sign the payload.")
-      return
-    }
+    if (!hasSecret) return
     computeHmac(message, secret, algorithm)
       .then((res) => {
         if (cancelled) return
@@ -71,11 +69,16 @@ export function HmacGenerator() {
     return () => {
       cancelled = true
     }
-  }, [message, secret, algorithm])
+  }, [message, secret, algorithm, hasSecret])
+
+  const activeDigest = hasSecret ? digest : null
+  const activeError = hasSecret
+    ? error
+    : "Enter a non-empty secret key to sign the payload."
 
   const verified =
-    digest && verifySig.trim()
-      ? compareHmacSignatures(verifySig, digest)
+    activeDigest && verifySig.trim()
+      ? compareHmacSignatures(verifySig, activeDigest)
       : null
 
   const features = getCommonFeatures(["REAL_TIME", "COPY_READY", "PRIVACY"])
@@ -183,25 +186,25 @@ export function HmacGenerator() {
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">Digests & Verification</CardTitle>
-                {digest && (
+                {activeDigest && (
                   <Badge variant="outline">
-                    {algorithm} · {digest.bits}-bit
+                    {algorithm} · {activeDigest.bits}-bit
                   </Badge>
                 )}
               </div>
             </CardHeader>
             <CardContent className="space-y-4 pt-0">
-              {error ? (
+              {activeError ? (
                 <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-700 dark:text-amber-300">
-                  {error}
+                  {activeError}
                 </div>
-              ) : digest ? (
+              ) : activeDigest ? (
                 <>
                   {[
-                    { label: "Hex (lowercase)", value: digest.hex, id: "hmac-hex" },
-                    { label: "Hex (UPPERCASE)", value: digest.hexUpper, id: "hmac-hex-upper" },
-                    { label: "Base64", value: digest.base64, id: "hmac-b64" },
-                    { label: "Base64URL", value: digest.base64Url, id: "hmac-b64url" },
+                    { label: "Hex (lowercase)", value: activeDigest.hex, id: "hmac-hex" },
+                    { label: "Hex (UPPERCASE)", value: activeDigest.hexUpper, id: "hmac-hex-upper" },
+                    { label: "Base64", value: activeDigest.base64, id: "hmac-b64" },
+                    { label: "Base64URL", value: activeDigest.base64Url, id: "hmac-b64url" },
                   ].map((item) => (
                     <div key={item.id} className="space-y-1">
                       <div className="flex items-center justify-between">

@@ -31,7 +31,7 @@ export function AspectRatioCalculator() {
   const simplified = simplifyAspectRatio(width, height)
 
   const handleWidthChange = (nextW: number) => {
-    const safeW = Math.max(1, nextW || 1)
+    const safeW = Number.isFinite(nextW) ? Math.max(1, nextW || 1) : 1
     setWidth(safeW)
     if (lockRatio) {
       setHeight(Math.max(1, Math.round(safeW / lockedDecimal)))
@@ -41,7 +41,7 @@ export function AspectRatioCalculator() {
   }
 
   const handleHeightChange = (nextH: number) => {
-    const safeH = Math.max(1, nextH || 1)
+    const safeH = Number.isFinite(nextH) ? Math.max(1, nextH || 1) : 1
     setHeight(safeH)
     if (lockRatio) {
       setWidth(Math.max(1, Math.round(safeH * lockedDecimal)))

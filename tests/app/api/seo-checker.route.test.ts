@@ -1,5 +1,14 @@
 import { NextRequest } from "next/server"
 
+const { lookupMock } = vi.hoisted(() => ({
+  lookupMock: vi.fn(),
+}))
+
+vi.mock("node:dns/promises", () => ({
+  lookup: lookupMock,
+  default: { lookup: lookupMock },
+}))
+
 import { POST } from "@/app/(routes)/api/seo-checker/route"
 
 function makeRequest(body: unknown) {
@@ -12,6 +21,11 @@ function makeRequest(body: unknown) {
 
 describe("POST /api/seo-checker", () => {
   const originalFetch = global.fetch
+
+  beforeEach(() => {
+    lookupMock.mockReset()
+    lookupMock.mockResolvedValue([{ address: "93.184.216.34", family: 4 }])
+  })
 
   afterEach(() => {
     global.fetch = originalFetch
@@ -29,7 +43,66 @@ describe("POST /api/seo-checker", () => {
     expect(invalidJson.error).toContain("Invalid URL format")
   })
 
-  test("analyzes full HTML document and computes SEO checks", async () => {
+  test("blocks SSRF targets: localhost, metadata IPs, private DNS, non-http, and unsafe redirects", async () => {
+    const fetchSpy = vi.fn()
+    global.fetch = fetchSpy
+
+    const blockedUrls = [
+      "http://127.0.0.1/",
+      "http://localhost/",
+      "http://localhost:3000/",
+      "http://169.254.169.254/latest/meta-data/",
+      "http://172.16.0.1/",
+      "http://192.168.1.1/",
+      "http://10.0.0.1/admin",
+      "http://[::1]/",
+      "http://[::ffff:127.0.0.1]/",
+      "http://[::ffff:169.254.169.254]/",
+      "file:///etc/passwd",
+      "https://user:pass@example.com/",
+      "https://example.com:6379/",
+    ]
+
+    for (const url of blockedUrls) {
+      const res = await POST(makeRequest({ url }))
+      expect(res.status).toBe(400)
+    }
+    expect(fetchSpy).not.toHaveBeenCalled()
+
+    // DNS resolving to private IP
+    lookupMock.mockResolvedValueOnce([{ address: "192.168.1.5", family: 4 }])
+    const dnsPrivate = await POST(makeRequest({ url: "https://internal.example.com/" }))
+    expect(dnsPrivate.status).toBe(400)
+    expect(fetchSpy).not.toHaveBeenCalled()
+
+    // Redirect to metadata IP must be blocked before fetching second hop
+    lookupMock.mockResolvedValueOnce([{ address: "93.184.216.34", family: 4 }])
+    fetchSpy.mockResolvedValueOnce({
+      status: 302,
+      headers: new Headers({ location: "http://169.254.169.254/latest/meta-data/" }),
+    } as Response)
+    const redir = await POST(makeRequest({ url: "https://public.example.com/" }))
+    expect(redir.status).toBe(400)
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+  })
+
+  test("rejects oversized HTML payloads with 413", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      url: "https://devkit.test/",
+      headers: new Headers({
+        "content-type": "text/html; charset=utf-8",
+        "content-length": String(3 * 1024 * 1024),
+      }),
+      text: async () => "<html></html>",
+    } as Response)
+
+    const res = await POST(makeRequest({ url: "https://devkit.test/" }))
+    expect(res.status).toBe(413)
+  })
+
+  test("analyzes full HTML document, computes SEO checks, and strips sensitive headers", async () => {
     const sampleHtml = `<!DOCTYPE html>
       <html lang="en">
         <head>
@@ -66,10 +139,12 @@ describe("POST /api/seo-checker", () => {
 
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
+      status: 200,
       url: "https://devkit.test/",
       headers: new Headers({
         "content-type": "text/html; charset=utf-8",
         "cache-control": "public, max-age=3600",
+        "set-cookie": "session=secret; HttpOnly",
       }),
       text: async () => sampleHtml,
     } as Response)
@@ -99,6 +174,7 @@ describe("POST /api/seo-checker", () => {
     expect(data.httpsCheck.valid).toBe(true)
     expect(data.structuredData.valid).toBe(true)
     expect(data.schemaMarkup.valid).toBe(true)
+    expect(data.responseHeaders.headers["set-cookie"]).toBeUndefined()
   })
 
   test("returns 500 when fetch fails with network error", async () => {

@@ -33,6 +33,112 @@ import {
 } from "@/components/common"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
+function beautifyJavaScript(
+  code: string,
+  indent: number
+): string | undefined {
+  return jsBeautify(code, {
+    indent_size: indent,
+    indent_char: " ",
+    max_preserve_newlines: 2,
+    preserve_newlines: true,
+    keep_array_indentation: false,
+    break_chained_methods: false,
+    brace_style: "collapse",
+    space_before_conditional: true,
+    unescape_strings: false,
+    jslint_happy: false,
+    end_with_newline: false,
+    wrap_line_length: 0,
+    comma_first: false,
+    e4x: false,
+    indent_empty_lines: false,
+  })
+}
+
+function beautifyCSS(code: string, indent: number): string | undefined {
+  return cssBeautify(code, {
+    indent_size: indent,
+    indent_char: " ",
+    max_preserve_newlines: 2,
+    preserve_newlines: true,
+    newline_between_rules: true,
+    end_with_newline: false,
+    indent_empty_lines: false,
+  })
+}
+
+function beautifyHTML(code: string, indent: number): string | undefined {
+  try {
+    return htmlBeautify(code, {
+      indent_size: indent,
+      indent_char: " ",
+      max_preserve_newlines: 5,
+      preserve_newlines: true,
+      indent_inner_html: true,
+      wrap_line_length: 120,
+      wrap_attributes: "force-expand-multiline",
+      wrap_attributes_indent_size: indent,
+      end_with_newline: true,
+      indent_empty_lines: false,
+      unformatted: ["code", "pre", "em", "strong", "span"],
+      content_unformatted: ["pre"],
+      extra_liners: ["head", "body", "/html"],
+      indent_scripts: "normal",
+    })
+  } catch (err) {
+    console.warn(
+      "js-beautify failed, using fallback HTML beautification:",
+      err
+    )
+  }
+}
+
+function minifyJavaScript(code: string): string {
+  return (
+    code
+      .replace(/\/\/.*$/gm, "")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\s+/g, " ")
+      .replace(/\s*([{}();,=+\-*/])\s*/g, "$1")
+      .replace(/;\s*}/g, "}")
+      .replace(/,\s+/g, ",")
+      .replace(/:\s+/g, ":")
+      .replace(/\s+{/g, "{")
+      .replace(/}\s+/g, "}")
+      .trim()
+  )
+}
+
+function minifyCSS(code: string): string {
+  return (
+    code
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\s+/g, " ")
+      .replace(/\s*{\s*/g, "{")
+      .replace(/\s*}\s*/g, "}")
+      .replace(/\s*;\s*/g, ";")
+      .replace(/\s*:\s*/g, ":")
+      .replace(/\s*,\s*/g, ",")
+      .replace(/;}/g, "}")
+      .replace(/;(\s*})/g, "$1")
+      .trim()
+  )
+}
+
+function minifyHTML(code: string): string {
+  return (
+    code
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/>\s+</g, "><")
+      .replace(/^\s+|\s+$/gm, "")
+      .replace(/\s+/g, " ")
+      .replace(/\s*=\s*/g, "=")
+      .replace(/=["']([a-zA-Z0-9-_]+)["']/g, "=$1")
+      .trim()
+  )
+}
+
 export function CodeBeautifier() {
   const [input, setInput] = useState("")
   const [output, setOutput] = useState("")
@@ -112,130 +218,6 @@ export function CodeBeautifier() {
     },
     []
   )
-
-  const beautifyJavaScript = (
-    code: string,
-    indent: number
-  ): string | undefined => {
-    return jsBeautify(code, {
-      indent_size: indent,
-      indent_char: " ",
-      max_preserve_newlines: 2,
-      preserve_newlines: true,
-      keep_array_indentation: false,
-      break_chained_methods: false,
-      brace_style: "collapse",
-      space_before_conditional: true,
-      unescape_strings: false,
-      jslint_happy: false,
-      end_with_newline: false,
-      wrap_line_length: 0,
-      comma_first: false,
-      e4x: false,
-      indent_empty_lines: false,
-    })
-  }
-
-  const beautifyCSS = (code: string, indent: number): string | undefined => {
-    return cssBeautify(code, {
-      indent_size: indent,
-      indent_char: " ",
-      max_preserve_newlines: 2,
-      preserve_newlines: true,
-      newline_between_rules: true,
-      end_with_newline: false,
-      indent_empty_lines: false,
-    })
-  }
-
-  const beautifyHTML = (code: string, indent: number): string | undefined => {
-    try {
-      return htmlBeautify(code, {
-        indent_size: indent,
-        indent_char: " ",
-        max_preserve_newlines: 5,
-        preserve_newlines: true,
-        indent_inner_html: true,
-        wrap_line_length: 120,
-        wrap_attributes: "force-expand-multiline",
-        wrap_attributes_indent_size: indent,
-        end_with_newline: true,
-        indent_empty_lines: false,
-        unformatted: ["code", "pre", "em", "strong", "span"],
-        content_unformatted: ["pre"],
-        extra_liners: ["head", "body", "/html"],
-        indent_scripts: "normal",
-      })
-    } catch (err) {
-      console.warn(
-        "js-beautify failed, using fallback HTML beautification:",
-        err
-      )
-    }
-  }
-
-  // Minify functions
-  const minifyJavaScript = (code: string): string => {
-    return (
-      code
-        // Remove single-line comments
-        .replace(/\/\/.*$/gm, "")
-        // Remove multi-line comments
-        .replace(/\/\*[\s\S]*?\*\//g, "")
-        // Remove unnecessary whitespace
-        .replace(/\s+/g, " ")
-        // Remove whitespace around operators and punctuation
-        .replace(/\s*([{}();,=+\-*/])\s*/g, "$1")
-        // Remove trailing semicolons where safe
-        .replace(/;\s*}/g, "}")
-        // Remove unnecessary spaces
-        .replace(/,\s+/g, ",")
-        .replace(/:\s+/g, ":")
-        .replace(/\s+{/g, "{")
-        .replace(/}\s+/g, "}")
-        .trim()
-    )
-  }
-
-  const minifyCSS = (code: string): string => {
-    return (
-      code
-        // Remove comments
-        .replace(/\/\*[\s\S]*?\*\//g, "")
-        // Remove unnecessary whitespace
-        .replace(/\s+/g, " ")
-        // Remove whitespace around braces, semicolons, and colons
-        .replace(/\s*{\s*/g, "{")
-        .replace(/\s*}\s*/g, "}")
-        .replace(/\s*;\s*/g, ";")
-        .replace(/\s*:\s*/g, ":")
-        .replace(/\s*,\s*/g, ",")
-        // Remove trailing semicolons before closing braces
-        .replace(/;}/g, "}")
-        // Remove last semicolon in declaration block
-        .replace(/;(\s*})/g, "$1")
-        .trim()
-    )
-  }
-
-  const minifyHTML = (code: string): string => {
-    return (
-      code
-        // Remove HTML comments
-        .replace(/<!--[\s\S]*?-->/g, "")
-        // Remove unnecessary whitespace between tags
-        .replace(/>\s+</g, "><")
-        // Remove whitespace at the beginning and end of lines
-        .replace(/^\s+|\s+$/gm, "")
-        // Collapse multiple spaces into one
-        .replace(/\s+/g, " ")
-        // Remove whitespace around = in attributes
-        .replace(/\s*=\s*/g, "=")
-        // Remove quotes around single-word attribute values (when safe)
-        .replace(/=["']([a-zA-Z0-9-_]+)["']/g, "=$1")
-        .trim()
-    )
-  }
 
   const handleInputChange = (value: string) => {
     setInput(value)

@@ -127,15 +127,20 @@ function CommandMenuDialog({
 
   React.useEffect(() => {
     if (open) {
-      setQuery("")
-      setActiveIndex(0)
       requestAnimationFrame(() => inputRef.current?.focus())
     }
   }, [open])
 
-  React.useEffect(() => {
-    setActiveIndex(0)
-  }, [query])
+  const handleOpenChange = React.useCallback(
+    (nextOpen: boolean) => {
+      if (nextOpen) {
+        setQuery("")
+        setActiveIndex(0)
+      }
+      onOpenChange(nextOpen)
+    },
+    [onOpenChange]
+  )
 
   const navigateTo = React.useCallback(
     (path: string) => {
@@ -165,7 +170,7 @@ function CommandMenuDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         side="top"
         onKeyDown={handleKeyDown}
@@ -187,7 +192,10 @@ function CommandMenuDialog({
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setActiveIndex(0)
+            }}
             placeholder="Search utilities"
             aria-label="Search utilities"
             className="text-foreground placeholder:text-subtle-foreground flex-1 bg-transparent text-sm outline-none"

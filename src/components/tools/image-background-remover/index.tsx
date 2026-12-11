@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import ImagePreview from "next/image"
 import {
   Download,
@@ -21,10 +21,6 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { FeatureGrid, ToolLayout } from "@/components/common"
-
-// Model loading state
-const modelLoadingState = false
-const modelLoadedState = false
 
 interface ProcessedImage {
   id: string
@@ -61,6 +57,24 @@ export function ImageBackgroundRemover() {
   const [modelLoading, setModelLoading] = useState(false)
   const [modelLoaded, setModelLoaded] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const imagesRef = useRef<ProcessedImage[]>([])
+
+  useEffect(() => {
+    imagesRef.current = images
+  }, [images])
+
+  useEffect(() => {
+    return () => {
+      imagesRef.current.forEach((img) => {
+        if (img.originalUrl.startsWith("blob:")) {
+          URL.revokeObjectURL(img.originalUrl)
+        }
+        if (img.processedUrl?.startsWith("blob:")) {
+          URL.revokeObjectURL(img.processedUrl)
+        }
+      })
+    }
+  }, [])
 
   const handleFileUpload = useCallback((files: FileList | null) => {
     if (!files) return
@@ -68,7 +82,10 @@ export function ImageBackgroundRemover() {
     const newImages: ProcessedImage[] = Array.from(files)
       .filter((file) => file.type.startsWith("image/"))
       .map((file) => ({
-        id: Math.random().toString(36).substr(2, 9),
+        id:
+          typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`,
         originalFile: file,
         originalUrl: URL.createObjectURL(file),
         isProcessing: false,
@@ -120,16 +137,16 @@ export function ImageBackgroundRemover() {
   )
 
   const removeImage = (id: string) => {
-    setImages((prev) => {
-      const image = prev.find((img) => img.id === id)
-      if (image) {
-        URL.revokeObjectURL(image.originalUrl)
-        if (image.processedUrl) {
-          URL.revokeObjectURL(image.processedUrl)
-        }
+    const target = imagesRef.current.find((img) => img.id === id)
+    if (target) {
+      if (target.originalUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(target.originalUrl)
       }
-      return prev.filter((img) => img.id !== id)
-    })
+      if (target.processedUrl?.startsWith("blob:")) {
+        URL.revokeObjectURL(target.processedUrl)
+      }
+    }
+    setImages((prev) => prev.filter((img) => img.id !== id))
   }
 
   const processImage = async (image: ProcessedImage) => {
@@ -226,6 +243,7 @@ export function ImageBackgroundRemover() {
       }
     } catch (error) {
       console.error("AI processing error:", error)
+      setModelLoading(false)
 
       // Try fallback method
       try {
@@ -345,8 +363,10 @@ export function ImageBackgroundRemover() {
 
   const clearAllImages = () => {
     images.forEach((img) => {
-      URL.revokeObjectURL(img.originalUrl)
-      if (img.processedUrl) {
+      if (img.originalUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(img.originalUrl)
+      }
+      if (img.processedUrl?.startsWith("blob:")) {
         URL.revokeObjectURL(img.processedUrl)
       }
     })
@@ -354,11 +374,11 @@ export function ImageBackgroundRemover() {
   }
 
   // Add paste event listener
-  useState(() => {
+  useEffect(() => {
     const handlePasteEvent = (e: ClipboardEvent) => handlePaste(e)
     window.addEventListener("paste", handlePasteEvent)
     return () => window.removeEventListener("paste", handlePasteEvent)
-  })
+  }, [handlePaste])
 
   const features = [
     {

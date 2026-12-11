@@ -43,22 +43,19 @@ export function Tools() {
     return TOOL_CATEGORIES.filter((cat) => present.has(cat))
   }, [statusScopedTools])
 
-  React.useEffect(() => {
-    if (
-      selectedCategory &&
-      !categoriesForStatus.includes(
-        selectedCategory as (typeof TOOL_CATEGORIES)[number]
-      )
-    ) {
-      setSelectedCategory(null)
-    }
-  }, [categoriesForStatus, selectedCategory])
+  const activeCategory =
+    selectedCategory &&
+    categoriesForStatus.includes(
+      selectedCategory as (typeof TOOL_CATEGORIES)[number]
+    )
+      ? selectedCategory
+      : null
 
   const filteredTools = React.useMemo(() => {
     let filtered = statusScopedTools
 
-    if (selectedCategory) {
-      filtered = filtered.filter((tool) => tool.category === selectedCategory)
+    if (activeCategory) {
+      filtered = filtered.filter((tool) => tool.category === activeCategory)
     }
 
     if (searchQuery.trim()) {
@@ -73,7 +70,7 @@ export function Tools() {
     }
 
     return filtered
-  }, [statusScopedTools, searchQuery, selectedCategory])
+  }, [statusScopedTools, searchQuery, activeCategory])
 
   const toolsByCategory = React.useMemo(() => {
     const grouped: Record<string, typeof TOOLS> = {}

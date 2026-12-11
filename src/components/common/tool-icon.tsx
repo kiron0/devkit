@@ -1,3 +1,4 @@
+import * as React from "react"
 import {
   CATEGORY_ICON_MAP,
   TOOL_ICON_MAP,
@@ -34,13 +35,10 @@ interface ToolIconProps {
 }
 
 export function ToolIcon({ toolId, category, className }: ToolIconProps) {
-  const Icon = getToolCustomIcon(toolId, category)
-  return (
-    <Icon
-      className={cn("size-4 shrink-0", className)}
-      aria-hidden="true"
-    />
-  )
+  return React.createElement(getToolCustomIcon(toolId, category), {
+    className: cn("size-4 shrink-0", className),
+    "aria-hidden": true,
+  })
 }
 
 interface CategoryIconProps {
@@ -49,11 +47,8 @@ interface CategoryIconProps {
 }
 
 export function CategoryIcon({ category, className }: CategoryIconProps) {
-  const Icon = getCategoryCustomIcon(category)
-  return (
-    <Icon
-      className={cn("size-4 shrink-0", className)}
-      aria-hidden="true"
-    />
-  )
+  return React.createElement(getCategoryCustomIcon(category), {
+    className: cn("size-4 shrink-0", className),
+    "aria-hidden": true,
+  })
 }

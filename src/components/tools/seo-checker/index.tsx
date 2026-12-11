@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import axios from "axios"
 import {
   AlertCircle,
@@ -236,6 +236,16 @@ export function SEOChecker() {
     new Set()
   )
   const [progress, setProgress] = useState(0)
+  const progressTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (progressTimerRef.current) {
+        clearInterval(progressTimerRef.current)
+        progressTimerRef.current = null
+      }
+    }
+  }, [])
 
   const toggleSection = (section: string) => {
     const newExpanded = new Set(expandedSections)
@@ -314,13 +324,15 @@ export function SEOChecker() {
 
     try {
       setProgress(10)
-      const timer = setInterval(() => {
+      if (progressTimerRef.current) {
+        clearInterval(progressTimerRef.current)
+      }
+      progressTimerRef.current = setInterval(() => {
         setProgress((prev) => (prev < 90 ? prev + 5 : prev))
       }, 300)
 
       const response = await axios.post("/api/seo-checker", { url })
 
-      clearInterval(timer)
       setProgress(100)
 
       if (response.status < 200 || response.status >= 300) {
@@ -336,10 +348,24 @@ export function SEOChecker() {
       setResult(data)
       setSeoScore(calculateSEOScore(data))
     } catch (err) {
+      const apiError =
+        typeof err === "object" &&
+        err !== null &&
+        "response" in err &&
+        typeof (err as { response?: { data?: { error?: unknown } } }).response
+          ?.data?.error === "string"
+          ? (err as { response: { data: { error: string } } }).response.data
+              .error
+          : null
       setError(
-        err instanceof Error ? err.message : "An unexpected error occurred"
+        apiError ||
+          (err instanceof Error ? err.message : "An unexpected error occurred")
       )
     } finally {
+      if (progressTimerRef.current) {
+        clearInterval(progressTimerRef.current)
+        progressTimerRef.current = null
+      }
       setIsLoading(false)
     }
   }
@@ -372,10 +398,13 @@ export function SEOChecker() {
   }
 
   const formatFileSize = (bytes: number) => {
-    if (bytes === 0) return "0 Bytes"
+    if (!Number.isFinite(bytes) || bytes <= 0) return "0 Bytes"
     const k = 1024
     const sizes = ["Bytes", "KB", "MB", "GB"]
-    const i = Math.floor(Math.log(bytes) / Math.log(k))
+    const i = Math.min(
+      Math.floor(Math.log(bytes) / Math.log(k)),
+      sizes.length - 1
+    )
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i]
   }
 
@@ -419,13 +448,19 @@ ${result.httpsCheck.message}
 ${result.resourceHttpsCheck.message}
     `
 
+    let hostname = "report"
+    try {
+      hostname = new URL(result.finalUrl).hostname
+    } catch {
+      hostname = "report"
+    }
     const blob = new Blob([report], { type: "text/plain" })
-    const url = URL.createObjectURL(blob)
+    const downloadUrl = URL.createObjectURL(blob)
     const a = document.createElement("a")
-    a.href = url
-    a.download = `seo-report-${new URL(result.finalUrl).hostname}.txt`
+    a.href = downloadUrl
+    a.download = `seo-report-${hostname}.txt`
     a.click()
-    URL.revokeObjectURL(url)
+    URL.revokeObjectURL(downloadUrl)
   }
 
   const features = [

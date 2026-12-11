@@ -350,7 +350,7 @@ module.exports = {
       .join("&")}&display=swap`
   }
 
-  const getCategoryIcon = (_category: string) => {
+  const getCategoryIcon = () => {
     return null
   }
 
@@ -466,7 +466,7 @@ module.exports = {
                         variant="outline"
                         className="flex items-center gap-1"
                       >
-                        {getCategoryIcon(pairing.category)}
+                        {getCategoryIcon()}
                         {pairing.category}
                       </Badge>
                     </div>

@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 import { colorUtils } from "@/utils"
 import { Palette, RefreshCw } from "@/components/icons"
 
@@ -73,83 +73,99 @@ export function ColorConverter() {
   )
 
   // Enhanced palette generation with OKLCH-based harmonies
+  const computeHarmonyPalette = useCallback(
+    (oklch: { l: number; c: number; h: number }): string[] => {
+      const baseHue = oklch.h
+      const baseLightness = oklch.l
+      const baseChroma = oklch.c
+      const colors = []
+
+      // Complementary
+      const compHue = (baseHue + 180) % 360
+      const compRgb = colorUtils.oklchToRgb(baseLightness, baseChroma, compHue)
+      colors.push(colorUtils.rgbToHex(compRgb.r, compRgb.g, compRgb.b))
+
+      // Triadic
+      const triadic1Rgb = colorUtils.oklchToRgb(
+        baseLightness,
+        baseChroma,
+        (baseHue + 120) % 360
+      )
+      colors.push(
+        colorUtils.rgbToHex(triadic1Rgb.r, triadic1Rgb.g, triadic1Rgb.b)
+      )
+      const triadic2Rgb = colorUtils.oklchToRgb(
+        baseLightness,
+        baseChroma,
+        (baseHue + 240) % 360
+      )
+      colors.push(
+        colorUtils.rgbToHex(triadic2Rgb.r, triadic2Rgb.g, triadic2Rgb.b)
+      )
+
+      // Analogous
+      const analogous1Rgb = colorUtils.oklchToRgb(
+        baseLightness,
+        baseChroma,
+        (baseHue + 30) % 360
+      )
+      colors.push(
+        colorUtils.rgbToHex(analogous1Rgb.r, analogous1Rgb.g, analogous1Rgb.b)
+      )
+      const analogous2Rgb = colorUtils.oklchToRgb(
+        baseLightness,
+        baseChroma,
+        (baseHue - 30 + 360) % 360
+      )
+      colors.push(
+        colorUtils.rgbToHex(analogous2Rgb.r, analogous2Rgb.g, analogous2Rgb.b)
+      )
+
+      // Monochromatic variations with OKLCH
+      const lighterRgb = colorUtils.oklchToRgb(
+        Math.min(baseLightness + 0.1, 1),
+        baseChroma,
+        baseHue
+      )
+      colors.push(
+        colorUtils.rgbToHex(lighterRgb.r, lighterRgb.g, lighterRgb.b)
+      )
+      const darkerRgb = colorUtils.oklchToRgb(
+        Math.max(baseLightness - 0.1, 0),
+        baseChroma,
+        baseHue
+      )
+      colors.push(colorUtils.rgbToHex(darkerRgb.r, darkerRgb.g, darkerRgb.b))
+
+      // Split-complementary
+      const split1Rgb = colorUtils.oklchToRgb(
+        baseLightness,
+        baseChroma,
+        (baseHue + 150) % 360
+      )
+      colors.push(colorUtils.rgbToHex(split1Rgb.r, split1Rgb.g, split1Rgb.b))
+      const split2Rgb = colorUtils.oklchToRgb(
+        baseLightness,
+        baseChroma,
+        (baseHue + 210) % 360
+      )
+      colors.push(colorUtils.rgbToHex(split2Rgb.r, split2Rgb.g, split2Rgb.b))
+
+      return colors.map((c) => c.toUpperCase())
+    },
+    []
+  )
+
+  const autoPalette = useMemo(
+    () => computeHarmonyPalette(color.oklch),
+    [color.oklch, computeHarmonyPalette]
+  )
+
   const generatePalette = useCallback(() => {
-    const baseHue = color.oklch.h
-    const baseLightness = color.oklch.l
-    const baseChroma = color.oklch.c
-    const colors = []
+    setPalette(computeHarmonyPalette(color.oklch))
+  }, [color.oklch, computeHarmonyPalette])
 
-    // Complementary
-    const compHue = (baseHue + 180) % 360
-    const compRgb = colorUtils.oklchToRgb(baseLightness, baseChroma, compHue)
-    colors.push(colorUtils.rgbToHex(compRgb.r, compRgb.g, compRgb.b))
-
-    // Triadic
-    const triadic1Rgb = colorUtils.oklchToRgb(
-      baseLightness,
-      baseChroma,
-      (baseHue + 120) % 360
-    )
-    colors.push(
-      colorUtils.rgbToHex(triadic1Rgb.r, triadic1Rgb.g, triadic1Rgb.b)
-    )
-    const triadic2Rgb = colorUtils.oklchToRgb(
-      baseLightness,
-      baseChroma,
-      (baseHue + 240) % 360
-    )
-    colors.push(
-      colorUtils.rgbToHex(triadic2Rgb.r, triadic2Rgb.g, triadic2Rgb.b)
-    )
-
-    // Analogous
-    const analogous1Rgb = colorUtils.oklchToRgb(
-      baseLightness,
-      baseChroma,
-      (baseHue + 30) % 360
-    )
-    colors.push(
-      colorUtils.rgbToHex(analogous1Rgb.r, analogous1Rgb.g, analogous1Rgb.b)
-    )
-    const analogous2Rgb = colorUtils.oklchToRgb(
-      baseLightness,
-      baseChroma,
-      (baseHue - 30 + 360) % 360
-    )
-    colors.push(
-      colorUtils.rgbToHex(analogous2Rgb.r, analogous2Rgb.g, analogous2Rgb.b)
-    )
-
-    // Monochromatic variations with OKLCH
-    const lighterRgb = colorUtils.oklchToRgb(
-      Math.min(baseLightness + 0.1, 1),
-      baseChroma,
-      baseHue
-    )
-    colors.push(colorUtils.rgbToHex(lighterRgb.r, lighterRgb.g, lighterRgb.b))
-    const darkerRgb = colorUtils.oklchToRgb(
-      Math.max(baseLightness - 0.1, 0),
-      baseChroma,
-      baseHue
-    )
-    colors.push(colorUtils.rgbToHex(darkerRgb.r, darkerRgb.g, darkerRgb.b))
-
-    // Split-complementary
-    const split1Rgb = colorUtils.oklchToRgb(
-      baseLightness,
-      baseChroma,
-      (baseHue + 150) % 360
-    )
-    colors.push(colorUtils.rgbToHex(split1Rgb.r, split1Rgb.g, split1Rgb.b))
-    const split2Rgb = colorUtils.oklchToRgb(
-      baseLightness,
-      baseChroma,
-      (baseHue + 210) % 360
-    )
-    colors.push(colorUtils.rgbToHex(split2Rgb.r, split2Rgb.g, split2Rgb.b))
-
-    setPalette(colors.map((c) => c.toUpperCase()))
-  }, [color.oklch])
+  const displayPalette = autoGenerate ? autoPalette : palette
 
   // Optimized random color generation
   const randomColor = useCallback(() => {
@@ -160,13 +176,6 @@ export function ColorConverter() {
         .padStart(6, "0")
     updateColorFromHex(randomHex)
   }, [updateColorFromHex])
-
-  // Auto-generate palette when color changes
-  useEffect(() => {
-    if (autoGenerate) {
-      generatePalette()
-    }
-  }, [color, generatePalette, autoGenerate])
 
   // Memoized preset colors for better performance
   const presetColors = useMemo(
@@ -523,7 +532,7 @@ export function ColorConverter() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-3 gap-4 sm:grid-cols-7">
-            {palette.map((paletteColor, index) => (
+            {displayPalette.map((paletteColor, index) => (
               <div key={index} className="space-y-2 text-center">
                 <button
                   className="h-16 w-full rounded-[8px] border border-border transition-opacity duration-150 hover:opacity-85"

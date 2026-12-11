@@ -39,12 +39,11 @@ export function Bip39Passphrase() {
     wordCount: number
   }>({ seedHex: "", entropyBits: 128, wordCount: 12 })
 
+  const hasMnemonic = mnemonic.trim().length > 0
+
   useEffect(() => {
     let cancelled = false
-    if (!mnemonic.trim()) {
-      setSeedInfo({ seedHex: "", entropyBits: 0, wordCount: 0 })
-      return
-    }
+    if (!hasMnemonic) return
     deriveBip39Seed(mnemonic, passphrase).then((res) => {
       if (!cancelled) {
         setSeedInfo({
@@ -57,7 +56,11 @@ export function Bip39Passphrase() {
     return () => {
       cancelled = true
     }
-  }, [mnemonic, passphrase])
+  }, [mnemonic, passphrase, hasMnemonic])
+
+  const effectiveSeedInfo = hasMnemonic
+    ? seedInfo
+    : { seedHex: "", entropyBits: 0, wordCount: 0 }
 
   const words = mnemonic.trim().split(/\s+/).filter(Boolean)
   const features = getCommonFeatures(["PRIVACY", "COPY_READY", "REAL_TIME"])
@@ -110,7 +113,8 @@ export function Bip39Passphrase() {
                   Mnemonic Words
                 </CardTitle>
                 <Badge variant="outline">
-                  {seedInfo.wordCount} words · ~{seedInfo.entropyBits}-bit
+                  {effectiveSeedInfo.wordCount} words · ~
+                  {effectiveSeedInfo.entropyBits}-bit
                 </Badge>
               </div>
             </CardHeader>
@@ -165,12 +169,12 @@ export function Bip39Passphrase() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="bip39-seed">Derived Seed (128 hex chars)</Label>
-                  <CopyButton text={seedInfo.seedHex} />
+                  <CopyButton text={effectiveSeedInfo.seedHex} />
                 </div>
                 <Textarea
                   id="bip39-seed"
                   readOnly
-                  value={seedInfo.seedHex}
+                  value={effectiveSeedInfo.seedHex}
                   className="min-h-[120px] font-mono text-xs break-all"
                 />
               </div>

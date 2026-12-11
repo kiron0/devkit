@@ -347,7 +347,7 @@ export function detectImageMimeFromBase64(input: string): {
   }
 
   const dataMatch = trimmed.match(/^data:(image\/[a-z0-9+.-]+)(?:;[^,]*)?;base64,([\s\S]+)$/i)
-  let declaredMime = dataMatch?.[1]?.toLowerCase() ?? ""
+  const declaredMime = dataMatch?.[1]?.toLowerCase() ?? ""
   const cleanBase64 = (dataMatch ? dataMatch[2] : trimmed).replace(/\s+/g, "")
 
   let bytes: Uint8Array

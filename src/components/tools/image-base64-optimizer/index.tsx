@@ -45,6 +45,7 @@ export function ImageBase64Optimizer() {
   const [quality, setQuality] = useState(75)
   const [maxWidth, setMaxWidth] = useState(512)
   const [rasterOut, setRasterOut] = useState<string>("")
+  const [optimizeError, setOptimizeError] = useState<string>("")
 
   const detected = useMemo(() => detectImageMimeFromBase64(input), [input])
   const svgOpt = useMemo(
@@ -65,17 +66,26 @@ export function ImageBase64Optimizer() {
 
   const handleOptimize = async () => {
     if (!detected.valid) return
+    setOptimizeError("")
     if (detected.mime === "image/svg+xml") {
       setRasterOut("")
       return
     }
-    const res = await reencodeImageDataUrl(detected.dataUrl, {
-      format: targetFormat,
-      quality: quality / 100,
-      maxWidth,
-      maxHeight: maxWidth,
-    })
-    setRasterOut(res.dataUrl)
+    const clampedQuality = Math.min(100, Math.max(10, quality))
+    const clampedMaxWidth = Math.min(4096, Math.max(16, maxWidth))
+    try {
+      const res = await reencodeImageDataUrl(detected.dataUrl, {
+        format: targetFormat,
+        quality: clampedQuality / 100,
+        maxWidth: clampedMaxWidth,
+        maxHeight: clampedMaxWidth,
+      })
+      setRasterOut(res.dataUrl)
+    } catch (err) {
+      setOptimizeError(
+        err instanceof Error ? err.message : "Failed to optimize image"
+      )
+    }
   }
 
   const features = getCommonFeatures(["PRIVACY", "COPY_READY", "REAL_TIME"])
@@ -144,8 +154,9 @@ export function ImageBase64Optimizer() {
           <Button
             variant="outline"
             onClick={() => {
-              setInput(SAMPLE_SVG_B64)
-              setRasterOut("")
+                setInput(SAMPLE_SVG_B64)
+                setRasterOut("")
+                setOptimizeError("")
             }}
           >
             <RotateCcw className="h-4 w-4" />
@@ -172,6 +183,7 @@ export function ImageBase64Optimizer() {
                 onChange={(e) => {
                   setInput(e.target.value)
                   setRasterOut("")
+                  setOptimizeError("")
                 }}
                 className="min-h-[240px] font-mono text-xs break-all"
               />
@@ -192,7 +204,12 @@ export function ImageBase64Optimizer() {
                 </div>
               </div>
             </CardHeader>
-            <CardContent className="pt-0">
+            <CardContent className="space-y-3 pt-0">
+              {optimizeError && (
+                <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+                  {optimizeError}
+                </div>
+              )}
               {detected.valid ? (
                 <Textarea
                   aria-label="Optimized Base64 Output"

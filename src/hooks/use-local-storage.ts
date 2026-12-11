@@ -33,18 +33,18 @@ export function useLocalStorage<T>(
   const setValue = useCallback(
     (value: T | ((prev: T) => T)) => {
       try {
-        const valueToStore =
-          value instanceof Function ? value(storedValue) : value
-        setStoredValue(valueToStore)
-
-        if (typeof window !== "undefined") {
-          window.localStorage.setItem(key, serialize(valueToStore))
-        }
+        setStoredValue((prev) => {
+          const valueToStore = value instanceof Function ? value(prev) : value
+          if (typeof window !== "undefined") {
+            window.localStorage.setItem(key, serialize(valueToStore))
+          }
+          return valueToStore
+        })
       } catch (error) {
         console.warn(`Error setting localStorage key "${key}":`, error)
       }
     },
-    [key, serialize, storedValue]
+    [key, serialize]
   )
 
   // Remove value from localStorage

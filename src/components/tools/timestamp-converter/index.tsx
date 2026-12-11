@@ -205,10 +205,16 @@ export function TimestampConverter() {
 
   // Update current time every second
   useEffect(() => {
-    handleCurrentTime()
-    const interval = setInterval(handleCurrentTime, 1000)
-    return () => clearInterval(interval)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const initial = setTimeout(() => {
+      setCurrentTime(formatTimestamp(Date.now()))
+    }, 0)
+    const interval = setInterval(() => {
+      setCurrentTime(formatTimestamp(Date.now()))
+    }, 1000)
+    return () => {
+      clearTimeout(initial)
+      clearInterval(interval)
+    }
   }, [formatTimestamp])
 
   const features = getCommonFeatures([

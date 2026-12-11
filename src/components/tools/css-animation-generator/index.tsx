@@ -791,7 +791,11 @@ ${keyframesCSS}
                   </div>
                 </div>
 
-                <style dangerouslySetInnerHTML={{ __html: generateCSS() }} />
+                <style
+                  dangerouslySetInnerHTML={{
+                    __html: generateCSS().replace(/</g, "\\3C "),
+                  }}
+                />
               </CardContent>
             </Card>
           </TabsContent>

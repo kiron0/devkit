@@ -117,7 +117,6 @@ const DEFAULT_OPTIONS: QROptions = {
 
 export function QRGenerator() {
   const [options, setOptions] = useState<QROptions>(DEFAULT_OPTIONS)
-  const [qrCode, setQrCode] = useState<QRCodeStyling | null>(null)
   const [logoSrc, setLogoSrc] = useState<string>("")
   const [croppedImage, setCroppedImage] = useState<string>("")
   const [showCropDialog, setShowCropDialog] = useState(false)
@@ -131,6 +130,8 @@ export function QRGenerator() {
   const [roundLogo, setRoundLogo] = useState(false)
   const [logoRadiusPercent, setLogoRadiusPercent] = useState(30) // 0-50%
 
+  const qrCodeRef = useRef<QRCodeStyling | null>(null)
+  const hasCroppedImageRef = useRef(false)
   const qrRef = useRef<HTMLDivElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -212,18 +213,25 @@ export function QRGenerator() {
     if (typeof window === "undefined") return
 
     const qr = new QRCodeStyling(DEFAULT_OPTIONS)
-    setQrCode(qr)
+    qrCodeRef.current = qr
+    const container = qrRef.current
 
-    if (qrRef.current) {
-      qrRef.current.innerHTML = ""
-      qr.append(qrRef.current)
+    if (container) {
+      container.innerHTML = ""
+      qr.append(container)
+    }
+
+    return () => {
+      if (container) {
+        container.innerHTML = ""
+      }
+      qrCodeRef.current = null
     }
   }, [])
 
   useEffect(() => {
-    if (!qrCode) return
-    qrCode.update(options)
-  }, [options, qrCode])
+    qrCodeRef.current?.update(options)
+  }, [options])
 
   const handleDataChange = (value: string) => {
     setOptions((prev) => ({ ...prev, data: value }))
@@ -270,6 +278,7 @@ export function QRGenerator() {
         roundLogo,
         logoRadiusPercent
       )
+      hasCroppedImageRef.current = true
       setCroppedImage(croppedImageUrl)
       setOptions((prev) => ({ ...prev, image: croppedImageUrl }))
       setShowCropDialog(false)
@@ -292,7 +301,7 @@ export function QRGenerator() {
   useEffect(() => {
     let cancelled = false
     const update = async () => {
-      if (!logoSrc || !croppedAreaPixels || !croppedImage) return
+      if (!logoSrc || !croppedAreaPixels || !hasCroppedImageRef.current) return
       try {
         const url = await renderCroppedLogo(
           logoSrc,
@@ -317,11 +326,11 @@ export function QRGenerator() {
     logoRadiusPercent,
     logoSrc,
     croppedAreaPixels,
-    croppedImage,
     renderCroppedLogo,
   ])
 
   const removeLogo = () => {
+    hasCroppedImageRef.current = false
     setLogoSrc("")
     setCroppedImage("")
     // Update state so future renders know logo is removed
@@ -333,9 +342,9 @@ export function QRGenerator() {
         : undefined,
     }))
     // Proactively clear image on the underlying instance to avoid stale logo
-    if (qrCode) {
+    if (qrCodeRef.current) {
       try {
-        qrCode.update({ image: "" } as unknown as QROptions)
+        qrCodeRef.current.update({ image: "" } as unknown as QROptions)
       } catch {
         // ignore
       }
@@ -343,16 +352,16 @@ export function QRGenerator() {
   }
 
   const handleDownload = async (format: "png" | "jpg") => {
-    if (!qrCode) return
+    if (!qrCodeRef.current) return
 
     try {
       if (format === "png") {
-        await qrCode.download({
+        await qrCodeRef.current.download({
           name: `qr-code-${Date.now()}`,
           extension: "png",
         })
       } else {
-        await qrCode.download({
+        await qrCodeRef.current.download({
           name: `qr-code-${Date.now()}`,
           extension: "jpeg",
         })

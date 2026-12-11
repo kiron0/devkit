@@ -81,6 +81,31 @@ const REVERSE_MORSE_MAP: { [key: string]: string } = Object.fromEntries(
   Object.entries(MORSE_CODE_MAP).map(([key, value]) => [value, key])
 )
 
+function textToMorse(text: string): string {
+  if (!text.trim()) return ""
+
+  return text
+    .toUpperCase()
+    .split("")
+    .map((char) => {
+      if (char === " ") return "/"
+      return MORSE_CODE_MAP[char] || char
+    })
+    .join(" ")
+}
+
+function morseToText(morse: string): string {
+  if (!morse.trim()) return ""
+
+  return morse
+    .split(" ")
+    .map((code) => {
+      if (code === "/") return " "
+      return REVERSE_MORSE_MAP[code] || code
+    })
+    .join("")
+}
+
 export function MorseCodeTranslator() {
   const [inputText, setInputText] = useState("Hello World")
   const [outputText, setOutputText] = useState("")
@@ -98,31 +123,6 @@ export function MorseCodeTranslator() {
     return () => clearTimeout(timeoutId)
   }, [inputText, isEncoding])
 
-  const textToMorse = (text: string): string => {
-    if (!text.trim()) return ""
-
-    return text
-      .toUpperCase()
-      .split("")
-      .map((char) => {
-        if (char === " ") return "/"
-        return MORSE_CODE_MAP[char] || char
-      })
-      .join(" ")
-  }
-
-  const morseToText = (morse: string): string => {
-    if (!morse.trim()) return ""
-
-    return morse
-      .split(" ")
-      .map((code) => {
-        if (code === "/") return " "
-        return REVERSE_MORSE_MAP[code] || code
-      })
-      .join("")
-  }
-
   const copyToClipboard = async (text: string) => {
     if (!text.trim()) {
       toast({
@@ -133,11 +133,19 @@ export function MorseCodeTranslator() {
       return
     }
 
-    await navigator.clipboard.writeText(text)
-    toast({
-      title: "Copied",
-      description: "Text has been copied to clipboard",
-    })
+    try {
+      await navigator.clipboard.writeText(text)
+      toast({
+        title: "Copied",
+        description: "Text has been copied to clipboard",
+      })
+    } catch {
+      toast({
+        title: "Copy failed",
+        description: "Clipboard permission was denied",
+        variant: "destructive",
+      })
+    }
   }
 
   const swapMode = () => {
