@@ -5,6 +5,7 @@ import { Route } from "next"
 import Link from "next/link"
 import { Config } from "@/config"
 
+import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Sheet,
@@ -16,9 +17,27 @@ import {
 import { Kbd, Logo, ThemeSwitcher, useCommandMenu } from "@/components/common"
 import { GitHub, Menu, Search } from "@/components/icons"
 
+function subscribeScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true })
+  return () => window.removeEventListener("scroll", callback)
+}
+
+function getScrollSnapshot() {
+  return window.scrollY > 0
+}
+
+function getServerScrollSnapshot() {
+  return false
+}
+
 export function Header() {
   const [isOpen, setIsOpen] = React.useState(false)
   const { setOpen: setCommandOpen } = useCommandMenu()
+  const isScrolled = React.useSyncExternalStore(
+    subscribeScroll,
+    getScrollSnapshot,
+    getServerScrollSnapshot
+  )
 
   const scrollToSection = (id: string) => {
     setIsOpen(false)
@@ -28,7 +47,14 @@ export function Header() {
   }
 
   return (
-    <header className="border-border bg-background/85 fixed top-0 z-50 w-full border-b backdrop-blur-md">
+    <header
+      className={cn(
+        "fixed top-0 z-50 w-full border-b transition-[background-color,border-color,backdrop-filter] duration-200",
+        isScrolled
+          ? "border-border bg-background/85 backdrop-blur-md"
+          : "border-transparent bg-transparent"
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2.5">
