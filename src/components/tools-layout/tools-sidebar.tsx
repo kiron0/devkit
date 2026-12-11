@@ -111,18 +111,6 @@ export function ToolsSidebar({
             Navigation
           </SidebarGroupLabel>
           <SidebarMenu className="gap-0.5">
-            <SidebarMenuItem key="home">
-              <SidebarMenuButton
-                asChild
-                tooltip="Home"
-                className="text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground h-8 gap-2.5 rounded-[8px] px-2 transition-colors duration-150"
-              >
-                <Link href="/" onClick={() => handleToolClick(null)}>
-                  <Home className="text-subtle-foreground size-4 shrink-0 stroke-[1.5]" />
-                  <span className="text-sm">Home</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
             <SidebarMenuItem key="tools">
               <SidebarMenuButton
                 isActive={isToolsPage}

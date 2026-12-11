@@ -55,6 +55,14 @@ export function Header() {
     }, 80)
   }
 
+  const handleBrandClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setIsOpen(false)
+    if (window.location.pathname === "/") {
+      event.preventDefault()
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
+  }
+
   return (
     <header
       className={cn(
@@ -66,7 +74,11 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
         <div className="flex items-center gap-8">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link
+            href="/"
+            onClick={handleBrandClick}
+            className="flex items-center gap-2.5"
+          >
             <Logo className="size-6" priority />
             <span className="text-foreground text-[16px] font-medium tracking-[-0.01em]">
               {Config.title}
@@ -157,9 +169,15 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-80 gap-0 p-0 sm:max-w-xs">
               <SheetHeader className="border-border border-b px-5 py-4 text-left">
-                <SheetTitle className="flex items-center gap-2.5 text-base font-medium">
-                  <Logo className="size-5" />
-                  <span>{Config.title}</span>
+                <SheetTitle className="text-base font-medium">
+                  <Link
+                    href="/"
+                    onClick={handleBrandClick}
+                    className="inline-flex items-center gap-2.5"
+                  >
+                    <Logo className="size-5" />
+                    <span>{Config.title}</span>
+                  </Link>
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-1 flex-col justify-between p-4">

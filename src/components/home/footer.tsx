@@ -17,7 +17,16 @@ export function Footer() {
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3 sm:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2.5">
+            <Link
+              href="/"
+              onClick={(event) => {
+                if (window.location.pathname === "/") {
+                  event.preventDefault()
+                  window.scrollTo({ top: 0, behavior: "smooth" })
+                }
+              }}
+              className="inline-flex items-center gap-2.5"
+            >
               <Logo className="size-6" />
               <span className="text-foreground text-[15px] font-medium">
                 {Config.title}

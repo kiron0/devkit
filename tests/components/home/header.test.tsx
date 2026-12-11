@@ -86,4 +86,19 @@ describe("Home Header", () => {
     expect(menuView.container.querySelectorAll("circle")).toHaveLength(2)
     expect(moreView.container.querySelectorAll("circle")).toHaveLength(6)
   })
+
+  test("scrolls to top when clicking navbar brand icon on the home page", () => {
+    const scrollToSpy = vi
+      .spyOn(window, "scrollTo")
+      .mockImplementation(() => {})
+    window.history.replaceState({}, "", "/")
+
+    render(<Header />)
+
+    const brandLinks = screen.getAllByRole("link", { name: /DevKit/i })
+    fireEvent.click(brandLinks[0])
+
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, behavior: "smooth" })
+    scrollToSpy.mockRestore()
+  })
 })

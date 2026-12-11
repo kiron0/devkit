@@ -85,9 +85,17 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
                       </Link>
                     </BreadcrumbLink>
                   ) : (
-                    <BreadcrumbPage className="text-foreground flex items-center gap-1.5 font-medium">
-                      <LayoutGrid className="text-subtle-foreground size-3.5 stroke-[1.5]" />
-                      <span>Workbench</span>
+                    <BreadcrumbPage className="text-foreground font-medium">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          window.scrollTo({ top: 0, behavior: "smooth" })
+                        }
+                        className="hover:text-muted-foreground flex cursor-pointer items-center gap-1.5 transition-colors duration-150"
+                      >
+                        <LayoutGrid className="text-subtle-foreground size-3.5 stroke-[1.5]" />
+                        <span>Workbench</span>
+                      </button>
                     </BreadcrumbPage>
                   )}
                 </BreadcrumbItem>
