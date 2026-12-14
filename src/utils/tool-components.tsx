@@ -821,6 +821,70 @@ const TOOL_LOADERS: Record<
     import("@/components/tools/pdf-inspector").then((m) => ({
       default: m.PdfInspector,
     })),
+  "totp-generator": () =>
+    import("@/components/tools/totp-generator").then((m) => ({
+      default: m.TotpGenerator,
+    })),
+  "x509-certificate-decoder": () =>
+    import("@/components/tools/x509-certificate-decoder").then((m) => ({
+      default: m.X509CertificateDecoder,
+    })),
+  "key-pair-generator": () =>
+    import("@/components/tools/key-pair-generator").then((m) => ({
+      default: m.KeyPairGenerator,
+    })),
+  "iban-validator": () =>
+    import("@/components/tools/iban-validator").then((m) => ({
+      default: m.IbanValidator,
+    })),
+  "json-to-schema-code": () =>
+    import("@/components/tools/json-to-schema-code").then((m) => ({
+      default: m.JsonToSchemaCode,
+    })),
+  "toml-converter": () =>
+    import("@/components/tools/toml-converter").then((m) => ({
+      default: m.TomlConverter,
+    })),
+  "docker-run-to-compose": () =>
+    import("@/components/tools/docker-run-to-compose").then((m) => ({
+      default: m.DockerRunToCompose,
+    })),
+  "json-diff-path": () =>
+    import("@/components/tools/json-diff-path").then((m) => ({
+      default: m.JsonDiffPath,
+    })),
+  "robots-txt-generator": () =>
+    import("@/components/tools/robots-txt-generator").then((m) => ({
+      default: m.RobotsTxtGenerator,
+    })),
+  "sitemap-generator": () =>
+    import("@/components/tools/sitemap-generator").then((m) => ({
+      default: m.SitemapGenerator,
+    })),
+  "wifi-qr-generator": () =>
+    import("@/components/tools/wifi-qr-generator").then((m) => ({
+      default: m.WifiQrGenerator,
+    })),
+  "env-converter": () =>
+    import("@/components/tools/env-converter").then((m) => ({
+      default: m.EnvConverter,
+    })),
+  "cubic-bezier-editor": () =>
+    import("@/components/tools/cubic-bezier-editor").then((m) => ({
+      default: m.CubicBezierEditor,
+    })),
+  "math-percentage-calculator": () =>
+    import("@/components/tools/math-percentage-calculator").then((m) => ({
+      default: m.MathPercentageCalculator,
+    })),
+  "markdown-table-generator": () =>
+    import("@/components/tools/markdown-table-generator").then((m) => ({
+      default: m.MarkdownTableGenerator,
+    })),
+  "roman-numeral-converter": () =>
+    import("@/components/tools/roman-numeral-converter").then((m) => ({
+      default: m.RomanNumeralConverter,
+    })),
 }
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = Object.fromEntries(

@@ -12,7 +12,7 @@ Offline-first browser workbench with **202 utilities across 23 categories**. Eve
 
 - **Local Execution**: Files, text, images, and PDFs stay on your device without server round-trips.
 - **Fast Navigation**: Press `⌘K` (macOS) or `Ctrl+K` (Windows/Linux) to jump directly to any utility, or filter tools by category.
-- **No Accounts or Tracking**: Instant access to all 202 tools with dark and light themes included.
+- **No Accounts or Tracking**: Instant access to all 218 tools with dark and light themes included.
 
 ---
 
@@ -20,13 +20,13 @@ Offline-first browser workbench with **202 utilities across 23 categories**. Eve
 
 | Domain | Included Utilities |
 | --- | --- |
-| **Developer & Debug** | UUID/ULID generators and decoders, JWT debugger, Regex tester, Cron calculator, Chmod calculator, Faker dataset builder, Git command builder, User-Agent/URL/Query parsers, Device and IP inspector |
-| **Code & Data** | Formatters and minifiers (JSON, JS, TS, HTML, CSS, SCSS, LESS, XML, SQL, GraphQL, ERB, HAML), JSON→TypeScript, JSON/CSV/YAML/PHP converters, JSON table and size explorers, Side-by-side diff viewer |
-| **Text, Readability & SEO** | Readability & CEFR scoring (Flesch-Kincaid, SMOG, Fog, ARI), Keyword & N-gram density, SERP headline analyzer, Passive voice / plain-language / typo / accessibility checkers, Markdown editor, Meta, Alt, Broken-link, and HTML-tag audits |
-| **Color & Design** | Palette generator, Image palette extractor, Contrast checker (WCAG AA/AAA), Colorblindness simulator, Color harmonies, CSS Layout/Shadow/Animation/Triangle/Glassmorphism builders, Logo/SVG maker, Pixel art editor |
+| **Developer & Debug** | UUID/ULID generators and decoders, JWT debugger, Regex tester, Cron calculator, Chmod calculator, Faker dataset builder, Git command builder, User-Agent/URL/Query parsers, Device and IP inspector, Docker run → Compose, .env converter & linter |
+| **Code & Data** | Formatters and minifiers (JSON, JS, TS, HTML, CSS, SCSS, LESS, XML, SQL, GraphQL, ERB, HAML), JSON→TypeScript, JSON/CSV/YAML/PHP converters, JSON table and size explorers, Side-by-side diff viewer, JSON → Zod/Go/Python/JSON Schema, TOML ↔ JSON/YAML, JSON structural diff & JSONPath tester |
+| **Text, Readability & SEO** | Readability & CEFR scoring (Flesch-Kincaid, SMOG, Fog, ARI), Keyword & N-gram density, SERP headline analyzer, Passive voice / plain-language / typo / accessibility checkers, Markdown editor, Meta, Alt, Broken-link, and HTML-tag audits, robots.txt generator & tester, XML sitemap generator, Markdown table generator |
+| **Color & Design** | Palette generator, Image palette extractor, Contrast checker (WCAG AA/AAA), Colorblindness simulator, Color harmonies, CSS Layout/Shadow/Animation/Triangle/Glassmorphism builders, Cubic-bezier easing editor, Logo/SVG maker, Pixel art editor |
 | **Image, Font & PDF** | Image compressor, resizer, rotator, animated GIF89a encoder, EXIF/PNG metadata inspector, Blur and exposure analyzer, Canvas redactor, Font preview/subset/glyph tools, PDF merger, splitter, comparator, HTML↔PDF, PDF document inspector |
-| **Security & Encoding** | Bcrypt, HMAC, Hash generator, PGP key generator, BIP39 passphrase, Web Crypto AES-GCM encrypt/decrypt, Basic Auth, Base64, Base58, URL, HTML Entities, Morse, ROT13 |
-| **Math & Productivity** | Unit, temperature, weight, angle, time, and CSS calculators, Golden ratio, Compound interest, Savings goal, Tip splitter, Invoice PDF builder, Countdown timer, Metronome, Instrument tuner, Text-to-Speech, Fourier visualizer, Game of Life |
+| **Security & Encoding** | Bcrypt, HMAC, Hash generator, PGP key generator, BIP39 passphrase, Web Crypto AES-GCM encrypt/decrypt, TOTP/HOTP generator, X.509 certificate & CSR decoder, RSA/ECDSA/Ed25519 key generator, IBAN validator, Basic Auth, Base64, Base58, URL, HTML Entities, Morse, ROT13 |
+| **Math & Productivity** | Unit, temperature, weight, angle, time, and CSS calculators, Golden ratio, Math & percentage calculator, Roman numeral converter, WiFi QR generator, Compound interest, Savings goal, Tip splitter, Invoice PDF builder, Countdown timer, Metronome, Instrument tuner, Text-to-Speech, Fourier visualizer, Game of Life |
 
 > **Meta Tag Checker** uses an optional fetch endpoint strictly to read `<head>` metadata when auditing an external URL.
 
