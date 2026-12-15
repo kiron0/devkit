@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { getToolStats } from "@/utils"
 
@@ -16,27 +15,11 @@ export function Hero() {
 
   return (
     <section className="relative flex flex-col justify-between overflow-hidden pt-16 lg:min-h-[100svh]">
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden bg-[#141415] dark:block"
-        aria-hidden="true"
-      >
-        <Image
-          src="/hero-bench.webp"
-          alt=""
-          fill
-          fetchPriority="high"
-          sizes="100vw"
-          className="object-cover object-right opacity-85"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#141415] via-[#141415]/85 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141415] via-[#141415]/30 to-transparent" />
-      </div>
-
       <div className="relative mx-auto w-full max-w-[1200px] flex-1 px-6 pt-12 pb-10 sm:pt-16 md:pt-20 md:pb-12">
         <svg
           aria-hidden="true"
           viewBox="0 0 480 400"
-          className="pointer-events-none absolute top-60 left-[80%] hidden w-[44%] -translate-1/2 mask-radial-[50%_50%] mask-radial-from-60% mask-radial-to-100% lg:block dark:hidden"
+          className="pointer-events-none absolute top-60 left-[80%] hidden w-[44%] -translate-1/2 mask-radial-[50%_50%] mask-radial-from-60% mask-radial-to-100% lg:block"
         >
           <defs>
             <pattern
