@@ -12,7 +12,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,json,css}\"",
     "icons": "node scripts/render-icons.mjs",
     "upgrade": "bunx --bun ncu -u && bun install",
-    "shadcn": "bunx --bun shadcn@latest add",
+    "deploy": "bun run build && GIT_DIR=/dev/null vercel --prod",
     "push": "git add . && git commit -m \"chore update\" && git push"
   },
   "dependencies": {
