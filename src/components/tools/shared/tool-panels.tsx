@@ -205,3 +205,68 @@ export function QrPreview({
     </div>
   )
 }
+
+export type FindingTone = "pass" | "info" | "warn" | "fail"
+
+const TONE_STYLE: Record<FindingTone, { label: string; className: string }> = {
+  pass: {
+    label: "Pass",
+    className:
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  },
+  info: {
+    label: "Info",
+    className: "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+  },
+  warn: {
+    label: "Warn",
+    className:
+      "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+  },
+  fail: {
+    label: "Fail",
+    className: "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300",
+  },
+}
+
+export function FindingList({
+  items,
+}: {
+  items: Array<{
+    level: FindingTone
+    title: string
+    detail?: string
+    fix?: string
+  }>
+}) {
+  if (items.length === 0) return null
+  return (
+    <ul className="divide-y rounded-md border">
+      {items.map((f, i) => (
+        <li
+          key={`${i}-${f.title}`}
+          className="grid gap-1.5 p-3 text-sm sm:grid-cols-[64px_1fr]"
+        >
+          <span
+            className={`h-fit w-fit rounded border px-1.5 py-0.5 text-xs font-medium ${TONE_STYLE[f.level].className}`}
+          >
+            {TONE_STYLE[f.level].label}
+          </span>
+          <div className="min-w-0 space-y-1">
+            <div className="font-medium break-words">{f.title}</div>
+            {f.detail && (
+              <div className="text-muted-foreground break-words">
+                {f.detail}
+              </div>
+            )}
+            {f.fix && (
+              <code className="bg-muted block rounded px-2 py-1 font-mono text-xs break-all">
+                {f.fix}
+              </code>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

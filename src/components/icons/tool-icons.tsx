@@ -1786,6 +1786,143 @@ export const ToolRomanIcon = createIcon("tool-roman", (s) => (
   </>
 ))
 
+export const ToolBitsIcon = createIcon("tool-bits", (s) => (
+  <>
+    <Duo d={squircle(3, 6, 18, 12, 3)} s={s} />
+    <path d="M7 10v4M10.5 10h1.5v4M15.5 10v4M17.5 10v4" {...s} />
+  </>
+))
+
+export const ToolChecksumIcon = createIcon("tool-checksum", (s) => (
+  <>
+    <Duo d={squircle(3.5, 3.5, 17, 17, 3.5)} s={s} />
+    <path d="M7.5 9h9M7.5 12h5" {...s} />
+    <path d="m12.5 16 1.8 1.8 3.4-3.6" {...s} />
+  </>
+))
+
+export const ToolBarcodeIcon = createIcon("tool-barcode", (s) => (
+  <>
+    <path d={squircle(3, 5, 18, 14, 2.5)} {...soft} />
+    <path d="M6 8v8M8.5 8v8M10 8v8M12.5 8v8M15 8v8M16.5 8v8M18 8v8" {...s} />
+  </>
+))
+
+export const ToolUnicodeIcon = createIcon("tool-unicode", (s) => (
+  <>
+    <Duo d={squircle(3.5, 3.5, 17, 17, 3.5)} s={s} />
+    <path d="M8 8v4.5a2.5 2.5 0 0 0 5 0V8M15.5 8v8" {...s} />
+  </>
+))
+
+export const ToolPunycodeIcon = createIcon("tool-punycode", (s) => (
+  <>
+    <DuoCircle cx={12} cy={12} r={8.5} s={s} />
+    <path
+      d="M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5M12 3.5C9.6 5.8 8.5 8.7 8.5 12s1.1 6.2 3.5 8.5"
+      {...s}
+    />
+  </>
+))
+
+export const ToolSecHeadersIcon = createIcon("tool-sec-headers", (s) => (
+  <>
+    <Duo d="M12 3 19 6v5.5c0 4.2-3 7.8-7 9.5-4-1.7-7-5.3-7-9.5V6z" s={s} />
+    <path d="M9 10h6M9 13.5h4" {...s} />
+  </>
+))
+
+export const ToolCspIcon = createIcon("tool-csp", (s) => (
+  <>
+    <Duo d="M12 3 19 6v5.5c0 4.2-3 7.8-7 9.5-4-1.7-7-5.3-7-9.5V6z" s={s} />
+    <path d="m9.5 10-2 2 2 2M14.5 10l2 2-2 2" {...s} />
+  </>
+))
+
+export const ToolSpfDmarcIcon = createIcon("tool-spf-dmarc", (s) => (
+  <>
+    <Duo d={squircle(3, 5.5, 18, 13, 3)} s={s} />
+    <path d="m3.5 7 8.5 6 8.5-6" {...s} />
+    <circle cx={18} cy={17} r={1.2} {...dot} />
+  </>
+))
+
+export const ToolEmailHeaderIcon = createIcon("tool-email-header", (s) => (
+  <>
+    <Duo d={squircle(3, 5.5, 18, 13, 3)} s={s} />
+    <path d="M6.5 9.5h4M6.5 12.5h7M6.5 15.5h5" {...s} />
+    <circle cx={16.5} cy={9.5} r={1.2} {...dot} />
+  </>
+))
+
+export const ToolGitignoreIcon = createIcon("tool-gitignore", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4, 17, 16, 3)} s={s} />
+    <path d="M7 8.5h3M7 12h6M7 15.5h4.5M14.5 14l3 3M17.5 14l-3 3" {...s} />
+  </>
+))
+
+export const ToolSqlGenIcon = createIcon("tool-sql-gen", (s) => (
+  <>
+    <path
+      d="M5 6.5c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5v11c0 1.4-3.1 2.5-7 2.5s-7-1.1-7-2.5z"
+      {...soft}
+    />
+    <ellipse cx={12} cy={6.5} rx={7} ry={2.5} {...s} />
+    <path
+      d="M5 6.5v11c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-11M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"
+      {...s}
+    />
+  </>
+))
+
+export const ToolMimeIcon = createIcon("tool-mime", (s) => (
+  <>
+    <Duo
+      d="M6 3h8l4.5 4.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"
+      s={s}
+    />
+    <path d="M14 3v4.5h4.5M8 13h8M8 16.5h5" {...s} />
+  </>
+))
+
+export const ToolTimezoneIcon = createIcon("tool-timezone", (s) => (
+  <>
+    <DuoCircle cx={12} cy={12} r={8.5} s={s} />
+    <path d="M12 7.5V12l3 2" {...s} />
+    <path d="M3.5 12h2M18.5 12h2" {...s} />
+  </>
+))
+
+export const ToolDateCalcIcon = createIcon("tool-date-calc", (s) => (
+  <>
+    <Duo d={squircle(3.5, 5, 17, 15, 3)} s={s} />
+    <path d="M3.5 9.5h17M8 3v4M16 3v4M8 14h3M9.5 12.5v3M13.5 14h3" {...s} />
+  </>
+))
+
+export const ToolLoanIcon = createIcon("tool-loan", (s) => (
+  <>
+    <Duo
+      d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"
+      s={s}
+    />
+    <path
+      d="M13.8 11.5c-.4-.7-1.1-1-1.8-1-1 0-1.8.6-1.8 1.4 0 1.9 3.6 1 3.6 2.9 0 .8-.8 1.4-1.8 1.4-.8 0-1.5-.4-1.9-1M12 9.5v1M12 16.2v1"
+      {...s}
+    />
+  </>
+))
+
+export const ToolClipPathIcon = createIcon("tool-clip-path", (s) => (
+  <>
+    <Duo d="M12 3 20 9l-3 11H7L4 9z" s={s} />
+    <circle cx={12} cy={3.5} r={1.3} {...dot} />
+    <circle cx={20} cy={9} r={1.3} {...dot} />
+    <circle cx={4} cy={9} r={1.3} {...dot} />
+  </>
+))
+
 export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "uuid-generator": ToolUuidIcon,
   "regex-tester": ToolRegexIcon,
@@ -2005,6 +2142,22 @@ export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "math-percentage-calculator": ToolMathCalcIcon,
   "markdown-table-generator": ToolMdTableIcon,
   "roman-numeral-converter": ToolRomanIcon,
+  "bitwise-float-inspector": ToolBitsIcon,
+  "checksum-calculator": ToolChecksumIcon,
+  "barcode-generator": ToolBarcodeIcon,
+  "unicode-inspector": ToolUnicodeIcon,
+  "punycode-converter": ToolPunycodeIcon,
+  "security-headers-analyzer": ToolSecHeadersIcon,
+  "csp-builder": ToolCspIcon,
+  "spf-dmarc-builder": ToolSpfDmarcIcon,
+  "email-header-analyzer": ToolEmailHeaderIcon,
+  "gitignore-generator": ToolGitignoreIcon,
+  "sql-insert-generator": ToolSqlGenIcon,
+  "mime-type-lookup": ToolMimeIcon,
+  "timezone-converter": ToolTimezoneIcon,
+  "date-calculator": ToolDateCalcIcon,
+  "loan-calculator": ToolLoanIcon,
+  "clip-path-generator": ToolClipPathIcon,
 }
 
 export const CATEGORY_ICON_MAP: Record<string, DevKitIcon> = {

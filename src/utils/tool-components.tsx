@@ -885,6 +885,70 @@ const TOOL_LOADERS: Record<
     import("@/components/tools/roman-numeral-converter").then((m) => ({
       default: m.RomanNumeralConverter,
     })),
+  "bitwise-float-inspector": () =>
+    import("@/components/tools/bitwise-float-inspector").then((m) => ({
+      default: m.BitwiseFloatInspector,
+    })),
+  "checksum-calculator": () =>
+    import("@/components/tools/checksum-calculator").then((m) => ({
+      default: m.ChecksumCalculator,
+    })),
+  "barcode-generator": () =>
+    import("@/components/tools/barcode-generator").then((m) => ({
+      default: m.BarcodeGenerator,
+    })),
+  "unicode-inspector": () =>
+    import("@/components/tools/unicode-inspector").then((m) => ({
+      default: m.UnicodeInspector,
+    })),
+  "punycode-converter": () =>
+    import("@/components/tools/punycode-converter").then((m) => ({
+      default: m.PunycodeConverter,
+    })),
+  "security-headers-analyzer": () =>
+    import("@/components/tools/security-headers-analyzer").then((m) => ({
+      default: m.SecurityHeadersAnalyzer,
+    })),
+  "csp-builder": () =>
+    import("@/components/tools/csp-builder").then((m) => ({
+      default: m.CspBuilder,
+    })),
+  "spf-dmarc-builder": () =>
+    import("@/components/tools/spf-dmarc-builder").then((m) => ({
+      default: m.SpfDmarcBuilder,
+    })),
+  "email-header-analyzer": () =>
+    import("@/components/tools/email-header-analyzer").then((m) => ({
+      default: m.EmailHeaderAnalyzer,
+    })),
+  "gitignore-generator": () =>
+    import("@/components/tools/gitignore-generator").then((m) => ({
+      default: m.GitignoreGenerator,
+    })),
+  "sql-insert-generator": () =>
+    import("@/components/tools/sql-insert-generator").then((m) => ({
+      default: m.SqlInsertGenerator,
+    })),
+  "mime-type-lookup": () =>
+    import("@/components/tools/mime-type-lookup").then((m) => ({
+      default: m.MimeTypeLookup,
+    })),
+  "timezone-converter": () =>
+    import("@/components/tools/timezone-converter").then((m) => ({
+      default: m.TimezoneConverter,
+    })),
+  "date-calculator": () =>
+    import("@/components/tools/date-calculator").then((m) => ({
+      default: m.DateCalculator,
+    })),
+  "loan-calculator": () =>
+    import("@/components/tools/loan-calculator").then((m) => ({
+      default: m.LoanCalculator,
+    })),
+  "clip-path-generator": () =>
+    import("@/components/tools/clip-path-generator").then((m) => ({
+      default: m.ClipPathGenerator,
+    })),
 }
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = Object.fromEntries(
