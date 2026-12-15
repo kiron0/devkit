@@ -17,14 +17,14 @@ export function Hero() {
   return (
     <section className="relative flex flex-col justify-between overflow-hidden pt-16 lg:min-h-[100svh]">
       <div
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#141415] opacity-0 dark:opacity-100"
+        className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden bg-[#141415] dark:block"
         aria-hidden="true"
       >
         <Image
           src="/hero-bench.webp"
-          alt="Matte graphite toolkit case with steel caliper and safety-amber bit driver on a dark workbench"
+          alt=""
           fill
-          priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-right opacity-85"
         />
@@ -32,23 +32,41 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#141415] via-[#141415]/30 to-transparent" />
       </div>
 
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 overflow-hidden lg:block dark:hidden"
-        aria-hidden="true"
-      >
-        <Image
-          src="/hero-bench.webp"
-          alt="Matte graphite toolkit case on dark workbench"
-          fill
-          priority
-          sizes="50vw"
-          className="object-cover object-right opacity-15 grayscale-[15%]"
-        />
-        <div className="from-background via-background/70 absolute inset-0 bg-gradient-to-r to-transparent" />
-        <div className="from-background to-background/60 absolute inset-0 bg-gradient-to-t via-transparent" />
-      </div>
+      <div className="relative mx-auto w-full max-w-[1200px] flex-1 px-6 pt-12 pb-10 sm:pt-16 md:pt-20 md:pb-12">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 480 400"
+          className="pointer-events-none absolute top-60 left-[80%] hidden w-[44%] -translate-1/2 mask-radial-[50%_50%] mask-radial-from-60% mask-radial-to-100% lg:block dark:hidden"
+        >
+          <defs>
+            <pattern
+              id="hero-grid"
+              width="10"
+              height="10"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="5" cy="5" r="1.4" className="fill-foreground/15" />
+            </pattern>
+            <pattern
+              id="hero-prompt"
+              width="10"
+              height="10"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="5" cy="5" r="2.8" className="fill-brand" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#hero-grid)" />
+          <path
+            d="M155 125 225 195 155 265 M245 265H335"
+            fill="none"
+            stroke="url(#hero-prompt)"
+            strokeWidth="34"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
 
-      <div className="mx-auto w-full max-w-[1200px] flex-1 px-6 pt-12 pb-10 sm:pt-16 md:pt-20 md:pb-12">
         <div className="animate-unslop-enter max-w-2xl">
           <h1 className="text-foreground text-[38px] leading-[1.04] font-medium tracking-[-0.03em] sm:text-[54px] lg:text-[64px]">
             Developer utilities that run in your browser
