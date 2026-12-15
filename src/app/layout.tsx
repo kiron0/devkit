@@ -31,6 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
       absolute: `${Config.title} - ${Config.slogan}`,
     },
     description: Config.description,
+    manifest: "/site.webmanifest",
     openGraph: {
       images: [
         {
