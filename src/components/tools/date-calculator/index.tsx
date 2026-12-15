@@ -16,6 +16,7 @@ import {
 import { useClientValue } from "@/hooks/use-client-value"
 import { Card, CardContent } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
@@ -129,12 +130,11 @@ export function DateCalculator() {
           <CardContent className="grid grid-cols-1 gap-4 pt-6 lg:grid-cols-[auto_1fr]">
             <div className="space-y-1.5">
               <Label htmlFor="dc-start">Start date</Label>
-              <Input
+              <DatePicker
                 id="dc-start"
-                type="date"
                 value={startKey}
-                onChange={(e) => setStart(e.target.value)}
-                className="w-48"
+                onChange={setStart}
+                className="w-56"
               />
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -187,12 +187,11 @@ export function DateCalculator() {
                 <div className="flex flex-wrap items-end gap-4">
                   <div className="space-y-1.5">
                     <Label htmlFor="dc-end">End date</Label>
-                    <Input
+                    <DatePicker
                       id="dc-end"
-                      type="date"
                       value={end}
-                      onChange={(e) => setEnd(e.target.value)}
-                      className="w-48"
+                      onChange={setEnd}
+                      className="w-56"
                     />
                   </div>
                   <div className="flex items-center gap-2 pb-2">
@@ -372,12 +371,12 @@ export function DateCalculator() {
               <CardContent className="space-y-4 pt-6">
                 <div className="space-y-1.5">
                   <Label htmlFor="dc-birth">Date of birth</Label>
-                  <Input
+                  <DatePicker
                     id="dc-birth"
-                    type="date"
                     value={birth}
-                    onChange={(e) => setBirth(e.target.value)}
-                    className="w-48"
+                    onChange={setBirth}
+                    className="w-56"
+                    toYear={2100}
                   />
                 </div>
                 {age ? (

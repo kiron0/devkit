@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { hashBcrypt, parseBcryptHash, verifyBcrypt } from "@/lib/tools/bcrypt"
+import { useClientValue } from "@/hooks/use-client-value"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -30,18 +31,23 @@ import {
   XCircle,
 } from "@/components/icons"
 
+let seedHash: string | null = null
+const getSeedHash = () =>
+  (seedHash ??= hashBcrypt("correct-horse-battery-staple", 8, "2b"))
+
 export function BcryptGenerator() {
   const [password, setPassword] = useState("correct-horse-battery-staple")
   const [cost, setCost] = useState(8)
   const [prefix, setPrefix] = useState<"2b" | "2a">("2b")
-  const [generatedHash, setGeneratedHash] = useState(() =>
-    hashBcrypt("correct-horse-battery-staple", 8, "2b")
-  )
+  const initialHash = useClientValue(getSeedHash, "")
+  const [newHash, setGeneratedHash] = useState<string | null>(null)
+  const generatedHash = newHash ?? initialHash
 
   const [verifyPasswordInput, setVerifyPasswordInput] = useState(
     "correct-horse-battery-staple"
   )
-  const [verifyHashInput, setVerifyHashInput] = useState(generatedHash)
+  const [typedVerifyHash, setVerifyHashInput] = useState<string | null>(null)
+  const verifyHashInput = typedVerifyHash ?? initialHash
 
   const handleGenerate = () => {
     const nextHash = hashBcrypt(password, cost, prefix)

@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react"
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -225,20 +226,18 @@ export function InvoiceGenerator() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="inv-issue">Issue Date</Label>
-                  <Input
+                  <DatePicker
                     id="inv-issue"
-                    type="date"
                     value={issueDate}
-                    onChange={(e) => setIssueDate(e.target.value)}
+                    onChange={setIssueDate}
                   />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="inv-due">Due Date</Label>
-                  <Input
+                  <DatePicker
                     id="inv-due"
-                    type="date"
                     value={dueDate}
-                    onChange={(e) => setDueDate(e.target.value)}
+                    onChange={setDueDate}
                   />
                 </div>
               </div>

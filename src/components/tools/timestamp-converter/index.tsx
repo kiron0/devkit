@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import { format } from "date-fns"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
+import { useClientValue } from "@/hooks/use-client-value"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Calendar as CalendarComponent } from "@/components/ui/calendar"
@@ -17,6 +18,14 @@ import {
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
 import { Calendar, CalendarDays, Clock, RefreshCw } from "@/components/icons"
 
+const SERVER_ZONE_INFO = { zone: "—", offset: "—" }
+let cachedZoneInfo: { zone: string; offset: string } | null = null
+const getZoneInfo = () =>
+  (cachedZoneInfo ??= {
+    zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    offset: `${new Date().getTimezoneOffset() / -60}h`,
+  })
+
 interface TimestampData {
   unix: number
   milliseconds: number
@@ -27,6 +36,7 @@ interface TimestampData {
 }
 
 export function TimestampConverter() {
+  const zoneInfo = useClientValue(getZoneInfo, SERVER_ZONE_INFO)
   const [currentTime, setCurrentTime] = useState<TimestampData | null>(null)
   const [inputTimestamp, setInputTimestamp] = useState("")
   const [inputType, setInputType] = useState<
@@ -565,15 +575,11 @@ export function TimestampConverter() {
             <CardContent className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span>Local Timezone:</span>
-                <code className="text-xs">
-                  {Intl.DateTimeFormat().resolvedOptions().timeZone}
-                </code>
+                <code className="text-xs">{zoneInfo.zone}</code>
               </div>
               <div className="flex justify-between">
                 <span>UTC Offset:</span>
-                <code className="text-xs">
-                  {new Date().getTimezoneOffset() / -60}h
-                </code>
+                <code className="text-xs">{zoneInfo.offset}</code>
               </div>
             </CardContent>
           </Card>

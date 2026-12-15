@@ -135,7 +135,7 @@ export function MathPercentageCalculator() {
               </div>
             </CardHeader>
             <CardContent className="pt-0">
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] overflow-hidden rounded-md border">
+              <div className="focus-within:border-ring focus-within:ring-ring/50 grid grid-cols-[minmax(0,1fr)_auto] overflow-hidden rounded-md border transition-[border-color,box-shadow] focus-within:ring-[3px]">
                 <Textarea
                   aria-label="Calculation sheet"
                   value={sheet}

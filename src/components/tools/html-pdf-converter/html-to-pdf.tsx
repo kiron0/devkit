@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef, useState } from "react"
 import { Config } from "@/config"
 import * as culori from "culori"
 
+import { useClientValue } from "@/hooks/use-client-value"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
@@ -53,6 +54,8 @@ function normalizeCssColors(input: string): string {
   }
   return output
 }
+
+const getIsClient = () => true
 
 function sanitizeHtmlFragment(html: string): string {
   if (!html || typeof DOMParser === "undefined") return html
@@ -258,9 +261,11 @@ export function HtmlToPdf() {
     [orientation, paperSize]
   )
 
+  const isClient = useClientValue(getIsClient, false)
   const hasDebouncedContent =
-    Boolean(debouncedHtml && debouncedHtml.trim().length > 0) ||
-    Boolean(debouncedCss && debouncedCss.trim().length > 0)
+    isClient &&
+    (Boolean(debouncedHtml && debouncedHtml.trim().length > 0) ||
+      Boolean(debouncedCss && debouncedCss.trim().length > 0))
 
   const { previewDoc, pdfStats } = useMemo(() => {
     if (!hasDebouncedContent) {

@@ -7,6 +7,7 @@ import { buildSitemap, type ChangeFreq } from "@/lib/tools/web-generators"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
@@ -135,11 +136,12 @@ export function SitemapGenerator() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="sm-lastmod">Default lastmod</Label>
-                  <Input
+                  <DatePicker
                     id="sm-lastmod"
-                    type="date"
                     value={lastmod}
-                    onChange={(e) => setLastmod(e.target.value)}
+                    onChange={setLastmod}
+                    clearable
+                    placeholder="Omit lastmod"
                   />
                 </div>
                 <div className="space-y-1.5">

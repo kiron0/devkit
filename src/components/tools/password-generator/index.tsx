@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
+import { useClientValue } from "@/hooks/use-client-value"
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -86,10 +87,14 @@ function createRandomPassword(opts: PasswordOptions): string {
   return result
 }
 
+let seedPassword: string | null = null
+const getSeedPassword = () =>
+  (seedPassword ??= createRandomPassword(DEFAULT_PASSWORD_OPTIONS))
+
 export function PasswordGenerator() {
-  const [password, setPassword] = useState(() =>
-    createRandomPassword(DEFAULT_PASSWORD_OPTIONS)
-  )
+  const initialPassword = useClientValue(getSeedPassword, "")
+  const [newPassword, setPassword] = useState<string | null>(null)
+  const password = newPassword ?? initialPassword
   const [showPassword, setShowPassword] = useState(true)
   const [history, setHistory] = useState<GeneratedPassword[]>([])
   const [options, setOptions] = useState<PasswordOptions>(

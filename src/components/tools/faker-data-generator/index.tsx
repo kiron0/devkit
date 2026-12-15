@@ -145,7 +145,7 @@ export function FakerDataGenerator() {
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="max-h-[420px] space-y-3 overflow-y-auto pt-0">
+            <CardContent className="max-h-[420px] space-y-3 overflow-y-auto py-1">
               {fields.map((field, idx) => (
                 <div key={field.id} className="flex min-w-0 items-center gap-2">
                   <Input

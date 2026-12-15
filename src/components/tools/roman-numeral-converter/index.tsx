@@ -5,6 +5,7 @@ import { useMemo, useState } from "react"
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { dateToRoman, fromRoman, toRoman } from "@/lib/tools/calc-tools"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
@@ -158,12 +159,11 @@ export function RomanNumeralConverter() {
               <Label htmlFor="roman-date" className="sr-only">
                 Date
               </Label>
-              <Input
+              <DatePicker
                 id="roman-date"
-                type="date"
                 value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="w-48"
+                onChange={setDate}
+                className="w-56"
               />
               <div className="flex items-center justify-between gap-3 rounded-lg border p-3">
                 <span className="font-serif text-xl">{dateResult || "—"}</span>

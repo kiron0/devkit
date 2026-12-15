@@ -8,6 +8,7 @@ import {
   generateBip39Phrase,
   type Bip39WordCount,
 } from "@/lib/tools/security-tools"
+import { useClientValue } from "@/hooks/use-client-value"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -29,9 +30,14 @@ import {
 } from "@/components/common"
 import { RefreshCw, ShieldCheck } from "@/components/icons"
 
+let seedPhrase: string | null = null
+const getSeedPhrase = () => (seedPhrase ??= generateBip39Phrase(12))
+
 export function Bip39Passphrase() {
   const [wordCount, setWordCount] = useState<Bip39WordCount>(12)
-  const [mnemonic, setMnemonic] = useState(() => generateBip39Phrase(12))
+  const seedMnemonic = useClientValue(getSeedPhrase, "")
+  const [typedMnemonic, setMnemonic] = useState<string | null>(null)
+  const mnemonic = typedMnemonic ?? seedMnemonic
   const [passphrase, setPassphrase] = useState("")
   const [seedInfo, setSeedInfo] = useState<{
     seedHex: string

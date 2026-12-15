@@ -44,7 +44,7 @@ function BitGrid({
     groups?.find((g) => i >= g.from && i < g.to)?.className ?? ""
   const rows = bits.match(/.{1,32}/g) ?? []
   return (
-    <div className="space-y-1.5 overflow-x-auto">
+    <div className="-m-1 space-y-1.5 overflow-x-auto p-1">
       {rows.map((row, r) => (
         <div key={r} className="flex gap-0.5">
           {[...row].map((b, c) => {
@@ -61,7 +61,7 @@ function BitGrid({
                   b === "1"
                     ? "bg-foreground text-background border-foreground"
                     : "bg-background text-muted-foreground"
-                } ${classFor(i)} ${c % 8 === 0 && c > 0 ? "ml-1.5" : ""} enabled:hover:border-ring`}
+                } ${classFor(i)} ${c % 8 === 0 && c > 0 ? "ml-1.5" : ""} enabled:hover:border-ring focus-visible:ring-ring/50 outline-none focus-visible:ring-[3px]`}
               >
                 {b}
               </button>

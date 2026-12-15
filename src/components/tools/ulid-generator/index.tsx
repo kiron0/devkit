@@ -8,6 +8,7 @@ import {
   generateUlid,
   type UlidMonotonicState,
 } from "@/lib/tools/dev-tools"
+import { useClientValue } from "@/hooks/use-client-value"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -23,6 +24,17 @@ import {
 } from "@/components/common"
 import { Hash, RefreshCw } from "@/components/icons"
 
+let seedUlids: string[] | null = null
+const getSeedUlids = () => {
+  if (!seedUlids) {
+    const state: UlidMonotonicState = { lastTime: 0, lastRandom: [] }
+    const now = Date.now()
+    seedUlids = Array.from({ length: 5 }, () => generateUlid(now, state))
+  }
+  return seedUlids
+}
+const NO_ULIDS: string[] = []
+
 export function UlidGenerator() {
   const monotonicRef = useRef<UlidMonotonicState>({
     lastTime: 0,
@@ -30,12 +42,11 @@ export function UlidGenerator() {
   })
   const [count, setCount] = useState(5)
   const [monotonic, setMonotonic] = useState(true)
-  const [ulids, setUlids] = useState<string[]>(() => {
-    const state: UlidMonotonicState = { lastTime: 0, lastRandom: [] }
-    const now = Date.now()
-    return Array.from({ length: 5 }, () => generateUlid(now, state))
-  })
-  const [inspectInput, setInspectInput] = useState(() => ulids[0] ?? "")
+  const seed = useClientValue(getSeedUlids, NO_ULIDS)
+  const [generated, setUlids] = useState<string[] | null>(null)
+  const [inspected, setInspectInput] = useState<string | null>(null)
+  const ulids = generated ?? seed
+  const inspectInput = inspected ?? ulids[0] ?? ""
 
   const handleGenerate = () => {
     const safeCount = Math.max(1, Math.min(50, count))

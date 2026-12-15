@@ -6,7 +6,9 @@ import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
   describeInstant,
   FALLBACK_ZONES,
+  formatOffset,
   listTimeZones,
+  offsetMinutes,
   wallTimeIn,
   zonedToInstant,
   zoneLabel,
@@ -15,10 +17,12 @@ import { useClientValue } from "@/hooks/use-client-value"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
+import { Combobox } from "@/components/ui/combobox"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Label } from "@/components/ui/label"
+import { TimePicker } from "@/components/ui/time-picker"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
-import { Plus, Trash2 } from "@/components/icons"
+import { Trash2 } from "@/components/icons"
 import { WarningList } from "@/components/tools/shared/tool-panels"
 
 let cachedZones: string[] | null = null
@@ -66,7 +70,6 @@ export function TimezoneConverter() {
   const [date, setDate] = useState<string | null>(null)
   const [time, setTime] = useState<string | null>(null)
   const [targets, setTargets] = useState<string[]>(DEFAULT_TARGETS)
-  const [adding, setAdding] = useState("")
 
   const src = sourceZone ?? home
   const d = date ?? now.date
@@ -126,11 +129,14 @@ export function TimezoneConverter() {
       )
     : []
 
-  const addZone = () => {
-    const z = adding.trim()
-    if (zones.includes(z) && !targets.includes(z)) setTargets([...targets, z])
-    setAdding("")
-  }
+  const zoneOptions = useMemo(() => {
+    const at = resolution?.instant ?? new Date(0)
+    return zones.map((z) => ({
+      value: z,
+      label: z.replace(/_/g, " "),
+      hint: formatOffset(offsetMinutes(z, at)),
+    }))
+  }, [zones, resolution])
 
   const summary = rows
     .map((r) => `${r.label}: ${r.time} ${r.weekday} ${r.date} (${r.offset})`)
@@ -143,41 +149,26 @@ export function TimezoneConverter() {
       description="Convert a date and time across any IANA time zone with correct daylight-saving handling, and find meeting hours that fall inside everyone's working day"
     >
       <div className="space-y-6">
-        <datalist id="tz-list">
-          {zones.map((z) => (
-            <option key={z} value={z} />
-          ))}
-        </datalist>
         <Card>
           <CardContent className="grid grid-cols-1 gap-3 pt-6 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
             <div className="space-y-1.5">
               <Label htmlFor="tz-src">From time zone</Label>
-              <Input
+              <Combobox
                 id="tz-src"
-                list="tz-list"
                 value={src}
-                onChange={(e) => setSourceZone(e.target.value)}
-                className="font-mono [&::-webkit-calendar-picker-indicator]:hidden!"
-                aria-invalid={!validZone}
+                onChange={setSourceZone}
+                options={zoneOptions}
+                searchPlaceholder="Search time zones"
+                className="font-mono"
               />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="tz-date">Date</Label>
-              <Input
-                id="tz-date"
-                type="date"
-                value={d}
-                onChange={(e) => setDate(e.target.value)}
-              />
+              <DatePicker id="tz-date" value={d} onChange={setDate} />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="tz-time">Time</Label>
-              <Input
-                id="tz-time"
-                type="time"
-                value={t}
-                onChange={(e) => setTime(e.target.value)}
-              />
+              <TimePicker id="tz-time" value={t} onChange={setTime} />
             </div>
             <Button
               variant="outline"
@@ -276,24 +267,17 @@ export function TimezoneConverter() {
                 </tbody>
               </table>
             </div>
-            <div className="flex gap-2">
-              <Input
+            <div className="max-w-xs">
+              <Combobox
                 aria-label="Add time zone"
-                list="tz-list"
-                value={adding}
-                onChange={(e) => setAdding(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && addZone()}
-                placeholder="Add a zone, e.g. Europe/Berlin"
-                className="max-w-xs font-mono [&::-webkit-calendar-picker-indicator]:hidden!"
+                value=""
+                onChange={(z) => {
+                  if (!targets.includes(z)) setTargets([...targets, z])
+                }}
+                options={zoneOptions.filter((o) => !allZones.includes(o.value))}
+                placeholder="Add a time zone"
+                searchPlaceholder="Search time zones"
               />
-              <Button
-                variant="outline"
-                onClick={addZone}
-                disabled={!zones.includes(adding.trim())}
-              >
-                <Plus className="h-4 w-4" />
-                Add
-              </Button>
             </div>
           </CardContent>
         </Card>
