@@ -1,6 +1,6 @@
 # DevKit
 
-Offline-first browser workbench with **202 utilities across 23 categories**. Everything runs locally in your browser using standard Web APIs—no accounts, no telemetry, and no file uploads.
+DevKit brings **234 tools across 23 categories** into one browser workbench. Test a regular expression, inspect a JWT or convert an image without creating an account.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)](https://github.com/kiron0/devkit/blob/main/LICENSE)
 
@@ -10,9 +10,9 @@ Offline-first browser workbench with **202 utilities across 23 categories**. Eve
 
 ## Highlights
 
-- **Local Execution**: Files, text, images, and PDFs stay on your device without server round-trips.
-- **Fast Navigation**: Press `⌘K` (macOS) or `Ctrl+K` (Windows/Linux) to jump directly to any utility, or filter tools by category.
-- **No Accounts or Tracking**: Instant access to all 234 tools with dark and light themes included.
+- Format JSON, test regular expressions and process images locally in your browser.
+- Press `⌘K` on macOS or `Ctrl+K` on Windows and Linux to find a tool, or browse by category.
+- Switch between light and dark themes.
 
 ---
 
@@ -28,7 +28,7 @@ Offline-first browser workbench with **202 utilities across 23 categories**. Eve
 | **Security & Encoding** | Bcrypt, HMAC, Hash generator, PGP key generator, BIP39 passphrase, Web Crypto AES-GCM encrypt/decrypt, TOTP/HOTP generator, X.509 certificate & CSR decoder, RSA/ECDSA/Ed25519 key generator, IBAN validator, HTTP security headers analyzer, CSP builder & evaluator, SPF & DMARC builder, Basic Auth, Base64, Base58, URL, Punycode/IDN, HTML Entities, Morse, ROT13 |
 | **Math & Productivity** | Unit, temperature, weight, angle, time, and CSS calculators, Golden ratio, Math & percentage calculator, Roman numeral converter, WiFi QR generator, Barcode generator, Time zone converter, Date calculator, Loan & mortgage calculator, Compound interest, Savings goal, Tip splitter, Invoice PDF builder, Countdown timer, Metronome, Instrument tuner, Text-to-Speech, Fourier visualizer, Game of Life |
 
-> **Meta Tag Checker** uses an optional fetch endpoint strictly to read `<head>` metadata when auditing an external URL.
+The Meta Tag Checker can fetch a public URL through a server endpoint to inspect page metadata. The hosted site uses Vercel Web Analytics.
 
 ---
 
