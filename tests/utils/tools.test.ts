@@ -17,6 +17,7 @@ describe("tools registry", () => {
   test("every tool has unique id, valid category, and matching path", () => {
     const ids = new Set<string>()
     const paths = new Set<string>()
+    const titles = new Set<string>()
     const validCategories = new Set<string>(TOOL_CATEGORIES)
 
     for (const tool of TOOLS) {
@@ -26,6 +27,9 @@ describe("tools registry", () => {
 
       expect(paths.has(tool.path)).toBe(false)
       paths.add(tool.path)
+
+      expect(titles.has(tool.title)).toBe(false)
+      titles.add(tool.title)
 
       expect(tool.path).toBe(`/tools/${tool.id}`)
       expect(validCategories.has(tool.category)).toBe(true)
@@ -66,7 +70,7 @@ describe("tools registry", () => {
   test("getToolById, getToolsByCategory, searchTools, and grouping helpers work", () => {
     expect(getToolById("regex-tester")?.title).toBe("Regex Tester")
     expect(getToolById("font-pairing-suggestions")?.title).toBe(
-      "Font Pair Previewer"
+      "Font Pairing Suggestions"
     )
     expect(getToolById("non-existent-id")).toBeUndefined()
 

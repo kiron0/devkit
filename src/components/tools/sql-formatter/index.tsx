@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
+import { formatSql } from "@/lib/tools/sql-format"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
@@ -16,45 +17,9 @@ import { Database, RotateCcw } from "@/components/icons"
 
 import { CodeHighlighter } from "../markdown/code-highlighter"
 
-const KEYWORDS = [
-  "select",
-  "from",
-  "where",
-  "group by",
-  "order by",
-  "insert",
-  "into",
-  "values",
-  "update",
-  "set",
-  "delete",
-  "join",
-  "left join",
-  "right join",
-  "inner join",
-  "outer join",
-  "limit",
-  "offset",
-]
-
-function simpleFormat(sql: string) {
-  let s = sql.trim().replace(/\s+/g, " ")
-  for (const kw of KEYWORDS.sort((a, b) => b.length - a.length)) {
-    const re = new RegExp(`\\b${kw.replace(/ /g, "\\s+")}\\b`, "gi")
-    s = s.replace(re, kw.toUpperCase())
-  }
-  s = s
-    .replace(
-      /\b(FROM|WHERE|GROUP BY|ORDER BY|VALUES|SET|LIMIT|OFFSET)\b/g,
-      "\n$1"
-    )
-    .replace(/\b(JOIN|LEFT JOIN|RIGHT JOIN|INNER JOIN|OUTER JOIN)\b/g, "\n  $1")
-  return s
-}
-
 export function SqlFormatterTool() {
   const [input, setInput] = useState("")
-  const output = useMemo(() => (input ? simpleFormat(input) : ""), [input])
+  const output = useMemo(() => (input ? formatSql(input) : ""), [input])
 
   const clear = () => setInput("")
 

@@ -1,9 +1,10 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { readKey } from "openpgp"
 
 import { PgpKeyGenerator } from "@/components/tools/pgp-key-generator"
 
 describe("PgpKeyGenerator", () => {
-  test("generates ECDSA OpenPGP-armored public/private keys with User ID and reveal toggle", async () => {
+  test("generates keys that OpenPGP can read back, with the User ID and a reveal toggle", async () => {
     render(<PgpKeyGenerator />)
 
     fireEvent.change(screen.getByLabelText("Name"), {
@@ -27,9 +28,10 @@ describe("PgpKeyGenerator", () => {
     const hiddenPrivateText = areas[1].value
 
     expect(publicKeyText).toContain("-----BEGIN PGP PUBLIC KEY BLOCK-----")
-    expect(publicKeyText).toContain(
-      "User-ID: Grace Hopper (DevKit Signing Key) <grace@navy.mil>"
-    )
+    const publicKey = await readKey({ armoredKey: publicKeyText })
+    expect(publicKey.getUserIDs()).toEqual([
+      "Grace Hopper (DevKit Signing Key) <grace@navy.mil>",
+    ])
     expect(publicKeyText).toContain("-----END PGP PUBLIC KEY BLOCK-----")
     expect(hiddenPrivateText).toContain("Private key hidden for safety")
 

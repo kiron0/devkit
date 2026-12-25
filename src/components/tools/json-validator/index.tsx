@@ -20,6 +20,7 @@ import {
   FileText,
   RotateCcw,
 } from "@/components/icons"
+import { WarningList } from "@/components/tools/shared/tool-panels"
 
 const SAMPLE_JSON = `{
   "service": "devkit",
@@ -99,6 +100,14 @@ export function JsonValidator() {
                 <CheckCircle className="h-4 w-4 text-emerald-500" />
                 <span>Well-formed JSON ({report.rootType}).</span>
               </div>
+            ) : null}
+            {report.valid ? (
+              <WarningList
+                items={(report.duplicateKeys ?? []).map(
+                  (key) =>
+                    `Duplicate key "${key}". Parsers keep only the last value.`
+                )}
+              />
             ) : (
               <div className="border-destructive/40 bg-destructive/10 text-destructive flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />

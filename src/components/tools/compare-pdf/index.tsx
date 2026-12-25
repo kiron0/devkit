@@ -8,12 +8,14 @@ import {
   diffDocumentLines,
   extractRawPdfText,
 } from "@/lib/tools/pdf-ai-tools"
+import { extractPdfPages } from "@/lib/tools/pdf-engine"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
 import { Scale, Upload } from "@/components/icons"
+import { ErrorNote } from "@/components/tools/shared/tool-panels"
 
 const SAMPLE_LEFT = `Service Level Agreement v1.0
 Uptime Guarantee: 99.9% monthly availability
@@ -29,6 +31,7 @@ Compliance: SOC 2 Type II included`
 export function ComparePdf() {
   const [leftName, setLeftName] = useState("contract-v1.pdf")
   const [rightName, setRightName] = useState("contract-v2.pdf")
+  const [error, setError] = useState("")
   const [leftText, setLeftText] = useState(() =>
     extractRawPdfText(buildSamplePdfBytes(SAMPLE_LEFT.split("\n")))
   )
@@ -43,9 +46,28 @@ export function ComparePdf() {
 
   const handleUpload = async (side: "left" | "right", file?: File) => {
     if (!file) return
+    setError("")
     const bytes = new Uint8Array(await file.arrayBuffer())
-    const extracted =
-      extractRawPdfText(bytes) || new TextDecoder().decode(bytes)
+    let extracted: string
+    try {
+      const isPdf = new TextDecoder("latin1")
+        .decode(bytes.subarray(0, 1024))
+        .includes("%PDF-")
+      extracted = isPdf
+        ? (await extractPdfPages(bytes))
+            .flatMap(({ lines }) => lines)
+            .join("\n")
+        : new TextDecoder().decode(bytes)
+      if (!extracted.trim()) {
+        setError(`${file.name} has no selectable text; it may be a scan`)
+        return
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : `Could not read ${file.name}`
+      )
+      return
+    }
     if (side === "left") {
       setLeftName(file.name)
       setLeftText(extracted)
@@ -98,6 +120,7 @@ export function ComparePdf() {
             Load Sample Revision
           </Button>
         </ToolControls>
+        {error && <ErrorNote>{error}</ErrorNote>}
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>

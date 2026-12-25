@@ -9,6 +9,11 @@ import {
 } from "js-beautify"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
+import {
+  minifyCssCode,
+  minifyHtmlCode,
+  minifyJsCode,
+} from "@/lib/tools/code-optimizers"
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -88,45 +93,6 @@ function beautifyHTML(code: string, indent: number): string | undefined {
   }
 }
 
-function minifyJavaScript(code: string): string {
-  return code
-    .replace(/\/\/.*$/gm, "")
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/\s+/g, " ")
-    .replace(/\s*([{}();,=+\-*/])\s*/g, "$1")
-    .replace(/;\s*}/g, "}")
-    .replace(/,\s+/g, ",")
-    .replace(/:\s+/g, ":")
-    .replace(/\s+{/g, "{")
-    .replace(/}\s+/g, "}")
-    .trim()
-}
-
-function minifyCSS(code: string): string {
-  return code
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/\s+/g, " ")
-    .replace(/\s*{\s*/g, "{")
-    .replace(/\s*}\s*/g, "}")
-    .replace(/\s*;\s*/g, ";")
-    .replace(/\s*:\s*/g, ":")
-    .replace(/\s*,\s*/g, ",")
-    .replace(/;}/g, "}")
-    .replace(/;(\s*})/g, "$1")
-    .trim()
-}
-
-function minifyHTML(code: string): string {
-  return code
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/>\s+</g, "><")
-    .replace(/^\s+|\s+$/gm, "")
-    .replace(/\s+/g, " ")
-    .replace(/\s*=\s*/g, "=")
-    .replace(/=["']([a-zA-Z0-9-_]+)["']/g, "=$1")
-    .trim()
-}
-
 export function CodeBeautifier() {
   const [input, setInput] = useState("")
   const [output, setOutput] = useState("")
@@ -170,13 +136,13 @@ export function CodeBeautifier() {
         } else {
           switch (lang) {
             case "javascript":
-              processed = minifyJavaScript(code)
+              processed = minifyJsCode(code).output
               break
             case "css":
-              processed = minifyCSS(code)
+              processed = minifyCssCode(code).output
               break
             case "html":
-              processed = minifyHTML(code)
+              processed = minifyHtmlCode(code).output
               break
             default:
               processed = code

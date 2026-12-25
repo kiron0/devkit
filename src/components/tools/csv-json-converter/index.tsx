@@ -3,8 +3,11 @@
 import { useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
+import { csvToRecords, recordsToCsv } from "@/lib/tools/csv"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import {
   CopyButton,
@@ -13,37 +16,6 @@ import {
   ToolLayout,
 } from "@/components/common"
 import { FileText } from "@/components/icons"
-
-function csvToJson(csv: string): string {
-  const lines = csv.split(/\r?\n/).filter(Boolean)
-  if (lines.length === 0) return "[]"
-  const headers = lines[0].split(",").map((h) => h.trim())
-  const rows = lines
-    .slice(1)
-    .map((line) => line.split(",").map((c) => c.trim()))
-  const json = rows.map((cols) =>
-    headers.reduce<Record<string, string>>((acc, h, i) => {
-      acc[h] = cols[i] ?? ""
-      return acc
-    }, {})
-  )
-  return JSON.stringify(json, null, 2)
-}
-
-function validateCsv(csv: string): string | null {
-  if (!csv.trim()) return "CSV is empty"
-  const lines = csv.split(/\r?\n/).filter(Boolean)
-  if (lines.length === 0) return "CSV has no data"
-  const headers = lines[0].split(",").map((h) => h.trim())
-  if (headers.length === 0) return "CSV header is missing"
-  for (let i = 1; i < lines.length; i++) {
-    const cols = lines[i].split(",")
-    if (cols.length !== headers.length) {
-      return `Row ${i + 1} has ${cols.length} columns, expected ${headers.length}`
-    }
-  }
-  return null
-}
 
 function validateJson(jsonString: string): string | null {
   if (!jsonString.trim()) return "JSON is empty"
@@ -59,45 +31,24 @@ function validateJson(jsonString: string): string | null {
   return null
 }
 
-function jsonToCsv(jsonString: string): string {
-  const data = JSON.parse(jsonString)
-  if (!Array.isArray(data) || data.length === 0) return ""
-  const headers = Array.from(
-    data.reduce<Set<string>>((s, row) => {
-      Object.keys(row || {}).forEach((k) => s.add(k))
-      return s
-    }, new Set())
-  )
-  const body = data
-    .map((row: Record<string, unknown>) =>
-      headers.map((h) => row?.[h] ?? "").join(",")
-    )
-    .join("\n")
-  return [headers.join(","), body].filter(Boolean).join("\n")
-}
-
 export function CsvJsonConverter() {
   const [csv, setCsv] = useState("")
   const [json, setJson] = useState("")
+  const [coerceTypes, setCoerceTypes] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [errorLocation, setErrorLocation] = useState<"csv" | "json" | null>(
     null
   )
 
   const handleToJson = () => {
-    const csvValidation = validateCsv(csv)
-    if (csvValidation) {
-      setError(csvValidation)
-      setErrorLocation("csv")
-      return
-    }
-
     try {
+      setJson(JSON.stringify(csvToRecords(csv, { coerceTypes }), null, 2))
       setError(null)
       setErrorLocation(null)
-      setJson(csvToJson(csv))
-    } catch {
-      setError("Failed to convert CSV to JSON")
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to convert CSV to JSON"
+      )
       setErrorLocation("csv")
     }
   }
@@ -113,7 +64,7 @@ export function CsvJsonConverter() {
     try {
       setError(null)
       setErrorLocation(null)
-      setCsv(jsonToCsv(json))
+      setCsv(recordsToCsv(JSON.parse(json)))
     } catch {
       setError("Invalid JSON input")
       setErrorLocation("json")
@@ -169,6 +120,14 @@ Eve,31,Seattle,Product Manager`
           <FileText className="h-4 w-4" />
           Sample
         </Button>
+        <div className="flex items-center gap-2">
+          <Switch
+            id="csv-coerce"
+            checked={coerceTypes}
+            onCheckedChange={setCoerceTypes}
+          />
+          <Label htmlFor="csv-coerce">Convert numbers and booleans</Label>
+        </div>
       </ToolControls>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

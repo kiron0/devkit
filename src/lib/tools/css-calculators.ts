@@ -115,10 +115,18 @@ export function simplifyAspectRatio(
   ) {
     return { w: 1, h: 1, decimal: 1 }
   }
-  const divisor = gcd(width, height)
+  const decimals = Math.min(
+    6,
+    Math.max(
+      ...[width, height].map((n) => String(n).split(".")[1]?.length ?? 0)
+    )
+  )
+  const w = Math.round(width * 10 ** decimals)
+  const h = Math.round(height * 10 ** decimals)
+  const divisor = gcd(w, h)
   return {
-    w: Math.round(width / divisor),
-    h: Math.round(height / divisor),
+    w: w / divisor,
+    h: h / divisor,
     decimal: width / height,
   }
 }

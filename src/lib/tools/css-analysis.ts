@@ -1,3 +1,5 @@
+import { formatScssSource } from "@/lib/tools/code-formatters"
+
 export interface ZIndexLayer {
   id: string
   selector: string
@@ -137,6 +139,42 @@ export interface CssValidationResult {
 }
 
 const KNOWN_CSS_PROPS_PREFIXES = new Set([
+  "accent",
+  "all",
+  "anchor",
+  "block",
+  "break",
+  "caption",
+  "container",
+  "contain",
+  "counter",
+  "empty",
+  "field",
+  "forced",
+  "hanging",
+  "hyphens",
+  "image",
+  "initial",
+  "inline",
+  "interpolate",
+  "marker",
+  "offset",
+  "orphans",
+  "page",
+  "paint",
+  "perspective",
+  "print",
+  "quotes",
+  "ruby",
+  "scrollbar",
+  "shape",
+  "stop",
+  "tab",
+  "timeline",
+  "touch",
+  "view",
+  "widows",
+  "zoom",
   "align",
   "animation",
   "appearance",
@@ -210,6 +248,13 @@ const KNOWN_CSS_PROPS_PREFIXES = new Set([
   "writing",
   "z",
 ])
+
+function isKnownCssProperty(property: string, prefix: string): boolean {
+  if (typeof CSS !== "undefined" && typeof CSS.supports === "function") {
+    if (CSS.supports(property, "inherit")) return true
+  }
+  return KNOWN_CSS_PROPS_PREFIXES.has(prefix)
+}
 
 export function validateCss(css: string): CssValidationResult {
   const errors: CssDiagnostic[] = []
@@ -407,7 +452,7 @@ export function validateCss(css: string): CssValidationResult {
 
       if (!prop.startsWith("--") && !prop.startsWith("-")) {
         const prefix = prop.split("-")[0]
-        if (!KNOWN_CSS_PROPS_PREFIXES.has(prefix)) {
+        if (!isKnownCssProperty(prop, prefix)) {
           warnings.push({
             line: blockStartLine,
             severity: "warning",
@@ -456,141 +501,7 @@ export function validateCss(css: string): CssValidationResult {
 
 export function formatLess(
   input: string,
-  options: { indentSize?: number | "tab"; minify?: boolean } = {}
+  options: { indentSize?: 2 | 4 | "tab"; minify?: boolean } = {}
 ): string {
-  const trimmed = input.trim()
-  if (!trimmed) return ""
-
-  if (options.minify) {
-    return trimmed
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/(^|[^:])\/\/.*$/gm, "$1")
-      .replace(/\s+/g, " ")
-      .replace(/\s*([{}:;,>+~])\s*/g, "$1")
-      .replace(/;}/g, "}")
-      .trim()
-  }
-
-  const indentUnit =
-    options.indentSize === "tab"
-      ? "\t"
-      : " ".repeat(
-          typeof options.indentSize === "number" ? options.indentSize : 2
-        )
-
-  const tokens: Array<{
-    type: "comment" | "linecomment" | "text" | "brace"
-    value: string
-  }> = []
-  let i = 0
-  let buf = ""
-
-  const flush = () => {
-    if (buf.trim()) tokens.push({ type: "text", value: buf.trim() })
-    buf = ""
-  }
-
-  while (i < trimmed.length) {
-    const ch = trimmed[i]
-    const next = trimmed[i + 1]
-
-    if (ch === "'" || ch === '"') {
-      const quote = ch
-      buf += ch
-      i++
-      while (i < trimmed.length) {
-        buf += trimmed[i]
-        if (trimmed[i] === "\\" && i + 1 < trimmed.length) {
-          i++
-          buf += trimmed[i]
-        } else if (trimmed[i] === quote) {
-          i++
-          break
-        }
-        i++
-      }
-      continue
-    }
-
-    if (ch === "/" && next === "*") {
-      flush()
-      const end = trimmed.indexOf("*/", i + 2)
-      const comment = end === -1 ? trimmed.slice(i) : trimmed.slice(i, end + 2)
-      tokens.push({ type: "comment", value: comment })
-      i = end === -1 ? trimmed.length : end + 2
-      continue
-    }
-
-    if (
-      ch === "/" &&
-      next === "/" &&
-      (i === 0 || /[\s{};]/.test(trimmed[i - 1]))
-    ) {
-      flush()
-      const end = trimmed.indexOf("\n", i + 2)
-      const comment = end === -1 ? trimmed.slice(i) : trimmed.slice(i, end)
-      tokens.push({ type: "linecomment", value: comment.trim() })
-      i = end === -1 ? trimmed.length : end + 1
-      continue
-    }
-
-    if (ch === "{" || ch === "}") {
-      flush()
-      tokens.push({ type: "brace", value: ch })
-      i++
-      continue
-    }
-
-    if (ch === ";") {
-      buf += ";"
-      flush()
-      i++
-      continue
-    }
-
-    buf += ch
-    i++
-  }
-  flush()
-
-  const lines: string[] = []
-  let depth = 0
-
-  for (let t = 0; t < tokens.length; t++) {
-    const tok = tokens[t]
-    const nextTok = tokens[t + 1]
-    const indent = indentUnit.repeat(depth)
-
-    if (tok.type === "comment" || tok.type === "linecomment") {
-      lines.push(`${indent}${tok.value}`)
-    } else if (tok.type === "brace" && tok.value === "}") {
-      depth = Math.max(0, depth - 1)
-      lines.push(`${indentUnit.repeat(depth)}}`)
-      if (nextTok && nextTok.type === "text" && depth === 0) {
-        lines.push("")
-      }
-    } else if (
-      tok.type === "text" &&
-      nextTok?.type === "brace" &&
-      nextTok.value === "{"
-    ) {
-      const selector = tok.value.replace(/\s+/g, " ")
-      lines.push(`${indent}${selector} {`)
-      depth++
-      t++
-    } else if (tok.type === "brace" && tok.value === "{") {
-      lines.push(`${indent}{`)
-      depth++
-    } else {
-      const cleanedDecl = tok.value
-        .replace(/\s+/g, " ")
-        .replace(/\s*:\s*/g, ": ")
-      lines.push(`${indent}${cleanedDecl}`)
-    }
-  }
-
-  return lines
-    .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim()
+  return formatScssSource(input, options)
 }

@@ -29,6 +29,45 @@ const WORDS =
     " "
   )
 
+const OPENING = "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
+
+function createRandom(seed: number) {
+  let state = (seed + 1) * 0x9e3779b1
+  return (max: number) => {
+    state = Math.imul(state ^ (state >>> 15), state | 1)
+    state ^= state + Math.imul(state ^ (state >>> 7), state | 61)
+    return ((state ^ (state >>> 14)) >>> 0) % max
+  }
+}
+
+function generateParagraph(
+  wordCount: number,
+  random: (max: number) => number,
+  opening: string
+): string {
+  const sentences: string[] = []
+  let remaining = wordCount
+  if (opening) {
+    const words = opening.split(" ").slice(0, wordCount)
+    sentences.push(`${words.join(" ").replace(/,$/, "")}.`)
+    remaining -= words.length
+  }
+  while (remaining > 0) {
+    const wanted = 6 + random(10)
+    const length = remaining - wanted < 4 ? remaining : wanted
+    const words: string[] = []
+    while (words.length < length) {
+      const word = WORDS[random(WORDS.length)]
+      if (word !== words[words.length - 1]) words.push(word)
+    }
+    if (length > 9) words[3 + random(length - 6)] += ","
+    const sentence = words.join(" ")
+    sentences.push(`${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`)
+    remaining -= length
+  }
+  return sentences.join(" ")
+}
+
 function generateLorem(
   paragraphs: number,
   wordsPerParagraph: number,
@@ -36,39 +75,17 @@ function generateLorem(
   format: string,
   seed: number
 ) {
-  const paras: string[] = []
-
-  for (let p = 0; p < paragraphs; p++) {
-    const words: string[] = []
-
-    for (let i = 0; i < wordsPerParagraph; i++) {
-      const wordIndex = (seed + p * wordsPerParagraph + i) % WORDS.length
-      words.push(WORDS[wordIndex])
-    }
-
-    words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1)
-
-    const sentence = words.join(" ") + "."
-
-    if (format === "html") {
-      paras.push(`<p>${sentence}</p>\n`)
-    } else {
-      paras.push(sentence)
-    }
-  }
-
-  if (startWithLorem) {
-    if (format === "html") {
-      paras[0] = paras[0].replace(
-        /<p>([^<]+)<\/p>/,
-        "<p>Lorem ipsum dolor sit amet, $1</p>"
-      )
-    } else {
-      paras[0] = "Lorem ipsum dolor sit amet, " + paras[0]
-    }
-  }
-
-  return paras.join(format === "html" ? "\n" : "\n\n")
+  const random = createRandom(seed)
+  const blocks = Array.from({ length: paragraphs }, (_, i) =>
+    generateParagraph(
+      wordsPerParagraph,
+      random,
+      startWithLorem && i === 0 ? OPENING : ""
+    )
+  )
+  return format === "html"
+    ? blocks.map((block) => `<p>${block}</p>`).join("\n")
+    : blocks.join("\n\n")
 }
 
 export function LoremGenerator() {

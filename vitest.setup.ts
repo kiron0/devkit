@@ -1,4 +1,5 @@
 import { webcrypto } from "node:crypto"
+import { CompressionStream, DecompressionStream } from "node:stream/web"
 
 import "@testing-library/jest-dom/vitest"
 
@@ -58,6 +59,10 @@ if (typeof window !== "undefined") {
   })
 }
 
+if (!("CompressionStream" in globalThis)) {
+  Object.assign(globalThis, { CompressionStream, DecompressionStream })
+}
+
 class ResizeObserverMock {
   observe() {}
   unobserve() {}
@@ -98,10 +103,8 @@ if (typeof Element !== "undefined") {
   }
 }
 
-if (!URL.createObjectURL) {
+if (typeof window !== "undefined") {
   URL.createObjectURL = vi.fn(() => "blob:mock-url")
-}
-if (!URL.revokeObjectURL) {
   URL.revokeObjectURL = vi.fn()
 }
 

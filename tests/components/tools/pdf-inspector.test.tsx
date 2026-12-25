@@ -9,6 +9,7 @@ vi.mock("pdfjs-dist", () => ({
   getDocument: vi.fn(() => ({
     promise: Promise.resolve({
       numPages: 2,
+      loadingTask: { destroy: vi.fn() },
       getMetadata: vi.fn().mockResolvedValue({
         info: {
           Title: "Q4 Architecture Brief",
@@ -17,6 +18,7 @@ vi.mock("pdfjs-dist", () => ({
       }),
       getPage: vi.fn((pageNum: number) =>
         Promise.resolve({
+          getViewport: () => ({ width: 595, height: 842 }),
           getTextContent: vi.fn().mockResolvedValue({
             items: [
               {

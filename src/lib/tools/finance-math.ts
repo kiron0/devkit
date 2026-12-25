@@ -165,6 +165,16 @@ export function parsePageRanges(expr: string, totalPages: number): number[] {
       const lo = Math.min(start, end)
       const hi = Math.max(start, end)
       for (let p = lo; p <= hi; p++) pages.add(p)
+    } else if (/^\d+\s*-$|^-\s*\d+$/.test(part)) {
+      const bound = Number(part.replace(/\D/g, ""))
+      const start = part.startsWith("-") ? 1 : Math.max(1, bound)
+      const end = part.startsWith("-")
+        ? Math.min(bound, totalPages)
+        : totalPages
+      for (let p = start; p <= end; p++) pages.add(p)
+    } else if (/^(odd|even)$/i.test(part)) {
+      const first = part.toLowerCase() === "odd" ? 1 : 2
+      for (let p = first; p <= totalPages; p += 2) pages.add(p)
     } else if (/^\d+$/.test(part)) {
       const p = Number(part)
       if (p >= 1 && p <= totalPages) pages.add(p)

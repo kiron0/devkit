@@ -527,6 +527,7 @@ export function QRGenerator() {
                 <div className="flex items-center justify-between">
                   <Label>Round logo</Label>
                   <Switch
+                    aria-label="Round logo"
                     checked={roundLogo}
                     onCheckedChange={(checked) => setRoundLogo(!!checked)}
                   />
@@ -548,6 +549,7 @@ export function QRGenerator() {
                 <div className="flex items-center justify-between space-y-2">
                   <Label>Hide dots behind image</Label>
                   <Switch
+                    aria-label="Hide dots behind image"
                     checked={options.imageOptions?.hideBackgroundDots ?? true}
                     onCheckedChange={(checked) =>
                       setOptions((prev) => ({
@@ -648,6 +650,7 @@ export function QRGenerator() {
               <div className="flex items-center justify-between space-y-2">
                 <Label>Use Gradient</Label>
                 <Switch
+                  aria-label="Use gradient for dots"
                   checked={useGradientDots}
                   onCheckedChange={(checked) => {
                     setUseGradientDots(checked)
@@ -703,6 +706,7 @@ export function QRGenerator() {
                     className="h-10"
                   />
                   <Input
+                    aria-label="Dot color"
                     value={options.dotsOptions.color}
                     onChange={(e) =>
                       setOptions((prev) => ({
@@ -753,6 +757,7 @@ export function QRGenerator() {
               <div className="flex items-center justify-between space-y-2">
                 <Label>Use Gradient</Label>
                 <Switch
+                  aria-label="Use gradient for corner frames"
                   checked={useGradientCorners}
                   onCheckedChange={(checked) => {
                     setUseGradientCorners(checked)
@@ -808,6 +813,7 @@ export function QRGenerator() {
                     className="h-10"
                   />
                   <Input
+                    aria-label="Corner frame color"
                     value={options.cornersSquareOptions.color}
                     onChange={(e) =>
                       setOptions((prev) => ({
@@ -850,6 +856,7 @@ export function QRGenerator() {
               <div className="flex items-center justify-between space-y-2">
                 <Label>Use Gradient</Label>
                 <Switch
+                  aria-label="Use gradient for corner dots"
                   checked={useGradientCornerDots}
                   onCheckedChange={(checked) => {
                     setUseGradientCornerDots(checked)
@@ -916,6 +923,7 @@ export function QRGenerator() {
                     className="h-10"
                   />
                   <Input
+                    aria-label="Corner dot color"
                     value={options.cornersDotOptions.color}
                     onChange={(e) =>
                       setOptions((prev) => ({
@@ -941,6 +949,7 @@ export function QRGenerator() {
               <div className="flex items-center justify-between space-y-2">
                 <Label>Use Gradient</Label>
                 <Switch
+                  aria-label="Use gradient for background"
                   checked={useGradientBackground}
                   onCheckedChange={(checked) => {
                     setUseGradientBackground(checked)
@@ -1006,6 +1015,7 @@ export function QRGenerator() {
                     className="h-10"
                   />
                   <Input
+                    aria-label="Background color"
                     value={options.backgroundOptions.color}
                     onChange={(e) =>
                       setOptions((prev) => ({

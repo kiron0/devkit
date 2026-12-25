@@ -253,8 +253,6 @@ export function formatConvertedNumber(num: number): string {
   if (!Number.isFinite(num)) return "0"
   if (Object.is(num, -0) || Math.abs(num) < 1e-12) return "0"
   const abs = Math.abs(num)
-  if (abs >= 1e9 || abs < 1e-5) {
-    return Number(num.toPrecision(6)).toString()
-  }
-  return Number(num.toFixed(6)).toString()
+  if (abs < 1) return Number(num.toPrecision(6)).toString()
+  return Number(num.toPrecision(12)).toString()
 }

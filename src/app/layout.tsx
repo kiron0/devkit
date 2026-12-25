@@ -33,33 +33,18 @@ export async function generateMetadata(): Promise<Metadata> {
     description: Config.description,
     manifest: "/site.webmanifest",
     openGraph: {
+      type: "website",
+      siteName: Config.title,
       images: [
         {
-          url: new URL(Config.ogImage, BASE_URL),
-          width: 800,
-          height: 600,
-          alt: Config.title,
-        },
-        {
-          url: new URL(Config.ogImage, BASE_URL),
+          url: Config.ogImage,
           width: 1200,
-          height: 900,
-          alt: Config.title,
-        },
-        {
-          url: new URL(Config.ogImage, BASE_URL),
-          width: 1920,
-          height: 1440,
-          alt: Config.title,
-        },
-        {
-          url: new URL(Config.ogImage, BASE_URL),
-          width: 4000,
-          height: 3000,
+          height: 630,
           alt: Config.title,
         },
       ],
     },
+    twitter: { card: "summary_large_image" },
     keywords: Config.keywords,
   }
 }

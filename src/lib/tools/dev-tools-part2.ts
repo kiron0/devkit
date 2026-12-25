@@ -268,117 +268,7 @@ export function parseDataUrl(uri: string): {
   }
 }
 
-const HTML_TO_JSX_ATTRS: Record<string, string> = {
-  class: "className",
-  for: "htmlFor",
-  tabindex: "tabIndex",
-  readonly: "readOnly",
-  maxlength: "maxLength",
-  colspan: "colSpan",
-  rowspan: "rowSpan",
-  contenteditable: "contentEditable",
-  crossorigin: "crossOrigin",
-  autocomplete: "autoComplete",
-  autofocus: "autoFocus",
-  novalidate: "noValidate",
-  onclick: "onClick",
-  onchange: "onChange",
-  onsubmit: "onSubmit",
-  oninput: "onInput",
-}
-
-const VOID_TAGS = [
-  "area",
-  "base",
-  "br",
-  "col",
-  "embed",
-  "hr",
-  "img",
-  "input",
-  "link",
-  "meta",
-  "source",
-  "track",
-  "wbr",
-]
-
-function cssPropToCamel(prop: string): string {
-  return prop.trim().replace(/-([a-z])/g, (_, ch: string) => ch.toUpperCase())
-}
-
-function camelToKebab(prop: string): string {
-  return prop.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()
-}
-
-export function htmlToJsx(html: string): string {
-  if (!html.trim()) return ""
-
-  let out = html.replace(/<!--([\s\S]*?)-->/g, "{/*$1*/}")
-
-  out = out.replace(/\sstyle="([^"]*)"/gi, (_, raw: string) => {
-    const entries = raw
-      .split(";")
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .map((decl) => {
-        const idx = decl.indexOf(":")
-        if (idx === -1) return ""
-        const k = cssPropToCamel(decl.slice(0, idx))
-        const v = decl
-          .slice(idx + 1)
-          .trim()
-          .replace(/"/g, "'")
-        return `${k}: "${v}"`
-      })
-      .filter(Boolean)
-    return entries.length ? ` style={{ ${entries.join(", ")} }}` : ""
-  })
-
-  for (const [k, v] of Object.entries(HTML_TO_JSX_ATTRS)) {
-    const re = new RegExp(`(\\s)${k}(?=[=\\s>])`, "gi")
-    out = out.replace(re, `$1${v}`)
-  }
-
-  const voidRe = new RegExp(`<(${VOID_TAGS.join("|")})([^>]*?)(?<!/)>`, "gi")
-  out = out.replace(voidRe, "<$1$2 />")
-
-  return out
-}
-
-export function jsxToHtml(jsx: string): string {
-  if (!jsx.trim()) return ""
-
-  let out = jsx.replace(/\{\/\*([\s\S]*?)\*\/\}/g, "<!--$1-->")
-
-  out = out.replace(/\sstyle=\{\{([\s\S]*?)\}\}/g, (_, body: string) => {
-    const decls = body
-      .split(",")
-      .map((item) => item.trim())
-      .filter(Boolean)
-      .map((pair) => {
-        const idx = pair.indexOf(":")
-        if (idx === -1) return ""
-        const prop = camelToKebab(
-          pair.slice(0, idx).trim().replace(/['"]/g, "")
-        )
-        const val = pair
-          .slice(idx + 1)
-          .trim()
-          .replace(/^['"]|['"]$/g, "")
-        return `${prop}: ${val}`
-      })
-      .filter(Boolean)
-    return decls.length ? ` style="${decls.join("; ")}"` : ""
-  })
-
-  for (const [htmlAttr, jsxAttr] of Object.entries(HTML_TO_JSX_ATTRS)) {
-    const re = new RegExp(`(\\s)${jsxAttr}(?=[=\\s>])`, "g")
-    out = out.replace(re, `$1${htmlAttr}`)
-  }
-
-  return out
-}
+export { htmlToJsx, jsxToHtml } from "@/lib/tools/jsx-convert"
 
 export function buildSandboxedHtmlDoc(html: string, css = "", js = ""): string {
   const safeJs = js.trim() ? `<script>\n${js}\n<\/script>` : ""
@@ -562,339 +452,19 @@ export function phpUnserialize(input: string): unknown {
   return parseValue()
 }
 
-export function formatScssSource(
-  scss: string,
-  opts: { indentSize?: 2 | 4 | "tab"; minify?: boolean } = {}
-): string {
-  const trimmed = scss.trim()
-  if (!trimmed) return ""
+export { formatScssSource } from "@/lib/tools/code-formatters"
 
-  if (opts.minify) {
-    let out = ""
-    let inStr: string | null = null
-    for (let i = 0; i < trimmed.length; i++) {
-      const ch = trimmed[i]
-      const next = trimmed[i + 1]
-      if (inStr) {
-        out += ch
-        if (ch === inStr && trimmed[i - 1] !== "\\") inStr = null
-        continue
-      }
-      if (ch === '"' || ch === "'") {
-        inStr = ch
-        out += ch
-        continue
-      }
-      if (ch === "/" && next === "*") {
-        const end = trimmed.indexOf("*/", i + 2)
-        i = end === -1 ? trimmed.length : end + 1
-        continue
-      }
-      if (ch === "/" && next === "/") {
-        const end = trimmed.indexOf("\n", i + 2)
-        i = end === -1 ? trimmed.length : end
-        continue
-      }
-      out += ch
-    }
-    return out
-      .replace(/\s+/g, " ")
-      .replace(/\s*([{}:;,])\s*/g, "$1")
-      .replace(/;}/g, "}")
-      .trim()
-  }
-
-  const unit =
-    opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
-  const lines: string[] = []
-  let depth = 0
-  let buf = ""
-  let inStr: string | null = null
-  let inParen = 0
-
-  const flush = () => {
-    const clean = buf.replace(/\s+/g, " ").trim()
-    if (clean) lines.push(`${unit.repeat(depth)}${clean}`)
-    buf = ""
-  }
-
-  for (let i = 0; i < trimmed.length; i++) {
-    const ch = trimmed[i]
-    const next = trimmed[i + 1]
-
-    if (inStr) {
-      buf += ch
-      if (ch === inStr && trimmed[i - 1] !== "\\") inStr = null
-      continue
-    }
-
-    if (ch === '"' || ch === "'") {
-      inStr = ch
-      buf += ch
-      continue
-    }
-
-    if (ch === "(") {
-      inParen++
-      buf += ch
-      continue
-    }
-    if (ch === ")") {
-      inParen = Math.max(0, inParen - 1)
-      buf += ch
-      continue
-    }
-
-    if (ch === "/" && next === "/") {
-      flush()
-      const end = trimmed.indexOf("\n", i + 2)
-      const comment = end === -1 ? trimmed.slice(i) : trimmed.slice(i, end)
-      lines.push(`${unit.repeat(depth)}${comment.trim()}`)
-      i = end === -1 ? trimmed.length : end
-      continue
-    }
-
-    if (ch === "/" && next === "*") {
-      flush()
-      const end = trimmed.indexOf("*/", i + 2)
-      const comment = end === -1 ? trimmed.slice(i) : trimmed.slice(i, end + 2)
-      lines.push(`${unit.repeat(depth)}${comment.trim()}`)
-      i = end === -1 ? trimmed.length : end + 1
-      continue
-    }
-
-    if (ch === "{" && inParen === 0) {
-      const header = buf.replace(/\s+/g, " ").trim()
-      buf = ""
-      lines.push(`${unit.repeat(depth)}${header ? `${header} {` : "{"}`)
-      depth++
-      continue
-    }
-
-    if (ch === "}" && inParen === 0) {
-      flush()
-      depth = Math.max(0, depth - 1)
-      lines.push(`${unit.repeat(depth)}}`)
-      continue
-    }
-
-    if (ch === ";" && inParen === 0) {
-      buf += ";"
-      flush()
-      continue
-    }
-
-    buf += ch === "\n" || ch === "\r" || ch === "\t" ? " " : ch
-  }
-
-  flush()
-  return lines.join("\n")
-}
-
-export interface ParsedSemver {
-  major: number
-  minor: number
-  patch: number
-  prerelease: Array<string | number>
-  build: string[]
-  raw: string
-  formatted: string
-}
-
-const SEMVER_RE =
-  /^[vV=]?\s*(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/
-
-export function parseSemver(input: string): ParsedSemver | null {
-  const m = input.trim().match(SEMVER_RE)
-  if (!m) return null
-  const major = Number(m[1])
-  const minor = Number(m[2])
-  const patch = Number(m[3])
-  const prerelease = m[4]
-    ? m[4].split(".").map((id) => (/^\d+$/.test(id) ? Number(id) : id))
-    : []
-  const build = m[5] ? m[5].split(".") : []
-  const formatted = `${major}.${minor}.${patch}${prerelease.length ? `-${prerelease.join(".")}` : ""}`
-  return {
-    major,
-    minor,
-    patch,
-    prerelease,
-    build,
-    raw: input.trim(),
-    formatted,
-  }
-}
-
-export function compareSemver(aStr: string, bStr: string): number {
-  const a = parseSemver(aStr)
-  const b = parseSemver(bStr)
-  if (!a || !b)
-    throw new Error("Both versions must be valid SemVer 2.0.0 strings")
-
-  if (a.major !== b.major) return a.major > b.major ? 1 : -1
-  if (a.minor !== b.minor) return a.minor > b.minor ? 1 : -1
-  if (a.patch !== b.patch) return a.patch > b.patch ? 1 : -1
-
-  if (a.prerelease.length === 0 && b.prerelease.length === 0) return 0
-  if (a.prerelease.length === 0) return 1
-  if (b.prerelease.length === 0) return -1
-
-  const maxLen = Math.max(a.prerelease.length, b.prerelease.length)
-  for (let i = 0; i < maxLen; i++) {
-    const ai = a.prerelease[i]
-    const bi = b.prerelease[i]
-    if (ai === undefined) return -1
-    if (bi === undefined) return 1
-    if (ai === bi) continue
-    const aNum = typeof ai === "number"
-    const bNum = typeof bi === "number"
-    if (aNum && bNum) return ai > bi ? 1 : -1
-    if (aNum) return -1
-    if (bNum) return 1
-    return String(ai) > String(bi) ? 1 : -1
-  }
-  return 0
-}
-
-export type SemverBumpType =
-  | "major"
-  | "minor"
-  | "patch"
-  | "premajor"
-  | "preminor"
-  | "prepatch"
-  | "prerelease"
-
-export function bumpSemver(
-  version: string,
-  release: SemverBumpType,
-  preid = "beta"
-): string | null {
-  const v = parseSemver(version)
-  if (!v) return null
-  const tag = preid.trim() || "beta"
-
-  switch (release) {
-    case "major":
-      return `${v.prerelease.length && v.minor === 0 && v.patch === 0 ? v.major : v.major + 1}.0.0`
-    case "minor":
-      return `${v.major}.${v.prerelease.length && v.patch === 0 ? v.minor : v.minor + 1}.0`
-    case "patch":
-      return v.prerelease.length
-        ? `${v.major}.${v.minor}.${v.patch}`
-        : `${v.major}.${v.minor}.${v.patch + 1}`
-    case "premajor":
-      return `${v.major + 1}.0.0-${tag}.0`
-    case "preminor":
-      return `${v.major}.${v.minor + 1}.0-${tag}.0`
-    case "prepatch":
-      return `${v.major}.${v.minor}.${v.patch + 1}-${tag}.0`
-    case "prerelease": {
-      if (v.prerelease.length === 0) {
-        return `${v.major}.${v.minor}.${v.patch + 1}-${tag}.0`
-      }
-      const next = v.prerelease.slice()
-      const last = next[next.length - 1]
-      if (typeof last === "number") {
-        next[next.length - 1] = last + 1
-      } else {
-        next.push(0)
-      }
-      return `${v.major}.${v.minor}.${v.patch}-${next.join(".")}`
-    }
-  }
-}
-
-function matchSingleComparator(ver: ParsedSemver, comp: string): boolean {
-  const c = comp.trim()
-  if (!c || c === "*" || c.toLowerCase() === "x") return true
-
-  if (c.startsWith("^")) {
-    const base = parseSemver(c.slice(1))
-    if (!base) return false
-    const lowerOk = compareSemver(ver.formatted, base.formatted) >= 0
-    if (!lowerOk) return false
-    if (base.major > 0) return ver.major === base.major
-    if (base.minor > 0) return ver.major === 0 && ver.minor === base.minor
-    return ver.major === 0 && ver.minor === 0 && ver.patch === base.patch
-  }
-
-  if (c.startsWith("~")) {
-    const base = parseSemver(c.slice(1))
-    if (!base) return false
-    return (
-      compareSemver(ver.formatted, base.formatted) >= 0 &&
-      ver.major === base.major &&
-      ver.minor === base.minor
-    )
-  }
-
-  const opMatch = c.match(/^(>=|<=|>|<|=)\s*(.+)$/)
-  if (opMatch) {
-    const cmp = compareSemver(ver.formatted, opMatch[2])
-    switch (opMatch[1]) {
-      case ">=":
-        return cmp >= 0
-      case "<=":
-        return cmp <= 0
-      case ">":
-        return cmp > 0
-      case "<":
-        return cmp < 0
-      case "=":
-        return cmp === 0
-    }
-  }
-
-  const wild = c.match(
-    /^[vV]?(0|[1-9]\d*)(?:\.(0|[1-9]\d*|[xX*]))?(?:\.(0|[1-9]\d*|[xX*]))?$/
-  )
-  if (wild) {
-    const maj = Number(wild[1])
-    if (ver.major !== maj) return false
-    if (
-      wild[2] !== undefined &&
-      !/^[xX*]$/.test(wild[2]) &&
-      ver.minor !== Number(wild[2])
-    ) {
-      return false
-    }
-    if (
-      wild[3] !== undefined &&
-      !/^[xX*]$/.test(wild[3]) &&
-      ver.patch !== Number(wild[3])
-    ) {
-      return false
-    }
-    return true
-  }
-
-  const exact = parseSemver(c)
-  return exact ? compareSemver(ver.formatted, exact.formatted) === 0 : false
-}
-
-export function satisfiesSemverRange(version: string, range: string): boolean {
-  const ver = parseSemver(version)
-  if (!ver) return false
-  const clauses = range
-    .split("||")
-    .map((r) => r.trim())
-    .filter(Boolean)
-  if (clauses.length === 0) return false
-
-  return clauses.some((clause) => {
-    const hyphen = clause.match(/^(.+?)\s+-\s+(.+?)$/)
-    if (hyphen) {
-      return (
-        matchSingleComparator(ver, `>=${hyphen[1].trim()}`) &&
-        matchSingleComparator(ver, `<=${hyphen[2].trim()}`)
-      )
-    }
-    const tokens = clause.split(/\s+/).filter(Boolean)
-    return tokens.every((tok) => matchSingleComparator(ver, tok))
-  })
-}
+export {
+  bumpSemver,
+  compareSemver,
+  parseSemver,
+  type ParsedSemver,
+  type SemverBumpType,
+} from "@/lib/tools/semver"
+export {
+  isValidSemverRange,
+  satisfiesSemverRange,
+} from "@/lib/tools/semver-range"
 
 export interface DecodedUniversalId {
   kind: "UUID" | "ULID" | "MongoDB ObjectId" | "Snowflake ID" | "Unknown"
@@ -930,6 +500,30 @@ export function decodeUniversalId(
 
   if (UUID_RE.test(trimmed)) {
     const clean = trimmed.toLowerCase()
+    const special = /^[0-]+$/.test(clean)
+      ? "Nil"
+      : /^[f-]+$/.test(clean)
+        ? "Max"
+        : null
+    if (special) {
+      return {
+        kind: "UUID",
+        valid: true,
+        canonical: clean,
+        version: special,
+        variant: "Special value",
+        details: [
+          { label: "Version", value: `${special} UUID` },
+          {
+            label: "Meaning",
+            value:
+              special === "Nil"
+                ? "All 128 bits are 0 (RFC 9562 §5.9)"
+                : "All 128 bits are 1 (RFC 9562 §5.10)",
+          },
+        ],
+      }
+    }
     const versionNibble = clean[14]
     const variantByte = parseInt(clean.slice(19, 21), 16)
     const variant =
@@ -955,9 +549,13 @@ export function decodeUniversalId(
       timestampMs = parseInt(msHex, 16)
       isoDate = new Date(timestampMs).toISOString()
       details.push({ label: "Embedded Timestamp", value: isoDate })
-    } else if (versionNibble === "1") {
+    } else if (versionNibble === "1" || versionNibble === "6") {
       const parts = clean.split("-")
-      const ticks = BigInt(`0x${parts[2].slice(1)}${parts[1]}${parts[0]}`)
+      const ticks = BigInt(
+        versionNibble === "1"
+          ? `0x${parts[2].slice(1)}${parts[1]}${parts[0]}`
+          : `0x${parts[0]}${parts[1]}${parts[2].slice(1)}`
+      )
       const gregOffset = BigInt("122192928000000000")
       const tenThousand = BigInt(10000)
       timestampMs = Number((ticks - gregOffset) / tenThousand)

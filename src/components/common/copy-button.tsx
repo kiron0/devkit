@@ -43,6 +43,7 @@ export function CopyButton({
       className={cn("gap-2", className)}
       disabled={!text.trim()}
       title={title}
+      aria-label={showText ? undefined : copied ? "Copied" : (title ?? "Copy")}
     >
       {copied ? (
         <Check className="h-4 w-4 text-green-600" />

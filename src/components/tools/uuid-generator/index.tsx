@@ -3,6 +3,11 @@
 import React, { useCallback, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
+import {
+  generateUuid,
+  generateUuidV4,
+  type UuidVersion,
+} from "@/lib/tools/uuid"
 import { cn } from "@/lib/utils"
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
@@ -26,64 +31,10 @@ export function UUIDGenerator() {
   const [history, setHistory] = useState<GeneratedUUID[]>([])
   const [bulkCount, setBulkCount] = useState(10)
 
-  const generateUUIDv4 = useCallback((): string => {
-    if (
-      typeof globalThis.crypto !== "undefined" &&
-      typeof globalThis.crypto.randomUUID === "function"
-    ) {
-      return globalThis.crypto.randomUUID()
-    }
-    const bytes = new Uint8Array(16)
-    globalThis.crypto.getRandomValues(bytes)
-    bytes[6] = (bytes[6] & 0x0f) | 0x40
-    bytes[8] = (bytes[8] & 0x3f) | 0x80
-    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(
-      ""
-    )
-    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
-  }, [])
-
-  const generateUUIDv1 = useCallback((): string => {
-    const timestamp = Date.now()
-    const timestampHex = timestamp.toString(16).padStart(12, "0")
-    const rand = new Uint8Array(9)
-    globalThis.crypto.getRandomValues(rand)
-    const randHex = Array.from(rand, (b) => b.toString(16).padStart(2, "0"))
-    const variantByte = ((rand[2] & 0x3f) | 0x80).toString(16).padStart(2, "0")
-
-    return [
-      timestampHex.substring(0, 8),
-      timestampHex.substring(8, 12),
-      "1" + randHex[0] + randHex[1].charAt(0),
-      variantByte + randHex[3],
-      randHex.slice(4, 10).join(""),
-    ].join("-")
-  }, [])
-
-  const generateNil = useCallback((): string => {
-    return "00000000-0000-0000-0000-000000000000"
-  }, [])
-
-  const generateMax = useCallback((): string => {
-    return "ffffffff-ffff-ffff-ffff-ffffffffffff"
-  }, [])
-
   const generateUUID = useCallback(
-    (version: string = selectedVersion): string => {
-      switch (version) {
-        case "v1":
-          return generateUUIDv1()
-        case "v4":
-          return generateUUIDv4()
-        case "nil":
-          return generateNil()
-        case "max":
-          return generateMax()
-        default:
-          return generateUUIDv4()
-      }
-    },
-    [selectedVersion, generateUUIDv1, generateUUIDv4, generateNil, generateMax]
+    (version: string = selectedVersion): string =>
+      generateUuid(version as UuidVersion),
+    [selectedVersion]
   )
 
   const handleGenerate = useCallback(
@@ -92,11 +43,7 @@ export function UUIDGenerator() {
       const uuid = generateUUID(activeVersion)
       setCurrentUUID(uuid)
 
-      const safeId =
-        typeof globalThis.crypto !== "undefined" &&
-        typeof globalThis.crypto.randomUUID === "function"
-          ? globalThis.crypto.randomUUID()
-          : `${Date.now()}-${generateUUIDv4()}`
+      const safeId = generateUuidV4()
 
       const newEntry: GeneratedUUID = {
         id: safeId,
@@ -112,7 +59,7 @@ export function UUIDGenerator() {
         description: `${activeVersion.toUpperCase()} UUID created`,
       })
     },
-    [generateUUID, generateUUIDv4, selectedVersion]
+    [generateUUID, selectedVersion]
   )
 
   const generateBulkUUIDs = useCallback(() => {
@@ -146,7 +93,7 @@ export function UUIDGenerator() {
 
   const isValidUUID = (uuid: string): boolean => {
     const uuidRegex =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
     const nilRegex = /^00000000-0000-0000-0000-000000000000$/
     const maxRegex = /^ffffffff-ffff-ffff-ffff-ffffffffffff$/i
 
@@ -180,7 +127,13 @@ export function UUIDGenerator() {
 
   const versionOptions = [
     { value: "v1", label: "Version 1", description: "Timestamp-based" },
-    { value: "v4", label: "Version 4", description: "Random (recommended)" },
+    { value: "v4", label: "Version 4", description: "Random" },
+    { value: "v6", label: "Version 6", description: "Sortable v1 layout" },
+    {
+      value: "v7",
+      label: "Version 7",
+      description: "Time-ordered, best for database keys",
+    },
     { value: "nil", label: "Nil UUID", description: "All zeros" },
     { value: "max", label: "Max UUID", description: "All ones (0xF)" },
   ]
@@ -214,6 +167,7 @@ export function UUIDGenerator() {
             <CardContent className="space-y-4">
               <div className="relative">
                 <Input
+                  aria-label="Generated UUID"
                   value={currentUUID}
                   readOnly
                   className="h-12 pr-12 font-mono text-sm"
@@ -247,6 +201,8 @@ export function UUIDGenerator() {
                 <div className="grid grid-cols-2 gap-2">
                   {versionOptions.map((option) => (
                     <button
+                      type="button"
+                      aria-pressed={selectedVersion === option.value}
                       key={option.value}
                       onClick={() => setSelectedVersion(option.value)}
                       className={cn(
@@ -276,6 +232,7 @@ export function UUIDGenerator() {
                     Number of UUIDs
                   </Label>
                   <Input
+                    aria-label="Number of UUIDs"
                     type="number"
                     min="1"
                     max="10000"
@@ -329,7 +286,12 @@ export function UUIDGenerator() {
               <div className="flex items-center justify-between">
                 <CardTitle className="text-lg">Recent UUIDs</CardTitle>
                 {history.length > 0 && (
-                  <Button variant="ghost" size="sm" onClick={clearHistory}>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label="Clear history"
+                    onClick={clearHistory}
+                  >
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 )}

@@ -6,6 +6,7 @@ import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
   bumpSemver,
   compareSemver,
+  isValidSemverRange,
   parseSemver,
   satisfiesSemverRange,
   type SemverBumpType,
@@ -15,6 +16,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
 import {
   CopyButton,
   FeatureGrid,
@@ -37,12 +39,17 @@ export function SemverCalculator() {
   const [version, setVersion] = useState("2.4.1-beta.1")
   const [preid, setPreid] = useState("beta")
   const [range, setRange] = useState("^2.0.0 || >=1.9.0 <2.0.0")
+  const [includePrerelease, setIncludePrerelease] = useState(false)
+  const rangeValid = isValidSemverRange(range)
   const [compareWith, setCompareWith] = useState("2.4.0")
 
   const parsed = useMemo(() => parseSemver(version), [version])
   const rangeOk = useMemo(
-    () => (parsed ? satisfiesSemverRange(parsed.formatted, range) : false),
-    [parsed, range]
+    () =>
+      parsed
+        ? satisfiesSemverRange(parsed.formatted, range, { includePrerelease })
+        : false,
+    [parsed, range, includePrerelease]
   )
 
   const cmp = useMemo(() => {
@@ -158,7 +165,11 @@ export function SemverCalculator() {
                 <div className="flex items-center justify-between">
                   <Label htmlFor="sv-range">Range (^, ~, &gt;=, ||, x)</Label>
                   <Badge variant={rangeOk ? "secondary" : "destructive"}>
-                    {rangeOk ? "Satisfies Range" : "Out of Range"}
+                    {!rangeValid
+                      ? "Invalid Range"
+                      : rangeOk
+                        ? "Satisfies Range"
+                        : "Out of Range"}
                   </Badge>
                 </div>
                 <Input
@@ -167,6 +178,16 @@ export function SemverCalculator() {
                   onChange={(e) => setRange(e.target.value)}
                   className="font-mono text-sm"
                 />
+                <div className="flex items-center gap-2 pt-1">
+                  <Switch
+                    id="sv-prerelease"
+                    checked={includePrerelease}
+                    onCheckedChange={setIncludePrerelease}
+                  />
+                  <Label htmlFor="sv-prerelease">
+                    Include prereleases (npm excludes them by default)
+                  </Label>
+                </div>
               </div>
 
               <div className="space-y-1.5">

@@ -27,9 +27,9 @@ export const Config = {
   ],
   features: [
     {
-      title: "38 working utilities",
+      title: "Tools for the whole job",
       description:
-        "Regex, JSON, JWT, cron, SQL, CSS layout, QR codes, and image tools ready to use now",
+        "Regex, JSON, JWT, cURL, HAR, SQL, CSS, PDF and image tools in one workbench",
       icon: "wrench",
     },
     {
@@ -45,9 +45,9 @@ export const Config = {
       icon: "keyboard",
     },
     {
-      title: "Direct export",
+      title: "Copy or download",
       description:
-        "Copy formatted output, download files, or share state via URL parameters without signing in",
+        "Copy the output or download it as a file without signing in",
       icon: "share",
     },
   ],

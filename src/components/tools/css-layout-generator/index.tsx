@@ -483,6 +483,7 @@ ${items
                   className="flex items-center gap-2 rounded-lg border p-3"
                 >
                   <Input
+                    aria-label={`Text of ${item.id}`}
                     value={item.content}
                     onChange={(e) => updateItemContent(item.id, e.target.value)}
                     className="flex-1"
@@ -492,6 +493,7 @@ ${items
                     <Button
                       size="sm"
                       variant="destructive"
+                      aria-label={`Remove ${item.id}`}
                       onClick={() => removeItem(item.id)}
                       className="h-6 w-6 p-0"
                     >

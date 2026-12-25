@@ -9,6 +9,7 @@ import {
   minifyHtmlCode,
   minifyJsCode,
 } from "@/lib/tools/code-optimizers"
+import { minifyGraphql, printGraphql } from "@/lib/tools/graphql-format"
 
 export type IndentChoice = 2 | 4 | "tab"
 
@@ -65,6 +66,55 @@ export function formatJsSource(
   })
 }
 
+const XML_TOKEN_RE =
+  /<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!DOCTYPE[^[>]*(?:\[[\s\S]*?\])?\s*>|<\/?[^\s>/][^\s>/]*(?:"[^"]*"|'[^']*'|[^'">])*>/gi
+
+interface XmlNode {
+  raw: string
+  close?: string
+  isText: boolean
+  children?: XmlNode[]
+}
+
+function parseXmlNodes(xml: string): XmlNode[] {
+  const root: XmlNode = { raw: "", isText: false, children: [] }
+  const stack = [root]
+  const top = () => stack[stack.length - 1].children!
+  const addText = (text: string) => {
+    if (text.trim()) top().push({ raw: text, isText: true })
+  }
+  let cursor = 0
+  for (const m of xml.matchAll(XML_TOKEN_RE)) {
+    addText(xml.slice(cursor, m.index))
+    cursor = m.index + m[0].length
+    const token = m[0]
+    if (token.startsWith("<![CDATA[")) {
+      top().push({ raw: token, isText: true })
+    } else if (/^<[!?]/.test(token) || token.endsWith("/>")) {
+      top().push({ raw: token, isText: false })
+    } else if (token.startsWith("</")) {
+      if (stack.length > 1) stack.pop()!.close = token
+      else top().push({ raw: token, isText: false })
+    } else {
+      const node: XmlNode = { raw: token, isText: false, children: [] }
+      top().push(node)
+      stack.push(node)
+    }
+  }
+  addText(xml.slice(cursor))
+  return root.children!
+}
+
+function serializeXmlInline(node: XmlNode): string {
+  if (!node.children)
+    return node.raw.replace(/\s*\n\s*/g, node.isText ? " " : "\n")
+  return (
+    node.raw +
+    node.children.map(serializeXmlInline).join("") +
+    (node.close ?? "")
+  )
+}
+
 export function formatXmlSource(
   xml: string,
   opts: { indentSize?: IndentChoice; minify?: boolean } = {}
@@ -73,255 +123,94 @@ export function formatXmlSource(
   if (!trimmed) return ""
 
   if (opts.minify) {
-    return trimmed
-      .split(/(<!\[CDATA\[[\s\S]*?\]\]>)/g)
-      .map((part) =>
-        part.startsWith("<![CDATA[")
-          ? part
-          : part.replace(/>\s+</g, "><").replace(/\s+/g, " ")
-      )
-      .join("")
-      .trim()
+    let out = ""
+    let cursor = 0
+    const text = (part: string) =>
+      part.trim() ? part.replace(/\s+/g, " ") : ""
+    for (const m of trimmed.matchAll(XML_TOKEN_RE)) {
+      out += text(trimmed.slice(cursor, m.index)) + m[0]
+      cursor = m.index + m[0].length
+    }
+    return out + text(trimmed.slice(cursor))
   }
 
   const unit =
     opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
-  const tokens = trimmed
-    .split(/(<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->|<[^>]+>)/g)
-    .filter((t) => t.trim().length > 0)
 
-  const out: string[] = []
-  let depth = 0
-
-  for (let i = 0; i < tokens.length; i++) {
-    const tok = tokens[i].trim()
-    const next = tokens[i + 1]?.trim()
-    const nextNext = tokens[i + 2]?.trim()
-
-    if (tok.startsWith("<?") || tok.startsWith("<!")) {
-      out.push(`${unit.repeat(depth)}${tok}`)
-      continue
+  const print = (node: XmlNode, depth: number): string[] => {
+    const pad = unit.repeat(depth)
+    if (!node.children) return [pad + node.raw.trim()]
+    if (node.children.length === 0) return [pad + node.raw + (node.close ?? "")]
+    if (node.children.some((child) => child.isText)) {
+      const body = node.children.map(serializeXmlInline).join("").trim()
+      return [pad + node.raw + body + (node.close ?? "")]
     }
-
-    if (tok.startsWith("</")) {
-      depth = Math.max(0, depth - 1)
-      out.push(`${unit.repeat(depth)}${tok}`)
-      continue
-    }
-
-    if (tok.startsWith("<")) {
-      const tagMatch = tok.match(/^<([a-zA-Z_:][\w:.-]*)/)
-      const tagName = tagMatch?.[1] ?? ""
-      const isSelfClosing = tok.endsWith("/>")
-
-      if (
-        !isSelfClosing &&
-        next &&
-        !next.startsWith("<") &&
-        nextNext === `</${tagName}>`
-      ) {
-        out.push(`${unit.repeat(depth)}${tok}${next.trim()}${nextNext}`)
-        i += 2
-        continue
-      }
-
-      out.push(`${unit.repeat(depth)}${tok}`)
-      if (!isSelfClosing) depth++
-    } else {
-      out.push(`${unit.repeat(depth)}${tok}`)
-    }
+    return [
+      pad + node.raw,
+      ...node.children.flatMap((child) => print(child, depth + 1)),
+      ...(node.close ? [pad + node.close] : []),
+    ]
   }
 
-  return out.join("\n")
+  return parseXmlNodes(trimmed)
+    .flatMap((node) => print(node, 0))
+    .join("\n")
 }
 
 export function formatGraphqlSource(
   gql: string,
   opts: { indentSize?: IndentChoice; minify?: boolean } = {}
 ): string {
-  const trimmed = gql.trim()
-  if (!trimmed) return ""
-
-  if (opts.minify) {
-    return trimmed
-      .replace(/#.*$/gm, "")
-      .replace(/\s+/g, " ")
-      .replace(/\s*([{}():,])\s*/g, "$1")
-      .trim()
-  }
-
-  const unit =
+  if (!gql.trim()) return ""
+  if (opts.minify) return minifyGraphql(gql)
+  return printGraphql(
+    gql,
     opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
-  const normalized = trimmed
-    .replace(/,\s*/g, " ")
-    .replace(/\s+/g, " ")
-    .replace(/\s*([{}():])\s*/g, "$1")
-    .replace(/:/g, ": ")
-
-  const lines: string[] = []
-  let buf = ""
-  let depth = 0
-  let parenDepth = 0
-  let inString = false
-
-  const flush = () => {
-    const clean = buf.trim()
-    if (clean) lines.push(`${unit.repeat(depth)}${clean}`)
-    buf = ""
-  }
-
-  for (let i = 0; i < normalized.length; i++) {
-    const ch = normalized[i]
-    if (ch === '"' && normalized[i - 1] !== "\\") {
-      inString = !inString
-      buf += ch
-      continue
-    }
-    if (inString) {
-      buf += ch
-      continue
-    }
-    if (ch === "(") {
-      parenDepth++
-      buf += "("
-      continue
-    }
-    if (ch === ")") {
-      parenDepth = Math.max(0, parenDepth - 1)
-      buf += ")"
-      continue
-    }
-    if (ch === "{") {
-      const header = buf.trim()
-      buf = ""
-      lines.push(`${unit.repeat(depth)}${header ? `${header} ` : ""}{`)
-      depth++
-      continue
-    }
-    if (ch === "}") {
-      flush()
-      depth = Math.max(0, depth - 1)
-      lines.push(`${unit.repeat(depth)}}`)
-      continue
-    }
-    if (ch === " " && parenDepth === 0 && depth > 0) {
-      const current = buf.trim()
-      if (
-        current &&
-        !current.endsWith(":") &&
-        !current.endsWith("...") &&
-        !/\bon$/.test(current) &&
-        !/^(query|mutation|subscription|fragment|type|input|interface|union|enum|schema|extend)\b/.test(
-          current
-        )
-      ) {
-        flush()
-        continue
-      }
-    }
-    buf += ch
-  }
-  flush()
-
-  return lines.join("\n")
+  )
 }
 
-interface ScssNode {
-  declarations: Array<[string, string]>
-  children: Map<string, ScssNode>
+const STYLESHEET_COMMENT_RE =
+  /\/\*[\s\S]*?\*\/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|url\(\s*[^"'\s)][^)]*\)|\/\/[^\n]*/gi
+
+function stripLineComments(source: string): string {
+  return source.replace(STYLESHEET_COMMENT_RE, (token) =>
+    token.startsWith("//") ? "" : token
+  )
 }
 
-export function convertCssToScssOrSass(
-  css: string,
-  opts: { target: "scss" | "sass"; extractColors?: boolean }
+export function formatScssSource(
+  scss: string,
+  opts: { indentSize?: IndentChoice; minify?: boolean } = {}
 ): string {
-  const cleaned = css.replace(/\/\*[\s\S]*?\*\//g, "").trim()
-  if (!cleaned) return ""
+  if (!scss.trim()) return ""
+  if (opts.minify) return minifyCssCode(stripLineComments(scss), false).output
+  return cssBeautify(scss, {
+    ...indentOpts(opts.indentSize ?? 2),
+    newline_between_rules: false,
+  }).replace(/([^\s;{}/*,])(\n\s*\})/g, "$1;$2")
+}
 
-  const colorMap = new Map<string, string>()
-  const registerColor = (val: string): string => {
-    if (!opts.extractColors) return val
-    return val.replace(/#[0-9a-fA-F]{3,8}\b/g, (hex) => {
-      const lower = hex.toLowerCase()
-      if (!colorMap.has(lower)) {
-        colorMap.set(lower, `$color-${colorMap.size + 1}`)
-      }
-      return colorMap.get(lower)!
-    })
-  }
+export { convertCssToScssOrSass } from "@/lib/tools/css-nesting"
 
-  const root: ScssNode = { declarations: [], children: new Map() }
+const ERB_TOKEN_RE =
+  /<%[\s\S]*?%>|<!--[\s\S]*?-->|<\/?[a-zA-Z!](?:<%[\s\S]*?%>|"(?:<%[\s\S]*?%>|[^"])*"|'(?:<%[\s\S]*?%>|[^'])*'|[^'">])*>/g
 
-  const blockRe = /([^{}]+)\{([^{}]*)\}/g
-  let m: RegExpExecArray | null
+const ERB_MIDDLE = /^<%-?\s*(else|elsif|when|in|rescue|ensure)\b/
+const ERB_END = /^<%-?\s*(end\b|\})/
+const ERB_OPEN =
+  /^<%[-=]?\s*(if|unless|case|while|until|for|begin)\b|\b(do|\{)(\s*\|[^|]*\|)?\s*-?%>$/
+const HTML_VOID =
+  /^<(!|area\b|base\b|br\b|col\b|embed\b|hr\b|img\b|input\b|link\b|meta\b|source\b|track\b|wbr\b)/i
 
-  while ((m = blockRe.exec(cleaned)) !== null) {
-    const rawSelector = m[1].trim().replace(/\s+/g, " ")
-    const body = m[2].trim()
-    const decls: Array<[string, string]> = body
-      .split(";")
-      .map((d) => d.trim())
-      .filter(Boolean)
-      .map((d) => {
-        const idx = d.indexOf(":")
-        if (idx === -1) return null
-        return [
-          d.slice(0, idx).trim(),
-          registerColor(d.slice(idx + 1).trim()),
-        ] as [string, string]
-      })
-      .filter((x): x is [string, string] => x !== null)
+type ErbTokenKind = "open" | "close" | "middle" | "inline"
 
-    const chain = rawSelector
-      .replace(/(:+[\w-]+(?:\([^)]*\))?)/g, " &$1")
-      .split(/\s+/)
-      .filter(Boolean)
-
-    let cursor = root
-    for (const part of chain) {
-      if (!cursor.children.has(part)) {
-        cursor.children.set(part, { declarations: [], children: new Map() })
-      }
-      cursor = cursor.children.get(part)!
-    }
-    cursor.declarations.push(...decls)
-  }
-
-  const lines: string[] = []
-  if (opts.extractColors && colorMap.size > 0) {
-    for (const [hex, varName] of colorMap.entries()) {
-      lines.push(`${varName}: ${hex}${opts.target === "scss" ? ";" : ""}`)
-    }
-    lines.push("")
-  }
-
-  const emitNode = (name: string, node: ScssNode, depth: number) => {
-    const pad = "  ".repeat(depth)
-    if (opts.target === "scss") {
-      lines.push(`${pad}${name} {`)
-      for (const [p, v] of node.declarations) {
-        lines.push(`${pad}  ${p}: ${v};`)
-      }
-      for (const [childName, child] of node.children.entries()) {
-        emitNode(childName, child, depth + 1)
-      }
-      lines.push(`${pad}}`)
-    } else {
-      lines.push(`${pad}${name}`)
-      for (const [p, v] of node.declarations) {
-        lines.push(`${pad}  ${p}: ${v}`)
-      }
-      for (const [childName, child] of node.children.entries()) {
-        emitNode(childName, child, depth + 1)
-      }
-    }
-  }
-
-  for (const [name, child] of root.children.entries()) {
-    emitNode(name, child, 0)
-  }
-
-  return lines.join("\n").trim()
+function classifyErb(token: string): ErbTokenKind {
+  if (ERB_END.test(token)) return "close"
+  if (ERB_MIDDLE.test(token)) return "middle"
+  if (token.startsWith("<%")) return ERB_OPEN.test(token) ? "open" : "inline"
+  if (token.startsWith("</")) return "close"
+  if (!/^<[a-zA-Z]/.test(token)) return "inline"
+  return token.endsWith("/>") || HTML_VOID.test(token) ? "inline" : "open"
 }
 
 export function formatErbTemplate(
@@ -341,123 +230,244 @@ export function formatErbTemplate(
 
   const unit =
     opts.indentSize === "tab" ? "\t" : " ".repeat(opts.indentSize ?? 2)
-  const lines = trimmed
-    .replace(/>\s*</g, ">\n<")
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter(Boolean)
+  const tokens: Array<{ kind: ErbTokenKind; text: string }> = []
+  const addText = (text: string) => {
+    for (const line of text.split(/\r?\n/)) {
+      const clean = line.trim()
+      if (clean) tokens.push({ kind: "inline", text: clean })
+    }
+  }
+  let cursor = 0
+  for (const m of trimmed.matchAll(ERB_TOKEN_RE)) {
+    addText(trimmed.slice(cursor, m.index))
+    cursor = m.index + m[0].length
+    tokens.push({ kind: classifyErb(m[0]), text: m[0] })
+  }
+  addText(trimmed.slice(cursor))
 
   const out: string[] = []
   let depth = 0
-  const rubyMid = /^<%[-=]?\s*(else|elsif|when|rescue|ensure)\b/
-  const rubyEnd = /^<%[-=]?\s*end\b/
-  const rubyOpen =
-    /^<%[-=]?\s*(if|unless|case|while|for|begin)\b|\bdo(\s*\|[^|]*\|)?\s*%>$/
-  const htmlVoid = /^<(br|hr|img|input|meta|link)\b/i
-
-  for (const line of lines) {
-    const isHtmlClose = /^<\/[a-zA-Z]/.test(line)
-    if (rubyEnd.test(line) || rubyMid.test(line) || isHtmlClose) {
-      depth = Math.max(0, depth - 1)
+  for (let i = 0; i < tokens.length; i++) {
+    const { kind, text } = tokens[i]
+    if (kind === "close" || kind === "middle") depth = Math.max(0, depth - 1)
+    if (kind === "open" && !text.startsWith("<%")) {
+      let end = i + 1
+      while (tokens[end]?.kind === "inline") end++
+      const closes =
+        tokens[end]?.kind === "close" && tokens[end].text.startsWith("</")
+      const body = tokens.slice(i + 1, end).map((token) => token.text)
+      const single = text + body.join(" ") + (tokens[end]?.text ?? "")
+      if (closes && body.length <= 3 && single.length <= 100) {
+        out.push(unit.repeat(depth) + single)
+        i = end
+        continue
+      }
     }
-
-    out.push(`${unit.repeat(depth)}${line}`)
-
-    const singleLineHtml = /^<([a-zA-Z][a-zA-Z0-9-]*)[^>]*>.*<\/\1>$/.test(line)
-    const isHtmlOpen =
-      /^<[a-zA-Z]/.test(line) &&
-      !line.endsWith("/>") &&
-      !htmlVoid.test(line) &&
-      !singleLineHtml
-
-    if (rubyOpen.test(line) || rubyMid.test(line) || isHtmlOpen) {
-      depth++
-    }
+    out.push(unit.repeat(depth) + text)
+    if (kind === "open" || kind === "middle") depth++
   }
-
   return out.join("\n")
 }
 
-export function hamlToHtml(haml: string): string {
-  const rawLines = haml
-    .split(/\r?\n/)
-    .filter(
-      (l) =>
-        l.trim().length > 0 &&
-        !l.trim().startsWith("-#") &&
-        !l.trim().startsWith("/")
-    )
-
-  if (rawLines.length === 0) return ""
-
-  const parseLine = (trimmed: string) => {
-    const m = trimmed.match(
-      /^(%[a-zA-Z0-9]+)?((?:[#.][a-zA-Z0-9_-]+)*)(?:\(([^)]*)\))?(?:\s+(.*))?$/
-    )
-    if (!m) return { tag: "", attrs: "", text: trimmed }
-    const tag = m[1] ? m[1].slice(1) : "div"
-    const selectors = m[2] ?? ""
-    const rawParenAttrs = (m[3] ?? "").trim()
-    const text = (m[4] ?? "").trim()
-
-    let idAttr = ""
-    const classes: string[] = []
-    for (const part of selectors.match(/[#.][a-zA-Z0-9_-]+/g) ?? []) {
-      if (part.startsWith("#")) idAttr = part.slice(1)
-      else classes.push(part.slice(1))
-    }
-
-    const attrParts: string[] = []
-    if (idAttr) attrParts.push(`id="${idAttr}"`)
-    if (classes.length > 0) attrParts.push(`class="${classes.join(" ")}"`)
-    if (rawParenAttrs) attrParts.push(rawParenAttrs)
-
-    return {
-      tag,
-      attrs: attrParts.length ? ` ${attrParts.join(" ")}` : "",
-      text,
+function readBalanced(input: string, open: string, close: string): number {
+  let depth = 0
+  let quote = ""
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i]
+    if (quote) {
+      if (ch === "\\") i++
+      else if (ch === quote) quote = ""
+    } else if (ch === '"' || ch === "'") {
+      quote = ch
+    } else if (ch === open) {
+      depth++
+    } else if (ch === close && --depth === 0) {
+      return i
     }
   }
+  return -1
+}
 
-  const out: string[] = []
-  const stack: Array<{ indent: number; tag: string }> = []
-
-  for (const raw of rawLines) {
-    const indent = raw.length - raw.trimStart().length
-    const trimmed = raw.trim()
-
-    while (stack.length > 0 && stack[stack.length - 1].indent >= indent) {
-      const closed = stack.pop()!
-      out.push(`${" ".repeat(closed.indent)}</${closed.tag}>`)
-    }
-
-    if (
-      !trimmed.startsWith("%") &&
-      !trimmed.startsWith(".") &&
-      !trimmed.startsWith("#")
-    ) {
-      out.push(`${" ".repeat(indent)}${trimmed}`)
+function splitHashEntries(body: string): string[] {
+  const entries: string[] = []
+  let current = ""
+  let depth = 0
+  let quote = ""
+  for (const ch of body) {
+    if (quote) {
+      if (ch === quote) quote = ""
+    } else if (ch === '"' || ch === "'") {
+      quote = ch
+    } else if ("{[(".includes(ch)) {
+      depth++
+    } else if ("}])".includes(ch)) {
+      depth--
+    } else if (ch === "," && depth === 0) {
+      entries.push(current)
+      current = ""
       continue
     }
-
-    const { tag, attrs, text } = parseLine(trimmed)
-    const pad = " ".repeat(indent)
-    const voidTags = new Set(["br", "hr", "img", "input", "meta", "link"])
-    if (voidTags.has(tag.toLowerCase())) {
-      out.push(`${pad}<${tag}${attrs} />`)
-    } else if (text) {
-      out.push(`${pad}<${tag}${attrs}>${text}</${tag}>`)
-    } else {
-      out.push(`${pad}<${tag}${attrs}>`)
-      stack.push({ indent, tag })
-    }
+    current += ch
   }
+  return [...entries, current].map((entry) => entry.trim()).filter(Boolean)
+}
+
+function rubyHashToAttributes(body: string, prefix = ""): string[] {
+  return splitHashEntries(body).flatMap((entry) => {
+    const m = entry.match(
+      /^(?::?["']([^"']+)["']|:?([\w-]+))\s*(?:=>|:)\s*([\s\S]+)$/
+    )
+    if (!m) return []
+    const name = prefix + (m[1] ?? m[2]).replace(prefix ? /_/g : /$^/, "-")
+    const value = m[3].trim()
+    if (value.startsWith("{") && value.endsWith("}")) {
+      return rubyHashToAttributes(value.slice(1, -1), `${name}-`)
+    }
+    if (value === "true") return [name]
+    if (value === "false" || value === "nil") return []
+    const literal = value.match(/^(["'])([\s\S]*)\1$/)
+    if (literal) return [`${name}="${literal[2].replace(/"/g, "&quot;")}"`]
+    return [
+      `${name}="${/^-?\d+(\.\d+)?$/.test(value) ? value : `<%= ${value} %>`}"`,
+    ]
+  })
+}
+
+const HAML_VOID = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "source",
+  "track",
+  "wbr",
+])
+
+function interpolateRuby(text: string): string {
+  return text.replace(/#\{([^}]*)\}/g, "<%= $1 %>")
+}
+
+function parseHamlTag(line: string) {
+  const head = line.match(/^(?:%([\w:-]+))?((?:[#.][\w-]+)*)/)!
+  let rest = line.slice(head[0].length)
+  const classes: string[] = []
+  let id = ""
+  for (const part of head[2].match(/[#.][\w-]+/g) ?? []) {
+    if (part.startsWith("#")) id = part.slice(1)
+    else classes.push(part.slice(1))
+  }
+  const attributes: string[] = []
+  while (rest.startsWith("(") || rest.startsWith("{")) {
+    const isHash = rest.startsWith("{")
+    const end = readBalanced(rest, isHash ? "{" : "(", isHash ? "}" : ")")
+    if (end === -1) break
+    const body = rest.slice(1, end).trim()
+    attributes.push(...(isHash ? rubyHashToAttributes(body) : [body]))
+    rest = rest.slice(end + 1)
+  }
+  for (let i = attributes.length - 1; i >= 0; i--) {
+    const m = attributes[i].match(/^class="([^"]*)"$/)
+    if (!m) continue
+    classes.push(m[1])
+    attributes.splice(i, 1)
+  }
+  const selfClosing = rest.startsWith("/")
+  if (selfClosing) rest = rest.slice(1)
+  rest = rest.replace(/^[<>]+/, "")
+  const isScript = /^[!&]?=/.test(rest)
+  const text = isScript
+    ? `<%= ${rest.replace(/^[!&]?=\s*/, "").trim()} %>`
+    : interpolateRuby(rest.trim())
+  const all = [
+    ...(id ? [`id="${id}"`] : []),
+    ...(classes.length ? [`class="${classes.join(" ")}"`] : []),
+    ...attributes,
+  ]
+  return {
+    tag: head[1] ?? "div",
+    attributes: all.length ? ` ${all.join(" ")}` : "",
+    selfClosing,
+    text,
+  }
+}
+
+export function hamlToHtml(haml: string): string {
+  const out: string[] = []
+  const stack: Array<{ indent: number; close: string }> = []
+  let skipDeeperThan = -1
+
+  const lines = haml.split(/\r?\n/).filter((line) => line.trim())
+  lines.forEach((raw, index) => {
+    const indent = raw.length - raw.trimStart().length
+    const line = raw.trim()
+    const pad = " ".repeat(indent)
+    if (skipDeeperThan >= 0) {
+      if (indent > skipDeeperThan) return
+      skipDeeperThan = -1
+    }
+    if (line.startsWith("-#")) {
+      skipDeeperThan = indent
+      return
+    }
+
+    const continuesBlock = /^-\s*(else|elsif|when|rescue|ensure)\b/.test(line)
+    while (stack.length > 0 && stack[stack.length - 1].indent >= indent) {
+      const closed = stack.pop()!
+      if (
+        continuesBlock &&
+        closed.indent === indent &&
+        closed.close === "<% end %>"
+      ) {
+        break
+      }
+      out.push(`${" ".repeat(closed.indent)}${closed.close}`)
+    }
+
+    const next = lines[index + 1]
+    const hasChildren =
+      next !== undefined && next.length - next.trimStart().length > indent
+
+    if (line.startsWith("!!!")) {
+      out.push(`${pad}<!DOCTYPE html>`)
+    } else if (line.startsWith("/")) {
+      const text = line.slice(1).trim()
+      if (hasChildren) {
+        out.push(`${pad}<!--${text ? ` ${text}` : ""}`)
+        stack.push({ indent, close: "-->" })
+      } else {
+        out.push(`${pad}<!-- ${text} -->`)
+      }
+    } else if (line.startsWith("-")) {
+      out.push(`${pad}<% ${line.slice(1).trim()} %>`)
+      if (hasChildren) stack.push({ indent, close: "<% end %>" })
+    } else if (/^[!&]?=/.test(line)) {
+      out.push(`${pad}<%= ${line.replace(/^[!&]?=\s*/, "")} %>`)
+      if (hasChildren) stack.push({ indent, close: "<% end %>" })
+    } else if (/^(%[\w]|\.[A-Za-z_-]|#[A-Za-z_-])/.test(line)) {
+      const { tag, attributes, selfClosing, text } = parseHamlTag(line)
+      if (selfClosing || HAML_VOID.has(tag.toLowerCase())) {
+        out.push(`${pad}<${tag}${attributes} />`)
+      } else if (hasChildren) {
+        out.push(`${pad}<${tag}${attributes}>${text}`)
+        stack.push({ indent, close: `</${tag}>` })
+      } else {
+        out.push(`${pad}<${tag}${attributes}>${text}</${tag}>`)
+      }
+    } else {
+      out.push(pad + interpolateRuby(line.replace(/^\\/, "")))
+    }
+  })
 
   while (stack.length > 0) {
     const closed = stack.pop()!
-    out.push(`${" ".repeat(closed.indent)}</${closed.tag}>`)
+    out.push(`${" ".repeat(closed.indent)}${closed.close}`)
   }
-
   return out.join("\n")
 }
 

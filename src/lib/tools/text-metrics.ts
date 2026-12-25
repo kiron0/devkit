@@ -64,18 +64,28 @@ const STOP_WORDS = new Set([
 ])
 
 export function extractWords(text: string): string[] {
-  const trimmed = text.trim()
-  if (!trimmed) return []
-  return trimmed.split(/\s+/).filter(Boolean)
+  return text.split(/\s+/).filter((token) => /[\p{L}\p{N}]/u.test(token))
 }
 
+const ABBREVIATION_RE =
+  /(?:^|[\s("'])(?:mr|mrs|ms|dr|prof|sr|jr|st|vs|etc|e\.g|i\.e|cf|approx|dept|est|fig|inc|ltd|co|corp|no|vol|[a-z]|(?:[a-z]\.)+[a-z])\.$/i
+
 export function extractSentences(text: string): string[] {
-  const trimmed = text.trim()
-  if (!trimmed) return []
-  return trimmed
-    .split(/(?<=[.!?])\s+|\n+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0 && /[a-zA-Z0-9\u00C0-\u024F]/.test(s))
+  const sentences: string[] = []
+  for (const block of text.split(/\n+/)) {
+    let current = ""
+    for (const piece of block.trim().split(/(?<=[.!?]["'\u201d\u2019)]*)\s+/)) {
+      current = current ? `${current} ${piece}` : piece
+      if (!ABBREVIATION_RE.test(current)) {
+        sentences.push(current)
+        current = ""
+      }
+    }
+    if (current) sentences.push(current)
+  }
+  return sentences
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => /[\p{L}\p{N}]/u.test(sentence))
 }
 
 export function extractParagraphs(text: string): string[] {

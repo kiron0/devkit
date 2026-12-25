@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
+import { useClientValue } from "@/hooks/use-client-value"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -24,6 +25,8 @@ interface VoiceOption {
   lang: string
 }
 
+const hasSpeech = () => "speechSynthesis" in window
+
 export function TextToSpeech() {
   const [text, setText] = useState(
     "Welcome to DevKit. All tools run locally in your browser without sending your data to external servers."
@@ -35,7 +38,7 @@ export function TextToSpeech() {
   const [volume, setVolume] = useState(1)
   const [status, setStatus] = useState<"idle" | "speaking" | "paused">("idle")
 
-  const supported = typeof window !== "undefined" && "speechSynthesis" in window
+  const supported = useClientValue(hasSpeech, true)
 
   useEffect(() => {
     if (!supported) return

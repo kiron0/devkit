@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
   collectDeviceSnapshot,
+  SERVER_DEVICE_SNAPSHOT,
   type DeviceSnapshot,
 } from "@/lib/tools/debug-tools"
 import { Badge } from "@/components/ui/badge"
@@ -19,9 +20,7 @@ import {
 import { MonitorSmartphone, RefreshCw } from "@/components/icons"
 
 export function DeviceInfo() {
-  const [snap, setSnap] = useState<DeviceSnapshot>(() =>
-    collectDeviceSnapshot()
-  )
+  const [snap, setSnap] = useState<DeviceSnapshot>(SERVER_DEVICE_SNAPSHOT)
 
   useEffect(() => {
     const refresh = () => setSnap(collectDeviceSnapshot())

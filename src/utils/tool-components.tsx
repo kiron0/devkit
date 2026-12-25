@@ -949,6 +949,54 @@ const TOOL_LOADERS: Record<
     import("@/components/tools/clip-path-generator").then((m) => ({
       default: m.ClipPathGenerator,
     })),
+  "curl-converter": () =>
+    import("@/components/tools/curl-converter").then((m) => ({
+      default: m.CurlConverter,
+    })),
+  "subnet-calculator": () =>
+    import("@/components/tools/subnet-calculator").then((m) => ({
+      default: m.SubnetCalculator,
+    })),
+  "har-viewer": () =>
+    import("@/components/tools/har-viewer").then((m) => ({
+      default: m.HarViewer,
+    })),
+  "source-map-decoder": () =>
+    import("@/components/tools/source-map-decoder").then((m) => ({
+      default: m.SourceMapDecoder,
+    })),
+  "json-repair": () =>
+    import("@/components/tools/json-repair").then((m) => ({
+      default: m.JsonRepairTool,
+    })),
+  "json-schema-validator": () =>
+    import("@/components/tools/json-schema-validator").then((m) => ({
+      default: m.JsonSchemaValidator,
+    })),
+  "table-converter": () =>
+    import("@/components/tools/table-converter").then((m) => ({
+      default: m.TableConverter,
+    })),
+  "zip-explorer": () =>
+    import("@/components/tools/zip-explorer").then((m) => ({
+      default: m.ZipExplorer,
+    })),
+  "images-to-pdf": () =>
+    import("@/components/tools/images-to-pdf").then((m) => ({
+      default: m.ImagesToPdf,
+    })),
+  "pdf-to-images": () =>
+    import("@/components/tools/pdf-to-images").then((m) => ({
+      default: m.PdfToImages,
+    })),
+  "redirect-generator": () =>
+    import("@/components/tools/redirect-generator").then((m) => ({
+      default: m.RedirectGenerator,
+    })),
+  "calendar-event-generator": () =>
+    import("@/components/tools/calendar-event-generator").then((m) => ({
+      default: m.CalendarEventGenerator,
+    })),
 }
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = Object.fromEntries(

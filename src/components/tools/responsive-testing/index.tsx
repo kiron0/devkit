@@ -302,6 +302,7 @@ export function ResponsiveTestingTool() {
                 </Button>
                 <Button
                   variant="outline"
+                  aria-label="Reload page"
                   onClick={handleRefresh}
                   disabled={!currentUrl}
                 >
@@ -309,6 +310,7 @@ export function ResponsiveTestingTool() {
                 </Button>
                 <Button
                   variant="outline"
+                  aria-label="Open in new tab"
                   onClick={handleOpenInNewTab}
                   disabled={!currentUrl}
                 >

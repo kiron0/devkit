@@ -9,6 +9,7 @@ import {
   type PdfEntityReport,
 } from "@/lib/tools/media-analysis"
 import { buildSamplePdfBytes } from "@/lib/tools/pdf-ai-tools"
+import { extractPdfPages, openPdf } from "@/lib/tools/pdf-engine"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -49,11 +50,10 @@ export function PdfInspector() {
     setIsLoading(true)
     setStatus("Parsing PDF text & metadata...")
     try {
-      const pdfjsLib = await import("pdfjs-dist")
-      pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`
-      const doc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise
+      const doc = await openPdf(bytes)
 
       const metaObj = await doc.getMetadata().catch(() => null)
+      await doc.loadingTask.destroy()
       const infoRecord = (metaObj?.info ?? {}) as Record<string, unknown>
       const metaEntries: Array<{ key: string; value: string }> = []
       for (const field of [
@@ -70,17 +70,9 @@ export function PdfInspector() {
         }
       }
 
-      const extractedPages: Array<{ page: number; text: string }> = []
-      for (let i = 1; i <= doc.numPages; i++) {
-        const page = await doc.getPage(i)
-        const content = await page.getTextContent()
-        const text = content.items
-          .map((item) =>
-            "str" in item && typeof item.str === "string" ? item.str : ""
-          )
-          .join(" ")
-        extractedPages.push({ page: i, text })
-      }
+      const extractedPages = (await extractPdfPages(bytes)).map(
+        ({ page, lines }) => ({ page, text: lines.join("\n") })
+      )
 
       setFileName(name)
       setFileSize(bytes.byteLength)

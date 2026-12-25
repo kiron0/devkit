@@ -434,6 +434,7 @@ export function CSSCursorViewer() {
                         size="sm"
                         variant="ghost"
                         className="h-6 w-6 p-0"
+                        aria-label={`Copy cursor: ${cursor.value}`}
                       >
                         <Copy className="h-3 w-3" />
                       </Button>

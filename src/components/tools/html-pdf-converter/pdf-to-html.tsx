@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react"
 
+import { extractPdfPages } from "@/lib/tools/pdf-engine"
+import { escapeXml } from "@/lib/tools/web-generators"
 import { toast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"
 import {
@@ -41,57 +43,21 @@ export function PdfToHtml() {
     setIsExtracting(true)
 
     try {
-      const pdfjsLib = await import("pdfjs-dist")
-
-      pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`
-
-      const arrayBuffer = await file.arrayBuffer()
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise
-      const numPages = pdf.numPages
-
-      const pageTexts: Array<{
-        pageNum: number
-        text: string
-        width: number
-        height: number
-      }> = []
-
-      for (let pageNum = 1; pageNum <= numPages; pageNum++) {
-        const page = await pdf.getPage(pageNum)
-        const textContent = await page.getTextContent()
-        const viewport = page.getViewport({ scale: 1.0 })
-
-        const pageText = textContent.items
-          .map((item) => {
-            if (typeof item === "object" && item !== null && "str" in item) {
-              return String(item.str)
-            }
-            return ""
-          })
-          .join(" ")
-
-        pageTexts.push({
-          pageNum,
-          text: pageText,
-          width: viewport.width,
-          height: viewport.height,
-        })
-      }
+      const pageTexts = await extractPdfPages(
+        new Uint8Array(await file.arrayBuffer())
+      )
+      const numPages = pageTexts.length
 
       let htmlContent = ""
 
-      pageTexts.forEach(({ pageNum, text, width, height }) => {
+      pageTexts.forEach(({ page: pageNum, lines, width, height }) => {
         htmlContent += `  <div class="page" data-page="${pageNum}" style="width: ${Math.round(width)}px; min-height: ${Math.round(height)}px;">
     <div class="page-header">
       <span class="page-number">Page ${pageNum} of ${numPages}</span>
       <span class="page-size">${Math.round(width)}×${Math.round(height)}px</span>
     </div>
     <div class="page-content">
-      ${text
-        .split("\n")
-        .filter((line) => line.trim())
-        .map((line) => `<p>${line.trim()}</p>`)
-        .join("\n      ")}
+      ${lines.map((line) => `<p>${escapeXml(line)}</p>`).join("\n      ")}
     </div>
   </div>
 
@@ -103,7 +69,7 @@ export function PdfToHtml() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Extracted from ${file.name}</title>
+  <title>Extracted from ${escapeXml(file.name)}</title>
   <style>
     * {
       margin: 0;
@@ -192,7 +158,7 @@ export function PdfToHtml() {
   <div class="document-header">
     <h1>Extracted PDF Content</h1>
     <div class="document-meta">
-      <span><strong>Source:</strong> ${file.name}</span>
+      <span><strong>Source:</strong> ${escapeXml(file.name)}</span>
       <span><strong>Pages:</strong> ${numPages}</span>
       <span><strong>Size:</strong> ${formatBytes(file.size)}</span>
     </div>

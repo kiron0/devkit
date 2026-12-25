@@ -622,6 +622,7 @@ export function HtmlToPdf() {
                 <div className="space-y-2">
                   <Label>Top</Label>
                   <Input
+                    aria-label="Top margin"
                     type="number"
                     value={margins.top}
                     onChange={(e) =>
@@ -634,6 +635,7 @@ export function HtmlToPdf() {
                 <div className="space-y-2">
                   <Label>Right</Label>
                   <Input
+                    aria-label="Right margin"
                     type="number"
                     value={margins.right}
                     onChange={(e) =>
@@ -646,6 +648,7 @@ export function HtmlToPdf() {
                 <div className="space-y-2">
                   <Label>Bottom</Label>
                   <Input
+                    aria-label="Bottom margin"
                     type="number"
                     value={margins.bottom}
                     onChange={(e) =>
@@ -658,6 +661,7 @@ export function HtmlToPdf() {
                 <div className="space-y-2">
                   <Label>Left</Label>
                   <Input
+                    aria-label="Left margin"
                     type="number"
                     value={margins.left}
                     onChange={(e) =>
@@ -711,6 +715,7 @@ export function HtmlToPdf() {
                   </p>
                 </div>
                 <Switch
+                  aria-label="Print Backgrounds"
                   checked={printBackgrounds}
                   onCheckedChange={setPrintBackgrounds}
                 />

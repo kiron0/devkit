@@ -1923,6 +1923,126 @@ export const ToolClipPathIcon = createIcon("tool-clip-path", (s) => (
   </>
 ))
 
+export const ToolCurlIcon = createIcon("tool-curl", (s) => (
+  <>
+    <Duo d={squircle(3, 4.5, 18, 15, 3.5)} s={s} />
+    <path d="M7 9.5 9.8 12 7 14.5M12 15h3" {...s} />
+    <circle cx={17.4} cy={9} r={1.2} {...dot} />
+  </>
+))
+
+export const ToolSubnetIcon = createIcon("tool-subnet", (s) => (
+  <>
+    <Duo d={squircle(8.5, 3, 7, 5.5, 1.6)} s={s} />
+    <Duo d={squircle(3, 15.5, 7, 5.5, 1.6)} s={s} />
+    <Duo d={squircle(14, 15.5, 7, 5.5, 1.6)} s={s} />
+    <path d="M12 8.5V12M6.5 15.5V12h11v3.5" {...s} />
+  </>
+))
+
+export const ToolHarIcon = createIcon("tool-har", (s) => (
+  <>
+    <path d={squircle(3, 3.5, 18, 17, 3.5)} {...soft} />
+    <path d="M6 7.5h5M8.5 12h7M12.5 16.5H18" {...s} />
+    <path d={squircle(3, 3.5, 18, 17, 3.5)} {...s} />
+  </>
+))
+
+export const ToolSourceMapIcon = createIcon("tool-source-map", (s) => (
+  <>
+    <Duo d="m9 5-5.5 2.2V19L9 16.8l6 2.2 5.5-2.2V5L15 7.2z" s={s} />
+    <path d="M9 5v11.8M15 7.2V19" {...s} />
+    <circle cx={12} cy={11.5} r={1.3} {...dot} />
+  </>
+))
+
+export const ToolJsonRepairIcon = createIcon("tool-json-repair", (s) => (
+  <>
+    <path d={squircle(6.5, 4, 11, 16, 3)} {...soft} />
+    <path
+      d="M8.5 4C6.3 4 6 5.2 6 7v2.2c0 1.6-.7 2.3-2 2.8 1.3.5 2 1.2 2 2.8V17c0 1.8.3 3 2.5 3M15.5 4C17.7 4 18 5.2 18 7v2.2c0 1.6.7 2.3 2 2.8-1.3.5-2 1.2-2 2.8V17c0 1.8-.3 3-2.5 3"
+      {...s}
+    />
+    <path d="M12 9v6M9 12h6" {...s} />
+  </>
+))
+
+export const ToolSchemaCheckIcon = createIcon("tool-json-schema", (s) => (
+  <>
+    <Duo d={squircle(4, 3, 16, 18, 3.5)} s={s} />
+    <path
+      d="m7.5 8 1.3 1.3L11 7M7.5 15l1.3 1.3L11 14M14 8.5h2.5M14 15.5h2.5"
+      {...s}
+    />
+  </>
+))
+
+export const ToolTableConvertIcon = createIcon("tool-table-convert", (s) => (
+  <>
+    <Duo d={squircle(3, 3.5, 13, 11.5, 2.6)} s={s} />
+    <path
+      d="M3 7.5h13M9.5 7.5V15M20.5 11v6a3 3 0 0 1-3 3H10M12.5 17.5 10 20l2.5 2"
+      {...s}
+    />
+  </>
+))
+
+export const ToolZipIcon = createIcon("tool-zip", (s) => (
+  <>
+    <Duo
+      d="M7 3h7l5 5v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"
+      s={s}
+    />
+    <path d="M14 3v5h5M9 5.5h1.5M9 8.5h1.5M9 11.5h1.5" {...s} />
+    <circle cx={9.8} cy={16} r={1.6} {...s} />
+  </>
+))
+
+export const ToolImagesPdfIcon = createIcon("tool-images-pdf", (s) => (
+  <>
+    <Duo d={squircle(3, 3, 12, 10, 2.5)} s={s} />
+    <path d="m3.5 11 3.2-3.2 2.6 2.6 1.6-1.6 3.6 3.4" {...s} />
+    <circle cx={11.4} cy={6.4} r={1.1} {...dot} />
+    <path
+      d="M19 9v9a3 3 0 0 1-3 3H9M12 17h3.5M12 17l1.6-1.6M12 17l1.6 1.6"
+      {...s}
+    />
+  </>
+))
+
+export const ToolPdfImagesIcon = createIcon("tool-pdf-images", (s) => (
+  <>
+    <path
+      d="M12.5 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h1.5M12.5 3 17 7.5V9M12.5 3v4.5H17"
+      {...s}
+    />
+    <Duo d={squircle(9.5, 11.5, 11.5, 9.5, 2.4)} s={s} />
+    <path d="m10 19 3-2.8 2.2 2 1.5-1.3 3.8 3" {...s} />
+    <circle cx={17.7} cy={14.6} r={1} {...dot} />
+  </>
+))
+
+export const ToolRedirectIcon = createIcon("tool-redirect", (s) => (
+  <>
+    <Duo d={squircle(3, 4, 7.5, 6.5, 1.9)} s={s} />
+    <Duo d={squircle(13.5, 13.5, 7.5, 6.5, 1.9)} s={s} />
+    <path
+      d="M10.5 7.2h4.2a2.6 2.6 0 0 1 2.6 2.6v3.7M15.2 11.4l2.1 2.1 2.1-2.1"
+      {...s}
+    />
+  </>
+))
+
+export const ToolCalendarEventIcon = createIcon("tool-calendar-event", (s) => (
+  <>
+    <Duo d={squircle(3.5, 4.5, 17, 16, 3.5)} s={s} />
+    <path
+      d="M3.5 9.5h17M8 2.8v3.4M16 2.8v3.4M12 12.2v5.4M9.3 14.9h5.4"
+      {...s}
+    />
+  </>
+))
+
 export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "uuid-generator": ToolUuidIcon,
   "regex-tester": ToolRegexIcon,
@@ -2158,6 +2278,18 @@ export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "date-calculator": ToolDateCalcIcon,
   "loan-calculator": ToolLoanIcon,
   "clip-path-generator": ToolClipPathIcon,
+  "curl-converter": ToolCurlIcon,
+  "subnet-calculator": ToolSubnetIcon,
+  "har-viewer": ToolHarIcon,
+  "source-map-decoder": ToolSourceMapIcon,
+  "json-repair": ToolJsonRepairIcon,
+  "json-schema-validator": ToolSchemaCheckIcon,
+  "table-converter": ToolTableConvertIcon,
+  "zip-explorer": ToolZipIcon,
+  "images-to-pdf": ToolImagesPdfIcon,
+  "pdf-to-images": ToolPdfImagesIcon,
+  "redirect-generator": ToolRedirectIcon,
+  "calendar-event-generator": ToolCalendarEventIcon,
 }
 
 export const CATEGORY_ICON_MAP: Record<string, DevKitIcon> = {

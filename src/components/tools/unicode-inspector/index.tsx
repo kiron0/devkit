@@ -153,10 +153,10 @@ export function UnicodeInspector() {
                 ).map((form) => (
                   <div
                     key={form}
-                    className="flex items-center justify-between rounded-md border px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border px-3 py-2"
                   >
                     <span className="font-mono">{form}</span>
-                    <span className="flex items-center gap-2">
+                    <span className="flex flex-wrap items-center gap-2">
                       <Badge
                         variant={
                           summary.forms[form].equal ? "secondary" : "outline"

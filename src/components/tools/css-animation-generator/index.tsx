@@ -592,6 +592,7 @@ ${keyframesCSS}
                             <Button
                               size="sm"
                               variant="destructive"
+                              aria-label={`Remove keyframe ${keyframe.percentage}%`}
                               onClick={() => removeKeyframe(keyframe.id)}
                               className="h-6 w-6 p-0"
                             >
@@ -605,6 +606,7 @@ ${keyframesCSS}
                         <div className="flex items-center gap-2">
                           <Label className="text-xs">Percentage:</Label>
                           <Input
+                            aria-label="Keyframe percentage"
                             type="number"
                             min="0"
                             max="100"
@@ -629,6 +631,7 @@ ${keyframesCSS}
                                 className="flex items-center gap-2"
                               >
                                 <Input
+                                  aria-label="Property name"
                                   value={prop}
                                   onChange={(e) => {
                                     const newProperties = {
@@ -645,6 +648,7 @@ ${keyframesCSS}
                                   className="w-24 text-xs md:w-40"
                                 />
                                 <Input
+                                  aria-label={`${prop} value`}
                                   value={value}
                                   onChange={(e) =>
                                     updateKeyframeProperty(
@@ -656,6 +660,7 @@ ${keyframesCSS}
                                   className="flex-1 text-xs"
                                 />
                                 <Button
+                                  aria-label={`Remove ${prop}`}
                                   size="sm"
                                   variant="destructive"
                                   onClick={() =>

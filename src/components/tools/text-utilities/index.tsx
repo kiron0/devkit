@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react"
 import { Config } from "@/config"
 
+import { convertAllCases } from "@/lib/tools/text-transforms"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -26,6 +27,41 @@ interface TextAnalysis {
   lines: number
   averageWordsPerSentence: number
   readingTime: number
+}
+
+function convertEachLine(
+  text: string,
+  pick: (cases: ReturnType<typeof convertAllCases>) => string
+): string {
+  return text
+    .split("\n")
+    .map((line) => pick(convertAllCases(line)))
+    .join("\n")
+}
+
+function splitGraphemes(text: string): string[] {
+  return typeof Intl.Segmenter === "function"
+    ? Array.from(new Intl.Segmenter().segment(text), (part) => part.segment)
+    : Array.from(text)
+}
+
+function wrapText(text: string, width: number): string {
+  return text
+    .split("\n")
+    .flatMap((line) => {
+      const lines: string[] = []
+      let current = ""
+      for (const word of line.split(/\s+/).filter(Boolean)) {
+        if (current && current.length + word.length + 1 > width) {
+          lines.push(current)
+          current = word
+        } else {
+          current = current ? `${current} ${word}` : word
+        }
+      }
+      return [...lines, current]
+    })
+    .join("\n")
 }
 
 export function TextUtilities() {
@@ -76,29 +112,21 @@ export function TextUtilities() {
           return text.toLowerCase()
         case "title":
           return text.replace(
-            /\w\S*/g,
-            (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()
+            /\S+/g,
+            (txt) => txt.charAt(0).toUpperCase() + txt.slice(1).toLowerCase()
           )
         case "sentence":
           return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase()
         case "camel":
-          return text
-            .replace(/(?:^\w|[A-Z]|\b\w)/g, (word, index) => {
-              return index === 0 ? word.toLowerCase() : word.toUpperCase()
-            })
-            .replace(/\s+/g, "")
+          return convertEachLine(text, (cases) => cases.camelCase)
         case "pascal":
-          return text
-            .replace(/(?:^\w|[A-Z]|\b\w)/g, (word) => {
-              return word.toUpperCase()
-            })
-            .replace(/\s+/g, "")
+          return convertEachLine(text, (cases) => cases.pascalCase)
         case "snake":
-          return text.toLowerCase().replace(/\s+/g, "_")
+          return convertEachLine(text, (cases) => cases.snakeCase)
         case "kebab":
-          return text.toLowerCase().replace(/\s+/g, "-")
+          return convertEachLine(text, (cases) => cases.kebabCase)
         case "reverse":
-          return text.split("").reverse().join("")
+          return splitGraphemes(text).reverse().join("")
         case "reverse-words":
           return text.split(" ").reverse().join(" ")
         case "remove-spaces":
@@ -116,7 +144,7 @@ export function TextUtilities() {
         case "sort-words":
           return text.split(/\s+/).sort().join(" ")
         case "word-wrap":
-          return text.replace(/(.{80})/g, "$1\n")
+          return wrapText(text, 80)
         default:
           return text
       }

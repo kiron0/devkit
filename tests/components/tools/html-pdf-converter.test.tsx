@@ -35,6 +35,7 @@ vi.mock("pdfjs-dist", () => ({
   getDocument: vi.fn(() => ({
     promise: Promise.resolve({
       numPages: 1,
+      loadingTask: { destroy: vi.fn() },
       getPage: vi.fn().mockResolvedValue({
         getTextContent: vi.fn().mockResolvedValue({
           items: [{ str: "Extracted PDF Heading" }],

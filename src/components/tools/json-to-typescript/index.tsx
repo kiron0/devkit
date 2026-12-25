@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
+import { generateTypeScript } from "@/lib/tools/json-to-ts"
 import { useToolControls } from "@/hooks/use-tool-controls"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -18,68 +19,6 @@ import {
 } from "@/components/common"
 import { Code, RotateCcw, Upload, Zap } from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
-
-type TypeAccumulator = Record<string, string>
-
-function toTypeScript(
-  name: string,
-  value: unknown,
-  acc: TypeAccumulator
-): string {
-  const typeOf = (v: unknown): string => {
-    if (v === null) return "null"
-    if (Array.isArray(v)) return "array"
-    return typeof v
-  }
-
-  const formatInterfaceName = (n: string) =>
-    n.replace(/[^a-zA-Z0-9]/g, "_").replace(/^[0-9]/, "_$&")
-
-  const t = typeOf(value)
-  switch (t) {
-    case "string":
-      return "string"
-    case "number":
-      return "number"
-    case "boolean":
-      return "boolean"
-    case "null":
-      return "null"
-    case "array": {
-      const arr = value as unknown[]
-      const inner = arr.length
-        ? toTypeScript(name + "Item", arr[0], acc)
-        : "unknown"
-      return `${inner}[]`
-    }
-    case "object": {
-      const obj = value as Record<string, unknown>
-      const ifaceName = formatInterfaceName(name || "Root")
-      const fields = Object.entries(obj)
-        .map(
-          ([k, v]) =>
-            `  ${k}: ${toTypeScript(ifaceName + capitalize(k), v, acc)};`
-        )
-        .join("\n")
-      acc[ifaceName] = `interface ${ifaceName} {\n${fields}\n}`
-      return ifaceName
-    }
-    default:
-      return "unknown"
-  }
-}
-
-function capitalize(s: string) {
-  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s
-}
-
-function generateTypes(name: string, json: unknown): string {
-  const acc: TypeAccumulator = {}
-  const root = toTypeScript(name || "Root", json, acc)
-  const blocks = Object.values(acc)
-  if (!blocks.length && root) return `type ${name || "Root"} = ${root}`
-  return blocks.join("\n\n")
-}
 
 export function JsonToTypescript() {
   const [input, setInput] = useState("")
@@ -118,14 +57,9 @@ export function JsonToTypescript() {
       return
     }
     try {
-      let obj: unknown
-      try {
-        obj = JSON.parse(input)
-      } catch {
-        obj = JSON.parse(input)
-      }
+      const obj: unknown = JSON.parse(input)
 
-      const types = generateTypes("Root", obj)
+      const types = generateTypeScript(obj, "Root")
 
       const checkDepth = (value: unknown, depth = 0): boolean => {
         if (depth > 20) return false

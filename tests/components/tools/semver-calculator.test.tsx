@@ -9,6 +9,8 @@ describe("SemverCalculator", () => {
     expect(screen.getByTestId("sv-cmp-result")).toHaveTextContent(
       "Greater than"
     )
+    expect(screen.getByText("Out of Range")).toBeInTheDocument()
+    fireEvent.click(screen.getByLabelText(/Include prereleases/))
     expect(screen.getByText("Satisfies Range")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "+Prerelease" }))

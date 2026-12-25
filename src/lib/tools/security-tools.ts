@@ -1,3 +1,6 @@
+import { generateMnemonic, validateMnemonic } from "@scure/bip39"
+import { wordlist } from "@scure/bip39/wordlists/english.js"
+
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 
@@ -192,6 +195,18 @@ export interface PasswordAnalysis {
   crackTimes: Array<{ profile: string; estimate: string }>
 }
 
+const LEET_MAP: Record<string, string> = {
+  "@": "a",
+  "4": "a",
+  "3": "e",
+  "1": "i",
+  "!": "i",
+  "0": "o",
+  $: "s",
+  "5": "s",
+  "7": "t",
+}
+
 const COMMON_WEAK_TOKENS = [
   "password",
   "123456",
@@ -271,7 +286,10 @@ export function analyzePasswordStrength(password: string): PasswordAnalysis {
     }
   }
 
-  const matchedToken = COMMON_WEAK_TOKENS.find((t) => lower.includes(t))
+  const deLeeted = lower.replace(/[@4310$5!7]/g, (ch) => LEET_MAP[ch] ?? ch)
+  const matchedToken = COMMON_WEAK_TOKENS.find(
+    (t) => lower.includes(t) || deLeeted.includes(t)
+  )
   if (matchedToken) {
     warnings.push(`Contains common predictable pattern "${matchedToken}".`)
     penaltyBits += 28
@@ -405,283 +423,44 @@ export function generateStrongPassword(
   return chars.join("")
 }
 
-export const BIP39_SAMPLE_WORDS = [
-  "abandon",
-  "ability",
-  "able",
-  "about",
-  "above",
-  "absent",
-  "absorb",
-  "abstract",
-  "absurd",
-  "abuse",
-  "access",
-  "accident",
-  "account",
-  "accuse",
-  "achieve",
-  "acid",
-  "acoustic",
-  "acquire",
-  "across",
-  "act",
-  "action",
-  "actor",
-  "actual",
-  "adapt",
-  "add",
-  "addict",
-  "address",
-  "adjust",
-  "admit",
-  "adult",
-  "advance",
-  "advice",
-  "aerobic",
-  "affair",
-  "afford",
-  "afraid",
-  "again",
-  "age",
-  "agent",
-  "agree",
-  "ahead",
-  "aim",
-  "air",
-  "airport",
-  "aisle",
-  "alarm",
-  "album",
-  "alcohol",
-  "alert",
-  "alien",
-  "all",
-  "alley",
-  "allow",
-  "almost",
-  "alone",
-  "alpha",
-  "already",
-  "also",
-  "alter",
-  "always",
-  "amateur",
-  "amazing",
-  "among",
-  "amount",
-  "anchor",
-  "ancient",
-  "anger",
-  "angle",
-  "angry",
-  "animal",
-  "ankle",
-  "announce",
-  "annual",
-  "another",
-  "answer",
-  "antenna",
-  "antique",
-  "anxiety",
-  "any",
-  "apart",
-  "apology",
-  "appear",
-  "apple",
-  "approve",
-  "april",
-  "arch",
-  "arctic",
-  "area",
-  "arena",
-  "argue",
-  "arm",
-  "armed",
-  "armor",
-  "army",
-  "around",
-  "arrange",
-  "arrest",
-  "arrive",
-  "arrow",
-  "art",
-  "artefact",
-  "artist",
-  "artwork",
-  "ask",
-  "aspect",
-  "assault",
-  "asset",
-  "assist",
-  "assume",
-  "asthma",
-  "athlete",
-  "atom",
-  "attack",
-  "attend",
-  "attitude",
-  "attract",
-  "auction",
-  "audit",
-  "august",
-  "aunt",
-  "author",
-  "auto",
-  "autumn",
-  "average",
-  "avocado",
-  "avoid",
-  "awake",
-  "aware",
-  "away",
-  "awesome",
-  "awful",
-  "awkward",
-  "axis",
-  "baby",
-  "bachelor",
-  "bacon",
-  "badge",
-  "bag",
-  "balance",
-  "balcony",
-  "ball",
-  "bamboo",
-  "banana",
-  "banner",
-  "bar",
-  "barely",
-  "bargain",
-  "barrel",
-  "base",
-  "basic",
-  "basket",
-  "battle",
-  "beach",
-  "bean",
-  "beauty",
-  "because",
-  "become",
-  "beef",
-  "before",
-  "begin",
-  "behave",
-  "behind",
-  "believe",
-  "below",
-  "belt",
-  "bench",
-  "benefit",
-  "best",
-  "betray",
-  "better",
-  "between",
-  "beyond",
-  "bicycle",
-  "bid",
-  "bike",
-  "bind",
-  "biology",
-  "bird",
-  "birth",
-  "bitter",
-  "black",
-  "blade",
-  "blame",
-  "blanket",
-  "blast",
-  "bleak",
-  "bless",
-  "blind",
-  "blood",
-  "blossom",
-  "blouse",
-  "blue",
-  "blur",
-  "blush",
-  "board",
-  "boat",
-  "body",
-  "boil",
-  "bomb",
-  "bone",
-  "bonus",
-  "book",
-  "boost",
-  "border",
-  "boring",
-  "borrow",
-  "boss",
-  "bottom",
-  "bounce",
-  "box",
-  "boy",
-  "bracket",
-  "brain",
-  "brand",
-  "brass",
-  "brave",
-  "bread",
-  "breeze",
-  "brick",
-  "bridge",
-  "brief",
-  "bright",
-  "bring",
-  "brisk",
-  "broccoli",
-  "broken",
-  "bronze",
-  "broom",
-  "brother",
-  "brown",
-  "brush",
-  "bubble",
-  "buddy",
-  "budget",
-  "buffalo",
-  "build",
-  "bulb",
-  "bulk",
-  "bullet",
-  "bundle",
-  "bunker",
-  "burden",
-  "burger",
-  "burst",
-  "bus",
-  "business",
-  "busy",
-  "butter",
-  "buyer",
-  "buzz",
-  "cabbage",
-  "cabin",
-  "cable",
-  "cactus",
-  "cage",
-  "cake",
-  "call",
-  "calm",
-  "camera",
-  "camp",
-  "can",
-  "canal",
-  "cancel",
-  "candy",
-] as const
-
 export type Bip39WordCount = 12 | 15 | 18 | 21 | 24
 
 export function generateBip39Phrase(wordCount: Bip39WordCount = 12): string {
-  const rand = new Uint32Array(wordCount)
-  globalThis.crypto.getRandomValues(rand)
-  const words: string[] = []
-  for (let i = 0; i < wordCount; i++) {
-    words.push(BIP39_SAMPLE_WORDS[rand[i] % BIP39_SAMPLE_WORDS.length])
+  return generateMnemonic(wordlist, (wordCount / 3) * 32)
+}
+
+export interface Bip39Check {
+  valid: boolean
+  message: string
+  unknownWords: string[]
+}
+
+const BIP39_WORDS = new Set(wordlist)
+
+export function checkBip39Phrase(mnemonic: string): Bip39Check {
+  const words = mnemonic.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const unknownWords = [...new Set(words.filter((w) => !BIP39_WORDS.has(w)))]
+  if (![12, 15, 18, 21, 24].includes(words.length)) {
+    return {
+      valid: false,
+      message: `${words.length} words; BIP39 needs 12, 15, 18, 21 or 24`,
+      unknownWords,
+    }
   }
-  return words.join(" ")
+  if (unknownWords.length > 0) {
+    return {
+      valid: false,
+      message: `Not in the BIP39 English list: ${unknownWords.join(", ")}`,
+      unknownWords,
+    }
+  }
+  return validateMnemonic(words.join(" "), wordlist)
+    ? { valid: true, message: "Valid checksum", unknownWords }
+    : {
+        valid: false,
+        message: "Checksum does not match; a word is wrong or out of order",
+        unknownWords,
+      }
 }
 
 export async function deriveBip39Seed(
@@ -976,133 +755,5 @@ export async function decryptData(
     throw new Error(
       "Decryption failed — wrong passphrase or tampered ciphertext"
     )
-  }
-}
-
-export type PgpAlgorithm = "ECDSA-P256" | "ECDSA-P384" | "RSA-2048" | "RSA-4096"
-
-export interface GeneratedKeyPair {
-  userId: string
-  algorithm: PgpAlgorithm
-  fingerprint: string
-  keyId: string
-  createdAt: string
-  publicKeyArmored: string
-  privateKeyArmored: string
-}
-
-function wrapLines(text: string, width = 64): string {
-  const out: string[] = []
-  for (let i = 0; i < text.length; i += width) {
-    out.push(text.slice(i, i + width))
-  }
-  return out.join("\n")
-}
-
-function crc24(bytes: Uint8Array): string {
-  let crc = 0xb704ce
-  for (let i = 0; i < bytes.length; i++) {
-    crc ^= bytes[i] << 16
-    for (let j = 0; j < 8; j++) {
-      crc <<= 1
-      if (crc & 0x1000000) {
-        crc ^= 0x1864cfb
-      }
-    }
-  }
-  const masked = crc & 0xffffff
-  const out = new Uint8Array([
-    (masked >> 16) & 0xff,
-    (masked >> 8) & 0xff,
-    masked & 0xff,
-  ])
-  return bytesToBase64(out)
-}
-
-function armorBlock(
-  label: "PUBLIC KEY BLOCK" | "PRIVATE KEY BLOCK",
-  headers: Record<string, string>,
-  derBytes: Uint8Array
-): string {
-  const b64 = bytesToBase64(derBytes)
-  const headerLines = Object.entries(headers).map(([k, v]) => `${k}: ${v}`)
-  return [
-    `-----BEGIN PGP ${label}-----`,
-    ...headerLines,
-    "",
-    wrapLines(b64, 64),
-    `=${crc24(derBytes)}`,
-    `-----END PGP ${label}-----`,
-  ].join("\n")
-}
-
-export async function generatePgpKeyPair(opts: {
-  name: string
-  email: string
-  comment?: string
-  algorithm?: PgpAlgorithm
-}): Promise<GeneratedKeyPair> {
-  const algorithm = opts.algorithm ?? "ECDSA-P256"
-  const cleanName = opts.name.trim() || "DevKit User"
-  const cleanEmail = opts.email.trim() || "user@example.com"
-  const cleanComment = opts.comment?.trim()
-  const userId = cleanComment
-    ? `${cleanName} (${cleanComment}) <${cleanEmail}>`
-    : `${cleanName} <${cleanEmail}>`
-
-  let pair: CryptoKeyPair
-  if (algorithm === "ECDSA-P256" || algorithm === "ECDSA-P384") {
-    pair = await globalThis.crypto.subtle.generateKey(
-      {
-        name: "ECDSA",
-        namedCurve: algorithm === "ECDSA-P384" ? "P-384" : "P-256",
-      },
-      true,
-      ["sign", "verify"]
-    )
-  } else {
-    const modulusLength = algorithm === "RSA-4096" ? 4096 : 2048
-    pair = await globalThis.crypto.subtle.generateKey(
-      {
-        name: "RSA-OAEP",
-        modulusLength,
-        publicExponent: new Uint8Array([1, 0, 1]),
-        hash: "SHA-256",
-      },
-      true,
-      ["encrypt", "decrypt"]
-    )
-  }
-
-  const spki = new Uint8Array(
-    await globalThis.crypto.subtle.exportKey("spki", pair.publicKey)
-  )
-  const pkcs8 = new Uint8Array(
-    await globalThis.crypto.subtle.exportKey("pkcs8", pair.privateKey)
-  )
-
-  const digest = new Uint8Array(
-    await globalThis.crypto.subtle.digest("SHA-256", spki)
-  )
-  const rawHex = bytesToHex(digest).toUpperCase().slice(0, 40)
-  const fingerprint = rawHex.match(/.{1,4}/g)?.join(" ") ?? rawHex
-  const keyId = rawHex.slice(-16)
-  const createdAt = new Date().toISOString()
-
-  const headers = {
-    Version: "DevKit WebCrypto OpenPGP-Armor 1.0",
-    "User-ID": userId,
-    Algorithm: algorithm,
-    KeyID: keyId,
-  }
-
-  return {
-    userId,
-    algorithm,
-    fingerprint,
-    keyId,
-    createdAt,
-    publicKeyArmored: armorBlock("PUBLIC KEY BLOCK", headers, spki),
-    privateKeyArmored: armorBlock("PRIVATE KEY BLOCK", headers, pkcs8),
   }
 }

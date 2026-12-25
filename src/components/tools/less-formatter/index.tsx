@@ -38,7 +38,7 @@ export function LessFormatter() {
   const formatted = useMemo(
     () =>
       formatLess(input, {
-        indentSize: indent === "tab" ? "tab" : Number(indent),
+        indentSize: indent === "tab" ? "tab" : (Number(indent) as 2 | 4),
         minify,
       }),
     [input, indent, minify]

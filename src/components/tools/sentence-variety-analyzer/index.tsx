@@ -104,7 +104,7 @@ export function SentenceVarietyAnalyzer() {
                           fill={fill}
                         >
                           <title>
-                            Sentence #{s.index}: {s.words} words ({s.bucket})
+                            {`Sentence #${s.index}: ${s.words} words (${s.bucket})`}
                           </title>
                         </rect>
                       )

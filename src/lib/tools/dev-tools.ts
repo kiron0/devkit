@@ -144,6 +144,31 @@ export function queryStringToJson(
   params.forEach((rawVal, rawKey) => {
     count++
     const val = opts.coerceTypes ? coerceValue(rawVal) : rawVal
+    const nested = rawKey.match(/^([^[\]]+)((?:\[[^[\]]*\])+)$/)
+    if (nested && !/^(\[\])$/.test(nested[2])) {
+      const path = [
+        nested[1],
+        ...Array.from(nested[2].matchAll(/\[([^[\]]*)\]/g), (m) => m[1]),
+      ]
+      if (path.some((part) => part === "__proto__" || part === "constructor")) {
+        return
+      }
+      let cursor: Record<string, unknown> | unknown[] = out
+      path.forEach((part, i) => {
+        const container = cursor as Record<string, unknown>
+        const key = Array.isArray(cursor) && part === "" ? cursor.length : part
+        if (i === path.length - 1) {
+          container[key] = val
+          return
+        }
+        const upcoming = path[i + 1]
+        if (typeof container[key] !== "object" || container[key] === null) {
+          container[key] = upcoming === "" || /^\d+$/.test(upcoming) ? [] : {}
+        }
+        cursor = container[key] as Record<string, unknown>
+      })
+      return
+    }
     if (rawKey.endsWith("[]")) {
       const k = rawKey.slice(0, -2)
       const prev = Array.isArray(out[k]) ? (out[k] as unknown[]) : []
@@ -163,6 +188,22 @@ export function queryStringToJson(
   return {
     json: JSON.stringify(out, null, opts.pretty === false ? 0 : 2),
     count,
+  }
+}
+
+function appendNested(
+  params: URLSearchParams,
+  prefix: string,
+  value: unknown
+): void {
+  if (Array.isArray(value)) {
+    value.forEach((item, i) => appendNested(params, `${prefix}[${i}]`, item))
+  } else if (value !== null && typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) {
+      appendNested(params, `${prefix}[${key}]`, item)
+    }
+  } else {
+    params.append(prefix, value === null ? "null" : String(value))
   }
 }
 
@@ -200,7 +241,7 @@ export function jsonToQueryString(
         params.append(targetKey, item === null ? "null" : String(item))
       }
     } else if (typeof val === "object" && val !== null) {
-      params.append(key, JSON.stringify(val))
+      appendNested(params, key, val as Record<string, unknown>)
     } else {
       params.append(key, val === null ? "null" : String(val))
     }
@@ -572,7 +613,7 @@ export function countCodeLines(
     }
   }
 
-  const lines = source.split(/\r?\n/)
+  const lines = source.replace(/\r?\n$/, "").split(/\r?\n/)
   let blankLines = 0
   let commentLines = 0
   let codeLines = 0
@@ -667,6 +708,94 @@ const STOP_WORDS = new Set([
   "or",
 ])
 
+const TRANSLITERATION: Record<string, string> = {
+  ß: "ss",
+  æ: "ae",
+  œ: "oe",
+  ø: "o",
+  ł: "l",
+  đ: "d",
+  ð: "d",
+  þ: "th",
+  ı: "i",
+  а: "a",
+  б: "b",
+  в: "v",
+  г: "g",
+  ґ: "g",
+  д: "d",
+  е: "e",
+  ё: "yo",
+  є: "ye",
+  ж: "zh",
+  з: "z",
+  и: "i",
+  і: "i",
+  ї: "yi",
+  й: "y",
+  к: "k",
+  л: "l",
+  м: "m",
+  н: "n",
+  о: "o",
+  п: "p",
+  р: "r",
+  с: "s",
+  т: "t",
+  у: "u",
+  ф: "f",
+  х: "kh",
+  ц: "ts",
+  ч: "ch",
+  ш: "sh",
+  щ: "shch",
+  ъ: "",
+  ы: "y",
+  ь: "",
+  э: "e",
+  ю: "yu",
+  я: "ya",
+  α: "a",
+  β: "v",
+  γ: "g",
+  δ: "d",
+  ε: "e",
+  ζ: "z",
+  η: "i",
+  θ: "th",
+  ι: "i",
+  κ: "k",
+  λ: "l",
+  μ: "m",
+  ν: "n",
+  ξ: "x",
+  ο: "o",
+  π: "p",
+  ρ: "r",
+  σ: "s",
+  ς: "s",
+  τ: "t",
+  υ: "y",
+  φ: "f",
+  χ: "ch",
+  ψ: "ps",
+  ω: "o",
+}
+
+function transliterate(input: string): string {
+  return Array.from(input.normalize("NFC"))
+    .map((char) => {
+      const lower = char.toLowerCase()
+      const base = lower.normalize("NFD")[0]
+      const mapped = TRANSLITERATION[lower] ?? TRANSLITERATION[base]
+      if (mapped === undefined) return char
+      return char === lower
+        ? mapped
+        : mapped.charAt(0).toUpperCase() + mapped.slice(1)
+    })
+    .join("")
+}
+
 export function generateSlug(
   input: string,
   opts: {
@@ -684,7 +813,7 @@ export function generateSlug(
     .split(/\r?\n/)
     .map((line) => {
       if (!line.trim()) return ""
-      const normalized = line
+      const normalized = transliterate(line)
         .normalize("NFKD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/['’]/g, "")

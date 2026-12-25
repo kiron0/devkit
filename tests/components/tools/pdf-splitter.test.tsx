@@ -9,6 +9,7 @@ vi.mock("pdfjs-dist", () => ({
   getDocument: vi.fn(() => ({
     promise: Promise.resolve({
       numPages: 4,
+      loadingTask: { destroy: vi.fn() },
     }),
   })),
 }))

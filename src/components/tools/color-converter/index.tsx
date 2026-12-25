@@ -268,6 +268,7 @@ export function ColorConverter() {
                 <div className="space-y-2">
                   <Label className="text-muted-foreground text-sm">Red</Label>
                   <Input
+                    aria-label="Red"
                     type="number"
                     min="0"
                     max="255"
@@ -284,6 +285,7 @@ export function ColorConverter() {
                 <div className="space-y-2">
                   <Label className="text-muted-foreground text-sm">Green</Label>
                   <Input
+                    aria-label="Green"
                     type="number"
                     min="0"
                     max="255"
@@ -300,6 +302,7 @@ export function ColorConverter() {
                 <div className="space-y-2">
                   <Label className="text-muted-foreground text-sm">Blue</Label>
                   <Input
+                    aria-label="Blue"
                     type="number"
                     min="0"
                     max="255"
@@ -331,6 +334,7 @@ export function ColorConverter() {
                 <div className="space-y-2">
                   <Label className="text-muted-foreground text-sm">Hue</Label>
                   <Input
+                    aria-label="HSL hue"
                     type="number"
                     min="0"
                     max="360"
@@ -349,6 +353,7 @@ export function ColorConverter() {
                     Saturation
                   </Label>
                   <Input
+                    aria-label="HSL saturation"
                     type="number"
                     min="0"
                     max="100"
@@ -367,6 +372,7 @@ export function ColorConverter() {
                     Lightness
                   </Label>
                   <Input
+                    aria-label="HSL lightness"
                     type="number"
                     min="0"
                     max="100"
@@ -400,6 +406,7 @@ export function ColorConverter() {
                     Lightness
                   </Label>
                   <Input
+                    aria-label="OKLCH lightness"
                     type="number"
                     min="0"
                     max="1"
@@ -419,6 +426,7 @@ export function ColorConverter() {
                     Chroma
                   </Label>
                   <Input
+                    aria-label="OKLCH chroma"
                     type="number"
                     min="0"
                     max="0.4"
@@ -436,6 +444,7 @@ export function ColorConverter() {
                 <div className="space-y-2">
                   <Label className="text-muted-foreground text-sm">Hue</Label>
                   <Input
+                    aria-label="OKLCH hue"
                     type="number"
                     min="0"
                     max="360"

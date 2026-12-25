@@ -7,7 +7,7 @@ import {
   generatePgpKeyPair,
   type GeneratedKeyPair,
   type PgpAlgorithm,
-} from "@/lib/tools/security-tools"
+} from "@/lib/tools/pgp"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -28,6 +28,11 @@ import {
   ToolLayout,
 } from "@/components/common"
 import { Download, Eye, EyeOff, Key, RefreshCw } from "@/components/icons"
+import {
+  CodeOutputCard,
+  ErrorNote,
+  WarningList,
+} from "@/components/tools/shared/tool-panels"
 
 function downloadAsc(filename: string, contents: string) {
   const blob = new Blob([contents], { type: "text/plain;charset=utf-8" })
@@ -43,21 +48,31 @@ export function PgpKeyGenerator() {
   const [name, setName] = useState("Ada Lovelace")
   const [email, setEmail] = useState("ada@example.com")
   const [comment, setComment] = useState("DevKit Signing Key")
-  const [algorithm, setAlgorithm] = useState<PgpAlgorithm>("ECDSA-P256")
+  const [algorithm, setAlgorithm] = useState<PgpAlgorithm>("Ed25519")
   const [keyPair, setKeyPair] = useState<GeneratedKeyPair | null>(null)
   const [generating, setGenerating] = useState(false)
   const [showPrivate, setShowPrivate] = useState(false)
+  const [passphrase, setPassphrase] = useState("")
+  const [expiry, setExpiry] = useState("730")
+  const [error, setError] = useState("")
 
   const handleGenerate = async () => {
     setGenerating(true)
+    setError("")
     try {
       const pair = await generatePgpKeyPair({
         name,
         email,
         comment,
         algorithm,
+        passphrase,
+        expiresInDays: Number(expiry),
       })
       setKeyPair(pair)
+      setShowPrivate(false)
+    } catch (err) {
+      setKeyPair(null)
+      setError(err instanceof Error ? err.message : "Key generation failed")
     } finally {
       setGenerating(false)
     }
@@ -68,7 +83,7 @@ export function PgpKeyGenerator() {
   return (
     <ToolLayout
       title="PGP Key Generator"
-      description="Generate ECC (P-256 / P-384) or RSA (2048 / 4096) key pairs with CRC-24 OpenPGP-armored blocks and SHA-256 fingerprints"
+      description="Generate real OpenPGP keys that GnuPG, Git and mail clients can import: Ed25519, NIST P-256/P-384 or RSA, with a passphrase, expiry date and revocation certificate"
     >
       <div className="space-y-6">
         <Card>
@@ -118,10 +133,43 @@ export function PgpKeyGenerator() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="ECDSA-P256">ECC P-256 (Fast)</SelectItem>
-                    <SelectItem value="ECDSA-P384">ECC P-384</SelectItem>
-                    <SelectItem value="RSA-2048">RSA 2048-bit</SelectItem>
-                    <SelectItem value="RSA-4096">RSA 4096-bit</SelectItem>
+                    <SelectItem value="Ed25519">
+                      Ed25519 (recommended)
+                    </SelectItem>
+                    <SelectItem value="ECDSA-P256">NIST P-256</SelectItem>
+                    <SelectItem value="ECDSA-P384">NIST P-384</SelectItem>
+                    <SelectItem value="RSA-3072">RSA 3072-bit</SelectItem>
+                    <SelectItem value="RSA-4096">
+                      RSA 4096-bit (slow)
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="pgp-passphrase">Passphrase</Label>
+                <Input
+                  id="pgp-passphrase"
+                  type="password"
+                  autoComplete="new-password"
+                  value={passphrase}
+                  onChange={(e) => setPassphrase(e.target.value)}
+                  placeholder="Encrypts the private key"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="pgp-expiry">Expires</Label>
+                <Select value={expiry} onValueChange={setExpiry}>
+                  <SelectTrigger id="pgp-expiry">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="365">In 1 year</SelectItem>
+                    <SelectItem value="730">In 2 years</SelectItem>
+                    <SelectItem value="1825">In 5 years</SelectItem>
+                    <SelectItem value="0">Never</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -141,6 +189,14 @@ export function PgpKeyGenerator() {
                 </div>
               )}
             </ToolControls>
+            {error && <ErrorNote>{error}</ErrorNote>}
+            {keyPair && !keyPair.isEncrypted && (
+              <WarningList
+                items={[
+                  "This private key has no passphrase. Anyone who gets the file can use it.",
+                ]}
+              />
+            )}
           </CardContent>
         </Card>
 
@@ -231,6 +287,15 @@ export function PgpKeyGenerator() {
               </CardContent>
             </Card>
           </div>
+        )}
+
+        {keyPair && (
+          <CodeOutputCard
+            title="Revocation Certificate"
+            code={keyPair.revocationCertificate}
+            filename={`revoke-${keyPair.keyId}.asc`}
+            minHeightClass="min-h-[120px]"
+          />
         )}
 
         <FeatureGrid features={features} />

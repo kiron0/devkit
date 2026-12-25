@@ -6,8 +6,21 @@ import QRCodeStyling from "qr-code-styling"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Label } from "@/components/ui/label"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { CopyButton } from "@/components/common"
-import { AlertCircle, AlertTriangle, Download } from "@/components/icons"
+import {
+  AlertCircle,
+  AlertTriangle,
+  Download,
+  Upload,
+} from "@/components/icons"
 import { CodeHighlighter } from "@/components/tools/markdown/code-highlighter"
 
 export function ErrorNote({ children }: { children: ReactNode }) {
@@ -53,6 +66,93 @@ export function EmptyOutput({
       {children}
     </div>
   )
+}
+
+interface FileButtonProps {
+  children: ReactNode
+  label: string
+  accept?: string
+  multiple?: boolean
+  disabled?: boolean
+  onFiles: (files: File[]) => void
+}
+
+export function FileButton({
+  children,
+  label,
+  accept,
+  multiple,
+  disabled,
+  onFiles,
+}: FileButtonProps) {
+  return (
+    <Button
+      asChild
+      variant="outline"
+      className={cn(
+        "focus-within:ring-ring/50 focus-within:ring-2",
+        disabled && "pointer-events-none opacity-50"
+      )}
+    >
+      <label className="cursor-pointer">
+        <Upload className="h-4 w-4" />
+        {children}
+        <input
+          type="file"
+          aria-label={label}
+          accept={accept}
+          multiple={multiple}
+          disabled={disabled}
+          className="sr-only"
+          onChange={(e) => {
+            const files = Array.from(e.target.files ?? [])
+            e.target.value = ""
+            if (files.length) onFiles(files)
+          }}
+        />
+      </label>
+    </Button>
+  )
+}
+
+interface SelectFieldProps<T extends string> {
+  id: string
+  label: string
+  value: T
+  options: Array<{ id: T; label: string }>
+  onChange: (value: T) => void
+  className?: string
+}
+
+export function SelectField<T extends string>({
+  id,
+  label,
+  value,
+  options,
+  onChange,
+  className,
+}: SelectFieldProps<T>) {
+  return (
+    <div className={cn("space-y-1.5", className)}>
+      <Label htmlFor={id}>{label}</Label>
+      <Select value={value} onValueChange={(next) => onChange(next as T)}>
+        <SelectTrigger id={id} className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {options.map((option) => (
+            <SelectItem key={option.id} value={option.id}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}
+
+export function errorMessage(err: unknown, fallback: string): string {
+  return err instanceof Error && err.message ? err.message : fallback
 }
 
 export function downloadText(

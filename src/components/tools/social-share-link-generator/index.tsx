@@ -93,6 +93,7 @@ export function SocialShareLinkGenerator() {
               </CardHeader>
               <CardContent className="space-y-1.5 pt-0">
                 <Input
+                  aria-label={`${item.platform} share link`}
                   readOnly
                   value={item.url}
                   className="font-mono text-xs"

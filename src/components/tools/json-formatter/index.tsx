@@ -2,6 +2,14 @@
 
 import React, { useEffect, useState } from "react"
 
+import {
+  findDuplicateJsonKeys,
+  isRawJson,
+  jsonToXml,
+  parseJsonLossless,
+  parseXmlToJson,
+  sortJsonKeys,
+} from "@/lib/tools/json-xml"
 import { toast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -48,17 +56,42 @@ interface FormattingOptions {
   compact: boolean
 }
 
-interface XMLAttributes {
-  [key: string]: string | null
+function dropCommentKeys(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(dropCommentKeys)
+  if (value === null || typeof value !== "object" || isRawJson(value)) {
+    return value
+  }
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([key]) => !/^\/[/*]/.test(key))
+      .map(([key, item]) => [key, dropCommentKeys(item)])
+  )
 }
 
-interface XMLNode {
-  "@attributes"?: XMLAttributes
-  [key: string]: unknown
+function stripJsonComments(text: string): string {
+  return text
+    .replace(/"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (token) =>
+      token.startsWith('"') ? token : ""
+    )
+    .replace(/"(?:\\.|[^"\\])*"|,(?=\s*[}\]])/g, (token) =>
+      token === "," ? "" : token
+    )
 }
 
-type FlexibleData =
-  Record<string, unknown> | unknown[] | string | number | boolean | null
+function collectJsonWarnings(text: string, parsed: unknown): string[] {
+  const warnings: string[] = []
+  if (
+    parsed !== null &&
+    typeof parsed === "object" &&
+    Object.keys(parsed).length === 0
+  ) {
+    warnings.push("Empty object detected")
+  }
+  for (const key of findDuplicateJsonKeys(text)) {
+    warnings.push(`Duplicate key "${key}"; only the last value is kept`)
+  }
+  return warnings
+}
 
 export function JsonFormatter() {
   const [inputData, setInputData] = useState("")
@@ -76,283 +109,6 @@ export function JsonFormatter() {
     }
   )
   const [activeTab, setActiveTab] = useState("formatter")
-
-  const validateJSON = (data: string): ValidationResult => {
-    const errors: string[] = []
-    const warnings: string[] = []
-
-    try {
-      const parsed = JSON.parse(data)
-
-      if (typeof parsed === "object" && parsed !== null) {
-        if (Object.keys(parsed).length === 0) {
-          warnings.push("Empty object detected")
-        }
-
-        const seen = new WeakSet()
-        const checkCircular = (obj: unknown, path: string[] = []): boolean => {
-          if (obj && typeof obj === "object") {
-            if (seen.has(obj as object)) {
-              warnings.push(`Potential circular reference at ${path.join(".")}`)
-              return true
-            }
-            seen.add(obj as object)
-
-            for (const key in obj as Record<string, unknown>) {
-              if ((obj as Record<string, unknown>).hasOwnProperty(key)) {
-                if (
-                  checkCircular((obj as Record<string, unknown>)[key], [
-                    ...path,
-                    key,
-                  ])
-                ) {
-                  return true
-                }
-              }
-            }
-            seen.delete(obj as object)
-          }
-          return false
-        }
-
-        checkCircular(parsed)
-      }
-
-      return { isValid: true, errors, warnings }
-    } catch (error) {
-      return {
-        isValid: false,
-        errors: [
-          `JSON parsing error: ${error instanceof Error ? error.message : "Unknown error"}`,
-        ],
-        warnings,
-      }
-    }
-  }
-
-  const validateXML = (data: string): ValidationResult => {
-    const errors: string[] = []
-    const warnings: string[] = []
-
-    if (!data.includes("<") || !data.includes(">")) {
-      errors.push("Invalid XML: Missing XML tags")
-    }
-
-    const openTags = data.match(/<[^/][^>]*>/g) || []
-    const closeTags = data.match(/<\/[^>]*>/g) || []
-
-    if (openTags.length !== closeTags.length) {
-      warnings.push("Mismatched tags detected")
-    }
-
-    if (!data.trim().startsWith("<?xml") && !data.trim().startsWith("<")) {
-      warnings.push("Missing XML declaration")
-    }
-
-    return { isValid: errors.length === 0, errors, warnings }
-  }
-
-  const parseXML = (xmlString: string): FlexibleData => {
-    const parser = new DOMParser()
-    const xmlDoc = parser.parseFromString(xmlString, "text/xml")
-
-    if (xmlDoc.getElementsByTagName("parsererror").length > 0) {
-      throw new Error("XML parsing failed")
-    }
-
-    return xmlToJson(xmlDoc.documentElement)
-  }
-
-  const xmlToJson = (xml: Element): FlexibleData => {
-    let obj: XMLNode | string = {}
-
-    if (xml.nodeType === 1) {
-      if (xml.attributes.length > 0) {
-        obj["@attributes"] = {}
-        for (let j = 0; j < xml.attributes.length; j++) {
-          const attribute = xml.attributes.item(j)
-          if (attribute) {
-            if (obj["@attributes"]) {
-              ;(obj["@attributes"] as XMLAttributes)[attribute.nodeName] =
-                attribute.nodeValue
-            }
-          }
-        }
-      }
-    } else if (xml.nodeType === 3) {
-      obj = xml.nodeValue?.trim() || ""
-    }
-
-    if (xml.hasChildNodes()) {
-      for (let i = 0; i < xml.childNodes.length; i++) {
-        const item = xml.childNodes.item(i)
-        const nodeName = item.nodeName
-
-        if (item.nodeType === 3) {
-          const text = item.nodeValue?.trim()
-          if (text) {
-            obj = text
-          }
-        } else if (item.nodeType === 1) {
-          if (
-            typeof obj === "object" &&
-            obj !== null &&
-            typeof (obj as XMLNode)[nodeName] === "undefined"
-          ) {
-            ;(obj as XMLNode)[nodeName] = xmlToJson(item as Element)
-          } else if (typeof obj === "object" && obj !== null) {
-            if (
-              typeof ((obj as XMLNode)[nodeName] as unknown[]).push ===
-              "undefined"
-            ) {
-              ;(obj as XMLNode)[nodeName] = [(obj as XMLNode)[nodeName]]
-            }
-            ;((obj as XMLNode)[nodeName] as unknown[]).push(
-              xmlToJson(item as Element)
-            )
-          }
-        }
-      }
-    }
-
-    return obj
-  }
-
-  const formatJSON = (
-    data: FlexibleData,
-    options: FormattingOptions
-  ): string => {
-    let processedData = data
-
-    if (options.sortKeys) {
-      processedData = sortObjectKeys(processedData)
-    }
-
-    if (options.removeComments) {
-      processedData = removeComments(processedData)
-    }
-
-    const indent = options.compact ? 0 : options.indentSize
-    return JSON.stringify(processedData, null, indent)
-  }
-
-  const formatXML = (
-    data: FlexibleData,
-    options: FormattingOptions
-  ): string => {
-    return jsonToXml(data, options.indentSize, options.compact)
-  }
-
-  const jsonToXml = (
-    obj: FlexibleData,
-    indent: number = 2,
-    compact: boolean = false
-  ): string => {
-    const spaces = compact ? "" : " ".repeat(indent)
-    const newline = compact ? "" : "\n"
-
-    if (typeof obj === "string") {
-      return obj
-    }
-
-    if (typeof obj === "number" || typeof obj === "boolean") {
-      return obj.toString()
-    }
-
-    if (obj === null) {
-      return ""
-    }
-
-    if (Array.isArray(obj)) {
-      return obj
-        .map((item) => jsonToXml(item as FlexibleData, indent, compact))
-        .join(newline)
-    }
-
-    let xml = ""
-    if (typeof obj === "object" && obj !== null) {
-      for (const key in obj) {
-        if (obj.hasOwnProperty(key)) {
-          if (key === "@attributes") {
-            continue
-          }
-
-          const value = obj[key]
-          const attributes = (obj as XMLNode)["@attributes"]
-            ? Object.entries((obj as XMLNode)["@attributes"] as XMLAttributes)
-                .map(([attr, val]) => `${attr}="${val}"`)
-                .join(" ")
-            : ""
-
-          const attrStr = attributes ? ` ${attributes}` : ""
-
-          if (
-            typeof value === "object" &&
-            value !== null &&
-            !Array.isArray(value)
-          ) {
-            xml += `${spaces}<${key}${attrStr}>${newline}`
-            xml += jsonToXml(value as FlexibleData, indent + 2, compact)
-            xml += `${newline}${spaces}</${key}>${newline}`
-          } else if (Array.isArray(value)) {
-            value.forEach((item) => {
-              xml += `${spaces}<${key}${attrStr}>`
-              xml += jsonToXml(item as FlexibleData, indent + 2, compact)
-              xml += `</${key}>${newline}`
-            })
-          } else {
-            xml += `${spaces}<${key}${attrStr}>`
-            xml += jsonToXml(value as FlexibleData, indent + 2, compact)
-            xml += `</${key}>${newline}`
-          }
-        }
-      }
-    }
-
-    return xml
-  }
-
-  const sortObjectKeys = (obj: FlexibleData): FlexibleData => {
-    if (obj === null || typeof obj !== "object") {
-      return obj
-    }
-
-    if (Array.isArray(obj)) {
-      return obj.map((item) => sortObjectKeys(item as FlexibleData))
-    }
-
-    const sorted: Record<string, unknown> = {}
-    Object.keys(obj as Record<string, unknown>)
-      .sort()
-      .forEach((key) => {
-        sorted[key] = sortObjectKeys(
-          (obj as Record<string, unknown>)[key] as FlexibleData
-        )
-      })
-
-    return sorted
-  }
-
-  const removeComments = (obj: FlexibleData): FlexibleData => {
-    if (obj === null || typeof obj !== "object") {
-      return obj
-    }
-
-    if (Array.isArray(obj)) {
-      return obj.map((item) => removeComments(item as FlexibleData))
-    }
-
-    const cleaned: Record<string, unknown> = {}
-    Object.keys(obj as Record<string, unknown>).forEach((key) => {
-      if (!key.startsWith("//") && !key.startsWith("/*")) {
-        cleaned[key] = removeComments(
-          (obj as Record<string, unknown>)[key] as FlexibleData
-        )
-      }
-    })
-
-    return cleaned
-  }
 
   const copyOutput = async () => {
     try {
@@ -424,39 +180,29 @@ export function JsonFormatter() {
       }
 
       try {
-        let parsedData: FlexibleData | undefined
+        let parsedData: unknown
         let validation: ValidationResult
+        const isJson = inputFormat === "json"
 
-        if (inputFormat === "json") {
-          try {
-            parsedData = JSON.parse(inputData)
-            validation = validateJSON(inputData)
-          } catch (error) {
-            validation = {
-              isValid: false,
-              errors: [
-                `Invalid JSON: ${error instanceof Error ? error.message : "Unknown error"}`,
-              ],
-              warnings: [],
-            }
+        try {
+          const source =
+            isJson && formattingOptions.removeComments
+              ? stripJsonComments(inputData)
+              : inputData
+          parsedData = isJson
+            ? parseJsonLossless(source)
+            : parseXmlToJson(source)
+          validation = {
+            isValid: true,
+            errors: [],
+            warnings: isJson ? collectJsonWarnings(source, parsedData) : [],
           }
-        } else if (inputFormat === "xml") {
-          try {
-            parsedData = parseXML(inputData)
-            validation = validateXML(inputData)
-          } catch (error) {
-            validation = {
-              isValid: false,
-              errors: [
-                `Invalid XML: ${error instanceof Error ? error.message : "Unknown error"}`,
-              ],
-              warnings: [],
-            }
-          }
-        } else {
+        } catch (error) {
           validation = {
             isValid: false,
-            errors: ["Unsupported input format"],
+            errors: [
+              `Invalid ${isJson ? "JSON" : "XML"}: ${error instanceof Error ? error.message : "Unknown error"}`,
+            ],
             warnings: [],
           }
         }
@@ -464,13 +210,16 @@ export function JsonFormatter() {
         setValidationResult(validation)
 
         if (validation.isValid && parsedData !== undefined) {
-          if (outputFormat === "json") {
-            const formatted = formatJSON(parsedData, formattingOptions)
-            setOutputData(formatted)
-          } else if (outputFormat === "xml") {
-            const formatted = formatXML(parsedData, formattingOptions)
-            setOutputData(formatted)
+          if (formattingOptions.removeComments) {
+            parsedData = dropCommentKeys(parsedData)
           }
+          if (formattingOptions.sortKeys) parsedData = sortJsonKeys(parsedData)
+          const { indentSize, compact } = formattingOptions
+          setOutputData(
+            outputFormat === "xml"
+              ? jsonToXml(parsedData, { indent: indentSize, compact })
+              : JSON.stringify(parsedData, null, compact ? 0 : indentSize)
+          )
         } else {
           setOutputData("")
         }
@@ -489,7 +238,6 @@ export function JsonFormatter() {
     if (inputData) {
       formatData()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inputData, inputFormat, outputFormat, formattingOptions])
 
   const features = [

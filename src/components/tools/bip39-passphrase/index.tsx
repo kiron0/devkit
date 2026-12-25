@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import {
+  checkBip39Phrase,
   deriveBip39Seed,
   generateBip39Phrase,
   type Bip39WordCount,
@@ -68,13 +69,14 @@ export function Bip39Passphrase() {
     ? seedInfo
     : { seedHex: "", entropyBits: 0, wordCount: 0 }
 
+  const check = checkBip39Phrase(mnemonic)
   const words = mnemonic.trim().split(/\s+/).filter(Boolean)
   const features = getCommonFeatures(["PRIVACY", "COPY_READY", "REAL_TIME"])
 
   return (
     <ToolLayout
       title="BIP39 Passphrase"
-      description="Generate CSPRNG mnemonic word phrases and derive deterministic 512-bit PBKDF2-HMAC-SHA512 seeds completely offline"
+      description="Generate BIP39 recovery phrases from the full 2048-word English list, check the checksum of an existing phrase, and derive its 512-bit seed offline"
     >
       <div className="space-y-6">
         <ToolControls>
@@ -150,6 +152,18 @@ export function Bip39Passphrase() {
                   placeholder="Paste or edit space-separated BIP39 words..."
                   className="min-h-[84px] font-mono text-sm"
                 />
+                {hasMnemonic && (
+                  <p
+                    role="status"
+                    className={
+                      check.valid
+                        ? "text-positive text-xs"
+                        : "text-destructive text-xs"
+                    }
+                  >
+                    {check.message}
+                  </p>
+                )}
               </div>
             </CardContent>
           </Card>

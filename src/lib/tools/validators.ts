@@ -1,3 +1,5 @@
+import { findDuplicateJsonKeys } from "@/lib/tools/json-xml"
+
 export interface ValidationMessage {
   line: number
   severity: "error" | "warning"
@@ -20,6 +22,46 @@ const VOID_HTML_TAGS = new Set([
   "track",
   "wbr",
 ])
+
+const OPTIONAL_END_TAGS = new Set([
+  "body",
+  "colgroup",
+  "dd",
+  "dt",
+  "head",
+  "html",
+  "li",
+  "optgroup",
+  "option",
+  "p",
+  "rp",
+  "rt",
+  "tbody",
+  "td",
+  "tfoot",
+  "th",
+  "thead",
+  "tr",
+])
+
+const P_CLOSERS =
+  "address article aside blockquote details div dl fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hr main menu nav ol p pre search section table ul".split(
+    " "
+  )
+
+const IMPLIED_CLOSERS: Record<string, string[]> = {
+  dd: ["dd", "dt"],
+  dt: ["dd", "dt"],
+  li: ["li"],
+  optgroup: ["option", "optgroup"],
+  option: ["option"],
+  tbody: ["td", "th", "tr", "thead", "tbody"],
+  td: ["td", "th"],
+  tfoot: ["td", "th", "tr", "tbody"],
+  th: ["td", "th"],
+  tr: ["td", "th", "tr"],
+  ...Object.fromEntries(P_CLOSERS.map((tag) => [tag, ["p"]])),
+}
 
 export function validateHtmlDocument(html: string): {
   valid: boolean
@@ -49,7 +91,7 @@ export function validateHtmlDocument(html: string): {
   const stack: Array<{ tag: string; line: number }> = []
   const seenIds = new Map<string, number>()
 
-  const tagRe = /<\/?([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g
+  const tagRe = /<\/?([a-zA-Z][a-zA-Z0-9-]*)\b((?:"[^"]*"|'[^']*'|[^'">])*)>/g
   let m: RegExpExecArray | null
   let inRawText: string | null = null
 
@@ -89,6 +131,7 @@ export function validateHtmlDocument(html: string): {
       } else {
         const realIdx = stack.length - 1 - matchIdx
         for (let k = stack.length - 1; k > realIdx; k--) {
+          if (OPTIONAL_END_TAGS.has(stack[k].tag)) continue
           errors.push({
             line: stack[k].line,
             severity: "error",
@@ -100,7 +143,12 @@ export function validateHtmlDocument(html: string): {
       continue
     }
 
-    const idMatch = attrs.match(/\bid\s*=\s*["']([^"']+)["']/i)
+    const implied = IMPLIED_CLOSERS[tag] ?? []
+    while (stack.length > 0 && implied.includes(stack[stack.length - 1].tag)) {
+      stack.pop()
+    }
+
+    const idMatch = attrs.match(/(?:^|\s)id\s*=\s*["']([^"']+)["']/i)
     if (idMatch) {
       const idVal = idMatch[1]
       if (seenIds.has(idVal)) {
@@ -139,6 +187,7 @@ export function validateHtmlDocument(html: string): {
   }
 
   for (const unclosed of stack) {
+    if (OPTIONAL_END_TAGS.has(unclosed.tag)) continue
     errors.push({
       line: unclosed.line,
       severity: "error",
@@ -163,6 +212,7 @@ export function validateJsonDocument(input: string): {
   bytes: number
   formatted?: string
   minified?: string
+  duplicateKeys?: string[]
 } {
   const bytes = new TextEncoder().encode(input).length
   if (!input.trim()) {
@@ -186,6 +236,7 @@ export function validateJsonDocument(input: string): {
       valid: true,
       rootType,
       bytes,
+      duplicateKeys: findDuplicateJsonKeys(input),
       formatted: JSON.stringify(parsed, null, 2),
       minified: JSON.stringify(parsed),
     }
@@ -414,6 +465,8 @@ export function validateEmailAddress(raw: string): EmailCheckResult {
     localPart.length > 64 ||
     email.length > 254 ||
     /\.\./.test(email) ||
+    /^\.|\.$/.test(localPart) ||
+    !/\.(?:[a-z]{2,}|xn--[a-z0-9-]+)$/i.test(domain) ||
     !emailRe.test(email)
   ) {
     return {
@@ -572,7 +625,10 @@ export function validateCreditCardNumber(raw: string): CreditCardValidation {
   const { name, validLengths } = detectCardNetwork(digits)
   const luhnValid = checkLuhn(digits)
   const lengthValid = validLengths.includes(digits.length)
-  const formatted = digits.replace(/(.{4})/g, "$1 ").trim()
+  const formatted =
+    digits.length === 15 && /^3[47]/.test(digits)
+      ? digits.replace(/^(.{4})(.{6})(.{5})$/, "$1 $2 $3")
+      : digits.replace(/(.{4})/g, "$1 ").trim()
   const masked =
     digits.length >= 4
       ? `${"•".repeat(Math.max(0, digits.length - 4))}${digits.slice(-4)}`

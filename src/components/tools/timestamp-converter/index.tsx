@@ -244,7 +244,12 @@ export function TimestampConverter() {
               <Clock className="inline h-5 w-5" />
               Current Time
             </CardTitle>
-            <Button onClick={handleCurrentTime} variant="outline" size="sm">
+            <Button
+              onClick={handleCurrentTime}
+              variant="outline"
+              size="sm"
+              aria-label="Refresh current time"
+            >
               <RefreshCw className="h-4 w-4" />
             </Button>
           </div>

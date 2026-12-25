@@ -10,9 +10,10 @@ import {
 
 export function splitIdentifierWords(input: string): string[] {
   return input
-    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
-    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
-    .split(/[^a-zA-Z0-9]+/)
+    .replace(/(\p{L})['\u2019](\p{L})/gu, "$1$2")
+    .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, "$1 $2")
+    .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, "$1 $2")
+    .split(/[^\p{L}\p{M}\p{N}]+/u)
     .filter(Boolean)
 }
 
@@ -34,12 +35,21 @@ export function convertAllCases(input: string) {
 
   const sentence = input
     .toLowerCase()
-    .replace(/(^\s*[a-z])|([.!?]\s+[a-z])/g, (m) => m.toUpperCase())
+    .replace(/(^\s*|[.!?]\s+|\n\s*)(\p{L})/gu, (m) => m.toUpperCase())
+
+  const isProse = /\s/.test(input.trim())
+  const titleCase = isProse
+    ? input
+        .toLowerCase()
+        .replace(/(^|[^\p{L}\p{M}\p{N}'\u2019])(\p{L})/gu, (m) =>
+          m.toUpperCase()
+        )
+    : lowerWords.map(cap).join(" ")
 
   return {
     uppercase: input.toUpperCase(),
     lowercase: input.toLowerCase(),
-    titleCase: lowerWords.map(cap).join(" "),
+    titleCase,
     sentenceCase: sentence,
     camelCase:
       lowerWords.length > 0

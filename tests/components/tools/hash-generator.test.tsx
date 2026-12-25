@@ -29,7 +29,9 @@ describe("HashGenerator", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Sample Data/i }))
     await waitFor(() => {
-      expect(screen.getAllByText("SHA256").length).toBeGreaterThan(0)
+      expect(
+        screen.queryAllByRole("button", { name: "Copy SHA-256" }).length
+      ).toBeGreaterThan(0)
     })
 
     fireEvent.click(screen.getAllByRole("button", { name: /^Clear$/i })[0])

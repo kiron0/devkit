@@ -75,16 +75,44 @@ function buildCharacterSet(opts: PasswordOptions): string {
   return chars
 }
 
+function randomInt(max: number): number {
+  const limit = Math.floor(0x100000000 / max) * max
+  const buffer = new Uint32Array(1)
+  do crypto.getRandomValues(buffer)
+  while (buffer[0] >= limit)
+  return buffer[0] % max
+}
+
 function createRandomPassword(opts: PasswordOptions): string {
-  const chars = buildCharacterSet(opts)
-  if (!chars) return ""
-  let result = ""
-  const array = new Uint32Array(opts.length)
-  crypto.getRandomValues(array)
-  for (let i = 0; i < opts.length; i++) {
-    result += chars.charAt(array[i] % chars.length)
+  const all = buildCharacterSet(opts)
+  if (!all) return ""
+  const only = (key: keyof PasswordOptions) =>
+    opts[key]
+      ? buildCharacterSet({
+          ...opts,
+          includeUppercase: false,
+          includeLowercase: false,
+          includeNumbers: false,
+          includeSymbols: false,
+          [key]: true,
+        })
+      : ""
+  const required = [
+    only("includeUppercase"),
+    only("includeLowercase"),
+    only("includeNumbers"),
+    only("includeSymbols"),
+  ].filter(Boolean)
+  const pools = Array.from(
+    { length: opts.length },
+    (_, i) => required[i] ?? all
+  )
+  const chars = pools.map((pool) => pool[randomInt(pool.length)])
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1)
+    ;[chars[i], chars[j]] = [chars[j], chars[i]]
   }
-  return result
+  return chars.join("")
 }
 
 let seedPassword: string | null = null
@@ -137,14 +165,7 @@ export function PasswordGenerator() {
         return
       }
 
-      let result = ""
-      const array = new Uint32Array(activeOpts.length)
-      crypto.getRandomValues(array)
-
-      for (let i = 0; i < activeOpts.length; i++) {
-        result += chars.charAt(array[i] % chars.length)
-      }
-
+      const result = createRandomPassword(activeOpts)
       const strength = calculateStrength(result)
       setPassword(result)
 
@@ -235,6 +256,7 @@ export function PasswordGenerator() {
             <CardContent className="space-y-4">
               <div className="relative">
                 <Input
+                  aria-label="Generated password"
                   value={password}
                   readOnly
                   suppressHydrationWarning
@@ -245,6 +267,9 @@ export function PasswordGenerator() {
                   <Button
                     variant="ghost"
                     size="sm"
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     onClick={() => setShowPassword(!showPassword)}
                   >
                     {showPassword ? (

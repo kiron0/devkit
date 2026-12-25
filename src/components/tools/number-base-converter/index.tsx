@@ -29,27 +29,39 @@ const BASES = [
   { value: 16, label: "Hexadecimal (Base 16)" },
 ]
 
+const PREFIXES: Record<string, number> = { b: 2, o: 8, x: 16 }
+
+function parseInBase(input: string, selectedBase: number): bigint | null {
+  const compact = input
+    .trim()
+    .replace(/[\s_,]/g, "")
+    .toLowerCase()
+  const negative = compact.startsWith("-")
+  const unsigned = compact.replace(/^[+-]/, "")
+  const prefixed = unsigned.match(/^0([box])([0-9a-z]+)$/)
+  const usePrefix =
+    prefixed !== null &&
+    (selectedBase === 10 || PREFIXES[prefixed[1]] === selectedBase)
+  const base = usePrefix ? PREFIXES[prefixed[1]] : selectedBase
+  const digits = usePrefix ? prefixed[2] : unsigned
+  if (!digits) return null
+
+  let value = BigInt(0)
+  for (const digit of digits) {
+    const amount = parseInt(digit, 36)
+    if (Number.isNaN(amount) || amount >= base) return null
+    value = value * BigInt(base) + BigInt(amount)
+  }
+  return negative ? -value : value
+}
+
 export function NumberBaseConverter() {
   const [input, setInput] = useState("")
   const [base, setBase] = useState(10)
 
   const parsed = useMemo(() => {
     if (!input.trim()) return null
-    try {
-      let detectedBase = base
-      const trimmed = input.trim()
-      if (base === 10) {
-        if (/^0b[01]+$/i.test(trimmed)) detectedBase = 2
-        else if (/^0o[0-7]+$/i.test(trimmed)) detectedBase = 8
-        else if (/^0x[0-9a-f]+$/i.test(trimmed)) detectedBase = 16
-      }
-      const cleaned = trimmed.replace(/^0[bBoOxX]/, "")
-      const value = parseInt(cleaned, detectedBase)
-      if (Number.isNaN(value)) return null
-      return value
-    } catch {
-      return null
-    }
+    return parseInBase(input, base)
   }, [input, base])
 
   const conversions = useMemo(() => {

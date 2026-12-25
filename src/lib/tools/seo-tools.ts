@@ -82,13 +82,13 @@ export function auditHtmlAltText(html: string): {
   missingCount: number
 } {
   const items: ImageAltAudit[] = []
-  const imgRe = /<img\b([^>]*)>/gi
+  const imgRe = /<img\b((?:"[^"]*"|'[^']*'|[^'">])*)>/gi
   let m: RegExpExecArray | null
 
   while ((m = imgRe.exec(html)) !== null) {
     const attrs = m[1] ?? ""
-    const srcMatch = attrs.match(/\bsrc\s*=\s*["']([^"']*)["']/i)
-    const altMatch = attrs.match(/\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
+    const srcMatch = attrs.match(/(?:^|\s)src\s*=\s*["']?([^"'\s>]*)["']?/i)
+    const altMatch = attrs.match(/(?:^|\s)alt\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
     const src = srcMatch ? srcMatch[1] : "(no src)"
 
     if (!altMatch) {

@@ -120,6 +120,7 @@ export function JwtDecoder() {
             </CardHeader>
             <CardContent className="pt-0">
               <Textarea
+                aria-label="Decoded header"
                 value={header}
                 readOnly
                 className="bg-muted/50 min-h-[200px] resize-none font-mono text-sm"
@@ -136,6 +137,7 @@ export function JwtDecoder() {
             </CardHeader>
             <CardContent className="pt-0">
               <Textarea
+                aria-label="Decoded payload"
                 value={payload}
                 readOnly
                 className="bg-muted/50 min-h-[200px] resize-none font-mono text-sm"

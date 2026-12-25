@@ -20,29 +20,31 @@ export interface DeviceSnapshot {
   userAgent: string
 }
 
+export const SERVER_DEVICE_SNAPSHOT: DeviceSnapshot = {
+  viewportWidth: 0,
+  viewportHeight: 0,
+  screenWidth: 0,
+  screenHeight: 0,
+  devicePixelRatio: 1,
+  colorDepth: 24,
+  platform: "Server / SSR",
+  language: "en-US",
+  languages: ["en-US"],
+  timezone: "UTC",
+  hardwareConcurrency: null,
+  deviceMemoryGb: null,
+  maxTouchPoints: 0,
+  cookiesEnabled: false,
+  online: false,
+  prefersDark: false,
+  reducedMotion: false,
+  webglSupported: false,
+  userAgent: "",
+}
+
 export function collectDeviceSnapshot(): DeviceSnapshot {
   if (typeof window === "undefined" || typeof navigator === "undefined") {
-    return {
-      viewportWidth: 0,
-      viewportHeight: 0,
-      screenWidth: 0,
-      screenHeight: 0,
-      devicePixelRatio: 1,
-      colorDepth: 24,
-      platform: "Server / SSR",
-      language: "en-US",
-      languages: ["en-US"],
-      timezone: "UTC",
-      hardwareConcurrency: null,
-      deviceMemoryGb: null,
-      maxTouchPoints: 0,
-      cookiesEnabled: false,
-      online: false,
-      prefersDark: false,
-      reducedMotion: false,
-      webglSupported: false,
-      userAgent: "",
-    }
+    return SERVER_DEVICE_SNAPSHOT
   }
 
   const mm = typeof window.matchMedia === "function" ? window.matchMedia : null
@@ -314,7 +316,7 @@ export interface ParsedUserAgent {
   engine: string
   osName: string
   osVersion: string
-  deviceType: "Desktop" | "Mobile" | "Tablet" | "Bot / Crawler"
+  deviceType: "Desktop" | "Mobile" | "Tablet" | "Bot / Crawler" | "HTTP Client"
   cpuArch: string
   isBot: boolean
 }
@@ -336,7 +338,7 @@ export function parseUserAgent(rawUa: string): ParsedUserAgent {
   }
 
   const isBot =
-    /bot|crawler|spider|slurp|googlebot|bingbot|duckduckbot|yandex|baiduspider|lighthouse|headless/i.test(
+    /bot\b|bot\/|crawler|spider|slurp|yandex(?!search|browser)|lighthouse|headless|facebookexternalhit|preview/i.test(
       ua
     )
 
@@ -344,7 +346,23 @@ export function parseUserAgent(rawUa: string): ParsedUserAgent {
   let browserVersion = "-"
   const matchFirst = (re: RegExp) => ua.match(re)?.[1] ?? "-"
 
-  if (/EdgA?\/([\d.]+)/i.test(ua)) {
+  const client = ua.match(
+    /^(curl|Wget|PostmanRuntime|insomnia|HTTPie|python-requests|Python-urllib|aiohttp|axios|node-fetch|undici|okhttp|Go-http-client|Java|Apache-HttpClient|libwww-perl|Ruby|GuzzleHttp|Dart)\/?([\d.]+)?/i
+  )
+  const bot = ua.match(
+    /([\w-]*(?:bot|crawler|spider|slurp|externalhit|lighthouse)[\w-]*)(?:\/([\d.]+))?/i
+  )
+
+  if (client) {
+    browserName = client[1]
+    browserVersion = client[2] ?? "-"
+  } else if (isBot && bot) {
+    browserName = bot[1]
+    browserVersion = bot[2] ?? "-"
+  } else if (/EdgiOS\/([\d.]+)/i.test(ua)) {
+    browserName = "Edge for iOS"
+    browserVersion = matchFirst(/EdgiOS\/([\d.]+)/i)
+  } else if (/EdgA?\/([\d.]+)/i.test(ua)) {
     browserName = "Microsoft Edge"
     browserVersion = matchFirst(/EdgA?\/([\d.]+)/i)
   } else if (/OPR\/([\d.]+)/i.test(ua)) {
@@ -368,16 +386,14 @@ export function parseUserAgent(rawUa: string): ParsedUserAgent {
   } else if (/Version\/([\d.]+).*Safari\//i.test(ua)) {
     browserName = "Apple Safari"
     browserVersion = matchFirst(/Version\/([\d.]+)/i)
-  } else if (/Googlebot\/([\d.]+)/i.test(ua)) {
-    browserName = "Googlebot"
-    browserVersion = matchFirst(/Googlebot\/([\d.]+)/i)
   }
 
-  const engine =
-    /Gecko\/\d+/.test(ua) && /Firefox/i.test(ua)
+  const engine = client
+    ? "HTTP client"
+    : /Gecko\/\d+/.test(ua) && /Firefox/i.test(ua)
       ? "Gecko"
       : /AppleWebKit\/([\d.]+)/i.test(ua)
-        ? /Chrome|Edg|CriOS|OPR/i.test(ua)
+        ? /Chrome\//i.test(ua)
           ? "Blink"
           : "WebKit"
         : isBot
@@ -408,7 +424,9 @@ export function parseUserAgent(rawUa: string): ParsedUserAgent {
     osName = "Linux"
   }
 
-  let deviceType: ParsedUserAgent["deviceType"] = "Desktop"
+  let deviceType: ParsedUserAgent["deviceType"] = client
+    ? "HTTP Client"
+    : "Desktop"
   if (isBot) deviceType = "Bot / Crawler"
   else if (/iPad|Tablet|PlayBook|Silk/i.test(ua)) deviceType = "Tablet"
   else if (/Mobile|iPhone|Android.*Mobile|Windows Phone/i.test(ua))

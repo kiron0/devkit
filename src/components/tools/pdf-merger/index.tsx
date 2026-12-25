@@ -5,6 +5,11 @@ import { useRef, useState } from "react"
 import { getCommonFeatures } from "@/lib/tool-patterns"
 import { formatBytes } from "@/lib/tools/image-tools"
 import { buildSamplePdfBytes } from "@/lib/tools/pdf-ai-tools"
+import {
+  countPdfPages,
+  downloadBytes,
+  mergePdfFiles,
+} from "@/lib/tools/pdf-engine"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -37,14 +42,12 @@ export function PdfMerger() {
     name: string,
     bytes: Uint8Array
   ): Promise<PdfItem> => {
-    const pdfjsLib = await import("pdfjs-dist")
-    pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`
-    const doc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise
+    const pageCount = await countPdfPages(bytes)
     return {
       id: `pdf-${++idCounterRef.current}`,
       name,
       size: bytes.byteLength,
-      pageCount: doc.numPages,
+      pageCount,
       bytes,
     }
   }
@@ -123,49 +126,10 @@ export function PdfMerger() {
     setIsMerging(true)
     setStatus("Merging PDF pages...")
     try {
-      const [pdfjsLib, { jsPDF }] = await Promise.all([
-        import("pdfjs-dist"),
-        import("jspdf"),
-      ])
-      pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`
-
-      let pdf: InstanceType<typeof jsPDF> | null = null
-
-      for (const item of files) {
-        const doc = await pdfjsLib.getDocument({ data: item.bytes.slice() })
-          .promise
-        for (let p = 1; p <= doc.numPages; p++) {
-          const page = await doc.getPage(p)
-          const baseVp = page.getViewport({ scale: 1 })
-          const renderVp = page.getViewport({ scale: 2 })
-          const canvas = document.createElement("canvas")
-          canvas.width = Math.max(1, Math.round(renderVp.width))
-          canvas.height = Math.max(1, Math.round(renderVp.height))
-          const ctx = canvas.getContext("2d")
-          if (!ctx) throw new Error("Canvas context unavailable")
-          await page.render({ canvasContext: ctx, viewport: renderVp, canvas })
-            .promise
-          const imgData = canvas.toDataURL("image/jpeg", 0.92)
-          const orientation =
-            baseVp.width > baseVp.height ? "landscape" : "portrait"
-
-          if (!pdf) {
-            pdf = new jsPDF({
-              orientation,
-              unit: "pt",
-              format: [baseVp.width, baseVp.height],
-            })
-          } else {
-            pdf.addPage([baseVp.width, baseVp.height], orientation)
-          }
-          pdf.addImage(imgData, "JPEG", 0, 0, baseVp.width, baseVp.height)
-        }
-      }
-
-      if (pdf) {
-        pdf.save(`merged-${Date.now()}.pdf`)
-      }
-      setStatus("Merged PDF downloaded.")
+      downloadBytes(await mergePdfFiles(files), "merged-document.pdf")
+      setStatus(
+        `Merged ${files.length} ${files.length === 1 ? "file" : "files"}`
+      )
     } catch (err) {
       setStatus(err instanceof Error ? err.message : "Failed to merge PDFs")
     } finally {
