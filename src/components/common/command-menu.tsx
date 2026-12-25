@@ -178,7 +178,7 @@ function CommandMenuDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="border-border flex h-12 items-center gap-3 border-b px-4">
+        <div className="border-border flex h-12 items-center gap-3 border-b pr-11 pl-4">
           <Search
             className="text-subtle-foreground size-4 shrink-0 stroke-[1.5]"
             aria-hidden="true"
@@ -311,7 +311,10 @@ function CommandMenuDialog({
               <Kbd>↵</Kbd> open
             </span>
           </div>
-          <span>38 ready · 129 planned</span>
+          <span>
+            {`${readyTools.length} ready`}
+            {plannedTools.length > 0 && ` · ${plannedTools.length} planned`}
+          </span>
         </div>
       </DialogContent>
     </Dialog>

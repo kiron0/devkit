@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import { useTheme } from "next-themes"
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
 import {
@@ -9,6 +8,7 @@ import {
 } from "react-syntax-highlighter/dist/esm/styles/prism"
 
 import { cn } from "@/lib/utils"
+import { useClientValue } from "@/hooks/use-client-value"
 
 interface CodeHighlighterProps {
   children: string
@@ -21,12 +21,9 @@ export function CodeHighlighter({
   language = "text",
   className,
 }: CodeHighlighterProps) {
-  const { theme, resolvedTheme } = useTheme()
-  const currentTheme = resolvedTheme || theme || "light"
-
-  const style = React.useMemo(() => {
-    return currentTheme === "dark" ? oneDark : oneLight
-  }, [currentTheme])
+  const { resolvedTheme } = useTheme()
+  const hydrated = useClientValue(() => true, false)
+  const style = hydrated && resolvedTheme === "light" ? oneLight : oneDark
 
   return (
     <div
@@ -35,7 +32,7 @@ export function CodeHighlighter({
         className
       )}
     >
-      <div className="min-w-0">
+      <div className="min-w-0 p-4">
         <SyntaxHighlighter
           language={language}
           style={style}

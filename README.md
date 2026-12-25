@@ -1,45 +1,86 @@
+<div align="center">
+
+<img src="./src/app/icon.svg" alt="" width="96" height="96">
+
 # DevKit
 
-DevKit brings **246 tools across 23 categories** into one browser workbench. Test a regular expression, turn a cURL command into code or merge PDFs without creating an account.
+246 small tools for developers that run in your browser.<br>
+Paste something in and copy the result out. You do not need an account.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)](https://github.com/kiron0/devkit/blob/main/LICENSE)
+[Open DevKit](https://devkit.kiron.dev) · [All tools](https://devkit.kiron.dev/tools) · [Report a bug](https://github.com/kiron0/devkit/issues)
 
-[Open DevKit](https://devkit.kiron.dev) · [Browse All Tools](https://devkit.kiron.dev/tools)
+<a href="https://devkit.kiron.dev/tools"><img src="./docs/workbench.webp" alt="The DevKit workbench with a search box, 23 categories and the first developer tools" width="800"></a>
 
----
+</div>
 
-## Highlights
+## Find a tool by typing
 
-- Format JSON, test regular expressions and process images locally in your browser.
-- Press `⌘K` on macOS or `Ctrl+K` on Windows and Linux to find a tool, or browse by category.
-- Switch between light and dark themes.
+Press `⌘K` on macOS or `Ctrl+K` on Windows and Linux, on any page. Type what you need and press Enter.
 
----
+<img src="./docs/search.webp" alt="Searching for pdf lists eight tools, such as PDF Merger and PDF to Images" width="800">
 
-## Tool Categories
+## Turn a cURL command into code
 
-| Domain | Included Utilities |
+Copy a request as cURL from your browser's DevTools and paste it. You get the same request as fetch, Axios, Python, Go, PHP or raw HTTP, ready to copy or download.
+
+<img src="./docs/curl.webp" alt="A cURL command on the left and the same request as JavaScript fetch on the right" width="800">
+
+## And the rest
+
+| | |
 | --- | --- |
-| **Developer & Debug** | UUID (v1, v4, v6, v7) and ULID generators and decoders, JWT debugger, Regex tester, Cron calculator, Chmod calculator, Faker dataset builder, Git command builder, User-Agent/URL/Query parsers, Device and IP inspector, Docker run → Compose, cURL → code, Subnet calculator, HAR viewer and sanitizer, Source map decoder, .env converter & linter, Bitwise & IEEE-754 inspector, Checksum calculator (CRC/Adler/Fletcher), ZIP explorer, .gitignore generator, MIME type lookup, Email header analyzer |
-| **Code & Data** | Formatters and minifiers (JSON, JS, TS, HTML, CSS, SCSS, LESS, XML, SQL, GraphQL, ERB, HAML), JSON→TypeScript, JSON/CSV/YAML/PHP converters, JSON table and size explorers, Side-by-side diff viewer, JSON → Zod/Go/Python/JSON Schema, TOML ↔ JSON/YAML, JSON structural diff & JSONPath tester, JSON repair, JSON Schema validator, Table converter (CSV, Markdown, HTML, JSON, LaTeX), CSV/JSON → SQL (PostgreSQL, MySQL, SQLite, SQL Server) |
-| **Text, Readability & SEO** | Readability & CEFR scoring (Flesch-Kincaid, SMOG, Fog, ARI), Keyword & N-gram density, SERP headline analyzer, Passive voice / plain-language / typo / accessibility checkers, Markdown editor, Meta, Alt, Broken-link, and HTML-tag audits, robots.txt generator & tester, XML sitemap generator, Redirect generator (Nginx, Apache, Vercel, Netlify, Next.js, Cloudflare), Markdown table generator, Unicode inspector |
-| **Color & Design** | Palette generator, Image palette extractor, Contrast checker (WCAG AA/AAA), Colorblindness simulator, Color harmonies, CSS Layout/Shadow/Animation/Triangle/Glassmorphism builders, Cubic-bezier easing editor, CSS clip-path generator, Logo/SVG maker, Pixel art editor |
-| **Image, Font & PDF** | Image compressor, resizer, rotator, animated GIF89a encoder, EXIF/PNG metadata inspector, Blur and exposure analyzer, Canvas redactor, Font preview/subset/glyph tools, PDF merger, splitter, comparator, Images → PDF, PDF → images, HTML↔PDF, PDF document inspector |
-| **Security & Encoding** | Bcrypt, HMAC, Hash generator (MD5, SHA-2, SHA-3, BLAKE3), OpenPGP key generator, BIP39 passphrase, Web Crypto AES-GCM encrypt/decrypt, TOTP/HOTP generator, X.509 certificate & CSR decoder, RSA/ECDSA/Ed25519 key generator, IBAN validator, HTTP security headers analyzer, CSP builder & evaluator, SPF & DMARC builder, Basic Auth, Base64, Base58, URL, Punycode/IDN, HTML Entities, Morse, ROT13 |
-| **Math & Productivity** | Unit, temperature, weight, angle, time, and CSS calculators, Golden ratio, Math & percentage calculator, Roman numeral converter, WiFi QR generator, Barcode generator, Time zone converter, Date calculator, Loan & mortgage calculator, Compound interest, Savings goal, Tip splitter, Invoice PDF builder, Calendar event (.ics) generator, Countdown timer, Metronome, Instrument tuner, Text-to-Speech, Fourier visualizer, Game of Life |
+| **Code** | Format JSON, JavaScript, HTML, CSS, XML and SQL, minify code, and compare two versions side by side |
+| **Data** | Repair broken JSON, convert JSON to and from YAML, TOML and CSV, and turn it into TypeScript, Zod, Go or Python |
+| **Debugging** | Test a regular expression, read a JWT, a HAR file, a source map or an email header, and plan a subnet |
+| **Security** | Hashes, HMAC, bcrypt, one-time codes, key pairs, PGP keys, certificates, CSP and SPF records |
+| **Text** | Change case, sort lines, edit Markdown, check readability and inspect Unicode |
+| **Color and CSS** | Palettes, contrast checks, gradients, shadows, layouts, easing curves and `clip-path` shapes |
+| **Images and fonts** | Compress, resize, convert and redact images, make favicons and GIFs, and inspect or subset fonts |
+| **PDF and files** | Merge, split, compare and inspect PDFs, turn pages into images and back, and open ZIP files |
+| **SEO** | Meta tags, `robots.txt`, sitemaps, redirects, headlines and alt text |
+| **Everyday** | Convert units and time zones, calculate loans, and make invoices, QR codes, barcodes and calendar events |
 
-The Meta Tag Checker can fetch a public URL through a server endpoint to inspect page metadata. The hosted site uses Vercel Web Analytics.
+DevKit has a light and a dark theme.
 
----
+## What leaves your browser
 
-## Support & Feedback
+The tools work on your device. The text and files you add stay there until you share them yourself, for example with a Google Calendar link. Two tools are different:
 
-- **Website**: [devkit.kiron.dev](https://devkit.kiron.dev)
-- **Bug Reports & Feature Requests**: [GitHub Issues](https://github.com/kiron0/devkit/issues)
-- **Email**: `hello@kiron.dev`
+- **Meta Tag Checker** sends the address you enter to the DevKit server, which reads that page for you.
+- **Text to Speech** uses the voices of your browser, and some browsers create those online.
 
----
+The website counts visits with Vercel Web Analytics.
 
-## License
+## Work on it
 
-Released under the [MIT License](https://github.com/kiron0/devkit/blob/main/LICENSE).
+You need [Bun](https://bun.sh) and [Node.js](https://nodejs.org) 24.15 or newer.
+
+```bash
+git clone https://github.com/kiron0/devkit.git
+cd devkit
+bun install
+bun dev
+```
+
+Then open `http://localhost:3000`. There is nothing to configure.
+
+| Command | What it does |
+| --- | --- |
+| `bun run test` | Runs the tests. Plain `bun test` starts a different test runner and fails |
+| `bun run typecheck` | Checks types |
+| `bun run lint` | Checks the code with ESLint |
+| `bun run format` | Formats the code with Prettier |
+| `bun run build` | Builds the site |
+| `bun run icons` | Draws the favicons and app icons again from `src/app/icon.svg` |
+
+### Add a tool
+
+Create the component in `src/components/tools/<id>/index.tsx` and keep its logic in `src/lib/tools`. Then add the same `<id>` to three files:
+
+| File | What to add |
+| --- | --- |
+| `src/utils/tools.ts` | Title, description, category and path |
+| `src/utils/tool-components.tsx` | The import that loads the component |
+| `src/components/icons/tool-icons.tsx` | An icon. Without one, the tool shows the icon of its category |
+
+[MIT license](LICENSE)

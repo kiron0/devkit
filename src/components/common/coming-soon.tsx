@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { getReadyTools } from "@/utils"
 
 import { buttonVariants } from "@/components/ui/button"
 import { ArrowLeft, Wrench } from "@/components/icons"
@@ -20,8 +21,8 @@ export const ComingSoon = () => {
       </h1>
 
       <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
-        All 38 ready utilities run locally in your browser today. This tool is
-        queued for a future release.
+        This tool is queued for a future release. The {getReadyTools().length}{" "}
+        ready ones are in the workbench.
       </p>
 
       <div className="mt-8 flex items-center gap-3">
