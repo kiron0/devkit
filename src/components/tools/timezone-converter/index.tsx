@@ -295,7 +295,9 @@ export function TimezoneConverter() {
                   <div className="grid grid-cols-[120px_repeat(24,minmax(0,1fr))] gap-0.5">
                     <span />
                     {overlap.map((ok, h) => (
-                      <button
+                      <Button
+                        variant="bare"
+                        size="bare"
                         key={h}
                         type="button"
                         onClick={() =>
@@ -315,17 +317,19 @@ export function TimezoneConverter() {
                         {zoneLabel(allZones[i])}
                       </span>
                       {row.map((h, col) => (
-                        <button
+                        <Button
+                          variant="bare"
+                          size="bare"
                           key={col}
                           type="button"
                           onClick={() =>
                             setTime(`${String(col).padStart(2, "0")}:00`)
                           }
-                          className={`h-7 rounded-sm font-mono text-[10px] ${hourTone(h)} ${sourceWall && col === sourceWall.hour ? "ring-foreground ring-2" : ""}`}
+                          className={`h-7 rounded-sm font-mono text-[0.6875rem] ${hourTone(h)} ${sourceWall && col === sourceWall.hour ? "ring-foreground ring-2" : ""}`}
                           title={`${zoneLabel(allZones[i])} ${h}:00`}
                         >
                           {h}
-                        </button>
+                        </Button>
                       ))}
                     </div>
                   ))}

@@ -518,7 +518,9 @@ export function TimestampConverter() {
             </CardHeader>
             <CardContent className="space-y-2">
               {presetTimestamps.map((preset) => (
-                <button
+                <Button
+                  variant="bare"
+                  size="bare"
                   key={preset.label}
                   onClick={() => {
                     setInputType("unix")
@@ -532,7 +534,7 @@ export function TimestampConverter() {
                     {preset.description}
                   </div>
                   <code className="font-mono text-xs">{preset.value}</code>
-                </button>
+                </Button>
               ))}
             </CardContent>
           </Card>

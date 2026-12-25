@@ -32,7 +32,7 @@ describe("Home Header", () => {
     const { container } = render(<Header />)
     const header = container.querySelector("header")
     expect(header).toHaveClass("bg-transparent", "border-transparent")
-    expect(header).not.toHaveClass("bg-background/85")
+    expect(header).not.toHaveClass("bg-background/97")
 
     act(() => {
       Object.defineProperty(window, "scrollY", {
@@ -44,7 +44,7 @@ describe("Home Header", () => {
     })
 
     expect(header).toHaveClass(
-      "bg-background/85",
+      "bg-background/97",
       "border-border",
       "backdrop-blur-md"
     )
@@ -62,21 +62,30 @@ describe("Home Header", () => {
     expect(header).toHaveClass("bg-transparent", "border-transparent")
   })
 
-  test("renders modern duotone mobile menu trigger and opens icon-badged mobile drawer", () => {
+  test("the mobile menu opens, closes with Escape and unlocks scrolling", () => {
     render(<Header />)
+    const root = document.documentElement
+    const toggle = screen.getByRole("button", { name: "Open menu" })
+    const menu = document.getElementById(toggle.getAttribute("aria-controls")!)!
+    expect(menu).toHaveAttribute("inert")
 
-    const triggerButton = screen.getByRole("button", { name: "Open menu" })
-    const triggerSvg = triggerButton.querySelector("svg")
-    expect(triggerSvg).toBeInTheDocument()
-    expect(triggerSvg?.querySelectorAll("circle")).toHaveLength(2)
-    expect(triggerButton).not.toHaveClass("border")
-
-    fireEvent.click(triggerButton)
-
+    for (let i = 0; i < 11; i++) fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute("aria-expanded", "true")
+    expect(toggle).toHaveAccessibleName("Close menu")
+    expect(menu).not.toHaveAttribute("inert")
     expect(screen.getByText("Search tools")).toBeInTheDocument()
-    expect(
-      screen.getAllByRole("link", { name: /All tools/i }).length
-    ).toBeGreaterThanOrEqual(1)
+    expect(root.style.overflow).toBe("hidden")
+
+    fireEvent.keyDown(window, { key: "Escape" })
+    expect(toggle).toHaveAttribute("aria-expanded", "false")
+    expect(toggle).toHaveFocus()
+    expect(root.style.overflow).toBe("")
+  })
+
+  test("section links are real links", () => {
+    render(<Header />)
+    const about = screen.getAllByRole("link", { name: "About" })
+    expect(about[0]).toHaveAttribute("href", "/#about")
   })
 
   test("renders duotone primitives on modernized Menu and MoreHorizontal icons", () => {
@@ -85,20 +94,5 @@ describe("Home Header", () => {
 
     expect(menuView.container.querySelectorAll("circle")).toHaveLength(2)
     expect(moreView.container.querySelectorAll("circle")).toHaveLength(6)
-  })
-
-  test("scrolls to top when clicking navbar brand icon on the home page", () => {
-    const scrollToSpy = vi
-      .spyOn(window, "scrollTo")
-      .mockImplementation(() => {})
-    window.history.replaceState({}, "", "/")
-
-    render(<Header />)
-
-    const brandLinks = screen.getAllByRole("link", { name: /DevKit/i })
-    fireEvent.click(brandLinks[0])
-
-    expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, behavior: "smooth" })
-    scrollToSpy.mockRestore()
   })
 })

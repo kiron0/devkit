@@ -378,7 +378,9 @@ Join thousands of developers who trust ${Config.title} for their daily developme
         <CardContent>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
             {operations.map((operation) => (
-              <button
+              <Button
+                variant="bare"
+                size="bare"
                 key={operation.id}
                 onClick={() => handleOperationChange(operation.id)}
                 className={cn(
@@ -390,7 +392,7 @@ Join thousands of developers who trust ${Config.title} for their daily developme
               >
                 <div className="text-sm font-medium">{operation.name}</div>
                 <div className="text-xs">{operation.description}</div>
-              </button>
+              </Button>
             ))}
           </div>
         </CardContent>

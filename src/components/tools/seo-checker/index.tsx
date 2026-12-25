@@ -18,6 +18,7 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { FeatureGrid, ToolLayout } from "@/components/common"
+import { ExternalLink } from "@/components/common/external-link"
 import {
   AlertCircle,
   AlertTriangle,
@@ -29,7 +30,7 @@ import {
   Code,
   Download,
   Download as DownloadIcon,
-  ExternalLink,
+  ExternalLink as ExternalLinkIcon,
   Eye,
   FileText,
   Globe,
@@ -800,15 +801,13 @@ ${result.resourceHttpsCheck.message}
                           <span className="text-sm font-medium">
                             Final URL:
                           </span>
-                          <a
+                          <ExternalLink
                             href={result.finalUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             className="flex items-center gap-1 text-sm text-sky-600 hover:underline"
                           >
                             {result.finalUrl}
-                            <ExternalLink className="h-3 w-3" />
-                          </a>
+                            <ExternalLinkIcon className="h-3 w-3" />
+                          </ExternalLink>
                         </div>
                         {result.redirected && (
                           <div className="flex items-center justify-between">
@@ -1285,7 +1284,9 @@ ${result.resourceHttpsCheck.message}
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="rounded-lg border">
-                    <button
+                    <Button
+                      variant="bare"
+                      size="bare"
                       onClick={() => toggleSection("meta")}
                       className="hover:bg-muted/50 w-full p-4 text-left transition-colors"
                     >
@@ -1300,7 +1301,7 @@ ${result.resourceHttpsCheck.message}
                           <ChevronRight className="h-4 w-4" />
                         )}
                       </div>
-                    </button>
+                    </Button>
                     {expandedSections.has("meta") && (
                       <div className="bg-muted/30 border-t p-4">
                         <div className="space-y-2 text-sm">
@@ -1335,7 +1336,9 @@ ${result.resourceHttpsCheck.message}
                   </div>
 
                   <div className="rounded-lg border">
-                    <button
+                    <Button
+                      variant="bare"
+                      size="bare"
                       onClick={() => toggleSection("headings")}
                       className="hover:bg-muted/50 w-full p-4 text-left transition-colors"
                     >
@@ -1350,7 +1353,7 @@ ${result.resourceHttpsCheck.message}
                           <ChevronRight className="h-4 w-4" />
                         )}
                       </div>
-                    </button>
+                    </Button>
                     {expandedSections.has("headings") && (
                       <div className="bg-muted/30 border-t p-4">
                         <div className="space-y-3 text-sm">
@@ -1398,7 +1401,9 @@ ${result.resourceHttpsCheck.message}
                   </div>
 
                   <div className="rounded-lg border">
-                    <button
+                    <Button
+                      variant="bare"
+                      size="bare"
                       onClick={() => toggleSection("headers")}
                       className="hover:bg-muted/50 w-full p-4 text-left transition-colors"
                     >
@@ -1413,7 +1418,7 @@ ${result.resourceHttpsCheck.message}
                           <ChevronRight className="h-4 w-4" />
                         )}
                       </div>
-                    </button>
+                    </Button>
                     {expandedSections.has("headers") && (
                       <div className="bg-muted/30 border-t p-4">
                         <div className="space-y-2 overflow-auto text-sm">

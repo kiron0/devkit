@@ -1,5 +1,3 @@
-"use client"
-
 import { About } from "./about"
 import { Demo } from "./demo"
 import { FeaturedTools } from "./featured-tools"

@@ -15,17 +15,20 @@ export function WhyChooseUs() {
       id="why-choose-us"
       className="border-border border-t py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-6">
-        <div className="max-w-xl">
-          <h2 className="text-foreground text-[28px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[36px]">
+      <div className="max-w-page mx-auto px-6">
+        <div data-reveal className="max-w-xl">
+          <h2 className="text-foreground text-[1.75rem] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[2.25rem]">
             Built for everyday engineering work
           </h2>
           <p className="text-muted-foreground mt-3 text-base leading-relaxed">
-            Fast local execution without ads, logins, or bloated wrappers
+            One workbench for the small jobs, without ads or sign-in
           </p>
         </div>
 
-        <div className="border-border bg-card mt-12 grid grid-cols-1 divide-y overflow-hidden rounded-[12px] border sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        <div
+          data-reveal
+          className="border-border bg-card mt-12 grid grid-cols-1 divide-y overflow-hidden rounded-[12px] border sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4"
+        >
           {Config.features.map((feature, index) => {
             const Icon = FEATURE_ICONS[feature.icon] ?? Wrench
             return (
@@ -39,7 +42,7 @@ export function WhyChooseUs() {
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="text-foreground mt-5 text-[15px] font-medium">
+                <h3 className="text-foreground mt-5 text-[0.9375rem] font-medium">
                   {feature.title}
                 </h3>
                 <p className="text-muted-foreground mt-2 text-sm leading-relaxed">

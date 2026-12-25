@@ -1,4 +1,4 @@
-import { renderDynamicTool } from "@/utils/tool-components"
+import { hasToolComponent } from "@/utils/tool-components"
 import { TOOLS } from "@/utils/tools"
 import { act, renderHook } from "@testing-library/react"
 
@@ -44,8 +44,8 @@ describe("security & bundle integrity regressions", () => {
 
   test("every tool in TOOLS has a valid dynamic component loader", () => {
     for (const tool of TOOLS) {
-      expect(renderDynamicTool(tool.id)).not.toBeNull()
+      expect(hasToolComponent(tool.id)).toBe(true)
     }
-    expect(renderDynamicTool("non-existent-tool")).toBeNull()
+    expect(hasToolComponent("non-existent-tool")).toBe(false)
   })
 })

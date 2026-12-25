@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Route } from "next"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Config } from "@/config"
@@ -13,6 +12,7 @@ import {
 } from "@/utils"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import {
   Sidebar,
@@ -28,6 +28,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { Kbd, Logo, ToolIcon, useCommandMenu } from "@/components/common"
+import { ExternalLink } from "@/components/common/external-link"
 import {
   ChevronDown,
   ChevronRight,
@@ -80,7 +81,7 @@ export function ToolsSidebar({
             className="flex items-center gap-2.5"
           >
             <Logo className="size-6" />
-            <span className="text-sidebar-foreground text-[15px] font-medium tracking-[-0.01em]">
+            <span className="text-sidebar-foreground text-[0.9375rem] font-medium tracking-[-0.01em]">
               {Config.title}
             </span>
           </Link>
@@ -90,17 +91,19 @@ export function ToolsSidebar({
         </div>
 
         <div className="px-3 pb-3">
-          <button
+          <Button
+            variant="bare"
+            size="bare"
             type="button"
             onClick={() => setCommandOpen(true)}
             className="border-sidebar-border bg-card/70 dark:bg-secondary/50 text-subtle-foreground hover:text-sidebar-foreground hover:border-foreground/15 flex h-8 w-full items-center justify-between rounded-[8px] border px-2.5 text-sm transition-colors duration-150"
           >
             <span className="flex items-center gap-2">
               <Search className="size-3.5 stroke-[1.5]" aria-hidden="true" />
-              <span className="text-[13px]">Search</span>
+              <span className="text-[0.8125rem]">Search</span>
             </span>
             <Kbd>⌘K</Kbd>
-          </button>
+          </Button>
         </div>
       </SidebarHeader>
 
@@ -142,7 +145,7 @@ export function ToolsSidebar({
           <SidebarGroup key={category} className="mt-4 p-0 px-1 first:mt-0">
             <SidebarGroupLabel className="text-subtle-foreground flex h-auto items-center justify-between px-2 pt-1 pb-1.5 text-xs font-normal tracking-normal">
               <span>{category}</span>
-              <span className="font-mono text-[11px] tabular-nums">
+              <span className="font-mono text-[0.6875rem] tabular-nums">
                 {tools.length}
               </span>
             </SidebarGroupLabel>
@@ -187,7 +190,9 @@ export function ToolsSidebar({
             <Separator className="bg-sidebar-border my-4" />
 
             <div className="px-1 pb-4">
-              <button
+              <Button
+                variant="bare"
+                size="bare"
                 type="button"
                 onClick={() => setShowPlanned((prev) => !prev)}
                 className="text-subtle-foreground hover:text-sidebar-foreground flex h-8 w-full items-center justify-between rounded-[8px] px-2 text-xs transition-colors duration-150"
@@ -200,17 +205,17 @@ export function ToolsSidebar({
                   )}
                   <span>Planned utilities</span>
                 </span>
-                <span className="font-mono text-[11px] tabular-nums">
+                <span className="font-mono text-[0.6875rem] tabular-nums">
                   {stats.plannedTools}
                 </span>
-              </button>
+              </Button>
 
               {showPlanned && (
                 <div className="mt-2 space-y-3">
                   {Object.entries(plannedByCategory).map(
                     ([category, tools]) => (
                       <SidebarGroup key={category} className="p-0">
-                        <SidebarGroupLabel className="text-subtle-foreground flex h-auto items-center justify-between px-2 pb-1 text-[11px] font-normal tracking-normal">
+                        <SidebarGroupLabel className="text-subtle-foreground flex h-auto items-center justify-between px-2 pb-1 text-[0.6875rem] font-normal tracking-normal">
                           <span>{category}</span>
                           <span className="font-mono tabular-nums">
                             {tools.length}
@@ -252,18 +257,16 @@ export function ToolsSidebar({
 
       <SidebarFooter className="border-sidebar-border border-t px-4 py-3">
         <div className="flex items-center justify-between">
-          <span className="text-subtle-foreground font-mono text-[11px] tabular-nums">
+          <span className="text-subtle-foreground font-mono text-[0.6875rem] tabular-nums">
             {stats.readyTools} ready · Local
           </span>
-          <Link
-            href={Config.social.github as Route}
-            target="_blank"
-            rel="noopener noreferrer"
+          <ExternalLink
+            href={Config.social.github}
             className="text-subtle-foreground hover:text-sidebar-foreground transition-colors duration-150"
-            aria-label="GitHub repository"
+            aria-label="DevKit on GitHub"
           >
             <GitHub className="size-4 stroke-[1.5]" />
-          </Link>
+          </ExternalLink>
         </div>
       </SidebarFooter>
       <SidebarRail />

@@ -2,285 +2,173 @@
 
 import { useState } from "react"
 
-import { getCommonFeatures } from "@/lib/tool-patterns"
+import { convertImage, shrinkSvg } from "@/lib/image/client"
+import type { OutputFormat } from "@/lib/image/formats"
+import type { OutputSettings, QualityMode } from "@/lib/image/recipe"
+import { FeatureGrid, ToolLayout } from "@/components/common"
+import { ImageDrop } from "@/components/tools/shared/image/image-drop"
 import {
-  computeScaledDimensions,
-  formatByteDelta,
-  formatBytes,
-  reencodeImageDataUrl,
-} from "@/lib/tools/image-tools"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+  Amount,
+  Choice,
+  FormatField,
+  NumberField,
+  Panel,
+} from "@/components/tools/shared/image/image-fields"
+import { ImageResults } from "@/components/tools/shared/image/image-results"
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { Slider } from "@/components/ui/slider"
-import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
-import { Download, ImageIcon, RotateCcw, Upload } from "@/components/icons"
+  useImageBatch,
+  useSettled,
+} from "@/components/tools/shared/image/use-image-batch"
 
-const SAMPLE_SVG_DATA =
-  "data:image/svg+xml;base64," +
-  btoa(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"><rect width="640" height="400" rx="24" fill="#18181b"/><circle cx="320" cy="200" r="110" fill="#2563eb"/></svg>'
-  )
+type Target = OutputFormat | "same"
+
+const MODES: Array<{ id: QualityMode; label: string; hint?: string }> = [
+  {
+    id: "smart",
+    label: "Same look",
+    hint: "Finds the smallest file for each image that still looks like the original.",
+  },
+  {
+    id: "strong",
+    label: "Smallest",
+    hint: "Saves more. You may see small changes when you zoom in.",
+  },
+  {
+    id: "lossless",
+    label: "No loss",
+    hint: "Every pixel stays the same. Works best for PNG.",
+  },
+  { id: "quality", label: "Custom" },
+  {
+    id: "size",
+    label: "File size",
+    hint: "Picks the best quality that fits, and shrinks the picture only if it must.",
+  },
+]
+
+const FEATURES = [
+  {
+    title: "Judged per image",
+    description:
+      "Each file is compressed, compared with its original and tuned until it still looks the same",
+  },
+  {
+    title: "See the difference",
+    description: "Drag a slider across the original and the smaller version",
+  },
+  {
+    title: "Never larger",
+    description: "If a file cannot shrink, you get the original back unchanged",
+  },
+  {
+    title: "No limits",
+    description: "No upload, no account and no cap on how many images you add",
+  },
+]
+
+const isSvg = (file: File) =>
+  file.type === "image/svg+xml" || /\.svg$/i.test(file.name)
 
 export function ImageCompressor() {
-  const [sourceUrl, setSourceUrl] = useState(SAMPLE_SVG_DATA)
-  const [sourceBytes, setSourceBytes] = useState(214)
-  const [origWidth, setOrigWidth] = useState(640)
-  const [origHeight, setOrigHeight] = useState(400)
+  const [mode, setMode] = useState<QualityMode>("smart")
+  const [target, setTarget] = useState<Target>("same")
+  const [quality, setQuality] = useState(75)
+  const [kilobytes, setKilobytes] = useState<number | undefined>(200)
+  const [longest, setLongest] = useState<number | undefined>()
 
-  const [format, setFormat] = useState<
-    "image/webp" | "image/jpeg" | "image/png"
-  >("image/webp")
-  const [quality, setQuality] = useState(80)
-  const [maxWidth, setMaxWidth] = useState(640)
-  const [maxHeight, setMaxHeight] = useState(400)
-  const [compressedUrl, setCompressedUrl] = useState("")
-  const [compressedBytes, setCompressedBytes] = useState<number | null>(null)
-  const [status, setStatus] = useState("")
-
-  const clampedMaxWidth = Math.min(4096, Math.max(16, maxWidth))
-  const clampedMaxHeight = Math.min(4096, Math.max(16, maxHeight))
-
-  const projected = computeScaledDimensions(
-    origWidth,
-    origHeight,
-    clampedMaxWidth,
-    clampedMaxHeight
-  )
-
-  const handleFileChange = (file?: File) => {
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      const url = typeof reader.result === "string" ? reader.result : ""
-      if (!url) return
-      setSourceUrl(url)
-      setSourceBytes(file.size)
-      setCompressedUrl("")
-      setCompressedBytes(null)
-      setStatus("")
-    }
-    reader.onerror = () => {
-      setStatus("Failed to read selected file")
-    }
-    reader.readAsDataURL(file)
+  const settings: OutputSettings = {
+    format: target,
+    mode,
+    quality,
+    maxBytes: (kilobytes ?? 200) * 1024,
+    background: "#ffffff",
+    keepSmaller: true,
   }
-
-  const handleCompress = async () => {
-    setStatus("Compressing...")
-    try {
-      const res = await reencodeImageDataUrl(sourceUrl, {
-        format,
-        quality: Math.min(100, Math.max(10, quality)) / 100,
-        maxWidth: clampedMaxWidth,
-        maxHeight: clampedMaxHeight,
-      })
-      setCompressedUrl(res.dataUrl)
-      setCompressedBytes(res.bytes)
-      setStatus("")
-    } catch (err) {
-      setStatus(err instanceof Error ? err.message : "Compression failed")
+  const { key, value: choices } = useSettled({ settings, longest })
+  const batch = useImageBatch((file) => {
+    if (isSvg(file) && choices.settings.format === "same") {
+      return shrinkSvg(file)
     }
-  }
-
-  const delta =
-    compressedBytes !== null
-      ? formatByteDelta(sourceBytes, compressedBytes)
-      : null
-
-  const features = getCommonFeatures(["PRIVACY", "REAL_TIME"])
+    const side = choices.longest
+    return convertImage(
+      file,
+      side
+        ? { resize: { mode: "fit", width: side, height: side, enlarge: false } }
+        : {},
+      choices.settings
+    )
+  }, key)
 
   return (
     <ToolLayout
       title="Image Compressor"
-      description="Resize and re-encode PNG, JPEG, or WebP images locally in your browser with configurable quality and target max dimensions"
+      description="Make JPG, PNG, WebP, AVIF, JPEG XL and SVG files smaller while they keep looking the same. Drop as many as you like"
     >
-      <div className="space-y-6">
-        <ToolControls>
-          <div className="flex items-center gap-2">
-            <Label htmlFor="ic-format" className="text-sm whitespace-nowrap">
-              Format
-            </Label>
-            <Select
-              value={format}
-              onValueChange={(v) =>
-                setFormat(v as "image/webp" | "image/jpeg" | "image/png")
-              }
-            >
-              <SelectTrigger id="ic-format" className="w-[130px]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="image/webp">WebP</SelectItem>
-                <SelectItem value="image/jpeg">JPEG</SelectItem>
-                <SelectItem value="image/png">PNG</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Label htmlFor="ic-quality" className="text-sm whitespace-nowrap">
-              Quality ({quality}%)
-            </Label>
-            <Slider
-              id="ic-quality"
-              aria-label={`Quality (${quality}%)`}
-              min={10}
-              max={100}
-              step={1}
-              value={[quality]}
-              onValueChange={([v]) => setQuality(v)}
-              className="w-[120px]"
+      <div className="space-y-5">
+        <ImageDrop onFiles={batch.add} compact={batch.items.length > 0} />
+        <Panel className="grid grid-cols-1 gap-5 space-y-0 md:grid-cols-2 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="space-y-4 md:col-span-2 lg:col-span-1">
+            <Choice
+              label="How much"
+              value={mode}
+              options={MODES}
+              onChange={setMode}
             />
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Label htmlFor="ic-maxw" className="text-sm whitespace-nowrap">
-              Max W × H
-            </Label>
-            <Input
-              id="ic-maxw"
-              aria-label="Max Width"
-              type="number"
-              min={16}
-              max={4096}
-              value={maxWidth}
-              onChange={(e) => setMaxWidth(Number(e.target.value) || 640)}
-              className="w-[82px]"
-            />
-            <Input
-              aria-label="Max Height"
-              type="number"
-              min={16}
-              max={4096}
-              value={maxHeight}
-              onChange={(e) => setMaxHeight(Number(e.target.value) || 400)}
-              className="w-[82px]"
-            />
-          </div>
-
-          <Button onClick={handleCompress}>Compress Now</Button>
-          <Button
-            variant="outline"
-            onClick={() => {
-              setSourceUrl(SAMPLE_SVG_DATA)
-              setSourceBytes(214)
-              setOrigWidth(640)
-              setOrigHeight(400)
-              setCompressedUrl("")
-              setCompressedBytes(null)
-              setStatus("")
-            }}
-          >
-            <RotateCcw className="h-4 w-4" />
-            Reset
-          </Button>
-        </ToolControls>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <Card>
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
-                <CardTitle className="flex items-center gap-2 text-lg">
-                  <ImageIcon className="h-5 w-5" />
-                  Source Image
-                </CardTitle>
-                <Badge variant="outline">{formatBytes(sourceBytes)}</Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4 pt-0">
-              <label className="text-muted-foreground hover:bg-muted/40 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed p-4 text-sm">
-                <Upload className="h-4 w-4" />
-                <span>Upload PNG / JPG / WebP / SVG</span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => handleFileChange(e.target.files?.[0])}
+            {mode === "quality" && (
+              <Amount
+                id="compress-quality"
+                label="Quality level"
+                value={quality}
+                min={10}
+                max={100}
+                onCommit={setQuality}
+              />
+            )}
+            {mode === "size" && (
+              <div className="max-w-52">
+                <NumberField
+                  id="compress-size"
+                  label="Largest file size"
+                  unit="KB"
+                  value={kilobytes}
+                  placeholder="200"
+                  onChange={setKilobytes}
                 />
-              </label>
-
-              {sourceUrl && (
-                <div className="bg-muted/20 flex items-center justify-center rounded-lg border p-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={sourceUrl}
-                    alt="Source preview"
-                    className="max-h-[220px] rounded object-contain"
-                    onLoad={(e) => {
-                      const img = e.currentTarget
-                      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-                        setOrigWidth(img.naturalWidth)
-                        setOrigHeight(img.naturalHeight)
-                      }
-                    }}
-                  />
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Compressed Output</CardTitle>
-                <div className="flex items-center gap-2">
-                  <Badge variant="outline">
-                    Target {projected.width}×{projected.height}px
-                  </Badge>
-                  {delta && (
-                    <Badge variant="secondary">
-                      {formatBytes(delta.after)} ({delta.savedPercent}% saved)
-                    </Badge>
-                  )}
-                </div>
               </div>
-            </CardHeader>
-            <CardContent className="space-y-4 pt-0">
-              {status && (
-                <div className="text-muted-foreground text-sm">{status}</div>
-              )}
-              {compressedUrl ? (
-                <>
-                  <div className="bg-muted/20 flex items-center justify-center rounded-lg border p-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={compressedUrl}
-                      alt="Compressed preview"
-                      className="max-h-[220px] rounded object-contain"
-                    />
-                  </div>
-                  <a
-                    href={compressedUrl}
-                    download={`compressed.${format.replace("image/", "")}`}
-                    className="inline-flex"
-                  >
-                    <Button variant="outline">
-                      <Download className="h-4 w-4" />
-                      Download Image
-                    </Button>
-                  </a>
-                </>
-              ) : (
-                <div className="text-muted-foreground flex min-h-[220px] items-center justify-center rounded-lg border border-dashed text-sm">
-                  Click &quot;Compress Now&quot; to encode at {quality}%
-                  quality.
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-
-        <FeatureGrid features={features} />
+            )}
+          </div>
+          <FormatField<Target>
+            id="compress-format"
+            label="Save as"
+            value={target}
+            first={{
+              id: "same",
+              label: "Same format",
+              hint: "HEIC becomes JPG, so it opens everywhere",
+            }}
+            onChange={setTarget}
+          />
+          <div className="space-y-1.5">
+            <NumberField
+              id="compress-longest"
+              label="Longest side"
+              unit="px"
+              value={longest}
+              placeholder="Keep size"
+              max={16384}
+              onChange={setLongest}
+            />
+            <p className="text-muted-foreground text-[0.8125rem]">
+              Smaller images are not enlarged
+            </p>
+          </div>
+        </Panel>
+        <ImageResults
+          batch={batch}
+          batchKey={key}
+          zipName="compressed-images.zip"
+        />
+        <FeatureGrid features={FEATURES} />
       </div>
     </ToolLayout>
   )

@@ -155,7 +155,9 @@ export function JsonToTableViewer() {
                   <tr className="border-border border-b">
                     {data.columns.map((col) => (
                       <th key={col} className="px-3 py-2 font-medium">
-                        <button
+                        <Button
+                          variant="bare"
+                          size="bare"
                           type="button"
                           onClick={() => toggleSort(col)}
                           className="inline-flex items-center gap-1 font-mono text-xs"
@@ -170,7 +172,7 @@ export function JsonToTableViewer() {
                           ) : (
                             <ArrowDown className="text-muted-foreground/50 h-3 w-3" />
                           )}
-                        </button>
+                        </Button>
                       </th>
                     ))}
                   </tr>

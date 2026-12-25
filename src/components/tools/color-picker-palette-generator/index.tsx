@@ -121,7 +121,9 @@ export function ColorPickerPaletteGenerator() {
                       key={fav}
                       className="border-border bg-secondary/20 flex items-center gap-1.5 rounded-md border px-2 py-1"
                     >
-                      <button
+                      <Button
+                        variant="bare"
+                        size="bare"
                         type="button"
                         onClick={() => setHexInput(fav)}
                         className="flex items-center gap-1.5 font-mono text-xs"
@@ -131,8 +133,10 @@ export function ColorPickerPaletteGenerator() {
                           style={{ backgroundColor: fav }}
                         />
                         {fav}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
+                        variant="bare"
+                        size="bare"
                         type="button"
                         aria-label={`Remove ${fav}`}
                         onClick={() =>
@@ -141,7 +145,7 @@ export function ColorPickerPaletteGenerator() {
                         className="text-muted-foreground hover:text-destructive"
                       >
                         <Trash2 className="h-3 w-3" />
-                      </button>
+                      </Button>
                     </div>
                   ))}
                 </div>
@@ -179,7 +183,7 @@ export function ColorPickerPaletteGenerator() {
                 <div className="bg-card flex items-center justify-between px-2 py-1.5">
                   <div>
                     <div className="text-xs font-semibold">{item.step}</div>
-                    <div className="text-muted-foreground font-mono text-[11px]">
+                    <div className="text-muted-foreground font-mono text-[0.6875rem]">
                       {item.hex}
                     </div>
                   </div>

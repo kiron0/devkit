@@ -265,7 +265,9 @@ export function PixelArtCreator() {
 
               <div className="grid grid-cols-6 gap-2">
                 {PALETTE.map((c) => (
-                  <button
+                  <Button
+                    variant="bare"
+                    size="bare"
                     key={c}
                     type="button"
                     aria-label={`Color ${c}`}
@@ -322,7 +324,9 @@ export function PixelArtCreator() {
                 }}
               >
                 {pixels.map((color, idx) => (
-                  <button
+                  <Button
+                    variant="bare"
+                    size="bare"
                     key={idx}
                     type="button"
                     aria-label={`Pixel ${idx}`}

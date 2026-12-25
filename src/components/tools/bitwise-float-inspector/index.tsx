@@ -15,6 +15,7 @@ import {
   type IntWidth,
 } from "@/lib/tools/binary-tools"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -50,7 +51,9 @@ function BitGrid({
           {[...row].map((b, c) => {
             const i = r * 32 + c
             return (
-              <button
+              <Button
+                variant="bare"
+                size="bare"
                 key={i}
                 type="button"
                 disabled={!onToggle}
@@ -64,7 +67,7 @@ function BitGrid({
                 } ${classFor(i)} ${c % 8 === 0 && c > 0 ? "ml-1.5" : ""} enabled:hover:border-ring focus-visible:ring-ring/50 outline-none focus-visible:ring-[3px]`}
               >
                 {b}
-              </button>
+              </Button>
             )
           })}
         </div>

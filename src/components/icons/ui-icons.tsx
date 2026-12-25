@@ -94,6 +94,40 @@ export const ArrowLeftRight = createIcon("arrow-left-right", (s) => (
   </>
 ))
 
+export const ArrowUpDown = createIcon("arrow-up-down", (s) => (
+  <>
+    <path d={squircle(4.8, 4, 14.4, 16, 4)} {...soft} />
+    <path d="M8.5 19.5v-15M5 8.5l3.5-4 3.5 4" {...s} />
+    <path d="M15.5 4.5v15M12 15.5l3.5 4 3.5-4" {...s} />
+  </>
+))
+
+export const Crop = createIcon("crop", (s) => (
+  <>
+    <path d={squircle(7, 7, 10, 10, 1.6)} {...soft} />
+    <path d="M7 3v11.5A2.5 2.5 0 0 0 9.5 17H21" {...s} />
+    <path d="M3 7h11.5A2.5 2.5 0 0 1 17 9.5V21" {...s} />
+  </>
+))
+
+export const Sliders = createIcon("sliders", (s) => (
+  <>
+    <circle cx={9} cy={7.5} r={2.5} {...soft} />
+    <circle cx={15} cy={16.5} r={2.5} {...soft} />
+    <path d="M3.5 7.5h3M11.5 7.5h9M3.5 16.5h9M17.5 16.5h3" {...s} />
+    <circle cx={9} cy={7.5} r={2.5} {...s} />
+    <circle cx={15} cy={16.5} r={2.5} {...s} />
+  </>
+))
+
+export const Undo = createIcon("undo", (s) => (
+  <path d="M8.5 5 4 9.5 8.5 14M4.5 9.5H14a5 5 0 0 1 0 10h-3" {...s} />
+))
+
+export const Redo = createIcon("redo", (s) => (
+  <path d="M15.5 5 20 9.5 15.5 14M19.5 9.5H10a5 5 0 0 0 0 10h3" {...s} />
+))
+
 export const ArrowRight = createIcon("arrow-right", (s) => (
   <path d="M5 12h13.5M13.5 6.5 19 12l-5.5 5.5" {...s} />
 ))

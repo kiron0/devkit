@@ -42,6 +42,8 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --container-page: 75rem;
+  --container-tool: 90rem;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -50,6 +52,12 @@
 
 :root {
   --radius: 0.5rem;
+  --header-height: 4rem;
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-tint: linear-gradient(
+    color-mix(in oklab, var(--brand) 7%, transparent),
+    transparent 40rem
+  );
   --background: #fafafa;
   --foreground: #171717;
   --card: #ffffff;
@@ -64,11 +72,11 @@
   --secondary-foreground: #171717;
   --muted: #f4f4f5;
   --muted-foreground: #525252;
-  --subtle-foreground: #737373;
+  --subtle-foreground: #6b6b6b;
   --accent: #f4f4f5;
   --accent-foreground: #171717;
   --destructive: #dc2626;
-  --positive: #16a34a;
+  --positive: #15803d;
   --border: rgba(23, 23, 23, 0.08);
   --input: rgba(23, 23, 23, 0.12);
   --ring: #c2410c;
@@ -88,6 +96,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #141415;
   --foreground: #ededed;
   --card: #19191b;
@@ -102,7 +111,7 @@
   --secondary-foreground: #ededed;
   --muted: #1e1e20;
   --muted-foreground: #a1a1a6;
-  --subtle-foreground: #85858b;
+  --subtle-foreground: #909097;
   --accent: #232325;
   --accent-foreground: #ededed;
   --destructive: #e5484d;
@@ -125,36 +134,181 @@
   --sidebar-ring: #e86f1c;
 }
 
-@keyframes unslop-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@utility image-checker {
+  background: repeating-conic-gradient(
+      color-mix(in oklab, var(--foreground) 9%, var(--card)) 0% 25%,
+      var(--card) 0% 50%
+    )
+    50% / 1rem 1rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+}
+
+@media (min-width: 120rem) {
+  html {
+    font-size: 112.5%;
   }
 }
 
-.animate-unslop-enter {
-  animation: unslop-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@media (min-width: 160rem) {
+  html {
+    font-size: 137.5%;
+  }
+}
+
+.mobile-menu {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+  border-bottom: 1px solid var(--border);
+  background:
+    var(--page-tint) 0 calc(var(--header-height) * -1) / 100%
+      calc(40rem + var(--header-height)) no-repeat,
+    var(--background);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 320ms var(--ease-out-soft),
+    visibility 320ms;
+}
+
+.mobile-menu[data-scrolled="true"] {
+  background: var(--background);
+}
+
+.mobile-menu[data-open="true"] {
+  clip-path: inset(0);
+  visibility: visible;
+}
+
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: var(--header-height) 0 auto;
+  z-index: -1;
+  height: 100dvh;
+  background: rgb(0 0 0 / 45%);
+  opacity: 0;
+  visibility: hidden;
+  touch-action: none;
+  transition:
+    opacity 240ms,
+    visibility 240ms;
+}
+
+.mobile-menu-backdrop[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+[data-section]:focus {
+  outline: none;
+}
+
+[data-reveal-load] {
+  animation: rise-in 480ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--reveal-order, 0) * 60ms);
+}
+
+[data-reveal],
+[data-reveal="list"] > * {
+  transition:
+    opacity 480ms var(--ease-out-soft),
+    translate 480ms var(--ease-out-soft);
+}
+
+[data-reveal="list"] > * {
+  transition:
+    opacity 480ms var(--ease-out-soft) calc(var(--reveal-order, 0) * 50ms),
+    translate 480ms var(--ease-out-soft) calc(var(--reveal-order, 0) * 50ms),
+    border-color 150ms;
+}
+
+[data-reveal]:not([data-reveal="list"])[data-reveal-state="waiting"],
+[data-reveal="list"][data-reveal-state="waiting"] > * {
+  opacity: 0;
+  translate: 0 0.75rem;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
+.theme-switching::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching::view-transition-new(root) {
+  animation: theme-reveal 560ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  mix-blend-mode: normal;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-origin));
+  }
+  to {
+    clip-path: circle(var(--theme-radius) at var(--theme-origin));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--foreground) 24%, transparent)
+      padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--foreground) 44%, transparent);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklab, var(--foreground) 24%, transparent)
+        transparent;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-unslop-enter {
-    animation: none;
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
   }
 }
 
 @layer utilities {
-  .no-scrollbar::-webkit-scrollbar {
-    @apply hidden;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
   input::-webkit-outer-spin-button,
   input::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -163,24 +317,6 @@
 
   input[type="number"] {
     -moz-appearance: textfield;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: rgba(133, 133, 139, 0.3);
-    border-radius: 9999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(133, 133, 139, 0.5);
   }
 
   #nprogress .bar {
@@ -222,7 +358,10 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground !overflow-x-hidden;
+    @apply text-foreground !overflow-x-hidden;
+    background:
+      var(--page-tint) no-repeat,
+      var(--background);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {

@@ -6,6 +6,7 @@ import { getPlannedTools, getReadyTools, type Tool } from "@/utils"
 import { useRouter } from "nextjs-toploader/app"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -218,7 +219,9 @@ function CommandMenuDialog({
                     {filtered.ready.map((tool, index) => {
                       const isActive = activeIndex === index
                       return (
-                        <button
+                        <Button
+                          variant="bare"
+                          size="bare"
                           key={tool.id}
                           type="button"
                           role="option"
@@ -251,7 +254,7 @@ function CommandMenuDialog({
                               aria-hidden="true"
                             />
                           )}
-                        </button>
+                        </Button>
                       )
                     })}
                   </div>
@@ -268,7 +271,9 @@ function CommandMenuDialog({
                       const flatIndex = filtered.ready.length + idx
                       const isActive = activeIndex === flatIndex
                       return (
-                        <button
+                        <Button
+                          variant="bare"
+                          size="bare"
                           key={tool.id}
                           type="button"
                           role="option"
@@ -291,7 +296,7 @@ function CommandMenuDialog({
                           <span className="text-subtle-foreground ml-auto font-mono text-xs">
                             Planned
                           </span>
-                        </button>
+                        </Button>
                       )
                     })}
                   </div>
@@ -301,7 +306,7 @@ function CommandMenuDialog({
           )}
         </div>
 
-        <div className="border-border bg-secondary/40 text-subtle-foreground flex items-center justify-between border-t px-4 py-2 font-mono text-[11px]">
+        <div className="border-border bg-secondary/40 text-subtle-foreground flex items-center justify-between border-t px-4 py-2 font-mono text-[0.6875rem]">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
               <Kbd>↑</Kbd>

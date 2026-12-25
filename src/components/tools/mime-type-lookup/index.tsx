@@ -78,7 +78,9 @@ export function MimeTypeLookup() {
             </div>
             <div className="flex flex-wrap gap-1.5">
               {CATEGORIES.map((c) => (
-                <button
+                <Button
+                  variant="bare"
+                  size="bare"
                   key={c}
                   type="button"
                   aria-pressed={category === c}
@@ -86,7 +88,7 @@ export function MimeTypeLookup() {
                   className={`rounded-md border px-2.5 py-1 text-xs ${category === c ? "bg-foreground text-background border-foreground" : "hover:bg-accent"}`}
                 >
                   {c}
-                </button>
+                </Button>
               ))}
             </div>
             {fileInfo && (

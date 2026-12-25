@@ -32,7 +32,7 @@ describe("ScrollToTop", () => {
 
     act(() => {
       Object.defineProperty(window, "scrollY", {
-        value: 420,
+        value: window.innerHeight,
         writable: true,
         configurable: true,
       })
@@ -44,6 +44,6 @@ describe("ScrollToTop", () => {
     expect(visibleButton).toHaveClass("opacity-100", "pointer-events-auto")
 
     fireEvent.click(visibleButton)
-    expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, behavior: "smooth" })
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 0 })
   })
 })

@@ -1,12 +1,21 @@
 import { Route } from "next"
 import Link from "next/link"
-import { getFeaturedTools, getReadyTools } from "@/utils"
+import { getReadyTools, getToolById } from "@/utils"
 
 import { ToolIcon } from "@/components/common"
 import { ArrowRight } from "@/components/icons"
 
+const FEATURED = [
+  "image-compressor",
+  "photo-editor",
+  "json-formatter",
+  "regex-tester",
+  "curl-converter",
+  "pdf-merger",
+]
+
 export function FeaturedTools() {
-  const featuredTools = getFeaturedTools().slice(0, 6)
+  const featuredTools = FEATURED.map((id) => getToolById(id)!)
   const readyCount = getReadyTools().length
 
   return (
@@ -14,14 +23,17 @@ export function FeaturedTools() {
       id="featured-tools"
       className="border-border border-t py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="max-w-page mx-auto px-6">
+        <div
+          data-reveal
+          className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+        >
           <div className="max-w-xl">
-            <h2 className="text-foreground text-[28px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[36px]">
-              Featured utilities
+            <h2 className="text-foreground text-[1.75rem] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[2.25rem]">
+              Good ones to start with
             </h2>
             <p className="text-muted-foreground mt-3 text-base leading-relaxed">
-              Six most-used tools from the {readyCount}-utility workbench
+              Six of the {readyCount} tools, for everyday jobs
             </p>
           </div>
 
@@ -34,7 +46,10 @@ export function FeaturedTools() {
           </Link>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          data-reveal="list"
+          className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {featuredTools.map((tool) => (
             <Link
               key={tool.id}
@@ -55,7 +70,7 @@ export function FeaturedTools() {
                   </span>
                 </div>
 
-                <h3 className="text-foreground mt-5 text-[15px] font-medium">
+                <h3 className="text-foreground mt-5 text-[0.9375rem] font-medium">
                   {tool.title}
                 </h3>
                 <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">

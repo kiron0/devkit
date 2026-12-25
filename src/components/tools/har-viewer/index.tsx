@@ -335,7 +335,9 @@ export function HarViewer() {
                           <Fragment key={entry.index}>
                             <tr className="border-b last:border-b-0">
                               <td className="px-3 py-1.5">
-                                <button
+                                <Button
+                                  variant="bare"
+                                  size="bare"
                                   type="button"
                                   aria-expanded={isOpen}
                                   title={entry.url}
@@ -356,7 +358,7 @@ export function HarViewer() {
                                   <span className="truncate font-mono text-xs">
                                     {entry.path || entry.url}
                                   </span>
-                                </button>
+                                </Button>
                               </td>
                               <td className="px-3 py-1.5">
                                 <Badge

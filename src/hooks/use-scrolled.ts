@@ -1,0 +1,18 @@
+import { useSyncExternalStore } from "react"
+
+function subscribe(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true })
+  window.addEventListener("resize", callback, { passive: true })
+  return () => {
+    window.removeEventListener("scroll", callback)
+    window.removeEventListener("resize", callback)
+  }
+}
+
+export function useScrolled(distance: () => number): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => window.scrollY > distance(),
+    () => false
+  )
+}

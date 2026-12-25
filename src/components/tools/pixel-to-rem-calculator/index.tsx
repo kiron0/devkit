@@ -148,7 +148,9 @@ export function PixelToRemCalculator() {
                 {SCALE_PX.map((px) => {
                   const rem = formatCssNum(px / safeRoot)
                   return (
-                    <button
+                    <Button
+                      variant="bare"
+                      size="bare"
                       key={px}
                       type="button"
                       onClick={() => handlePxChange(String(px))}
@@ -158,7 +160,7 @@ export function PixelToRemCalculator() {
                       <span className="text-muted-foreground font-mono">
                         {rem}rem
                       </span>
-                    </button>
+                    </Button>
                   )
                 })}
               </div>

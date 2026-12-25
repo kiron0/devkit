@@ -2043,6 +2043,65 @@ export const ToolCalendarEventIcon = createIcon("tool-calendar-event", (s) => (
   </>
 ))
 
+export const ToolImageResizerIcon = createIcon("tool-image-resizer", (s) => (
+  <>
+    <Duo d={squircle(3, 11, 10, 10, 2.8)} s={s} />
+    <path d="M8 3h9.5A3.5 3.5 0 0 1 21 6.5V16" {...s} />
+    <path d="M12 12l5-5M13.2 6.8H17.2V10.8" {...s} />
+  </>
+))
+
+export const ToolPhotoEditorIcon = createIcon("tool-photo-editor", (s) => (
+  <>
+    <path d={squircle(3, 4, 18, 16, 4)} {...soft} />
+    <path
+      d="M11.5 20H7a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2"
+      {...s}
+    />
+    <circle cx={8.3} cy={9} r={1.15} {...dot} />
+    <path d="M3.5 16.5 8 12.8l3 2.4" {...s} />
+    <path d="M14.5 20.5l.6-2.700 4.3-4.3 2.1 2.1-4.3 4.3z" {...s} />
+  </>
+))
+
+export const ToolWatermarkIcon = createIcon("tool-watermark", (s) => (
+  <>
+    <Duo d={squircle(3, 4, 18, 16, 4)} s={s} />
+    <path d="M7 15.5l2.5-7 2.5 7M7.900 13.2h3.2" {...s} />
+    <path
+      d="M17 10c1.3 1.700 2 2.700 2 3.700a2 2 0 0 1-4 0c0-1 .7-2 2-3.700z"
+      {...dot}
+    />
+  </>
+))
+
+export const ToolCollageIcon = createIcon("tool-collage", (s) => (
+  <>
+    <Duo d={squircle(3, 3, 8, 18, 2.6)} s={s} />
+    <Duo d={squircle(14, 3, 7, 7.5, 2.4)} s={s} />
+    <Duo d={squircle(14, 13.5, 7, 7.5, 2.4)} s={s} />
+    <path d="M3.3 16.5 6.5 13l4.2 4.5" {...s} />
+    <circle cx={7.2} cy={7.5} r={1.1} {...dot} />
+  </>
+))
+
+export const ToolSplitterIcon = createIcon("tool-splitter", (s) => (
+  <>
+    <Duo d={squircle(3, 3, 7.6, 7.6, 2.4)} s={s} />
+    <Duo d={squircle(13.4, 3, 7.6, 7.6, 2.4)} s={s} />
+    <Duo d={squircle(3, 13.4, 7.6, 7.6, 2.4)} s={s} />
+    <path d="M14 17.2h6.5M17.2 14v6.5" {...s} />
+  </>
+))
+
+export const ToolPassportIcon = createIcon("tool-passport", (s) => (
+  <>
+    <Duo d={squircle(4.5, 3, 15, 18, 3.5)} s={s} />
+    <circle cx={12} cy={9.5} r={2.6} {...s} />
+    <path d="M7.5 17.5c.6-2.3 2.3-3.5 4.5-3.5s3.900 1.2 4.5 3.5" {...s} />
+  </>
+))
+
 export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "uuid-generator": ToolUuidIcon,
   "regex-tester": ToolRegexIcon,
@@ -2211,7 +2270,12 @@ export const TOOL_ICON_MAP: Record<string, DevKitIcon> = {
   "compare-pdf": ToolComparePdfIcon,
   "ai-sentiment-analyzer": ToolAiSentimentIcon,
   "ai-text-summarizer": ToolAiSummarizerIcon,
-  "image-resizer": ToolAspectRatioIcon,
+  "image-resizer": ToolImageResizerIcon,
+  "photo-editor": ToolPhotoEditorIcon,
+  "image-watermark": ToolWatermarkIcon,
+  "photo-collage": ToolCollageIcon,
+  "image-splitter": ToolSplitterIcon,
+  "passport-photo": ToolPassportIcon,
   "image-rotator": ToolImageConverterIcon,
   "image-to-gif": ToolImageCompressorIcon,
   "logo-generator": ToolColorPaletteIcon,

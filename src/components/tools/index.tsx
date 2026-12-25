@@ -102,15 +102,15 @@ export function Tools() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1440px]">
+    <div className="max-w-tool mx-auto w-full">
       <div className="border-border border-b px-6 py-6 md:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h1 className="text-foreground text-2xl leading-[1.15] font-medium tracking-[-0.02em] md:text-[28px]">
+            <h1 className="text-foreground text-2xl leading-[1.15] font-medium tracking-[-0.02em] md:text-[1.75rem]">
               Workbench
             </h1>
             <p className="text-muted-foreground mt-1.5 text-sm">
-              Select a local browser utility or press Command+K to jump anywhere
+              Pick a tool, or press ⌘K or Ctrl+K to find one from any page
             </p>
           </div>
 
@@ -146,6 +146,7 @@ export function Tools() {
               ref={searchInputRef}
               type="text"
               placeholder="Search"
+              aria-label="Search tools"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="h-10 pr-10 pl-9 text-sm"
@@ -185,7 +186,9 @@ export function Tools() {
                   },
                 ] as const
               ).map((tab) => (
-                <button
+                <Button
+                  variant="bare"
+                  size="bare"
                   key={tab.id}
                   type="button"
                   role="tab"
@@ -199,38 +202,42 @@ export function Tools() {
                   )}
                 >
                   <span>{tab.label}</span>
-                  <span className="text-subtle-foreground font-mono text-[11px] tabular-nums">
+                  <span className="text-subtle-foreground font-mono text-[0.6875rem] tabular-nums">
                     {tab.count}
                   </span>
-                </button>
+                </Button>
               ))}
             </div>
           )}
         </div>
 
-        <div className="-mx-6 flex [scrollbar-width:none] gap-1.5 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-          <button
+        <div className="-mx-6 flex gap-1.5 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+          <Button
+            variant="bare"
+            size="bare"
             type="button"
             onClick={() => setSelectedCategory(null)}
             className={cn(
-              "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium whitespace-nowrap transition-colors duration-150",
+              "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium whitespace-nowrap transition-colors duration-150 pointer-coarse:h-11",
               activeCategory === null
                 ? "border-foreground/20 bg-secondary text-foreground"
                 : "border-border text-muted-foreground hover:text-foreground bg-transparent"
             )}
           >
             <span>All categories</span>
-            <span className="text-subtle-foreground font-mono text-[11px] tabular-nums">
+            <span className="text-subtle-foreground font-mono text-[0.6875rem] tabular-nums">
               {statusScopedTools.length}
             </span>
-          </button>
+          </Button>
           {categoriesForStatus.map((category) => (
-            <button
+            <Button
+              variant="bare"
+              size="bare"
               key={category}
               type="button"
               onClick={() => setSelectedCategory(category)}
               className={cn(
-                "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium whitespace-nowrap transition-colors duration-150",
+                "inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 text-xs font-medium whitespace-nowrap transition-colors duration-150 pointer-coarse:h-11",
                 activeCategory === category
                   ? "border-foreground/20 bg-secondary text-foreground"
                   : "border-border text-muted-foreground hover:text-foreground bg-transparent"
@@ -241,10 +248,10 @@ export function Tools() {
                 className="text-subtle-foreground size-3.5"
               />
               <span>{category}</span>
-              <span className="text-subtle-foreground font-mono text-[11px] tabular-nums">
+              <span className="text-subtle-foreground font-mono text-[0.6875rem] tabular-nums">
                 {categoryCounts[category] ?? 0}
               </span>
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -256,13 +263,15 @@ export function Tools() {
             </span>
             {selectedCategory && <span>in {selectedCategory}</span>}
             {searchQuery && <span>matching &ldquo;{searchQuery}&rdquo;</span>}
-            <button
+            <Button
+              variant="bare"
+              size="bare"
               type="button"
               onClick={clearFilters}
               className="text-muted-foreground hover:text-foreground ml-1 cursor-pointer underline underline-offset-4"
             >
               Reset
-            </button>
+            </Button>
           </div>
         )}
       </div>
@@ -295,7 +304,7 @@ export function Tools() {
                             }
                           />
                         </div>
-                        <div className="flex items-center gap-2 font-mono text-[11px]">
+                        <div className="flex items-center gap-2 font-mono text-[0.6875rem]">
                           {!ready && (
                             <span className="border-border text-subtle-foreground rounded-[5px] border px-1.5 py-0.5">
                               Planned
@@ -307,7 +316,7 @@ export function Tools() {
                         </div>
                       </div>
 
-                      <h3 className="text-foreground mt-3 text-[15px] font-medium sm:mt-4">
+                      <h3 className="text-foreground mt-3 text-[0.9375rem] font-medium sm:mt-4">
                         {tool.title}
                       </h3>
                       <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
@@ -328,7 +337,7 @@ export function Tools() {
               {availableCategories.map((category: string) => {
                 const categoryTools = toolsByCategory[category]
                 return (
-                  <section key={category} className="space-y-4">
+                  <section key={category} data-reveal className="space-y-4">
                     <div className="border-border flex items-center justify-between border-b pb-3">
                       <h2 className="text-foreground flex items-center gap-2.5 text-base font-medium">
                         <CategoryIcon
@@ -368,13 +377,13 @@ export function Tools() {
                                   />
                                 </div>
                                 {!ready && (
-                                  <span className="border-border text-subtle-foreground rounded-[5px] border px-1.5 py-0.5 font-mono text-[11px]">
+                                  <span className="border-border text-subtle-foreground rounded-[5px] border px-1.5 py-0.5 font-mono text-[0.6875rem]">
                                     Planned
                                   </span>
                                 )}
                               </div>
 
-                              <h3 className="text-foreground mt-3 text-[15px] font-medium sm:mt-4">
+                              <h3 className="text-foreground mt-3 text-[0.9375rem] font-medium sm:mt-4">
                                 {tool.title}
                               </h3>
                               <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
@@ -423,7 +432,7 @@ export function Tools() {
               Common starting points
             </h2>
             <p className="text-muted-foreground mt-0.5 text-xs">
-              Jump straight to the most frequently opened tools
+              Tools that fit almost any project
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

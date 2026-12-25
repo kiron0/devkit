@@ -26,10 +26,10 @@ export function crc32(bytes: Uint8Array): number {
   return (crc ^ 0xffffffff) >>> 0
 }
 
-async function pipe(
+export async function pipeBytes(
   bytes: Uint8Array,
   stream: CompressionStream | DecompressionStream
-): Promise<Uint8Array> {
+): Promise<Uint8Array<ArrayBuffer>> {
   const writer = stream.writable.getWriter()
   const written = writer
     .write(bytes as BufferSource)
@@ -153,7 +153,7 @@ export async function extractZipEntry(
   const out =
     entry.method === 0
       ? data.slice()
-      : await pipe(data, new DecompressionStream("deflate-raw"))
+      : await pipeBytes(data, new DecompressionStream("deflate-raw"))
   if (crc32(out) !== entry.crc) {
     throw new Error(`${entry.name} is corrupt: its checksum does not match`)
   }
@@ -169,7 +169,7 @@ export async function createZip(
 
   for (const file of files) {
     const name = new TextEncoder().encode(file.name)
-    const deflated = await pipe(
+    const deflated = await pipeBytes(
       file.bytes,
       new CompressionStream("deflate-raw")
     )

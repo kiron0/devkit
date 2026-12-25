@@ -5,6 +5,7 @@ import { Route } from "next"
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/common"
 import { ArrowUpRight } from "@/components/icons"
@@ -89,7 +90,7 @@ export function HeroWorkbenchPreview() {
   }
 
   return (
-    <div className="border-border bg-card text-card-foreground animate-unslop-enter rounded-t-[16px] border border-b-0 shadow-[0_-8px_32px_rgba(0,0,0,0.08)] dark:shadow-none">
+    <div className="border-border bg-card text-card-foreground rounded-t-[16px] border border-b-0 shadow-[0_-8px_32px_rgba(0,0,0,0.08)] dark:shadow-none">
       <div className="border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-3">
           <div
@@ -113,7 +114,9 @@ export function HeroWorkbenchPreview() {
                 { id: "jwt", label: "JWT Inspector", short: "JWT" },
               ] as const
             ).map((item) => (
-              <button
+              <Button
+                variant="bare"
+                size="bare"
                 key={item.id}
                 type="button"
                 role="tab"
@@ -128,13 +131,13 @@ export function HeroWorkbenchPreview() {
               >
                 <span className="sm:hidden">{item.short}</span>
                 <span className="hidden sm:inline">{item.label}</span>
-              </button>
+              </Button>
             ))}
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-subtle-foreground hidden items-center gap-1.5 font-mono text-[11px] md:inline-flex">
+          <span className="text-subtle-foreground hidden items-center gap-1.5 font-mono text-[0.6875rem] md:inline-flex">
             <Kbd>⌘K</Kbd>
             <span>switch</span>
           </span>
@@ -168,7 +171,7 @@ export function HeroWorkbenchPreview() {
               value={pattern}
               onChange={(e) => setPattern(e.target.value)}
               spellCheck={false}
-              className="border-border bg-secondary/50 text-foreground focus-visible:border-brand h-9 font-mono text-xs sm:text-[13px]"
+              className="border-border bg-secondary/50 text-foreground focus-visible:border-brand h-9 font-mono text-xs sm:text-[0.8125rem]"
             />
             <div className="text-subtle-foreground flex items-center justify-between font-mono text-xs tabular-nums">
               <span>
@@ -194,7 +197,7 @@ export function HeroWorkbenchPreview() {
               </span>
               <span className="text-positive font-mono text-xs">Ready</span>
             </div>
-            <pre className="border-border bg-secondary/40 text-foreground overflow-x-auto rounded-[8px] border p-3 font-mono text-xs leading-relaxed sm:text-[13px]">
+            <pre className="border-border bg-secondary/40 text-foreground overflow-x-auto rounded-[8px] border p-3 font-mono text-xs leading-relaxed sm:text-[0.8125rem]">
               {regexMatches.segments.map((seg, i) =>
                 seg.match ? (
                   <mark
@@ -227,7 +230,9 @@ export function HeroWorkbenchPreview() {
               {SAMPLE_JSON_RAW}
             </pre>
             <div className="flex items-center gap-2">
-              <button
+              <Button
+                variant="bare"
+                size="bare"
                 type="button"
                 onClick={() => setPrettyJson(true)}
                 className={cn(
@@ -238,8 +243,10 @@ export function HeroWorkbenchPreview() {
                 )}
               >
                 2-space indent
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="bare"
+                size="bare"
                 type="button"
                 onClick={() => setPrettyJson(false)}
                 className={cn(
@@ -250,7 +257,7 @@ export function HeroWorkbenchPreview() {
                 )}
               >
                 Minify
-              </button>
+              </Button>
             </div>
           </div>
 

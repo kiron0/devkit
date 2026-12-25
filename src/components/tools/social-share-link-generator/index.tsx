@@ -98,7 +98,7 @@ export function SocialShareLinkGenerator() {
                   value={item.url}
                   className="font-mono text-xs"
                 />
-                <div className="text-muted-foreground truncate font-mono text-[11px]">
+                <div className="text-muted-foreground truncate font-mono text-[0.6875rem]">
                   {item.htmlAnchor}
                 </div>
               </CardContent>

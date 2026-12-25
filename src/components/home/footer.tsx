@@ -1,34 +1,20 @@
-"use client"
-
 import { Route } from "next"
 import Link from "next/link"
 import { Config } from "@/config"
 
 import { Logo } from "@/components/common"
+import { ExternalLink } from "@/components/common/external-link"
 import { ArrowUp, GitHub } from "@/components/icons"
 
 export function Footer() {
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
-  }
-
   return (
     <footer className="border-border bg-background border-t py-12">
-      <div className="mx-auto max-w-[1200px] px-6">
+      <div className="max-w-page mx-auto px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3 sm:col-span-2">
-            <Link
-              href="/"
-              onClick={(event) => {
-                if (window.location.pathname === "/") {
-                  event.preventDefault()
-                  window.scrollTo({ top: 0, behavior: "smooth" })
-                }
-              }}
-              className="inline-flex items-center gap-2.5"
-            >
+            <Link href="/" className="inline-flex items-center gap-2.5">
               <Logo className="size-6" />
-              <span className="text-foreground text-[15px] font-medium">
+              <span className="text-foreground text-[0.9375rem] font-medium">
                 {Config.title}
               </span>
             </Link>
@@ -37,69 +23,61 @@ export function Footer() {
             </p>
             <p className="text-subtle-foreground text-xs">
               Built by{" "}
-              <Link
-                href={Config.author.url as Route}
-                target="_blank"
-                rel="noopener noreferrer"
+              <ExternalLink
+                href={Config.author.url}
                 className="text-muted-foreground hover:text-foreground transition-colors duration-150"
               >
                 {Config.author.name}
-              </Link>
+              </ExternalLink>
             </p>
           </div>
 
           <div className="space-y-3">
             <h3 className="text-foreground text-xs font-medium">Navigation</h3>
             <div className="flex flex-col gap-2 text-sm">
-              <button
-                type="button"
-                onClick={() => scrollTo("why-choose-us")}
-                className="text-muted-foreground hover:text-foreground w-fit cursor-pointer text-left transition-colors duration-150"
+              <Link
+                href={"/#why-choose-us" as Route}
+                className="text-muted-foreground hover:text-foreground w-fit transition-colors duration-150 pointer-coarse:py-2.5"
               >
                 Why DevKit
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollTo("featured-tools")}
-                className="text-muted-foreground hover:text-foreground w-fit cursor-pointer text-left transition-colors duration-150"
+              </Link>
+              <Link
+                href={"/#featured-tools" as Route}
+                className="text-muted-foreground hover:text-foreground w-fit transition-colors duration-150 pointer-coarse:py-2.5"
               >
                 Featured tools
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollTo("demo")}
-                className="text-muted-foreground hover:text-foreground w-fit cursor-pointer text-left transition-colors duration-150"
+              </Link>
+              <Link
+                href={"/#demo" as Route}
+                className="text-muted-foreground hover:text-foreground w-fit transition-colors duration-150 pointer-coarse:py-2.5"
               >
                 Regex demo
-              </button>
+              </Link>
               <Link
                 href="/tools"
                 className="text-muted-foreground hover:text-foreground w-fit transition-colors duration-150"
               >
                 All tools
               </Link>
-              <button
-                type="button"
-                onClick={() => scrollTo("about")}
-                className="text-muted-foreground hover:text-foreground w-fit cursor-pointer text-left transition-colors duration-150"
+              <Link
+                href={"/#about" as Route}
+                className="text-muted-foreground hover:text-foreground w-fit transition-colors duration-150 pointer-coarse:py-2.5"
               >
                 About
-              </button>
+              </Link>
             </div>
           </div>
 
           <div className="space-y-3">
             <h3 className="text-foreground text-xs font-medium">Source</h3>
             <div>
-              <Link
-                href={Config.social.github as Route}
-                target="_blank"
-                rel="noopener noreferrer"
+              <ExternalLink
+                href={Config.social.github}
                 className="text-muted-foreground hover:text-foreground inline-flex items-center gap-2 text-sm transition-colors duration-150"
               >
                 <GitHub className="size-4 stroke-[1.5]" />
                 <span>GitHub</span>
-              </Link>
+              </ExternalLink>
             </div>
           </div>
         </div>
@@ -109,14 +87,13 @@ export function Footer() {
             © {new Date().getFullYear()} {Config.title} · MIT License
           </p>
 
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs transition-colors duration-150"
+          <Link
+            href="/"
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-6 items-center gap-1.5 font-mono text-xs transition-colors duration-150"
           >
             <ArrowUp className="size-3.5 stroke-[1.5]" />
             <span>Back to top</span>
-          </button>
+          </Link>
         </div>
       </div>
     </footer>

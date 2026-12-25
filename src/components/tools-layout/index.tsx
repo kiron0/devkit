@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation"
 import { getToolById, isToolCompleted } from "@/utils"
 import { useRouter } from "nextjs-toploader/app"
 
+import { cn } from "@/lib/utils"
+import { useScrolled } from "@/hooks/use-scrolled"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -14,6 +16,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import {
   SidebarInset,
@@ -33,6 +36,7 @@ import { ToolsSidebar } from "./tools-sidebar"
 export function ToolsLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter()
   const pathname = usePathname()
+  const scrolled = useScrolled(() => 8)
   const { setOpen: setCommandOpen } = useCommandMenu()
   const pathSegments = pathname ? pathname.split("/") : []
   const toolFromPath = pathSegments[pathSegments.length - 1]
@@ -61,8 +65,15 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
         onToolSelect={handleToolSelect}
       />
 
-      <SidebarInset className="bg-background min-h-screen min-w-0">
-        <header className="border-border bg-background/90 sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b px-4 backdrop-blur-md">
+      <SidebarInset className="min-h-screen min-w-0 bg-transparent">
+        <header
+          className={cn(
+            "sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b px-4 transition-[background-color,border-color] duration-200",
+            scrolled
+              ? "border-border bg-background/97 backdrop-blur-md"
+              : "border-transparent bg-transparent"
+          )}
+        >
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <SidebarTrigger className="text-muted-foreground hover:text-foreground -ml-1 size-8" />
             <Separator
@@ -86,16 +97,16 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
                     </BreadcrumbLink>
                   ) : (
                     <BreadcrumbPage className="text-foreground font-medium">
-                      <button
+                      <Button
+                        variant="bare"
+                        size="bare"
                         type="button"
-                        onClick={() =>
-                          window.scrollTo({ top: 0, behavior: "smooth" })
-                        }
+                        onClick={() => window.scrollTo({ top: 0 })}
                         className="hover:text-muted-foreground flex cursor-pointer items-center gap-1.5 transition-colors duration-150"
                       >
                         <LayoutGrid className="text-subtle-foreground size-3.5 stroke-[1.5]" />
                         <span>Workbench</span>
-                      </button>
+                      </Button>
                     </BreadcrumbPage>
                   )}
                 </BreadcrumbItem>
@@ -112,7 +123,7 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
                         />
                         <span className="truncate">{currentTool.title}</span>
                         {!isToolCompleted(currentTool) && (
-                          <span className="text-subtle-foreground border-border shrink-0 rounded-[4px] border px-1.5 py-0.5 font-mono text-[11px] font-normal">
+                          <span className="text-subtle-foreground border-border shrink-0 rounded-[4px] border px-1.5 py-0.5 font-mono text-[0.6875rem] font-normal">
                             Planned
                           </span>
                         )}
@@ -125,7 +136,9 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <button
+            <Button
+              variant="bare"
+              size="bare"
               type="button"
               onClick={() => setCommandOpen(true)}
               className="border-border bg-card text-muted-foreground hover:text-foreground hidden h-8 items-center gap-2 rounded-[8px] border px-2.5 text-xs transition-colors duration-150 sm:inline-flex"
@@ -134,7 +147,7 @@ export function ToolsLayout({ children }: { children: React.ReactNode }) {
               <Search className="size-3.5 stroke-[1.5]" />
               <span>Jump</span>
               <Kbd>⌘K</Kbd>
-            </button>
+            </Button>
             <ThemeSwitcher />
           </div>
         </header>

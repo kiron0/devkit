@@ -3,6 +3,7 @@ import NextTopLoader from "nextjs-toploader"
 
 import { Toaster } from "@/components/ui/toaster"
 import { CommandMenuProvider } from "@/components/common/command-menu"
+import { PageBehaviors } from "@/components/common/page-behaviors"
 import { ScrollToTop } from "@/components/common/scroll-to-top"
 
 import { ThemeProvider } from "@/providers/theme-provider"
@@ -15,12 +16,14 @@ export function Providers({
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="system"
+      enableSystem
       disableTransitionOnChange
     >
       <CommandMenuProvider>
         <main>{children}</main>
         <ScrollToTop />
+        <PageBehaviors />
         <Toaster />
         <NextTopLoader showForHashAnchor={false} />
         <Analytics />

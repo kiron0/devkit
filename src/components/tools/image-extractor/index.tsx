@@ -117,10 +117,10 @@ export function ImageExtractor() {
                         {item.resolvedUrl}
                       </div>
                       <div className="mt-1 flex gap-1.5">
-                        <Badge variant="outline" className="text-[11px]">
+                        <Badge variant="outline" className="text-[0.6875rem]">
                           {item.format}
                         </Badge>
-                        <Badge variant="outline" className="text-[11px]">
+                        <Badge variant="outline" className="text-[0.6875rem]">
                           {item.sourceType}
                         </Badge>
                         {item.alt && (

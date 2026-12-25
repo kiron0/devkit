@@ -4,7 +4,7 @@
 
 # DevKit
 
-246 small tools for developers that run in your browser.<br>
+251 small tools for code, data, images and PDFs that run in your browser.<br>
 Paste something in and copy the result out. You do not need an account.
 
 [Open DevKit](https://devkit.kiron.dev) · [All tools](https://devkit.kiron.dev/tools) · [Report a bug](https://github.com/kiron0/devkit/issues)
@@ -17,7 +17,13 @@ Paste something in and copy the result out. You do not need an account.
 
 Press `⌘K` on macOS or `Ctrl+K` on Windows and Linux, on any page. Type what you need and press Enter.
 
-<img src="./docs/search.webp" alt="Searching for pdf lists eight tools, such as PDF Merger and PDF to Images" width="800">
+<img src="./docs/search.webp" alt="Searching for photo lists five tools, such as Photo Editor and Passport Photo Maker" width="800">
+
+## Make photos smaller, not worse
+
+Drop your images into the Image Compressor. It compares each one with its original and keeps the smallest file that still looks the same. Drag a slider to see the difference.
+
+<img src="./docs/compress.webp" alt="Three images compressed, with the space saved for each one" width="800">
 
 ## Turn a cURL command into code
 
@@ -35,12 +41,13 @@ Copy a request as cURL from your browser's DevTools and paste it. You get the sa
 | **Security** | Hashes, HMAC, bcrypt, one-time codes, key pairs, PGP keys, certificates, CSP and SPF records |
 | **Text** | Change case, sort lines, edit Markdown, check readability and inspect Unicode |
 | **Color and CSS** | Palettes, contrast checks, gradients, shadows, layouts, easing curves and `clip-path` shapes |
-| **Images and fonts** | Compress, resize, convert and redact images, make favicons and GIFs, and inspect or subset fonts |
+| **Images** | Convert 15 formats, such as HEIC, WebP, AVIF, SVG and PSD, at full quality. Resize, crop, edit, watermark, split and join photos, or make passport photos |
+| **Icons and fonts** | Make favicons, app icons and GIFs, and inspect, compare or subset fonts |
 | **PDF and files** | Merge, split, compare and inspect PDFs, turn pages into images and back, and open ZIP files |
 | **SEO** | Meta tags, `robots.txt`, sitemaps, redirects, headlines and alt text |
 | **Everyday** | Convert units and time zones, calculate loans, and make invoices, QR codes, barcodes and calendar events |
 
-DevKit has a light and a dark theme.
+DevKit follows your light or dark theme, and you can switch it yourself.
 
 ## What leaves your browser
 

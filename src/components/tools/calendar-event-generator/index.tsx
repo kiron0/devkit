@@ -27,7 +27,8 @@ import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { TimePicker } from "@/components/ui/time-picker"
 import { CopyButton, FeatureGrid, ToolLayout } from "@/components/common"
-import { ExternalLink } from "@/components/icons"
+import { ExternalLink } from "@/components/common/external-link"
+import { ExternalLink as ExternalLinkIcon } from "@/components/icons"
 import {
   CodeOutputCard,
   errorMessage,
@@ -316,14 +317,10 @@ export function CalendarEventGenerator() {
                       <div className="flex gap-1.5">
                         {href && (
                           <Button asChild size="sm" variant="outline">
-                            <a
-                              href={href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              <ExternalLink className="h-4 w-4" />
+                            <ExternalLink href={href}>
+                              <ExternalLinkIcon className="h-4 w-4" />
                               Open
-                            </a>
+                            </ExternalLink>
                           </Button>
                         )}
                         <CopyButton

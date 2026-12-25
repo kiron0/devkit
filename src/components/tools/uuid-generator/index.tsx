@@ -200,7 +200,9 @@ export function UUIDGenerator() {
                 <h3 className="font-medium">UUID Version</h3>
                 <div className="grid grid-cols-2 gap-2">
                   {versionOptions.map((option) => (
-                    <button
+                    <Button
+                      variant="bare"
+                      size="bare"
                       type="button"
                       aria-pressed={selectedVersion === option.value}
                       key={option.value}
@@ -214,7 +216,7 @@ export function UUIDGenerator() {
                     >
                       <div className="text-sm font-medium">{option.label}</div>
                       <div className="text-xs">{option.description}</div>
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>

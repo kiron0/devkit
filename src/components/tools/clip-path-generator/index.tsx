@@ -177,7 +177,9 @@ export function ClipPathGenerator() {
                 />
                 {mode === "polygon" &&
                   points.map((p, i) => (
-                    <button
+                    <Button
+                      variant="bare"
+                      size="bare"
                       key={i}
                       type="button"
                       aria-label={`Point ${i + 1} at ${p[0]}% ${p[1]}%`}
@@ -258,7 +260,9 @@ export function ClipPathGenerator() {
                   </CardHeader>
                   <CardContent className="flex flex-wrap gap-2 pt-0">
                     {CLIP_PRESETS.map((p) => (
-                      <button
+                      <Button
+                        variant="bare"
+                        size="bare"
                         key={p.id}
                         type="button"
                         onClick={() => {
@@ -273,7 +277,7 @@ export function ClipPathGenerator() {
                           style={{ clipPath: formatPolygon(p.points) }}
                         />
                         {p.label}
-                      </button>
+                      </Button>
                     ))}
                   </CardContent>
                 </Card>

@@ -48,7 +48,7 @@ function Column({
       ref={listRef}
       role="listbox"
       aria-label={label}
-      className="relative flex max-h-56 w-14 [scrollbar-width:thin] flex-col gap-0.5 overflow-y-auto p-1"
+      className="relative flex max-h-56 w-14 flex-col gap-0.5 overflow-y-auto p-1"
     >
       {values.map((v) => (
         <button

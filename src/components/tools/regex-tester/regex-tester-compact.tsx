@@ -141,7 +141,7 @@ export function RegexTesterCompact({
               <Mail className="size-4 shrink-0 stroke-[1.5]" />
               <div className="min-w-0">
                 <div className="text-xs font-medium">Email addresses</div>
-                <div className="truncate font-mono text-[11px] opacity-70">
+                <div className="truncate font-mono text-[0.6875rem] opacity-70">
                   \b[\w.-]+@[\w.-]+\.[a-zA-Z]&#123;2,&#125;\b
                 </div>
               </div>
@@ -164,7 +164,7 @@ export function RegexTesterCompact({
               <Phone className="size-4 shrink-0 stroke-[1.5]" />
               <div className="min-w-0">
                 <div className="text-xs font-medium">Phone numbers</div>
-                <div className="truncate font-mono text-[11px] opacity-70">
+                <div className="truncate font-mono text-[0.6875rem] opacity-70">
                   \d&#123;3&#125;[-.]?\d&#123;3&#125;[-.]?\d&#123;4&#125;
                 </div>
               </div>
@@ -183,7 +183,7 @@ export function RegexTesterCompact({
               <Hash className="size-4 shrink-0 stroke-[1.5]" />
               <div className="min-w-0">
                 <div className="text-xs font-medium">Integers</div>
-                <div className="truncate font-mono text-[11px] opacity-70">
+                <div className="truncate font-mono text-[0.6875rem] opacity-70">
                   \d+
                 </div>
               </div>

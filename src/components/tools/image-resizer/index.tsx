@@ -2,365 +2,251 @@
 
 import { useState } from "react"
 
-import { getCommonFeatures } from "@/lib/tool-patterns"
-import { formatByteDelta, formatBytes } from "@/lib/tools/image-tools"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
+import { convertImage } from "@/lib/image/client"
+import type { OutputFormat } from "@/lib/image/formats"
+import { SIZE_PRESETS } from "@/lib/image/presets"
+import type {
+  ImageRecipe,
+  OutputSettings,
+  QualityMode,
+} from "@/lib/image/recipe"
 import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { FeatureGrid, ToolControls, ToolLayout } from "@/components/common"
+import { FeatureGrid, ToolLayout } from "@/components/common"
+import { ImageDrop } from "@/components/tools/shared/image/image-drop"
 import {
-  Download,
-  ImageIcon,
-  Lock,
-  RotateCcw,
-  Upload,
-} from "@/components/icons"
+  Amount,
+  Choice,
+  FormatField,
+  NumberField,
+  Panel,
+} from "@/components/tools/shared/image/image-fields"
+import { ImageResults } from "@/components/tools/shared/image/image-results"
+import {
+  FrameFields,
+  PresetField,
+  type FrameFit,
+} from "@/components/tools/shared/image/size-fields"
+import {
+  useImageBatch,
+  useSettled,
+} from "@/components/tools/shared/image/use-image-batch"
 
-const SAMPLE_SVG_DATA =
-  "data:image/svg+xml;base64," +
-  btoa(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="800" height="500" rx="28" fill="url(#g)"/><circle cx="400" cy="250" r="130" fill="#2563eb" opacity="0.9"/><rect x="290" y="190" width="220" height="120" rx="18" fill="none" stroke="#93c5fd" stroke-width="6"/></svg>'
-  )
+type SizeMode = "percent" | "fit" | "exact" | "preset"
+type Target = OutputFormat | "same"
 
-const DIMENSION_PRESETS = [
-  { label: "1920×1080 (Full HD)", width: 1920, height: 1080 },
-  { label: "1200×630 (Open Graph)", width: 1200, height: 630 },
-  { label: "1080×1080 (Square)", width: 1080, height: 1080 },
-  { label: "800×600 (Web)", width: 800, height: 600 },
-  { label: "512×512 (App Icon)", width: 512, height: 512 },
+const FEATURES = [
+  {
+    title: "Sharp at any size",
+    description:
+      "A high-quality filter averages light the way eyes do, so small versions stay crisp",
+  },
+  {
+    title: "Many at once",
+    description: "Resize a whole album in one go and download it as a ZIP",
+  },
+  {
+    title: "Ready-made sizes",
+    description:
+      "Posts, covers, thumbnails, wallpapers and online application forms",
+  },
+  {
+    title: "Stays on your device",
+    description: "Your images are resized in this tab and never uploaded",
+  },
 ]
 
 export function ImageResizer() {
-  const [sourceUrl, setSourceUrl] = useState(SAMPLE_SVG_DATA)
-  const [fileName, setFileName] = useState("sample-graphic.svg")
-  const [sourceBytes, setSourceBytes] = useState(412)
-  const [origWidth, setOrigWidth] = useState(800)
-  const [origHeight, setOrigHeight] = useState(500)
+  const [sizeMode, setSizeMode] = useState<SizeMode>("percent")
+  const [percent, setPercent] = useState(50)
+  const [width, setWidth] = useState<number | undefined>(1200)
+  const [height, setHeight] = useState<number | undefined>(1200)
+  const [enlarge, setEnlarge] = useState(false)
+  const [fit, setFit] = useState<FrameFit>("fill")
+  const [pad, setPad] = useState("#ffffff")
+  const [presetId, setPresetId] = useState(SIZE_PRESETS[0].id)
+  const [target, setTarget] = useState<Target>("same")
+  const [mode, setMode] = useState<QualityMode>("quality")
+  const [kilobytes, setKilobytes] = useState<number | undefined>(100)
 
-  const [targetWidth, setTargetWidth] = useState(800)
-  const [targetHeight, setTargetHeight] = useState(500)
-  const [lockRatio, setLockRatio] = useState(true)
-  const [format, setFormat] = useState<
-    "image/png" | "image/jpeg" | "image/webp"
-  >("image/png")
-  const [quality, setQuality] = useState(90)
-  const [outputUrl, setOutputUrl] = useState("")
-  const [outputBytes, setOutputBytes] = useState<number | null>(null)
-  const [status, setStatus] = useState("")
-
-  const ratio = origHeight > 0 ? origWidth / origHeight : 1
-
-  const clampDim = (val: number) =>
-    Number.isFinite(val) ? Math.min(8192, Math.max(1, Math.round(val))) : 1
-
-  const handleWidthChange = (next: number) => {
-    const w = clampDim(next)
-    setTargetWidth(w)
-    if (lockRatio) {
-      setTargetHeight(clampDim(w / ratio))
-    }
+  const preset = SIZE_PRESETS.find(({ id }) => id === presetId)!
+  const framed = sizeMode === "preset" ? preset : { width, height }
+  const resize: ImageRecipe["resize"] =
+    sizeMode === "percent"
+      ? { mode: "percent", percent }
+      : sizeMode === "fit"
+        ? { mode: "fit", width, height, enlarge }
+        : { mode: fit, width: framed.width, height: framed.height, pad }
+  const settings: OutputSettings = {
+    format: target,
+    mode,
+    quality: 92,
+    maxBytes: (kilobytes ?? 100) * 1024,
+    background: "#ffffff",
   }
+  const { key, value: choices } = useSettled({ resize, settings })
+  const batch = useImageBatch(
+    (file) =>
+      convertImage(file, { resize: choices.resize }, choices.settings, {
+        suffix: "-resized",
+      }),
+    key
+  )
 
-  const handleHeightChange = (next: number) => {
-    const h = clampDim(next)
-    setTargetHeight(h)
-    if (lockRatio) {
-      setTargetWidth(clampDim(h * ratio))
-    }
+  const pickPreset = (id: string) => {
+    setPresetId(id)
+    const limit = SIZE_PRESETS.find((p) => p.id === id)?.maxKilobytes
+    if (!limit) return
+    setMode("size")
+    setKilobytes(limit)
   }
-
-  const applyScalePercent = (percent: number) => {
-    const scale = percent / 100
-    setTargetWidth(clampDim(origWidth * scale))
-    setTargetHeight(clampDim(origHeight * scale))
-  }
-
-  const handleFileChange = (file?: File) => {
-    if (!file) return
-    if (!file.type.startsWith("image/")) {
-      setStatus("Please choose a valid image file")
-      return
-    }
-    const reader = new FileReader()
-    reader.onload = () => {
-      const dataUrl = typeof reader.result === "string" ? reader.result : ""
-      if (!dataUrl) return
-      const img = new Image()
-      img.onload = () => {
-        const w = img.naturalWidth || 800
-        const h = img.naturalHeight || 500
-        setOrigWidth(w)
-        setOrigHeight(h)
-        setTargetWidth(w)
-        setTargetHeight(h)
-        setSourceUrl(dataUrl)
-        setFileName(file.name)
-        setSourceBytes(file.size)
-        setOutputUrl("")
-        setOutputBytes(null)
-        setStatus("")
-      }
-      img.onerror = () => setStatus("Unable to decode image dimensions")
-      img.src = dataUrl
-    }
-    reader.onerror = () => setStatus("Failed to read file")
-    reader.readAsDataURL(file)
-  }
-
-  const handleResize = async () => {
-    setStatus("Resizing...")
-    try {
-      const w = clampDim(targetWidth)
-      const h = clampDim(targetHeight)
-      const img = new Image()
-      await new Promise<void>((resolve, reject) => {
-        img.onload = () => resolve()
-        img.onerror = () => reject(new Error("Failed to load source image"))
-        img.src = sourceUrl
-      })
-
-      const canvas = document.createElement("canvas")
-      canvas.width = w
-      canvas.height = h
-      const ctx = canvas.getContext("2d")
-      if (!ctx) throw new Error("Canvas 2D context unavailable")
-
-      if (format === "image/jpeg") {
-        ctx.fillStyle = "#ffffff"
-        ctx.fillRect(0, 0, w, h)
-      }
-      ctx.imageSmoothingEnabled = true
-      ctx.imageSmoothingQuality = "high"
-      ctx.drawImage(img, 0, 0, w, h)
-
-      const q = Math.min(100, Math.max(10, quality)) / 100
-      const dataUrl = canvas.toDataURL(format, q)
-      const base64Part = dataUrl.split(",")[1] ?? ""
-      const bytes = Math.floor((base64Part.length * 3) / 4)
-
-      setOutputUrl(dataUrl)
-      setOutputBytes(bytes)
-      setStatus("")
-    } catch (err) {
-      setStatus(err instanceof Error ? err.message : "Resize failed")
-    }
-  }
-
-  const handleDownload = () => {
-    if (!outputUrl) return
-    const ext =
-      format === "image/jpeg" ? "jpg" : format === "image/webp" ? "webp" : "png"
-    const base = fileName.replace(/\.[^.]+$/, "") || "resized"
-    const a = document.createElement("a")
-    a.href = outputUrl
-    a.download = `${base}-${targetWidth}x${targetHeight}.${ext}`
-    a.click()
-  }
-
-  const resetAll = () => {
-    setSourceUrl(SAMPLE_SVG_DATA)
-    setFileName("sample-graphic.svg")
-    setSourceBytes(412)
-    setOrigWidth(800)
-    setOrigHeight(500)
-    setTargetWidth(800)
-    setTargetHeight(500)
-    setOutputUrl("")
-    setOutputBytes(null)
-    setStatus("")
-  }
-
-  const delta =
-    outputBytes !== null ? formatByteDelta(sourceBytes, outputBytes) : null
-  const features = getCommonFeatures(["PRIVACY", "CUSTOMIZABLE", "REAL_TIME"])
 
   return (
     <ToolLayout
       title="Image Resizer"
-      description="Resize PNG, JPEG, WebP, and SVG images to exact pixel dimensions or percentages with aspect-ratio lock directly in your browser"
+      description="Resize one photo or a whole album by percent, in pixels or to a ready-made size for social media and forms"
     >
-      <div className="space-y-6">
-        <ToolControls>
-          <label className="border-border bg-card hover:bg-accent inline-flex cursor-pointer items-center gap-2 rounded-[8px] border px-3 py-1.5 text-sm font-medium">
-            <Upload className="h-4 w-4" />
-            <span>Upload Image</span>
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(e) => handleFileChange(e.target.files?.[0])}
+      <div className="space-y-5">
+        <ImageDrop onFiles={batch.add} compact={batch.items.length > 0} />
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <Panel>
+            <Choice<SizeMode>
+              label="Resize"
+              value={sizeMode}
+              onChange={setSizeMode}
+              options={[
+                { id: "percent", label: "By percent" },
+                {
+                  id: "fit",
+                  label: "To fit inside",
+                  hint: "Keeps the shape. Leave one side empty to set only the other.",
+                },
+                { id: "exact", label: "To an exact size" },
+                { id: "preset", label: "Ready-made size" },
+              ]}
             />
-          </label>
-          <Button type="button" onClick={handleResize}>
-            <ImageIcon className="h-4 w-4" />
-            Resize Image
-          </Button>
-          {outputUrl && (
-            <Button type="button" variant="outline" onClick={handleDownload}>
-              <Download className="h-4 w-4" />
-              Download
-            </Button>
-          )}
-          <Button type="button" variant="outline" onClick={resetAll}>
-            <RotateCcw className="h-4 w-4" />
-            Reset
-          </Button>
-        </ToolControls>
-
-        <div className="flex flex-wrap gap-2">
-          {[25, 50, 75, 100, 150, 200].map((pct) => (
-            <Button
-              key={pct}
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => applyScalePercent(pct)}
-            >
-              {pct}%
-            </Button>
-          ))}
-          {DIMENSION_PRESETS.map((preset) => (
-            <Button
-              key={preset.label}
-              type="button"
-              size="sm"
-              variant="secondary"
-              onClick={() => {
-                setLockRatio(false)
-                setTargetWidth(preset.width)
-                setTargetHeight(preset.height)
-              }}
-            >
-              {preset.label}
-            </Button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <Card>
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">Resize Settings</CardTitle>
-                <div className="flex items-center gap-2">
-                  <Lock className="text-muted-foreground h-4 w-4" />
-                  <Label htmlFor="resizer-lock" className="text-sm">
-                    Lock Aspect Ratio
-                  </Label>
-                  <Switch
-                    id="resizer-lock"
-                    checked={lockRatio}
-                    onCheckedChange={setLockRatio}
-                  />
-                </div>
+            {sizeMode === "percent" && (
+              <>
+                <Choice
+                  label="Quick picks"
+                  value={String(percent)}
+                  onChange={(value) => setPercent(Number(value))}
+                  options={["25", "50", "75", "150", "200"].map((value) => ({
+                    id: value,
+                    label: `${value}%`,
+                  }))}
+                />
+                <Amount
+                  id="resize-percent"
+                  label="New size"
+                  unit="%"
+                  min={1}
+                  max={400}
+                  value={percent}
+                  onCommit={setPercent}
+                />
+              </>
+            )}
+            {(sizeMode === "fit" || sizeMode === "exact") && (
+              <div className="grid grid-cols-2 gap-3">
+                <NumberField
+                  id="resize-width"
+                  label="Width"
+                  unit="px"
+                  max={16384}
+                  value={width}
+                  placeholder="Any"
+                  onChange={setWidth}
+                />
+                <NumberField
+                  id="resize-height"
+                  label="Height"
+                  unit="px"
+                  max={16384}
+                  value={height}
+                  placeholder="Any"
+                  onChange={setHeight}
+                />
               </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="resize-width">Width (px)</Label>
-                  <Input
-                    id="resize-width"
-                    type="number"
-                    min={1}
-                    max={8192}
-                    value={targetWidth}
-                    onChange={(e) => handleWidthChange(Number(e.target.value))}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="resize-height">Height (px)</Label>
-                  <Input
-                    id="resize-height"
-                    type="number"
-                    min={1}
-                    max={8192}
-                    value={targetHeight}
-                    onChange={(e) => handleHeightChange(Number(e.target.value))}
-                  />
-                </div>
+            )}
+            {sizeMode === "fit" && (
+              <div className="flex items-center gap-3">
+                <Switch
+                  id="resize-enlarge"
+                  checked={enlarge}
+                  onCheckedChange={setEnlarge}
+                />
+                <Label htmlFor="resize-enlarge">Enlarge smaller images</Label>
               </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="resize-format">Output Format</Label>
-                  <Select
-                    value={format}
-                    onValueChange={(v) =>
-                      setFormat(v as "image/png" | "image/jpeg" | "image/webp")
-                    }
-                  >
-                    <SelectTrigger id="resize-format">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="image/png">PNG (Lossless)</SelectItem>
-                      <SelectItem value="image/jpeg">JPEG</SelectItem>
-                      <SelectItem value="image/webp">WebP</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-3">
-                  <Label htmlFor="resize-quality">Quality ({quality}%)</Label>
-                  <Slider
-                    id="resize-quality"
-                    aria-label="Quality"
-                    min={10}
-                    max={100}
-                    step={1}
-                    value={[quality]}
-                    onValueChange={([v]) => setQuality(v)}
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2 text-xs">
-                <Badge variant="outline">
-                  Original: {origWidth}×{origHeight} ({formatBytes(sourceBytes)}
-                  )
-                </Badge>
-                <Badge variant="secondary">
-                  Target: {targetWidth}×{targetHeight}
-                </Badge>
-                {delta && (
-                  <Badge variant="default">
-                    Output: {formatBytes(delta.after)}
-                  </Badge>
-                )}
-              </div>
-
-              {status && (
-                <p className="text-muted-foreground text-xs">{status}</p>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Preview</CardTitle>
-            </CardHeader>
-            <CardContent className="flex min-h-[280px] items-center justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={outputUrl || sourceUrl}
-                alt={outputUrl ? "Resized preview" : "Source preview"}
-                className="max-h-[260px] max-w-full rounded-md border object-contain"
+            )}
+            {sizeMode === "preset" && (
+              <PresetField
+                id="resize-preset"
+                value={presetId}
+                onChange={pickPreset}
               />
-            </CardContent>
-          </Card>
+            )}
+            {(sizeMode === "exact" || sizeMode === "preset") && (
+              <FrameFields fit={fit} pad={pad} onFit={setFit} onPad={setPad} />
+            )}
+          </Panel>
+          <Panel>
+            <FormatField<Target>
+              id="resize-format"
+              label="Save as"
+              value={target}
+              first={{
+                id: "same",
+                label: "Same format",
+                hint: "HEIC and SVG become JPG or PNG",
+              }}
+              onChange={setTarget}
+            />
+            <Choice<QualityMode>
+              label="Quality"
+              value={mode}
+              onChange={setMode}
+              options={[
+                {
+                  id: "quality",
+                  label: "High",
+                  hint: "Quality 92. A good default for photos.",
+                },
+                {
+                  id: "lossless",
+                  label: "Best",
+                  hint: "Keeps every pixel of the new size where the format can.",
+                },
+                {
+                  id: "smart",
+                  label: "Smaller file",
+                  hint: "Looks the same and takes less space.",
+                },
+                {
+                  id: "size",
+                  label: "File size",
+                  hint: "The best quality that fits. Shrinks the picture only if it must.",
+                },
+              ]}
+            />
+            {mode === "size" && (
+              <NumberField
+                id="resize-size"
+                label="Largest file size"
+                unit="KB"
+                value={kilobytes}
+                placeholder="100"
+                onChange={setKilobytes}
+              />
+            )}
+          </Panel>
         </div>
-
-        <FeatureGrid features={features} />
+        <ImageResults
+          batch={batch}
+          batchKey={key}
+          zipName="resized-images.zip"
+        />
+        <FeatureGrid features={FEATURES} />
       </div>
     </ToolLayout>
   )

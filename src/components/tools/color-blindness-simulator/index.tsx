@@ -64,7 +64,7 @@ export function ColorBlindnessSimulator() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="text-sm font-semibold">{sim.name}</div>
-                    <Badge variant="outline" className="mt-1 text-[11px]">
+                    <Badge variant="outline" className="mt-1 text-[0.6875rem]">
                       {sim.prevalence}
                     </Badge>
                   </div>

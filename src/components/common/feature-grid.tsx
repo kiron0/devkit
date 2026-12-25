@@ -13,7 +13,10 @@ interface FeatureGridProps {
 
 export function FeatureGrid({ features, className = "" }: FeatureGridProps) {
   return (
-    <div className={cn("border-border mt-12 border-t pt-8", className)}>
+    <div
+      data-reveal
+      className={cn("border-border mt-12 border-t pt-8", className)}
+    >
       <h2 className="text-subtle-foreground mb-4 text-xs font-medium">
         Capabilities
       </h2>
@@ -29,7 +32,7 @@ export function FeatureGrid({ features, className = "" }: FeatureGridProps) {
             <h3 className="text-foreground mt-3 text-sm font-medium">
               {feature.title}
             </h3>
-            <p className="text-muted-foreground mt-1 text-[13px] leading-relaxed">
+            <p className="text-muted-foreground mt-1 text-[0.8125rem] leading-relaxed">
               {feature.description}
             </p>
           </div>

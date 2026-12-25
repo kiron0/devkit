@@ -255,7 +255,7 @@ export function ImageColorPalette() {
                   >
                     <div className="flex items-center gap-3">
                       <span
-                        className="border-border flex h-9 w-9 items-center justify-center rounded border font-mono text-[10px] font-bold"
+                        className="border-border flex h-9 w-9 items-center justify-center rounded border font-mono text-[0.6875rem] font-bold"
                         style={{
                           backgroundColor: swatch.hex,
                           color: swatch.bestTextColor,

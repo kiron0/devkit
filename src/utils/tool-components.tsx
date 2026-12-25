@@ -1,5 +1,8 @@
+"use client"
+
 import * as React from "react"
 import dynamic from "next/dynamic"
+import { notFound } from "next/navigation"
 
 import { LoadingSpinner } from "@/components/common/loading-spinner"
 
@@ -997,6 +1000,26 @@ const TOOL_LOADERS: Record<
     import("@/components/tools/calendar-event-generator").then((m) => ({
       default: m.CalendarEventGenerator,
     })),
+  "photo-editor": () =>
+    import("@/components/tools/photo-editor").then((m) => ({
+      default: m.PhotoEditor,
+    })),
+  "image-watermark": () =>
+    import("@/components/tools/image-watermark").then((m) => ({
+      default: m.ImageWatermark,
+    })),
+  "photo-collage": () =>
+    import("@/components/tools/photo-collage").then((m) => ({
+      default: m.PhotoCollage,
+    })),
+  "image-splitter": () =>
+    import("@/components/tools/image-splitter").then((m) => ({
+      default: m.ImageSplitter,
+    })),
+  "passport-photo": () =>
+    import("@/components/tools/passport-photo").then((m) => ({
+      default: m.PassportPhoto,
+    })),
 }
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = Object.fromEntries(
@@ -1006,8 +1029,11 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = Object.fromEntries(
   ])
 )
 
-export function renderDynamicTool(toolId: string): React.ReactNode {
-  const Component = TOOL_COMPONENTS[toolId]
-  if (!Component) return null
-  return React.createElement(Component)
+export function hasToolComponent(toolId: string): boolean {
+  return Object.hasOwn(TOOL_COMPONENTS, toolId)
+}
+
+export function DynamicTool({ toolId }: { toolId: string }) {
+  if (!hasToolComponent(toolId)) notFound()
+  return React.createElement(TOOL_COMPONENTS[toolId])
 }

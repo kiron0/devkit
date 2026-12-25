@@ -214,7 +214,9 @@ export function HashGenerator() {
               {HASH_ALGORITHMS.map((algorithm) => {
                 const isSelected = selected.includes(algorithm.id)
                 return (
-                  <button
+                  <Button
+                    variant="bare"
+                    size="bare"
                     key={algorithm.id}
                     type="button"
                     aria-pressed={isSelected}
@@ -241,7 +243,7 @@ export function HashGenerator() {
                     <span className="text-muted-foreground mt-0.5 block text-xs">
                       {algorithm.description}
                     </span>
-                  </button>
+                  </Button>
                 )
               })}
             </CardContent>

@@ -9,6 +9,7 @@ import {
   type GlyphInfo,
 } from "@/lib/tools/font-tools"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -96,7 +97,9 @@ export function FontGlyphViewer() {
               ) : (
                 <div className="grid grid-cols-6 gap-2 sm:grid-cols-8 md:grid-cols-10">
                   {glyphs.map((g) => (
-                    <button
+                    <Button
+                      variant="bare"
+                      size="bare"
                       key={g.codePoint}
                       type="button"
                       onClick={() => setSelected(g)}
@@ -108,10 +111,10 @@ export function FontGlyphViewer() {
                       }`}
                     >
                       <span>{g.char}</span>
-                      <span className="text-muted-foreground font-mono text-[9px]">
+                      <span className="text-muted-foreground font-mono text-[0.6875rem]">
                         {g.hex}
                       </span>
-                    </button>
+                    </Button>
                   ))}
                 </div>
               )}

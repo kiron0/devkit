@@ -496,7 +496,9 @@ export function ColorConverter() {
         <CardContent>
           <div className="grid grid-cols-5 gap-2 sm:grid-cols-10 lg:grid-cols-15">
             {presetColors.map((presetColor) => (
-              <button
+              <Button
+                variant="bare"
+                size="bare"
                 key={presetColor}
                 className="border-border h-8 w-8 rounded-[6px] border transition-opacity duration-150 hover:opacity-85"
                 style={{ backgroundColor: presetColor }}
@@ -522,7 +524,9 @@ export function ColorConverter() {
           <div className="grid grid-cols-3 gap-4 sm:grid-cols-7">
             {displayPalette.map((paletteColor, index) => (
               <div key={index} className="space-y-2 text-center">
-                <button
+                <Button
+                  variant="bare"
+                  size="bare"
                   className="border-border h-16 w-full rounded-[8px] border transition-opacity duration-150 hover:opacity-85"
                   style={{ backgroundColor: paletteColor }}
                   onClick={() => updateColorFromHex(paletteColor)}

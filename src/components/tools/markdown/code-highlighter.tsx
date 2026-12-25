@@ -10,6 +10,8 @@ import {
 import { cn } from "@/lib/utils"
 import { useClientValue } from "@/hooks/use-client-value"
 
+const UNSTYLED = {}
+
 interface CodeHighlighterProps {
   children: string
   language?: string
@@ -23,7 +25,7 @@ export function CodeHighlighter({
 }: CodeHighlighterProps) {
   const { resolvedTheme } = useTheme()
   const hydrated = useClientValue(() => true, false)
-  const style = hydrated && resolvedTheme === "light" ? oneLight : oneDark
+  const themed = resolvedTheme === "light" ? oneLight : oneDark
 
   return (
     <div
@@ -35,7 +37,7 @@ export function CodeHighlighter({
       <div className="min-w-0 p-4">
         <SyntaxHighlighter
           language={language}
-          style={style}
+          style={hydrated ? themed : UNSTYLED}
           customStyle={{
             margin: 0,
             padding: "1rem",

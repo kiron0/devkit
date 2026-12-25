@@ -212,7 +212,9 @@ export function GameOfLife() {
                 }}
               >
                 {grid.map((alive, idx) => (
-                  <button
+                  <Button
+                    variant="bare"
+                    size="bare"
                     key={idx}
                     type="button"
                     aria-label={`Cell ${idx}`}

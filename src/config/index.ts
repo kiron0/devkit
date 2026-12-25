@@ -2,10 +2,10 @@ const title = "DevKit"
 
 export const Config = {
   title,
-  slogan: "Local browser utilities for developers",
-  description: `${title} is a local-first workbench of developer utilities—regex testing, JSON formatting, JWT inspection, encoding, CSS generators, and converters—running directly in your browser.`,
+  slogan: "Developer tools that run in your browser",
+  description: `Free tools for developers and everyday files: format JSON, test regex, convert and compress images, edit photos and merge PDFs. ${title} runs in your browser, with no account.`,
   shortDescription:
-    "Local-first browser utilities for regex, JSON, JWT, encoding, CSS, and data conversion",
+    "Tools for code, data, images and PDFs that run in your browser",
   keywords: [
     "regex tester",
     "json formatter",
@@ -15,6 +15,10 @@ export const Config = {
     "hash generator",
     "color converter",
     "text utilities",
+    "image converter",
+    "image compressor",
+    "photo editor",
+    "heic to jpg",
     "uuid generator",
     "developer tools",
     "next.js",
@@ -33,15 +37,15 @@ export const Config = {
       icon: "wrench",
     },
     {
-      title: "Local execution",
+      title: "Works on your device",
       description:
-        "Payloads, tokens, and snippets stay in your browser tab with no server upload",
+        "Files, tokens and code you add stay in your browser and are not uploaded",
       icon: "shield",
     },
     {
       title: "Keyboard first",
       description:
-        "Jump to any utility from anywhere with Command+K or filter directly in the workbench",
+        "Press ⌘K or Ctrl+K on any page, type a few letters and open the tool",
       icon: "keyboard",
     },
     {

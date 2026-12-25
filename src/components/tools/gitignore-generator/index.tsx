@@ -10,6 +10,7 @@ import {
   type GitignoreTemplate,
 } from "@/lib/tools/reference-data"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -100,7 +101,9 @@ export function GitignoreGenerator() {
                       {items.map((t) => {
                         const on = selected.includes(t.id)
                         return (
-                          <button
+                          <Button
+                            variant="bare"
+                            size="bare"
                             key={t.id}
                             type="button"
                             aria-pressed={on}
@@ -108,7 +111,7 @@ export function GitignoreGenerator() {
                             className={`rounded-md border px-2.5 py-1 text-sm transition-colors ${on ? "bg-foreground text-background border-foreground" : "hover:bg-accent"}`}
                           >
                             {t.label}
-                          </button>
+                          </Button>
                         )
                       })}
                     </div>

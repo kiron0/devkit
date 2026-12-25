@@ -12,6 +12,7 @@ import {
   type DiffKind,
 } from "@/lib/tools/json-query"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -263,14 +264,16 @@ export function JsonDiffPath() {
                 />
                 <div className="flex flex-wrap gap-2">
                   {QUERY_EXAMPLES.map((q) => (
-                    <button
+                    <Button
+                      variant="bare"
+                      size="bare"
                       key={q}
                       type="button"
                       onClick={() => setQuery(q)}
                       className="hover:bg-accent rounded-md border px-2 py-1 font-mono text-xs"
                     >
                       {q}
-                    </button>
+                    </Button>
                   ))}
                 </div>
                 {queryResult.error ? (

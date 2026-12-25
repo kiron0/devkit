@@ -21,7 +21,7 @@ export default defineConfig({
           name: "jsdom",
           environment: "jsdom",
           include: ["**/*.test.ts", "**/*.test.tsx"],
-          exclude: ["node_modules/**", "tests/app/api/**"],
+          exclude: ["node_modules/**", "tests/app/api/**", "tests/image/**"],
         },
       },
       {
@@ -29,7 +29,7 @@ export default defineConfig({
         test: {
           name: "node",
           environment: "node",
-          include: ["tests/app/api/**/*.test.ts"],
+          include: ["tests/app/api/**/*.test.ts", "tests/image/**/*.test.ts"],
         },
       },
     ],
